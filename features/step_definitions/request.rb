@@ -10,7 +10,28 @@ WebMock::Config.instance.query_values_notation = :flat_array
 
 module APIWorld
   def api
-    Object.const_get("DatadogAPIClient")
+    DatadogAPIClient::Core
+  end
+
+  # package-mapping.json maps each monolith "vN.<Class>.<method>" to its split namespace and class,
+  # so an operation moved by x-datadog-package-tag resolves to its new class.
+  def package_mapping
+    $package_mapping ||= JSON.parse(File.read(File.expand_path('../../package-mapping.json', __dir__))).to_h do |record|
+      version, api_name, method = record.fetch('monolith').split('.')
+      [[version, api_name, GeneratedCode.normalize_identifier(method)], record]
+    end
+  end
+
+  def package_record(version, api_name, operation_id)
+    package_mapping.fetch(["v#{version}", api_name, GeneratedCode.normalize_identifier(operation_id)]) do
+      raise NameError, "No split package operation for v#{version}.#{api_name}.#{operation_id} in package-mapping.json"
+    end
+  end
+
+  def package_api(version, api_name, operation_id, client, scenario: true)
+    record = package_record(version, api_name, operation_id)
+    @api_namespace = record.fetch('namespace') if scenario
+    Object.const_get(record.fetch('namespace')).const_get(record.fetch('class')).new(client)
   end
 
   def configuration
@@ -162,7 +183,7 @@ module APIWorld
     name.gsub(/[\s-]/, '') + "API"
   end
 
-  def build_undo_for(version, operation_id, api_instance = nil)
+  def build_undo_for(version, operation_id, api_name = @api_name, api_client = nil)
     operation = undo_operations
     raise "missing x-undo for #{version}" unless operation.key? version
     operation = operation[version]
@@ -176,16 +197,16 @@ module APIWorld
     if operation["tag"] != nil
       undo_tag = operation["tag"]
       api_name = build_api_name(undo_tag)
-      undo_api = Object.const_get("DatadogAPIClient")
+      undo_api = api
       undo_configuration = from_env(undo_api::Configuration.new)
       undo_configuration.api_key = ENV["DD_TEST_CLIENT_API_KEY"]
       undo_configuration.application_key = ENV["DD_TEST_CLIENT_APP_KEY"]
-      undo_api_client = undo_api::APIClient.new undo_configuration
-      add_test_server_session(undo_api_client)
-      api_instance = undo_api.const_get("V#{version}").const_get(api_name).new undo_api_client
+      api_client = undo_api::APIClient.new undo_configuration
+      add_test_server_session(api_client)
     end
 
-    api_instance ||= @api_instance
+    api_client ||= @api_instance.api_client
+    api_instance = package_api(version, api_name, operation["operationId"], api_client, scenario: false)
     method = generated_operation_method(api_instance, operation["operationId"])
     operation_name = method.name.to_s.delete_suffix('_with_http_info')
 
@@ -226,9 +247,8 @@ module APIWorld
       end.compact.to_h
       params = method.parameters.select { |p| p[0] == :req }.map { |p| args.delete(p[1]) }
 
-      if api_instance.api_client.config.unstable_operations.has_key?("v#{@api_version}.#{operation_name}".to_sym)
-        api_instance.api_client.config.unstable_operations["v#{@api_version}.#{operation_name}".to_sym] = true
-      end
+      # The split core starts with no unstable keys, so enable the operation unconditionally.
+      api_instance.api_client.config.unstable_operations["v#{@api_version}.#{operation_name}".to_sym] = true
       lambda { method.call(*params) }
     end
   end
@@ -237,23 +257,21 @@ module APIWorld
     api_name = build_api_name(operation["tag"])
 
     # make sure we have a fresh instance of API client and configuration
-    given_api = Object.const_get("DatadogAPIClient")
+    given_api = api
     given_configuration = from_env(given_api::Configuration.new)
     given_configuration.api_key = ENV["DD_TEST_CLIENT_API_KEY"]
     given_configuration.application_key = ENV["DD_TEST_CLIENT_APP_KEY"]
     given_api_client = given_api::APIClient.new given_configuration
     add_test_server_session(given_api_client)
-    given_api_instance = given_api.const_get("V#{api_version}").const_get(api_name).new given_api_client
+    given_api_instance = package_api(api_version, api_name, operation["operationId"], given_api_client, scenario: false)
     method = generated_operation_method(given_api_instance, operation["operationId"])
     operation_name = method.name.to_s.delete_suffix('_with_http_info')
 
     # find undo method
-    undo_builder = build_undo_for(api_version, operation_name, given_api_instance)
+    undo_builder = build_undo_for(api_version, operation_name, api_name, given_api_client)
 
     # enable unstable operation
-    if given_configuration.unstable_operations.has_key?("v#{@api_version}.#{operation_name}".to_sym)
-      given_configuration.unstable_operations["v#{@api_version}.#{operation_name}".to_sym] = true
-    end
+    given_configuration.unstable_operations["v#{@api_version}.#{operation_name}".to_sym] = true
 
     # perform operation
     args = operation["parameters"].map do |p|
@@ -305,16 +323,12 @@ module APIWorld
     model = if schema
       test_runner_model(schema)
     else
-      ScenariosModelMappings["v#{operation_api_version}.#{@operation_id}"][param]
+      ScenariosModelMappings["v#{@api_version}.#{@operation_id}"][param]
     end
     if model == 'File'
       return File.open(File.join(test_features_root, "v" + @api_version, obj))
     end
-    @api_client.convert_to_type(obj, model, "V#{operation_api_version}")
-  end
-
-  def operation_api_version
-    @operation_api_version || @api_version
+    @api_client.convert_to_type(obj, model, @api_namespace)
   end
 end
 
@@ -330,12 +344,12 @@ Given('a valid "appKeyAuth" key in the system') do
 end
 
 Given(/^an instance of "([^"]+)" API$/) do |api_name|
+  # The split class depends on the operation too, so the request step builds the instance.
   @api_name = build_api_name(api_name)
-  @api_instance = api.const_get("V#{@api_version}").const_get(@api_name).new api_client
 end
 
 Given('operation {string} enabled') do |name|
-  operation_name = generated_operation_method(@api_instance, name).name.to_s.delete_suffix('_with_http_info')
+  operation_name = package_record(@api_version, @api_name, name).fetch('method')
   configuration.unstable_operations["v#{@api_version}.#{operation_name}".to_sym] = true
 end
 
@@ -382,6 +396,7 @@ Given(/^new "([^"]+)" request$/) do |name|
   next if test_runner_enabled?
 
   @operation_id = name
+  @api_instance = package_api(@api_version, @api_name, name, api_client)
   @api_method = generated_operation_method(@api_instance, name)
 end
 
@@ -401,12 +416,7 @@ Given('the client selects {string} compression') do |_compression|
 end
 
 Given(/^new "([^"]+)" with version "([^"]+)" request$/) do |name, version|
-  @operation_api_version = "#{@api_version}_#{version.delete('-')}"
-  @api_instance = api.const_get("V#{operation_api_version}").const_get(@api_name).new api_client
-  next if test_runner_enabled?
-
-  @operation_id = name
-  @api_method = @api_instance.method("#{name.snakecase}_with_http_info".to_sym)
+  raise "split packages are base-only: #{name} with version #{version} has no package namespace"
 end
 
 When('the request is sent') do

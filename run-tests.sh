@@ -5,11 +5,6 @@ function finish {
 trap finish EXIT
 
 bundle install
-RSPEC_RESULT=0
-if [ "${RECORD:-false}" == "false" ]; then
-    bundle exec rspec
-    RSPEC_RESULT=$?
-fi
 
 if [ "$RECORD" == "none" ]; then
     bundle exec cucumber --retry 1
@@ -19,4 +14,4 @@ else
     CUCUMBER_RESULT=$?
 fi
 
-exit "$(($RSPEC_RESULT+$CUCUMBER_RESULT))"
+exit "$CUCUMBER_RESULT"

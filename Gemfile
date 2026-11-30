@@ -2,7 +2,9 @@
 
 source 'https://rubygems.org'
 
-gemspec
+Dir.glob(File.join(__dir__, 'packages', '*', '*.gemspec')).sort.each do |gemspec|
+  gem File.basename(gemspec, '.gemspec'), path: File.dirname(gemspec)
+end
 
 group :development, :test do
   gem 'activesupport'

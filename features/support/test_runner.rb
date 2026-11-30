@@ -92,6 +92,7 @@ module TestRunnerWorld
   def prepare_test_runner_request
     plan = test_runner_plan
     @operation_id = plan.fetch('operation_id')
+    @api_instance = package_api(@api_version, @api_name, @operation_id, api_client)
     @api_method = generated_operation_method(@api_instance, @operation_id)
     request = plan.fetch('request')
 
@@ -227,4 +228,4 @@ module TestRunnerRequestNormalization
   end
 end
 
-DatadogAPIClient::APIClient.prepend(TestRunnerRequestNormalization)
+DatadogAPIClient::Core::APIClient.prepend(TestRunnerRequestNormalization)

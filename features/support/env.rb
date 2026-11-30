@@ -8,7 +8,10 @@ end
 
 require 'cgi'
 require 'cucumber'
-require 'datadog_api_client'
+require 'datadog_api_client/core'
+Dir.glob(File.expand_path('../../packages/*/*.gemspec', __dir__)).sort.each do |gemspec|
+  require File.basename(gemspec, '.gemspec').sub('-', '/')
+end
 require 'datadog/ci'
 require 'time'
 require 'timecop'
