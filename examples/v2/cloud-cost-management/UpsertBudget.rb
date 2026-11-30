@@ -35,6 +35,7 @@ body = DatadogAPIClient::V2::BudgetWithEntries.new({
           ],
         }),
       ],
+      id: "00000000-0a0a-0a0a-aaa0-00000000000a",
       metrics_query: "aws.cost.amortized{service:ec2} by {service}",
       name: "my budget",
       org_id: 123,
