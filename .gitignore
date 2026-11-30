@@ -1,0 +1,17 @@
+.bundle
+.env
+.yardoc
+Gemfile.lock
+doc/
+failed.txt
+rerun.txt
+coverage/
+datadog_api_client-*.gem
+vendor/
+.idea/
+
+__pycache__
+*.pyc
+*.pyo
+
+.yardoc/
