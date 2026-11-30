@@ -22,7 +22,8 @@ module DatadogAPIClient::V2
   class ProductAnalyticsJourneyFunnelResponseData
     include BaseGenericModel
 
-    # Attributes of a journey funnel response.
+    # Attributes of a journey funnel response. `end_to_end_elapsed_time` is omitted when no entity converts, for
+    # example for a one-step funnel or when conversion is 0.
     attr_reader :attributes
 
     # Identifier of this result.

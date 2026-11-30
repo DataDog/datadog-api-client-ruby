@@ -25,7 +25,7 @@ module DatadogAPIClient::V2
     attr_reader :conversion_count
 
     # Elapsed time statistics (min/max/avg in milliseconds).
-    attr_reader :elapsed_time_to_next_step
+    attr_accessor :elapsed_time_to_next_step
 
     # Group-by values identifying this cohort.
     attr_reader :group_tags
@@ -99,7 +99,6 @@ module DatadogAPIClient::V2
     # @!visibility private
     def valid?
       return false if @conversion_count.nil?
-      return false if @elapsed_time_to_next_step.nil?
       return false if @group_tags.nil?
       return false if @value.nil?
       true
@@ -113,16 +112,6 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "conversion_count", conversion_count cannot be nil.'
       end
       @conversion_count = conversion_count
-    end
-
-    # Custom attribute writer method with validation
-    # @param elapsed_time_to_next_step [Object] Object to be assigned
-    # @!visibility private
-    def elapsed_time_to_next_step=(elapsed_time_to_next_step)
-      if elapsed_time_to_next_step.nil?
-        fail ArgumentError, 'invalid value for "elapsed_time_to_next_step", elapsed_time_to_next_step cannot be nil.'
-      end
-      @elapsed_time_to_next_step = elapsed_time_to_next_step
     end
 
     # Custom attribute writer method with validation
