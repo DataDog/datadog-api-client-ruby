@@ -54,6 +54,12 @@ module DatadogAPIClient::V2
     # Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
     attr_accessor :required_claims
 
+    # Time the configuration was last updated.
+    attr_accessor :updated_at
+
+    # UUID of the user who last updated the configuration.
+    attr_accessor :updated_by
+
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -70,7 +76,9 @@ module DatadogAPIClient::V2
         :'org_uuid_claim_name' => :'org_uuid_claim_name',
         :'org_uuid_source' => :'org_uuid_source',
         :'provider_name' => :'provider_name',
-        :'required_claims' => :'required_claims'
+        :'required_claims' => :'required_claims',
+        :'updated_at' => :'updated_at',
+        :'updated_by' => :'updated_by'
       }
     end
 
@@ -88,7 +96,9 @@ module DatadogAPIClient::V2
         :'org_uuid_claim_name' => :'String',
         :'org_uuid_source' => :'OIDCCloudAuthOrgUUIDSource',
         :'provider_name' => :'String',
-        :'required_claims' => :'Array<OIDCCloudAuthClaimMatcher>'
+        :'required_claims' => :'Array<OIDCCloudAuthClaimMatcher>',
+        :'updated_at' => :'Time',
+        :'updated_by' => :'UUID'
       }
     end
 
@@ -157,6 +167,14 @@ module DatadogAPIClient::V2
           self.required_claims = value
         end
       end
+
+      if attributes.key?(:'updated_at')
+        self.updated_at = attributes[:'updated_at']
+      end
+
+      if attributes.key?(:'updated_by')
+        self.updated_by = attributes[:'updated_by']
+      end
     end
 
     # Check to see if the all the properties in the model are valid
@@ -214,6 +232,8 @@ module DatadogAPIClient::V2
           org_uuid_source == o.org_uuid_source &&
           provider_name == o.provider_name &&
           required_claims == o.required_claims &&
+          updated_at == o.updated_at &&
+          updated_by == o.updated_by &&
           additional_properties == o.additional_properties
     end
 
@@ -221,7 +241,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [audiences, created_at, created_by, discovery_type, identity_claim_name, issuer_url, jwks_url, org_uuid_claim_name, org_uuid_source, provider_name, required_claims, additional_properties].hash
+      [audiences, created_at, created_by, discovery_type, identity_claim_name, issuer_url, jwks_url, org_uuid_claim_name, org_uuid_source, provider_name, required_claims, updated_at, updated_by, additional_properties].hash
     end
   end
 end
