@@ -7857,6 +7857,15 @@ ScenariosModelMappings = {
     "v2.GetGitHubCloudAuthPersonaMapping" => {
             "persona_mapping_id" => "String",
     },
+    "v2.CreateOIDCCloudAuthIntakeMapping" => {
+            "body" => "OIDCCloudAuthIntakeMappingCreateRequest",
+    },
+    "v2.DeleteOIDCCloudAuthIntakeMapping" => {
+            "intake_mapping_id" => "UUID",
+    },
+    "v2.GetOIDCCloudAuthIntakeMapping" => {
+            "intake_mapping_id" => "UUID",
+    },
     "v2.CreateOIDCCloudAuthPersonaMapping" => {
             "body" => "OIDCCloudAuthPersonaMappingCreateRequest",
     },
