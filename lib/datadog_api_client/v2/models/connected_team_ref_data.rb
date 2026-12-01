@@ -81,6 +81,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def valid?
       return false if @id.nil?
+      return false if @id.to_s.length > 256
       return false if @type.nil?
       true
     end
@@ -91,6 +92,9 @@ module DatadogAPIClient::V2
     def id=(id)
       if id.nil?
         fail ArgumentError, 'invalid value for "id", id cannot be nil.'
+      end
+      if id.to_s.length > 256
+        fail ArgumentError, 'invalid value for "id", the character length must be smaller than or equal to 256.'
       end
       @id = id
     end
