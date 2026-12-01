@@ -21,13 +21,13 @@ module DatadogAPIClient::V2
   class TeamHierarchyLinkTeamAttributes
     include BaseGenericModel
 
-    # The team's avatar
+    # The team's avatar, a single grapheme of at most 64 bytes.
     attr_accessor :avatar
 
     # The team's banner
-    attr_accessor :banner
+    attr_reader :banner
 
-    # The team's handle
+    # The team's handle. Limited to 195 bytes.
     attr_reader :handle
 
     # Whether the team is managed
@@ -39,7 +39,7 @@ module DatadogAPIClient::V2
     # The number of links for the team
     attr_accessor :link_count
 
-    # The team's name
+    # The team's name. Can't be blank.
     attr_reader :name
 
     # The team's summary
@@ -150,9 +150,26 @@ module DatadogAPIClient::V2
     # @return true if the model is valid
     # @!visibility private
     def valid?
+      return false if !@banner.nil? && @banner > 15
+      return false if !@banner.nil? && @banner < 0
       return false if @handle.nil?
+      return false if @handle.to_s.length > 195
       return false if @name.nil?
+      return false if @name.to_s.length > 200
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param banner [Object] Object to be assigned
+    # @!visibility private
+    def banner=(banner)
+      if !banner.nil? && banner > 15
+        fail ArgumentError, 'invalid value for "banner", must be smaller than or equal to 15.'
+      end
+      if !banner.nil? && banner < 0
+        fail ArgumentError, 'invalid value for "banner", must be greater than or equal to 0.'
+      end
+      @banner = banner
     end
 
     # Custom attribute writer method with validation
@@ -161,6 +178,9 @@ module DatadogAPIClient::V2
     def handle=(handle)
       if handle.nil?
         fail ArgumentError, 'invalid value for "handle", handle cannot be nil.'
+      end
+      if handle.to_s.length > 195
+        fail ArgumentError, 'invalid value for "handle", the character length must be smaller than or equal to 195.'
       end
       @handle = handle
     end
@@ -171,6 +191,9 @@ module DatadogAPIClient::V2
     def name=(name)
       if name.nil?
         fail ArgumentError, 'invalid value for "name", name cannot be nil.'
+      end
+      if name.to_s.length > 200
+        fail ArgumentError, 'invalid value for "name", the character length must be smaller than or equal to 200.'
       end
       @name = name
     end

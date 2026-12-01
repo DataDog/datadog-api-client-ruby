@@ -22,7 +22,7 @@ module DatadogAPIClient::V2
     include BaseGenericModel
 
     # The entity that manages this team connection.
-    attr_accessor :managed_by
+    attr_reader :managed_by
 
     # The name of the external source, such as `github` or `servicenow`.
     attr_accessor :source
@@ -72,6 +72,24 @@ module DatadogAPIClient::V2
       if attributes.key?(:'source')
         self.source = attributes[:'source']
       end
+    end
+
+    # Check to see if the all the properties in the model are valid
+    # @return true if the model is valid
+    # @!visibility private
+    def valid?
+      return false if !@managed_by.nil? && @managed_by.to_s.length > 255
+      true
+    end
+
+    # Custom attribute writer method with validation
+    # @param managed_by [Object] Object to be assigned
+    # @!visibility private
+    def managed_by=(managed_by)
+      if !managed_by.nil? && managed_by.to_s.length > 255
+        fail ArgumentError, 'invalid value for "managed_by", the character length must be smaller than or equal to 255.'
+      end
+      @managed_by = managed_by
     end
 
     # Returns the object in the form of hash, with additionalProperties support.

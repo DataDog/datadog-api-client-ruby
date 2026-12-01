@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class TeamLink
     include BaseGenericModel
 
-    # Team link attributes
+    # Team link attributes. A team can have at most 15 links.
     attr_reader :attributes
 
     # The team link's identifier

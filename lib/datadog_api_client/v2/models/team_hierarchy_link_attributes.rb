@@ -80,6 +80,7 @@ module DatadogAPIClient::V2
     def valid?
       return false if @created_at.nil?
       return false if @provisioned_by.nil?
+      return false if @provisioned_by.to_s.length > 255
       true
     end
 
@@ -99,6 +100,9 @@ module DatadogAPIClient::V2
     def provisioned_by=(provisioned_by)
       if provisioned_by.nil?
         fail ArgumentError, 'invalid value for "provisioned_by", provisioned_by cannot be nil.'
+      end
+      if provisioned_by.to_s.length > 255
+        fail ArgumentError, 'invalid value for "provisioned_by", the character length must be smaller than or equal to 255.'
       end
       @provisioned_by = provisioned_by
     end
