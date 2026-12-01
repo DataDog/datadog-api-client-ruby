@@ -17,20 +17,22 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # A single step of the funnel with its conversion counts and timings.
+  # A single step of the funnel with its conversion counts and timings. The last step has no
+  # `elapsed_time_to_next_step`, in the step and in its groups.
   class ProductAnalyticsJourneyFunnelStep
     include BaseGenericModel
 
     # Elapsed time statistics (min/max/avg in milliseconds).
-    attr_reader :elapsed_time_to_next_step
+    attr_accessor :elapsed_time_to_next_step
 
-    # Breakdown of this step by the requested group-by facets.
-    attr_reader :groups
+    # Breakdown of this step by the requested group-by facets. The response omits this field when the query has
+    # no group-by.
+    attr_accessor :groups
 
     # Label of the step, derived from the node alias.
     attr_reader :label
 
-    # Unit of the elapsed time values.
+    # The unit of `value`, such as `session`, `user` or `%`, depending on the compute metric.
     attr_reader :unit
 
     # Value of the computed metric at this step.
@@ -107,32 +109,10 @@ module DatadogAPIClient::V2
     # @return true if the model is valid
     # @!visibility private
     def valid?
-      return false if @elapsed_time_to_next_step.nil?
-      return false if @groups.nil?
       return false if @label.nil?
       return false if @unit.nil?
       return false if @value.nil?
       true
-    end
-
-    # Custom attribute writer method with validation
-    # @param elapsed_time_to_next_step [Object] Object to be assigned
-    # @!visibility private
-    def elapsed_time_to_next_step=(elapsed_time_to_next_step)
-      if elapsed_time_to_next_step.nil?
-        fail ArgumentError, 'invalid value for "elapsed_time_to_next_step", elapsed_time_to_next_step cannot be nil.'
-      end
-      @elapsed_time_to_next_step = elapsed_time_to_next_step
-    end
-
-    # Custom attribute writer method with validation
-    # @param groups [Object] Object to be assigned
-    # @!visibility private
-    def groups=(groups)
-      if groups.nil?
-        fail ArgumentError, 'invalid value for "groups", groups cannot be nil.'
-      end
-      @groups = groups
     end
 
     # Custom attribute writer method with validation
