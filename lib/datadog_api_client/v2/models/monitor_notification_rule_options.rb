@@ -21,7 +21,10 @@ module DatadogAPIClient::V2
   class MonitorNotificationRuleOptions
     include BaseGenericModel
 
-    # Whether notifications from this rule are threaded. When `true`, follow-up notifications for the same monitor alert are posted in Slack as replies to the first notification.
+    # Whether notifications from this rule are threaded. When `true`, Datadog posts follow-up notifications
+    # for the same monitor alert cycle as replies in a single thread. Supported chat integrations are Slack,
+    # Microsoft Teams, and Google Chat. Threading is not supported on Datadog for Government sites
+    # (US1-FED and US2-FED). Defaults to `false` (not threaded) when `rule_options` is omitted.
     # Cannot be `true` when `bundle_config` is set.
     attr_reader :is_threaded
 
