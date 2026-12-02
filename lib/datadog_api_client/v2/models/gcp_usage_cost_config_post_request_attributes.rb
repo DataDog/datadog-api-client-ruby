@@ -27,6 +27,9 @@ module DatadogAPIClient::V2
     # The Google Cloud bucket name used to store the Usage Cost export.
     attr_reader :bucket_name
 
+    # The BigQuery table that holds the Google Cloud committed use discount (CUD) metadata export. Responses include it only when CUD metadata is configured for the account. CUD metadata is not available on the Government sites (US1-FED and US2-FED).
+    attr_accessor :cud_metadata_config
+
     # The export dataset name used for the Google Cloud Usage Cost report.
     attr_reader :export_dataset_name
 
@@ -47,6 +50,7 @@ module DatadogAPIClient::V2
       {
         :'billing_account_id' => :'billing_account_id',
         :'bucket_name' => :'bucket_name',
+        :'cud_metadata_config' => :'cud_metadata_config',
         :'export_dataset_name' => :'export_dataset_name',
         :'export_prefix' => :'export_prefix',
         :'export_project_name' => :'export_project_name',
@@ -60,6 +64,7 @@ module DatadogAPIClient::V2
       {
         :'billing_account_id' => :'String',
         :'bucket_name' => :'String',
+        :'cud_metadata_config' => :'GCPCudMetadataConfig',
         :'export_dataset_name' => :'String',
         :'export_prefix' => :'String',
         :'export_project_name' => :'String',
@@ -91,6 +96,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'bucket_name')
         self.bucket_name = attributes[:'bucket_name']
+      end
+
+      if attributes.key?(:'cud_metadata_config')
+        self.cud_metadata_config = attributes[:'cud_metadata_config']
       end
 
       if attributes.key?(:'export_dataset_name')
@@ -200,6 +209,7 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           billing_account_id == o.billing_account_id &&
           bucket_name == o.bucket_name &&
+          cud_metadata_config == o.cud_metadata_config &&
           export_dataset_name == o.export_dataset_name &&
           export_prefix == o.export_prefix &&
           export_project_name == o.export_project_name &&
@@ -211,7 +221,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [billing_account_id, bucket_name, export_dataset_name, export_prefix, export_project_name, service_account, additional_properties].hash
+      [billing_account_id, bucket_name, cud_metadata_config, export_dataset_name, export_prefix, export_project_name, service_account, additional_properties].hash
     end
   end
 end

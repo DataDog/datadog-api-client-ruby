@@ -4747,6 +4747,7 @@ module DatadogAPIClient
           "v2.gcp_credentials" => "GCPCredentials",
           "v2.gcp_credentials_update" => "GCPCredentialsUpdate",
           "v2.gcp_cud_metadata_config" => "GCPCudMetadataConfig",
+          "v2.gcp_cud_metadata_config_patch" => "GCPCudMetadataConfigPatch",
           "v2.gcp_integration" => "GCPIntegration",
           "v2.gcp_integration_type" => "GCPIntegrationType",
           "v2.gcp_integration_update" => "GCPIntegrationUpdate",
