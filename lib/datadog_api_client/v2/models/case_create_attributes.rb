@@ -27,6 +27,9 @@ module DatadogAPIClient::V2
     # Description
     attr_accessor :description
 
+    # Insights attached to the work item when it is created.
+    attr_reader :insights
+
     # Work item priority
     attr_accessor :priority
 
@@ -47,6 +50,7 @@ module DatadogAPIClient::V2
       {
         :'custom_attributes' => :'custom_attributes',
         :'description' => :'description',
+        :'insights' => :'insights',
         :'priority' => :'priority',
         :'status_name' => :'status_name',
         :'title' => :'title',
@@ -60,6 +64,7 @@ module DatadogAPIClient::V2
       {
         :'custom_attributes' => :'Hash<String, CustomAttributeValue>',
         :'description' => :'String',
+        :'insights' => :'Array<CaseInsight>',
         :'priority' => :'CasePriority',
         :'status_name' => :'String',
         :'title' => :'String',
@@ -93,6 +98,12 @@ module DatadogAPIClient::V2
         self.description = attributes[:'description']
       end
 
+      if attributes.key?(:'insights')
+        if (value = attributes[:'insights']).is_a?(Array)
+          self.insights = value
+        end
+      end
+
       if attributes.key?(:'priority')
         self.priority = attributes[:'priority']
       end
@@ -114,9 +125,20 @@ module DatadogAPIClient::V2
     # @return true if the model is valid
     # @!visibility private
     def valid?
+      return false if !@insights.nil? && @insights.length > 500
       return false if @title.nil?
       return false if @type_id.nil?
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param insights [Object] Object to be assigned
+    # @!visibility private
+    def insights=(insights)
+      if !insights.nil? && insights.length > 500
+        fail ArgumentError, 'invalid value for "insights", number of items must be less than or equal to 500.'
+      end
+      @insights = insights
     end
 
     # Custom attribute writer method with validation
@@ -167,6 +189,7 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           custom_attributes == o.custom_attributes &&
           description == o.description &&
+          insights == o.insights &&
           priority == o.priority &&
           status_name == o.status_name &&
           title == o.title &&
@@ -178,7 +201,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [custom_attributes, description, priority, status_name, title, type_id, additional_properties].hash
+      [custom_attributes, description, insights, priority, status_name, title, type_id, additional_properties].hash
     end
   end
 end
