@@ -359,7 +359,7 @@ module DatadogAPIClient::V1
     # **Note**: Using this method updates your pipeline configuration by **replacing**
     # your current configuration with the new one sent to your Datadog organization.
     #
-    # @param pipeline_id [String] ID of the pipeline to delete.
+    # @param pipeline_id [String] ID of the pipeline to update.
     # @param body [LogsPipeline] New definition of the pipeline.
     # @param opts [Hash] the optional parameters
     # @return [Array<(LogsPipeline, Integer, Hash)>] LogsPipeline data, response status code and response headers
