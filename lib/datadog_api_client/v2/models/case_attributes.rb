@@ -39,6 +39,9 @@ module DatadogAPIClient::V2
     # Description
     attr_accessor :description
 
+    # Insights attached to the work item.
+    attr_accessor :insights
+
     # Jira issue attached to work item
     attr_accessor :jira_issue
 
@@ -84,6 +87,7 @@ module DatadogAPIClient::V2
         :'created_at' => :'created_at',
         :'custom_attributes' => :'custom_attributes',
         :'description' => :'description',
+        :'insights' => :'insights',
         :'jira_issue' => :'jira_issue',
         :'key' => :'key',
         :'modified_at' => :'modified_at',
@@ -108,6 +112,7 @@ module DatadogAPIClient::V2
         :'created_at' => :'Time',
         :'custom_attributes' => :'Hash<String, CustomAttributeValue>',
         :'description' => :'String',
+        :'insights' => :'Array<CaseInsight>',
         :'jira_issue' => :'JiraIssue',
         :'key' => :'String',
         :'modified_at' => :'Time',
@@ -174,6 +179,12 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'description')
         self.description = attributes[:'description']
+      end
+
+      if attributes.key?(:'insights')
+        if (value = attributes[:'insights']).is_a?(Array)
+          self.insights = value
+        end
       end
 
       if attributes.key?(:'jira_issue')
@@ -253,6 +264,7 @@ module DatadogAPIClient::V2
           created_at == o.created_at &&
           custom_attributes == o.custom_attributes &&
           description == o.description &&
+          insights == o.insights &&
           jira_issue == o.jira_issue &&
           key == o.key &&
           modified_at == o.modified_at &&
@@ -271,7 +283,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [archived_at, attributes, closed_at, created_at, custom_attributes, description, jira_issue, key, modified_at, priority, service_now_ticket, status, status_group, status_name, title, type, type_id, additional_properties].hash
+      [archived_at, attributes, closed_at, created_at, custom_attributes, description, insights, jira_issue, key, modified_at, priority, service_now_ticket, status, status_group, status_name, title, type, type_id, additional_properties].hash
     end
   end
 end

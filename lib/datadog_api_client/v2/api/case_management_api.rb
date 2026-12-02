@@ -33,7 +33,9 @@ module DatadogAPIClient::V2
 
     # Add insights to a case.
     #
-    # Adds one or more insights to a work item. Insights are references to related Datadog resources (such as monitors, security signals, incidents, or error tracking issues) that provide investigative context. Up to 100 insights can be added per request. Each insight requires a type (see `CaseInsightType` for allowed values), a ref (URL path to the resource), and a resource_id.
+    # Adds insights to a work item. If the work item already has an insight with the same `type` and `resource_id`,
+    # that insight stays unchanged. Each request can include up to 100 insights, and each work item can hold up
+    # to 500.
     #
     # @param case_id [String] Work item's UUID or key
     # @param body [CaseInsightsRequest] Work item insights request.
@@ -3028,7 +3030,8 @@ module DatadogAPIClient::V2
 
     # Remove insights from a case.
     #
-    # Removes one or more previously added insights from a work item by specifying their type and resource identifier in the request body.
+    # Removes insights from a work item. Each insight in the request matches on its `type` and `resource_id`, and the
+    # server ignores `ref`.
     #
     # @param case_id [String] Work item's UUID or key
     # @param body [CaseInsightsRequest] Work item insights request.
@@ -3106,7 +3109,7 @@ module DatadogAPIClient::V2
     # @option opts [Integer] :page_size Number of items to return per page. The maximum allowed value is 100.
     # @option opts [Integer] :page_number Specific page number to return.
     # @option opts [CaseSortableField] :sort_field Specify which field to sort
-    # @option opts [String] :filter Search query
+    # @option opts [String] :filter Search query, in the syntax of the Work Management search bar. Insight filters match work items of any type that hold a given resource, for example `security_signal_id:<signal_id>` or `error_tracking_issue_id:<issue_id>`.
     # @option opts [Boolean] :sort_asc Specify if order is ascending or not
     # @return [Array<(CasesResponse, Integer, Hash)>] CasesResponse data, response status code and response headers
     def search_cases_with_http_info(opts = {})
