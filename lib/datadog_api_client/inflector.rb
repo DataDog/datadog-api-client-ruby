@@ -3706,6 +3706,7 @@ module DatadogAPIClient
           "v2.deployment_gate_rule_evaluation_data_type" => "DeploymentGateRuleEvaluationDataType",
           "v2.deployment_gate_rule_evaluations_response" => "DeploymentGateRuleEvaluationsResponse",
           "v2.deployment_gate_rule_evaluation_type" => "DeploymentGateRuleEvaluationType",
+          "v2.deployment_gate_rule_failure_evidence" => "DeploymentGateRuleFailureEvidence",
           "v2.deployment_gate_rule_failure_monitor" => "DeploymentGateRuleFailureMonitor",
           "v2.deployment_gate_rule_failure_narrative" => "DeploymentGateRuleFailureNarrative",
           "v2.deployment_gate_rule_failures" => "DeploymentGateRuleFailures",

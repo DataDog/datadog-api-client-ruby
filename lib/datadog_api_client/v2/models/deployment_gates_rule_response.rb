@@ -24,11 +24,17 @@ module DatadogAPIClient::V2
     # Whether this rule was evaluated in dry-run mode.
     attr_accessor :dry_run
 
+    # Supporting evidence items for a Bits Deployment Analysis rule failure.
+    attr_accessor :evidence
+
     # The name of the rule.
     attr_accessor :name
 
     # The reason for the rule result, if applicable.
     attr_accessor :reason
+
+    # Summaries of the signals that Bits Deployment Analysis found relevant to the rule evaluation.
+    attr_accessor :relevant_signals
 
     # The recorded result of a gate or rule evaluation.
     # - `in_progress`: The evaluation is still running.
@@ -43,8 +49,10 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'dry_run' => :'dry_run',
+        :'evidence' => :'evidence',
         :'name' => :'name',
         :'reason' => :'reason',
+        :'relevant_signals' => :'relevant_signals',
         :'status' => :'status'
       }
     end
@@ -54,8 +62,10 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'dry_run' => :'Boolean',
+        :'evidence' => :'Array<DeploymentGateRuleFailureEvidence>',
         :'name' => :'String',
         :'reason' => :'String',
+        :'relevant_signals' => :'Array<String>',
         :'status' => :'DeploymentGatesEvaluationResultResponseAttributesGateStatus'
       }
     end
@@ -82,12 +92,24 @@ module DatadogAPIClient::V2
         self.dry_run = attributes[:'dry_run']
       end
 
+      if attributes.key?(:'evidence')
+        if (value = attributes[:'evidence']).is_a?(Array)
+          self.evidence = value
+        end
+      end
+
       if attributes.key?(:'name')
         self.name = attributes[:'name']
       end
 
       if attributes.key?(:'reason')
         self.reason = attributes[:'reason']
+      end
+
+      if attributes.key?(:'relevant_signals')
+        if (value = attributes[:'relevant_signals']).is_a?(Array)
+          self.relevant_signals = value
+        end
       end
 
       if attributes.key?(:'status')
@@ -122,8 +144,10 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           dry_run == o.dry_run &&
+          evidence == o.evidence &&
           name == o.name &&
           reason == o.reason &&
+          relevant_signals == o.relevant_signals &&
           status == o.status &&
           additional_properties == o.additional_properties
     end
@@ -132,7 +156,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [dry_run, name, reason, status, additional_properties].hash
+      [dry_run, evidence, name, reason, relevant_signals, status, additional_properties].hash
     end
   end
 end
