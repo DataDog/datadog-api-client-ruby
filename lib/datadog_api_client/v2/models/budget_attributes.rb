@@ -45,6 +45,12 @@ module DatadogAPIClient::V2
     # The list of monthly budget entries.
     attr_accessor :entries
 
+    # The identifier of the budget to update, as an alternative to `data.id`.
+    # Omit both identifiers to create a new budget.
+    # Only used in requests; the response returns the identifier in `data.id`.
+    # If both are provided, `data.attributes.id` takes precedence.
+    attr_accessor :id
+
     # The cost query used to track against the budget.
     attr_accessor :metrics_query
 
@@ -83,6 +89,7 @@ module DatadogAPIClient::V2
         :'created_by' => :'created_by',
         :'end_month' => :'end_month',
         :'entries' => :'entries',
+        :'id' => :'id',
         :'metrics_query' => :'metrics_query',
         :'name' => :'name',
         :'org_id' => :'org_id',
@@ -106,6 +113,7 @@ module DatadogAPIClient::V2
         :'created_by' => :'String',
         :'end_month' => :'Integer',
         :'entries' => :'Array<BudgetWithEntriesDataAttributesEntriesItems>',
+        :'id' => :'String',
         :'metrics_query' => :'String',
         :'name' => :'String',
         :'org_id' => :'Integer',
@@ -167,6 +175,10 @@ module DatadogAPIClient::V2
         if (value = attributes[:'entries']).is_a?(Array)
           self.entries = value
         end
+      end
+
+      if attributes.key?(:'id')
+        self.id = attributes[:'id']
       end
 
       if attributes.key?(:'metrics_query')
@@ -238,6 +250,7 @@ module DatadogAPIClient::V2
           created_by == o.created_by &&
           end_month == o.end_month &&
           entries == o.entries &&
+          id == o.id &&
           metrics_query == o.metrics_query &&
           name == o.name &&
           org_id == o.org_id &&
@@ -253,7 +266,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [costs, costs_period_end, costs_period_start, costs_unit, created_at, created_by, end_month, entries, metrics_query, name, org_id, start_month, tags, total_amount, updated_at, updated_by, additional_properties].hash
+      [costs, costs_period_end, costs_period_start, costs_unit, created_at, created_by, end_month, entries, id, metrics_query, name, org_id, start_month, tags, total_amount, updated_at, updated_by, additional_properties].hash
     end
   end
 end
