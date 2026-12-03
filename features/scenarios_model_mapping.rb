@@ -6406,6 +6406,9 @@ ScenariosModelMappings = {
             "policy_id" => "String",
             "body" => "CloudWorkloadSecurityAgentPolicyUpdateRequest",
     },
+    "v2.SearchCSMThreatsAgentEvents" => {
+            "body" => "CSMThreatsAgentEventsSearchRequest",
+    },
     "v2.GetCloudWorkloadSecurityAgentRule" => {
             "agent_rule_id" => "String",
     },
