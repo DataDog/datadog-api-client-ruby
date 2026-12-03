@@ -6964,6 +6964,39 @@ ScenariosModelMappings = {
     "v2.GetEntityRiskScore" => {
             "entity_id" => "String",
     },
+    "v2.ListSecurityIaCCustomRules" => {
+            "page_size" => "Integer",
+            "page_number" => "Integer",
+            "filter_platform" => "SecurityIaCCustomRulePlatform",
+            "filter_provider" => "String",
+            "filter_is_published" => "Boolean",
+            "filter_query" => "String",
+    },
+    "v2.CreateSecurityIaCCustomRule" => {
+            "body" => "SecurityIaCCustomRuleCreateRequest",
+    },
+    "v2.ValidateSecurityIaCCustomRule" => {
+            "body" => "SecurityIaCCustomRuleValidationRequest",
+    },
+    "v2.DeleteSecurityIaCCustomRule" => {
+            "rule_id" => "String",
+    },
+    "v2.GetSecurityIaCCustomRule" => {
+            "rule_id" => "String",
+    },
+    "v2.UpdateSecurityIaCCustomRule" => {
+            "rule_id" => "String",
+            "body" => "SecurityIaCCustomRuleUpdateRequest",
+    },
+    "v2.PublishSecurityIaCCustomRule" => {
+            "rule_id" => "String",
+            "body" => "SecurityIaCCustomRulePublishRequest",
+    },
+    "v2.ListSecurityIaCCustomRuleRevisions" => {
+            "rule_id" => "String",
+            "page_size" => "Integer",
+            "page_number" => "Integer",
+    },
     "v2.AddSTIXThreatIntel" => {
             "ti_vendor" => "String",
             "content_encoding" => "STIXContentEncoding",
