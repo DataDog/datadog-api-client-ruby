@@ -6649,6 +6649,9 @@ ScenariosModelMappings = {
             "rf_id" => "String",
             "body" => "RumRetentionFilterUpdateRequest",
     },
+    "v2.ListRUMRetentionFilterRecommendations" => {
+            "application_id" => "UUID",
+    },
     "v2.UpdateRumConfig" => {
             "body" => "RumConfigUpdateRequest",
     },
