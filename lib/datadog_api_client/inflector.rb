@@ -8864,6 +8864,7 @@ module DatadogAPIClient
           "v2.security_automation_rules_meta" => "SecurityAutomationRulesMeta",
           "v2.security_automation_rules_page_info" => "SecurityAutomationRulesPageInfo",
           "v2.security_entity_config_risks" => "SecurityEntityConfigRisks",
+          "v2.security_entity_identity_attributes" => "SecurityEntityIdentityAttributes",
           "v2.security_entity_metadata" => "SecurityEntityMetadata",
           "v2.security_entity_risk_score" => "SecurityEntityRiskScore",
           "v2.security_entity_risk_score_attributes" => "SecurityEntityRiskScoreAttributes",

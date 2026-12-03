@@ -24,6 +24,12 @@ module DatadogAPIClient::V2
     # Cloud account IDs associated with the entity.
     attr_reader :account_ids
 
+    # Pre-modifier risk score, before any entity-level multipliers are applied.
+    attr_accessor :base_risk_score
+
+    # Number of raw entities collapsed under this resolved identity. Absent on unresolved rows.
+    attr_accessor :child_entity_count
+
     # Configuration risks associated with the entity
     attr_reader :config_risks
 
@@ -51,11 +57,24 @@ module DatadogAPIClient::V2
     # Timestamp when the entity was first detected (Unix milliseconds).
     attr_reader :first_detected
 
+    # Identity-provider attributes associated with the entity.
+    # Every field is optional and only present when the underlying identity source provides it.
+    # Array-valued fields can hold multiple values when several identity sources map to the same entity.
+    attr_accessor :identity_attributes
+
     # Title of the most recent signal detected for this entity.
     attr_reader :last_activity_title
 
     # Timestamp when the entity was last detected (Unix milliseconds).
     attr_reader :last_detected
+
+    # Grouping key for entities resolved against an identity provider.
+    # Set to the resolved identity (for example, an email address) for grouped rows,
+    # and absent for unresolved entities.
+    attr_accessor :resolved_entity_id
+
+    # Human-readable name of the resolved identity, when the row represents a group of entities collapsed under a single identity.
+    attr_accessor :resolved_entity_name
 
     # Current risk score for the entity.
     attr_reader :risk_score
@@ -69,6 +88,12 @@ module DatadogAPIClient::V2
     # Number of risk-contributing security signals detected for this entity.
     attr_reader :signals_detected
 
+    # Names of the top contributing entities, ordered by contribution. Populated only in grouped-mode responses.
+    attr_accessor :top_contributor_names
+
+    # Risk scores of the top contributing entities, aligned by index with the top contributor names. Populated only in grouped-mode responses.
+    attr_accessor :top_contributor_scores
+
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -76,6 +101,8 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'account_ids' => :'accountIds',
+        :'base_risk_score' => :'baseRiskScore',
+        :'child_entity_count' => :'childEntityCount',
         :'config_risks' => :'configRisks',
         :'entity_metadata' => :'entityMetadata',
         :'entity_name' => :'entityName',
@@ -85,12 +112,17 @@ module DatadogAPIClient::V2
         :'entity_type' => :'entityType',
         :'entity_types' => :'entityTypes',
         :'first_detected' => :'firstDetected',
+        :'identity_attributes' => :'identityAttributes',
         :'last_activity_title' => :'lastActivityTitle',
         :'last_detected' => :'lastDetected',
+        :'resolved_entity_id' => :'resolvedEntityID',
+        :'resolved_entity_name' => :'resolvedEntityName',
         :'risk_score' => :'riskScore',
         :'risk_score_evolution' => :'riskScoreEvolution',
         :'severity' => :'severity',
-        :'signals_detected' => :'signalsDetected'
+        :'signals_detected' => :'signalsDetected',
+        :'top_contributor_names' => :'topContributorNames',
+        :'top_contributor_scores' => :'topContributorScores'
       }
     end
 
@@ -99,6 +131,8 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'account_ids' => :'Array<String>',
+        :'base_risk_score' => :'Float',
+        :'child_entity_count' => :'Integer',
         :'config_risks' => :'SecurityEntityConfigRisks',
         :'entity_metadata' => :'SecurityEntityMetadata',
         :'entity_name' => :'String',
@@ -108,12 +142,17 @@ module DatadogAPIClient::V2
         :'entity_type' => :'String',
         :'entity_types' => :'Array<String>',
         :'first_detected' => :'Integer',
+        :'identity_attributes' => :'SecurityEntityIdentityAttributes',
         :'last_activity_title' => :'String',
         :'last_detected' => :'Integer',
-        :'risk_score' => :'Integer',
-        :'risk_score_evolution' => :'Integer',
+        :'resolved_entity_id' => :'String',
+        :'resolved_entity_name' => :'String',
+        :'risk_score' => :'Float',
+        :'risk_score_evolution' => :'Float',
         :'severity' => :'SecurityEntityRiskScoreAttributesSeverity',
-        :'signals_detected' => :'Integer'
+        :'signals_detected' => :'Integer',
+        :'top_contributor_names' => :'Array<String>',
+        :'top_contributor_scores' => :'Array<Float>'
       }
     end
 
@@ -139,6 +178,14 @@ module DatadogAPIClient::V2
         if (value = attributes[:'account_ids']).is_a?(Array)
           self.account_ids = value
         end
+      end
+
+      if attributes.key?(:'base_risk_score')
+        self.base_risk_score = attributes[:'base_risk_score']
+      end
+
+      if attributes.key?(:'child_entity_count')
+        self.child_entity_count = attributes[:'child_entity_count']
       end
 
       if attributes.key?(:'config_risks')
@@ -185,12 +232,24 @@ module DatadogAPIClient::V2
         self.first_detected = attributes[:'first_detected']
       end
 
+      if attributes.key?(:'identity_attributes')
+        self.identity_attributes = attributes[:'identity_attributes']
+      end
+
       if attributes.key?(:'last_activity_title')
         self.last_activity_title = attributes[:'last_activity_title']
       end
 
       if attributes.key?(:'last_detected')
         self.last_detected = attributes[:'last_detected']
+      end
+
+      if attributes.key?(:'resolved_entity_id')
+        self.resolved_entity_id = attributes[:'resolved_entity_id']
+      end
+
+      if attributes.key?(:'resolved_entity_name')
+        self.resolved_entity_name = attributes[:'resolved_entity_name']
       end
 
       if attributes.key?(:'risk_score')
@@ -207,6 +266,18 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'signals_detected')
         self.signals_detected = attributes[:'signals_detected']
+      end
+
+      if attributes.key?(:'top_contributor_names')
+        if (value = attributes[:'top_contributor_names']).is_a?(Array)
+          self.top_contributor_names = value
+        end
+      end
+
+      if attributes.key?(:'top_contributor_scores')
+        if (value = attributes[:'top_contributor_scores']).is_a?(Array)
+          self.top_contributor_scores = value
+        end
       end
     end
 
@@ -376,6 +447,8 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           account_ids == o.account_ids &&
+          base_risk_score == o.base_risk_score &&
+          child_entity_count == o.child_entity_count &&
           config_risks == o.config_risks &&
           entity_metadata == o.entity_metadata &&
           entity_name == o.entity_name &&
@@ -385,12 +458,17 @@ module DatadogAPIClient::V2
           entity_type == o.entity_type &&
           entity_types == o.entity_types &&
           first_detected == o.first_detected &&
+          identity_attributes == o.identity_attributes &&
           last_activity_title == o.last_activity_title &&
           last_detected == o.last_detected &&
+          resolved_entity_id == o.resolved_entity_id &&
+          resolved_entity_name == o.resolved_entity_name &&
           risk_score == o.risk_score &&
           risk_score_evolution == o.risk_score_evolution &&
           severity == o.severity &&
           signals_detected == o.signals_detected &&
+          top_contributor_names == o.top_contributor_names &&
+          top_contributor_scores == o.top_contributor_scores &&
           additional_properties == o.additional_properties
     end
 
@@ -398,7 +476,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [account_ids, config_risks, entity_metadata, entity_name, entity_providers, entity_roles, entity_sub_types, entity_type, entity_types, first_detected, last_activity_title, last_detected, risk_score, risk_score_evolution, severity, signals_detected, additional_properties].hash
+      [account_ids, base_risk_score, child_entity_count, config_risks, entity_metadata, entity_name, entity_providers, entity_roles, entity_sub_types, entity_type, entity_types, first_detected, identity_attributes, last_activity_title, last_detected, resolved_entity_id, resolved_entity_name, risk_score, risk_score_evolution, severity, signals_detected, top_contributor_names, top_contributor_scores, additional_properties].hash
     end
   end
 end
