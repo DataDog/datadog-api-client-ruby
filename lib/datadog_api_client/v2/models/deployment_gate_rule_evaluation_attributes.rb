@@ -59,6 +59,9 @@ module DatadogAPIClient::V2
     # Rule name.
     attr_reader :name
 
+    # Primary tag used to scope the rule evaluation. Omitted when unset.
+    attr_accessor :primary_tag
+
     # Reason for the rule result.
     attr_reader :reason
 
@@ -101,6 +104,7 @@ module DatadogAPIClient::V2
         :'gate_id' => :'gate_id',
         :'identifier' => :'identifier',
         :'name' => :'name',
+        :'primary_tag' => :'primary_tag',
         :'reason' => :'reason',
         :'rule_id' => :'rule_id',
         :'service' => :'service',
@@ -127,6 +131,7 @@ module DatadogAPIClient::V2
         :'gate_id' => :'UUID',
         :'identifier' => :'String',
         :'name' => :'String',
+        :'primary_tag' => :'String',
         :'reason' => :'String',
         :'rule_id' => :'UUID',
         :'service' => :'String',
@@ -212,6 +217,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'name')
         self.name = attributes[:'name']
+      end
+
+      if attributes.key?(:'primary_tag')
+        self.primary_tag = attributes[:'primary_tag']
       end
 
       if attributes.key?(:'reason')
@@ -453,6 +462,7 @@ module DatadogAPIClient::V2
           gate_id == o.gate_id &&
           identifier == o.identifier &&
           name == o.name &&
+          primary_tag == o.primary_tag &&
           reason == o.reason &&
           rule_id == o.rule_id &&
           service == o.service &&
@@ -467,7 +477,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [configuration, dry_run, duration_seconds, env, evaluation_id, failures, finished_at, gate_dry_run, gate_evaluation_id, gate_id, identifier, name, reason, rule_id, service, started_at, status, type, version, additional_properties].hash
+      [configuration, dry_run, duration_seconds, env, evaluation_id, failures, finished_at, gate_dry_run, gate_evaluation_id, gate_id, identifier, name, primary_tag, reason, rule_id, service, started_at, status, type, version, additional_properties].hash
     end
   end
 end

@@ -21,6 +21,12 @@ module DatadogAPIClient::V2
   class DeploymentGateRuleFailures
     include BaseGenericModel
 
+    # Supporting evidence items for a Bits Deployment Analysis rule failure.
+    attr_accessor :evidence
+
+    # Whether `evidence` or `relevant_signals` were truncated to stay within response size limits.
+    attr_accessor :evidence_truncated
+
     # Names of faulty APM resources.
     attr_reader :faulty_apm_resources
 
@@ -30,15 +36,21 @@ module DatadogAPIClient::V2
     #
     attr_reader :narratives
 
+    # Summaries of the signals that Bits Deployment Analysis found relevant to the rule evaluation.
+    attr_accessor :relevant_signals
+
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
     # @!visibility private
     def self.attribute_map
       {
+        :'evidence' => :'evidence',
+        :'evidence_truncated' => :'evidence_truncated',
         :'faulty_apm_resources' => :'faulty_apm_resources',
         :'monitors' => :'monitors',
-        :'narratives' => :'narratives'
+        :'narratives' => :'narratives',
+        :'relevant_signals' => :'relevant_signals'
       }
     end
 
@@ -46,9 +58,12 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'evidence' => :'Array<DeploymentGateRuleFailureEvidence>',
+        :'evidence_truncated' => :'Boolean',
         :'faulty_apm_resources' => :'Array<String>',
         :'monitors' => :'Array<DeploymentGateRuleFailureMonitor>',
-        :'narratives' => :'Array<DeploymentGateRuleFailureNarrative>'
+        :'narratives' => :'Array<DeploymentGateRuleFailureNarrative>',
+        :'relevant_signals' => :'Array<String>'
       }
     end
 
@@ -70,6 +85,16 @@ module DatadogAPIClient::V2
         end
       }
 
+      if attributes.key?(:'evidence')
+        if (value = attributes[:'evidence']).is_a?(Array)
+          self.evidence = value
+        end
+      end
+
+      if attributes.key?(:'evidence_truncated')
+        self.evidence_truncated = attributes[:'evidence_truncated']
+      end
+
       if attributes.key?(:'faulty_apm_resources')
         if (value = attributes[:'faulty_apm_resources']).is_a?(Array)
           self.faulty_apm_resources = value
@@ -85,6 +110,12 @@ module DatadogAPIClient::V2
       if attributes.key?(:'narratives')
         if (value = attributes[:'narratives']).is_a?(Array)
           self.narratives = value
+        end
+      end
+
+      if attributes.key?(:'relevant_signals')
+        if (value = attributes[:'relevant_signals']).is_a?(Array)
+          self.relevant_signals = value
         end
       end
     end
@@ -155,9 +186,12 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          evidence == o.evidence &&
+          evidence_truncated == o.evidence_truncated &&
           faulty_apm_resources == o.faulty_apm_resources &&
           monitors == o.monitors &&
           narratives == o.narratives &&
+          relevant_signals == o.relevant_signals &&
           additional_properties == o.additional_properties
     end
 
@@ -165,7 +199,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [faulty_apm_resources, monitors, narratives, additional_properties].hash
+      [evidence, evidence_truncated, faulty_apm_resources, monitors, narratives, relevant_signals, additional_properties].hash
     end
   end
 end
