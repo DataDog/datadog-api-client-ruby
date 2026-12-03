@@ -17,11 +17,12 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Override the default action to take when the WAF custom rule would block.
+  # The type of action to take when the WAF custom rule blocks a request.
   class ApplicationSecurityWafCustomRuleActionAction
     include BaseEnumModel
 
     REDIRECT_REQUEST = "redirect_request".freeze
     BLOCK_REQUEST = "block_request".freeze
+    BLOCK_BY_AUTH = "block_by_auth".freeze
   end
 end

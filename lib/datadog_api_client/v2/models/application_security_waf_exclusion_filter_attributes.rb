@@ -21,6 +21,9 @@ module DatadogAPIClient::V2
   class ApplicationSecurityWafExclusionFilterAttributes
     include BaseGenericModel
 
+    # Conditions on the request that must all match for the exclusion filter to apply, in addition to `path_glob` and `ip_list`.
+    attr_accessor :conditions
+
     # A description for the exclusion filter.
     attr_accessor :description
 
@@ -30,13 +33,19 @@ module DatadogAPIClient::V2
     # The event query matched by the legacy exclusion filter. Cannot be created nor updated.
     attr_accessor :event_query
 
+    # Request inputs excluded from the evaluation of the targeted WAF rules.
+    attr_accessor :inputs
+
     # The client IP addresses matched by the exclusion filter (CIDR notation is supported).
     attr_accessor :ip_list
 
     # Extra information about the exclusion filter.
     attr_accessor :metadata
 
-    # The action taken when the exclusion filter matches. When set to `monitor`, security traces are emitted but the requests are not blocked. By default, security traces are not emitted and the requests are not blocked.
+    # The action taken when the exclusion filter matches. When set to `monitor`, security traces are emitted but the
+    # requests are not blocked. By default, security traces are not emitted and the requests are not blocked.
+    # A `monitor` exclusion filter can match only on `ip_list`: it cannot have `path_glob`, `parameters`,
+    # `rules_target`, `conditions`, or `inputs`.
     attr_accessor :on_match
 
     # A list of parameters matched by the exclusion filter in the HTTP query string and HTTP request body. Nested parameters can be matched by joining fields with a dot character.
@@ -60,9 +69,11 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'conditions' => :'conditions',
         :'description' => :'description',
         :'enabled' => :'enabled',
         :'event_query' => :'event_query',
+        :'inputs' => :'inputs',
         :'ip_list' => :'ip_list',
         :'metadata' => :'metadata',
         :'on_match' => :'on_match',
@@ -78,9 +89,11 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'conditions' => :'Array<ApplicationSecurityWafExclusionFilterCondition>',
         :'description' => :'String',
         :'enabled' => :'Boolean',
         :'event_query' => :'String',
+        :'inputs' => :'Array<ApplicationSecurityWafExclusionFilterInput>',
         :'ip_list' => :'Array<String>',
         :'metadata' => :'ApplicationSecurityWafExclusionFilterMetadata',
         :'on_match' => :'ApplicationSecurityWafExclusionFilterOnMatch',
@@ -110,6 +123,12 @@ module DatadogAPIClient::V2
         end
       }
 
+      if attributes.key?(:'conditions')
+        if (value = attributes[:'conditions']).is_a?(Array)
+          self.conditions = value
+        end
+      end
+
       if attributes.key?(:'description')
         self.description = attributes[:'description']
       end
@@ -120,6 +139,12 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'event_query')
         self.event_query = attributes[:'event_query']
+      end
+
+      if attributes.key?(:'inputs')
+        if (value = attributes[:'inputs']).is_a?(Array)
+          self.inputs = value
+        end
       end
 
       if attributes.key?(:'ip_list')
@@ -189,9 +214,11 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          conditions == o.conditions &&
           description == o.description &&
           enabled == o.enabled &&
           event_query == o.event_query &&
+          inputs == o.inputs &&
           ip_list == o.ip_list &&
           metadata == o.metadata &&
           on_match == o.on_match &&
@@ -207,7 +234,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [description, enabled, event_query, ip_list, metadata, on_match, parameters, path_glob, rules_target, scope, search_query, additional_properties].hash
+      [conditions, description, enabled, event_query, inputs, ip_list, metadata, on_match, parameters, path_glob, rules_target, scope, search_query, additional_properties].hash
     end
   end
 end

@@ -14,7 +14,7 @@ body = DatadogAPIClient::V2::ApplicationSecurityPolicyCreateRequest.new({
       is_default: false,
       name: "Internal Network Policy",
       protection_presets: [
-        "attack-tools",
+        DatadogAPIClient::V2::ApplicationSecurityPolicyProtectionPreset::ATTACK_TOOLS,
       ],
       rules: [
         DatadogAPIClient::V2::ApplicationSecurityPolicyRuleOverride.new({

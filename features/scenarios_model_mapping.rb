@@ -6358,6 +6358,10 @@ ScenariosModelMappings = {
             "exclusion_filter_id" => "String",
             "body" => "ApplicationSecurityWafExclusionFilterUpdateRequest",
     },
+    "v2.ListApplicationSecurityWAFPolicies" => {
+            "filter_env" => "String",
+            "filter_service" => "String",
+    },
     "v2.CreateApplicationSecurityWafPolicy" => {
             "body" => "ApplicationSecurityPolicyCreateRequest",
     },

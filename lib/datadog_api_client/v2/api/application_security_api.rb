@@ -34,6 +34,9 @@ module DatadogAPIClient::V2
     # Create a WAF custom rule.
     #
     # Create a new WAF custom rule with the given parameters.
+    # The server generates the rule ID; any `id` sent in the request is ignored.
+    # If another rule has the same name, the new rule is renamed to `<name> - N`.
+    # Making a `business_logic` rule blocking returns a 403.
     #
     # @param body [ApplicationSecurityWafCustomRuleCreateRequest] The definition of the new WAF Custom Rule.
     # @param opts [Hash] the optional parameters
@@ -101,6 +104,7 @@ module DatadogAPIClient::V2
     # Create a WAF exclusion filter.
     #
     # Create a new WAF exclusion filter with the given parameters.
+    # The server generates the exclusion filter ID; any `id` sent in the request is ignored.
     #
     # A request matched by an exclusion filter will be ignored by the Application Security WAF product.
     # Go to https://app.datadoghq.com/security/appsec/passlist to review existing exclusion filters (also called passlist entries).
@@ -170,7 +174,8 @@ module DatadogAPIClient::V2
 
     # Create a WAF Policy.
     #
-    # Create a new WAF policy.
+    # Create a new WAF policy. The server generates the policy ID; any `id` sent in the request is ignored.
+    # Set `basedOn` to clone an existing policy.
     #
     # @param body [ApplicationSecurityPolicyCreateRequest] The new WAF policy.
     # @param opts [Hash] the optional parameters
@@ -824,6 +829,8 @@ module DatadogAPIClient::V2
     # Retrieve a list of WAF policies.
     #
     # @param opts [Hash] the optional parameters
+    # @option opts [String] :filter_env Return only the WAF policy applied to this environment and service. Ignored unless `filter[service]` is also set.
+    # @option opts [String] :filter_service Return only the WAF policy applied to this environment and service. Ignored unless `filter[env]` is also set.
     # @return [Array<(ApplicationSecurityPolicyListResponse, Integer, Hash)>] ApplicationSecurityPolicyListResponse data, response status code and response headers
     def list_application_security_waf_policies_with_http_info(opts = {})
 
@@ -835,6 +842,8 @@ module DatadogAPIClient::V2
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'filter[env]'] = opts[:'filter_env'] if !opts[:'filter_env'].nil?
+      query_params[:'filter[service]'] = opts[:'filter_service'] if !opts[:'filter_service'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -883,6 +892,8 @@ module DatadogAPIClient::V2
     #
     # Update a specific WAF custom Rule.
     # Returns the Custom Rule object when the request is successful.
+    # If no custom rule has the given ID, the rule is created with that ID.
+    # Making a `business_logic` rule blocking returns a 403.
     #
     # @param custom_rule_id [String] The ID of the custom rule.
     # @param body [ApplicationSecurityWafCustomRuleUpdateRequest] New definition of the WAF Custom Rule.
