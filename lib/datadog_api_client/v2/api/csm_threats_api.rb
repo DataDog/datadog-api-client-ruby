@@ -758,6 +758,97 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Search Workload Protection agent events.
+    #
+    # @see #search_csm_threats_agent_events_with_http_info
+    def search_csm_threats_agent_events(opts = {})
+      data, _status_code, _headers = search_csm_threats_agent_events_with_http_info(opts)
+      data
+    end
+
+    # Search Workload Protection agent events.
+    #
+    # Search the events sent by the Workload Protection agent, as shown in the Agent Events explorer.
+    # Results are paginated [similarly to logs][1]: pass `meta.page.after` from a response as `page.cursor`
+    # to get the next page.
+    #
+    # The query is always scoped to Workload Protection agent events. Internal agent events are excluded
+    # unless `filter.include_internal_events` is `true`. Results respect the caller's data access restrictions.
+    #
+    # [1]: https://docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination
+    #
+    # @param opts [Hash] the optional parameters
+    # @option opts [CSMThreatsAgentEventsSearchRequest] :body 
+    # @return [Array<(CSMThreatsAgentEventsResponse, Integer, Hash)>] CSMThreatsAgentEventsResponse data, response status code and response headers
+    def search_csm_threats_agent_events_with_http_info(opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CSMThreatsAPI.search_csm_threats_agent_events ...'
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/cloud_workload_security/agent_events/search'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'body'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CSMThreatsAgentEventsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :search_csm_threats_agent_events,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CSMThreatsAPI#search_csm_threats_agent_events\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Search Workload Protection agent events.
+    #
+    # Provide a paginated version of {#search_csm_threats_agent_events}, returning all items.
+    #
+    # To use it you need to use a block: search_csm_threats_agent_events_with_pagination { |item| p item }
+    #
+    # @yield [CSMThreatsAgentEvent] Paginated items
+    def search_csm_threats_agent_events_with_pagination(opts = {})
+        api_version = "V2"
+        page_size = @api_client.get_attribute_from_path(opts, "body.page.limit", 10)
+        @api_client.set_attribute_from_path(api_version, opts, "body.page.limit", CSMThreatsAgentEventsSearchRequest, page_size)
+        while true do
+            response = search_csm_threats_agent_events(opts)
+            @api_client.get_attribute_from_path(response, "data").each { |item| yield(item) }
+            if @api_client.get_attribute_from_path(response, "data").length == 0
+              break
+            end
+            @api_client.set_attribute_from_path(api_version, opts, "body.page.cursor", CSMThreatsAgentEventsSearchRequest, @api_client.get_attribute_from_path(response, "meta.page.after"))
+        end
+    end
+
     # Update a Workload Protection policy.
     #
     # @see #update_csm_threats_agent_policy_with_http_info
