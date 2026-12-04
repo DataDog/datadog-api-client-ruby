@@ -24,6 +24,7 @@ module DatadogAPIClient::V2
     ASSIGNEE = "assignee".freeze
     BITS_INVESTIGATION = "bits_investigation".freeze
     CASE = "case".freeze
+    LIFECYCLE = "lifecycle".freeze
     PULL_REQUESTS = "pull_requests".freeze
     SAMPLES = "samples".freeze
     TEAM_OWNERS = "team_owners".freeze

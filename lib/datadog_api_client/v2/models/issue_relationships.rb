@@ -31,6 +31,12 @@ module DatadogAPIClient::V2
     # Relationship between the issue and case.
     attr_accessor :_case
 
+    # Relationship between the issue and the events Error Tracking recorded on it.
+    # Returned when `lifecycle` is included.
+    # Comments and other activity on the issue's case are in the case timeline,
+    # `GET /api/v2/cases/{case_id}/timelines`, where `case_id` is the ID in the `case` relationship.
+    attr_accessor :lifecycle
+
     # Relationship between the issue and its linked pull requests. Returned when `pull_requests` is included and the issue has linked pull requests.
     attr_accessor :pull_requests
 
@@ -52,6 +58,7 @@ module DatadogAPIClient::V2
         :'assignee' => :'assignee',
         :'bits_investigation' => :'bits_investigation',
         :'_case' => :'case',
+        :'lifecycle' => :'lifecycle',
         :'pull_requests' => :'pull_requests',
         :'samples' => :'samples',
         :'team_owners' => :'team_owners',
@@ -66,6 +73,7 @@ module DatadogAPIClient::V2
         :'assignee' => :'IssueAssigneeRelationship',
         :'bits_investigation' => :'IssueBitsInvestigationRelationship',
         :'_case' => :'IssueCaseRelationship',
+        :'lifecycle' => :'IssueLifecycleRelationship',
         :'pull_requests' => :'IssuePullRequestsRelationship',
         :'samples' => :'IssueSamplesRelationship',
         :'team_owners' => :'IssueTeamOwnersRelationship',
@@ -101,6 +109,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'_case')
         self._case = attributes[:'_case']
+      end
+
+      if attributes.key?(:'lifecycle')
+        self.lifecycle = attributes[:'lifecycle']
       end
 
       if attributes.key?(:'pull_requests')
@@ -149,6 +161,7 @@ module DatadogAPIClient::V2
           assignee == o.assignee &&
           bits_investigation == o.bits_investigation &&
           _case == o._case &&
+          lifecycle == o.lifecycle &&
           pull_requests == o.pull_requests &&
           samples == o.samples &&
           team_owners == o.team_owners &&
@@ -160,7 +173,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [assignee, bits_investigation, _case, pull_requests, samples, team_owners, watches, additional_properties].hash
+      [assignee, bits_investigation, _case, lifecycle, pull_requests, samples, team_owners, watches, additional_properties].hash
     end
   end
 end

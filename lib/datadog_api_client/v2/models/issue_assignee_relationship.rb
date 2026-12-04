@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class IssueAssigneeRelationship
     include BaseGenericModel
 
-    # The user the issue is assigned to.
+    # A reference to a user, such as the user the issue is assigned to.
     attr_reader :data
 
     attr_accessor :additional_properties
