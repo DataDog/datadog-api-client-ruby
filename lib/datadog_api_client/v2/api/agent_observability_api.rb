@@ -42,12 +42,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsExperimentationAnalyticsResponse, Integer, Hash)>] LLMObsExperimentationAnalyticsResponse data, response status code and response headers
     def aggregate_llm_obs_experimentation_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.aggregate_llm_obs_experimentation".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.aggregate_llm_obs_experimentation")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.aggregate_llm_obs_experimentation"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.aggregate_llm_obs_experimentation ...'
@@ -117,12 +111,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsDatasetRecordsMutationResponse, Integer, Hash)>] LLMObsDatasetRecordsMutationResponse data, response status code and response headers
     def batch_update_llm_obs_dataset_with_http_info(project_id, dataset_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.batch_update_llm_obs_dataset".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.batch_update_llm_obs_dataset")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.batch_update_llm_obs_dataset"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.batch_update_llm_obs_dataset ...'
@@ -200,12 +188,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsDatasetResponse, Integer, Hash)>] LLMObsDatasetResponse data, response status code and response headers
     def clone_llm_obs_dataset_with_http_info(project_id, dataset_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.clone_llm_obs_dataset".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.clone_llm_obs_dataset")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.clone_llm_obs_dataset"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.clone_llm_obs_dataset ...'
@@ -285,12 +267,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsAnnotationQueueResponse, Integer, Hash)>] LLMObsAnnotationQueueResponse data, response status code and response headers
     def create_llm_obs_annotation_queue_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.create_llm_obs_annotation_queue".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_llm_obs_annotation_queue")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_llm_obs_annotation_queue"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.create_llm_obs_annotation_queue ...'
@@ -368,12 +344,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsAnnotationQueueInteractionsResponse, Integer, Hash)>] LLMObsAnnotationQueueInteractionsResponse data, response status code and response headers
     def create_llm_obs_annotation_queue_interactions_with_http_info(queue_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.create_llm_obs_annotation_queue_interactions".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_llm_obs_annotation_queue_interactions")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_llm_obs_annotation_queue_interactions"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.create_llm_obs_annotation_queue_interactions ...'
@@ -446,12 +416,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsDatasetResponse, Integer, Hash)>] LLMObsDatasetResponse data, response status code and response headers
     def create_llm_obs_dataset_with_http_info(project_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.create_llm_obs_dataset".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_llm_obs_dataset")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_llm_obs_dataset"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.create_llm_obs_dataset ...'
@@ -525,12 +489,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsDatasetRecordsMutationResponse, Integer, Hash)>] LLMObsDatasetRecordsMutationResponse data, response status code and response headers
     def create_llm_obs_dataset_records_with_http_info(project_id, dataset_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.create_llm_obs_dataset_records".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_llm_obs_dataset_records")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_llm_obs_dataset_records"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.create_llm_obs_dataset_records ...'
@@ -606,12 +564,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsExperimentResponse, Integer, Hash)>] LLMObsExperimentResponse data, response status code and response headers
     def create_llm_obs_experiment_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.create_llm_obs_experiment".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_llm_obs_experiment")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_llm_obs_experiment"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.create_llm_obs_experiment ...'
@@ -680,12 +632,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def create_llm_obs_experiment_events_with_http_info(experiment_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.create_llm_obs_experiment_events".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_llm_obs_experiment_events")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_llm_obs_experiment_events"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.create_llm_obs_experiment_events ...'
@@ -759,12 +705,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsIntegrationInferenceResponse, Integer, Hash)>] LLMObsIntegrationInferenceResponse data, response status code and response headers
     def create_llm_obs_integration_inference_with_http_info(integration, account_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.create_llm_obs_integration_inference".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_llm_obs_integration_inference")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_llm_obs_integration_inference"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.create_llm_obs_integration_inference ...'
@@ -845,12 +785,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsProjectResponse, Integer, Hash)>] LLMObsProjectResponse data, response status code and response headers
     def create_llm_obs_project_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.create_llm_obs_project".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_llm_obs_project")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_llm_obs_project"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.create_llm_obs_project ...'
@@ -920,12 +854,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsCreatePromptResponse, Integer, Hash)>] LLMObsCreatePromptResponse data, response status code and response headers
     def create_llm_obs_prompt_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.create_llm_obs_prompt".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_llm_obs_prompt")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_llm_obs_prompt"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.create_llm_obs_prompt ...'
@@ -996,12 +924,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsPromptVersionResponse, Integer, Hash)>] LLMObsPromptVersionResponse data, response status code and response headers
     def create_llm_obs_prompt_version_with_http_info(prompt_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.create_llm_obs_prompt_version".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_llm_obs_prompt_version")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_llm_obs_prompt_version"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.create_llm_obs_prompt_version ...'
@@ -1073,12 +995,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def delete_llm_obs_annotation_queue_with_http_info(queue_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.delete_llm_obs_annotation_queue".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_llm_obs_annotation_queue")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_llm_obs_annotation_queue"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.delete_llm_obs_annotation_queue ...'
@@ -1145,12 +1061,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def delete_llm_obs_annotation_queue_interactions_with_http_info(queue_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.delete_llm_obs_annotation_queue_interactions".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_llm_obs_annotation_queue_interactions")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_llm_obs_annotation_queue_interactions"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.delete_llm_obs_annotation_queue_interactions ...'
@@ -1223,12 +1133,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsDeleteAnnotationsResponse, Integer, Hash)>] LLMObsDeleteAnnotationsResponse data, response status code and response headers
     def delete_llm_obs_annotations_with_http_info(queue_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.delete_llm_obs_annotations".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_llm_obs_annotations")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_llm_obs_annotations"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.delete_llm_obs_annotations ...'
@@ -1373,12 +1277,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def delete_llm_obs_dataset_records_with_http_info(project_id, dataset_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.delete_llm_obs_dataset_records".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_llm_obs_dataset_records")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_llm_obs_dataset_records"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.delete_llm_obs_dataset_records ...'
@@ -1455,12 +1353,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def delete_llm_obs_datasets_with_http_info(project_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.delete_llm_obs_datasets".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_llm_obs_datasets")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_llm_obs_datasets"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.delete_llm_obs_datasets ...'
@@ -1532,12 +1424,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def delete_llm_obs_experiments_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.delete_llm_obs_experiments".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_llm_obs_experiments")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_llm_obs_experiments"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.delete_llm_obs_experiments ...'
@@ -1605,12 +1491,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def delete_llm_obs_patterns_config_with_http_info(config_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.delete_llm_obs_patterns_config".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_llm_obs_patterns_config")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_llm_obs_patterns_config"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.delete_llm_obs_patterns_config ...'
@@ -1676,12 +1556,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def delete_llm_obs_projects_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.delete_llm_obs_projects".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_llm_obs_projects")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_llm_obs_projects"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.delete_llm_obs_projects ...'
@@ -1749,12 +1623,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsDeletedPromptResponse, Integer, Hash)>] LLMObsDeletedPromptResponse data, response status code and response headers
     def delete_llm_obs_prompt_with_http_info(prompt_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.delete_llm_obs_prompt".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_llm_obs_prompt")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_llm_obs_prompt"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.delete_llm_obs_prompt ...'
@@ -1823,12 +1691,6 @@ module DatadogAPIClient::V2
     # @option opts [Integer] :version Version of the dataset to export. If omitted, the current version is used. Must be between 0 and the current version of the dataset, inclusive.
     # @return [Array<(String, Integer, Hash)>] String data, response status code and response headers
     def export_llm_obs_dataset_with_http_info(project_id, dataset_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.export_llm_obs_dataset".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.export_llm_obs_dataset")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.export_llm_obs_dataset"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.export_llm_obs_dataset ...'
@@ -1910,12 +1772,6 @@ module DatadogAPIClient::V2
     # @option opts [String] :cursor Cursor from the previous response to retrieve the next page of events.
     # @return [Array<(LLMObsAnnotatedInteractionResponse, Integer, Hash)>] LLMObsAnnotatedInteractionResponse data, response status code and response headers
     def get_llm_obs_annotated_interaction_with_http_info(queue_id, interaction_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.get_llm_obs_annotated_interaction".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_llm_obs_annotated_interaction")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_llm_obs_annotated_interaction"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.get_llm_obs_annotated_interaction ...'
@@ -2014,12 +1870,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsAnnotatedInteractionsResponse, Integer, Hash)>] LLMObsAnnotatedInteractionsResponse data, response status code and response headers
     def get_llm_obs_annotated_interactions_with_http_info(queue_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.get_llm_obs_annotated_interactions".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_llm_obs_annotated_interactions")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_llm_obs_annotated_interactions"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.get_llm_obs_annotated_interactions ...'
@@ -2088,12 +1938,6 @@ module DatadogAPIClient::V2
     # @option opts [Integer] :limit Maximum number of results to return. Must be > 0. Defaults to 100.
     # @return [Array<(LLMObsAnnotatedInteractionsByTraceResponse, Integer, Hash)>] LLMObsAnnotatedInteractionsByTraceResponse data, response status code and response headers
     def get_llm_obs_annotated_interactions_by_trace_i_ds_with_http_info(content_ids, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.get_llm_obs_annotated_interactions_by_trace_i_ds".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_llm_obs_annotated_interactions_by_trace_i_ds")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_llm_obs_annotated_interactions_by_trace_i_ds"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.get_llm_obs_annotated_interactions_by_trace_i_ds ...'
@@ -2175,12 +2019,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsAnnotationQueueLabelSchemaResponse, Integer, Hash)>] LLMObsAnnotationQueueLabelSchemaResponse data, response status code and response headers
     def get_llm_obs_annotation_queue_label_schema_with_http_info(queue_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.get_llm_obs_annotation_queue_label_schema".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_llm_obs_annotation_queue_label_schema")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_llm_obs_annotation_queue_label_schema"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.get_llm_obs_annotation_queue_label_schema ...'
@@ -2318,12 +2156,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsDatasetDraftStateResponse, Integer, Hash)>] LLMObsDatasetDraftStateResponse data, response status code and response headers
     def get_llm_obs_dataset_draft_state_with_http_info(project_id, dataset_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.get_llm_obs_dataset_draft_state".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_llm_obs_dataset_draft_state")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_llm_obs_dataset_draft_state"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.get_llm_obs_dataset_draft_state ...'
@@ -2392,12 +2224,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsPatternsConfigResponse, Integer, Hash)>] LLMObsPatternsConfigResponse data, response status code and response headers
     def get_llm_obs_patterns_config_with_http_info(opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.get_llm_obs_patterns_config".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_llm_obs_patterns_config")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_llm_obs_patterns_config"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.get_llm_obs_patterns_config ...'
@@ -2460,12 +2286,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsPatternsRunStatusResponse, Integer, Hash)>] LLMObsPatternsRunStatusResponse data, response status code and response headers
     def get_llm_obs_patterns_run_status_with_http_info(config_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.get_llm_obs_patterns_run_status".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_llm_obs_patterns_run_status")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_llm_obs_patterns_run_status"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.get_llm_obs_patterns_run_status ...'
@@ -2533,12 +2353,6 @@ module DatadogAPIClient::V2
     # @option opts [String] :label **Deprecated.** Optional label of the prompt version to return. Do not use this parameter for new integrations. If omitted, the latest version is returned. If the prompt has no labels, the latest version is returned even when a label is requested. If the prompt has labels but none match the requested label, a 404 response is returned.
     # @return [Array<(LLMObsPromptSDKResponse, Integer, Hash)>] LLMObsPromptSDKResponse data, response status code and response headers
     def get_llm_obs_prompt_with_http_info(prompt_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.get_llm_obs_prompt".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_llm_obs_prompt")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_llm_obs_prompt"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.get_llm_obs_prompt ...'
@@ -2606,12 +2420,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsPromptVersionResponse, Integer, Hash)>] LLMObsPromptVersionResponse data, response status code and response headers
     def get_llm_obs_prompt_version_with_http_info(prompt_id, version, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.get_llm_obs_prompt_version".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_llm_obs_prompt_version")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_llm_obs_prompt_version"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.get_llm_obs_prompt_version ...'
@@ -2686,12 +2494,6 @@ module DatadogAPIClient::V2
     # @option opts [Array<String>] :queue_ids Filter annotation queues by queue IDs (comma-separated). Cannot be used together with `projectId`.
     # @return [Array<(LLMObsAnnotationQueuesResponse, Integer, Hash)>] LLMObsAnnotationQueuesResponse data, response status code and response headers
     def list_llm_obs_annotation_queues_with_http_info(opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_annotation_queues".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_annotation_queues")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_annotation_queues"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_annotation_queues ...'
@@ -2826,12 +2628,6 @@ module DatadogAPIClient::V2
     # @option opts [Integer] :page_limit Maximum number of results to return per page.
     # @return [Array<(LLMObsDatasetRecordsListResponse, Integer, Hash)>] LLMObsDatasetRecordsListResponse data, response status code and response headers
     def list_llm_obs_dataset_records_with_http_info(project_id, dataset_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_dataset_records".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_dataset_records")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_dataset_records"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_dataset_records ...'
@@ -2908,12 +2704,6 @@ module DatadogAPIClient::V2
     # @option opts [Integer] :page_limit Maximum number of results to return per page.
     # @return [Array<(LLMObsDatasetsResponse, Integer, Hash)>] LLMObsDatasetsResponse data, response status code and response headers
     def list_llm_obs_datasets_with_http_info(project_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_datasets".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_datasets")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_datasets"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_datasets ...'
@@ -2984,12 +2774,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsDatasetVersionsResponse, Integer, Hash)>] LLMObsDatasetVersionsResponse data, response status code and response headers
     def list_llm_obs_dataset_versions_with_http_info(project_id, dataset_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_dataset_versions".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_dataset_versions")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_dataset_versions"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_dataset_versions ...'
@@ -3061,12 +2845,6 @@ module DatadogAPIClient::V2
     # @option opts [String] :page_cursor Opaque cursor from a previous response to fetch the next page of results.
     # @return [Array<(LLMObsExperimentEventsV2Response, Integer, Hash)>] LLMObsExperimentEventsV2Response data, response status code and response headers
     def list_llm_obs_experiment_events_with_http_info(experiment_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_experiment_events".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_experiment_events")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_experiment_events"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_experiment_events ...'
@@ -3137,12 +2915,6 @@ module DatadogAPIClient::V2
     # @return [Array<(LLMObsExperimentSpansResponse, Integer, Hash)>] LLMObsExperimentSpansResponse data, response status code and response headers
     def list_llm_obs_experiment_events_v1_with_http_info(experiment_id, opts = {})
       warn "[DEPRECATION] `ListLLMObsExperimentEventsV1` is deprecated."
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_experiment_events_v1".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_experiment_events_v1")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_experiment_events_v1"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_experiment_events_v1 ...'
@@ -3211,12 +2983,6 @@ module DatadogAPIClient::V2
     # @return [Array<(LLMObsExperimentEventsV2Response, Integer, Hash)>] LLMObsExperimentEventsV2Response data, response status code and response headers
     def list_llm_obs_experiment_events_v2_with_http_info(experiment_id, opts = {})
       warn "[DEPRECATION] `ListLLMObsExperimentEventsV2` is deprecated."
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_experiment_events_v2".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_experiment_events_v2")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_experiment_events_v2"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_experiment_events_v2 ...'
@@ -3293,12 +3059,6 @@ module DatadogAPIClient::V2
     # @option opts [Integer] :page_limit Maximum number of results to return per page. Values above 5000 are clamped to 5000. Defaults to 5000.
     # @return [Array<(LLMObsExperimentsResponse, Integer, Hash)>] LLMObsExperimentsResponse data, response status code and response headers
     def list_llm_obs_experiments_with_http_info(opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_experiments".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_experiments")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_experiments"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_experiments ...'
@@ -3375,12 +3135,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(Array<LLMObsIntegrationAccount>, Integer, Hash)>] Array<LLMObsIntegrationAccount> data, response status code and response headers
     def list_llm_obs_integration_accounts_with_http_info(integration, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_integration_accounts".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_integration_accounts")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_integration_accounts"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_integration_accounts ...'
@@ -3452,12 +3206,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(Array<LLMObsIntegrationModel>, Integer, Hash)>] Array<LLMObsIntegrationModel> data, response status code and response headers
     def list_llm_obs_integration_models_with_http_info(integration, account_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_integration_models".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_integration_models")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_integration_models"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_integration_models ...'
@@ -3535,12 +3283,6 @@ module DatadogAPIClient::V2
     # @option opts [String] :page_token Pagination token to retrieve the next page of clustered points.
     # @return [Array<(LLMObsPatternsClusteredPointsResponse, Integer, Hash)>] LLMObsPatternsClusteredPointsResponse data, response status code and response headers
     def list_llm_obs_patterns_clustered_points_with_http_info(topic_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_patterns_clustered_points".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_patterns_clustered_points")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_patterns_clustered_points"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_patterns_clustered_points ...'
@@ -3608,12 +3350,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsPatternsConfigsResponse, Integer, Hash)>] LLMObsPatternsConfigsResponse data, response status code and response headers
     def list_llm_obs_patterns_configs_with_http_info(opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_patterns_configs".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_patterns_configs")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_patterns_configs"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_patterns_configs ...'
@@ -3675,12 +3411,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsPatternsRunsResponse, Integer, Hash)>] LLMObsPatternsRunsResponse data, response status code and response headers
     def list_llm_obs_patterns_runs_with_http_info(config_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_patterns_runs".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_patterns_runs")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_patterns_runs"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_patterns_runs ...'
@@ -3746,12 +3476,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsPatternsTemplatesResponse, Integer, Hash)>] LLMObsPatternsTemplatesResponse data, response status code and response headers
     def list_llm_obs_patterns_templates_with_http_info(opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_patterns_templates".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_patterns_templates")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_patterns_templates"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_patterns_templates ...'
@@ -3815,12 +3539,6 @@ module DatadogAPIClient::V2
     # @option opts [String] :run_id The ID of a specific patterns run. Defaults to the most recent completed run.
     # @return [Array<(LLMObsPatternsTopicsResponse, Integer, Hash)>] LLMObsPatternsTopicsResponse data, response status code and response headers
     def list_llm_obs_patterns_topics_with_http_info(config_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_patterns_topics".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_patterns_topics")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_patterns_topics"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_patterns_topics ...'
@@ -3892,12 +3610,6 @@ module DatadogAPIClient::V2
     # @option opts [Boolean] :include_metrics When true, enrich each clustered point with span metrics such as status, duration, token counts, estimated cost, and evaluations.
     # @return [Array<(LLMObsPatternsTopicsWithClusteredPointsResponse, Integer, Hash)>] LLMObsPatternsTopicsWithClusteredPointsResponse data, response status code and response headers
     def list_llm_obs_patterns_topics_with_clustered_points_with_http_info(config_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_patterns_topics_with_clustered_points".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_patterns_topics_with_clustered_points")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_patterns_topics_with_clustered_points"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_patterns_topics_with_clustered_points ...'
@@ -3969,12 +3681,6 @@ module DatadogAPIClient::V2
     # @option opts [Integer] :page_limit Maximum number of results to return per page.
     # @return [Array<(LLMObsProjectsResponse, Integer, Hash)>] LLMObsProjectsResponse data, response status code and response headers
     def list_llm_obs_projects_with_http_info(opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_projects".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_projects")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_projects"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_projects ...'
@@ -4040,12 +3746,6 @@ module DatadogAPIClient::V2
     # @option opts [String] :filter_prompt_id Optional filter for prompts by prompt ID.
     # @return [Array<(LLMObsPromptsResponse, Integer, Hash)>] LLMObsPromptsResponse data, response status code and response headers
     def list_llm_obs_prompts_with_http_info(opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_prompts".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_prompts")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_prompts"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_prompts ...'
@@ -4108,12 +3808,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsPromptVersionsResponse, Integer, Hash)>] LLMObsPromptVersionsResponse data, response status code and response headers
     def list_llm_obs_prompt_versions_with_http_info(prompt_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_prompt_versions".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_prompt_versions")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_prompt_versions"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_prompt_versions ...'
@@ -4190,12 +3884,6 @@ module DatadogAPIClient::V2
     # @option opts [Boolean] :include_attachments Whether to include attachment data in the response. Defaults to `true`.
     # @return [Array<(LLMObsSpansResponse, Integer, Hash)>] LLMObsSpansResponse data, response status code and response headers
     def list_llm_obs_spans_with_http_info(opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_spans".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_spans")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_spans"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_spans ...'
@@ -4270,12 +3958,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsDatasetDraftStateResponse, Integer, Hash)>] LLMObsDatasetDraftStateResponse data, response status code and response headers
     def lock_llm_obs_dataset_draft_state_with_http_info(project_id, dataset_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.lock_llm_obs_dataset_draft_state".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.lock_llm_obs_dataset_draft_state")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.lock_llm_obs_dataset_draft_state"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.lock_llm_obs_dataset_draft_state ...'
@@ -4347,12 +4029,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def restore_llm_obs_dataset_version_with_http_info(project_id, dataset_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.restore_llm_obs_dataset_version".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.restore_llm_obs_dataset_version")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.restore_llm_obs_dataset_version"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.restore_llm_obs_dataset_version ...'
@@ -4432,12 +4108,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsExperimentationSearchResponse, Integer, Hash)>] LLMObsExperimentationSearchResponse data, response status code and response headers
     def search_llm_obs_experimentation_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.search_llm_obs_experimentation".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.search_llm_obs_experimentation")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.search_llm_obs_experimentation"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.search_llm_obs_experimentation ...'
@@ -4505,12 +4175,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsSpansResponse, Integer, Hash)>] LLMObsSpansResponse data, response status code and response headers
     def search_llm_obs_spans_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.search_llm_obs_spans".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.search_llm_obs_spans")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.search_llm_obs_spans"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.search_llm_obs_spans ...'
@@ -4581,12 +4245,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsExperimentationSimpleSearchResponse, Integer, Hash)>] LLMObsExperimentationSimpleSearchResponse data, response status code and response headers
     def simple_search_llm_obs_experimentation_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.simple_search_llm_obs_experimentation".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.simple_search_llm_obs_experimentation")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.simple_search_llm_obs_experimentation"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.simple_search_llm_obs_experimentation ...'
@@ -4654,12 +4312,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsPatternsTriggerResponse, Integer, Hash)>] LLMObsPatternsTriggerResponse data, response status code and response headers
     def trigger_llm_obs_patterns_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.trigger_llm_obs_patterns".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.trigger_llm_obs_patterns")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.trigger_llm_obs_patterns"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.trigger_llm_obs_patterns ...'
@@ -4728,12 +4380,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def unlock_llm_obs_dataset_draft_state_with_http_info(project_id, dataset_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.unlock_llm_obs_dataset_draft_state".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.unlock_llm_obs_dataset_draft_state")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.unlock_llm_obs_dataset_draft_state"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.unlock_llm_obs_dataset_draft_state ...'
@@ -4806,12 +4452,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsAnnotationQueueResponse, Integer, Hash)>] LLMObsAnnotationQueueResponse data, response status code and response headers
     def update_llm_obs_annotation_queue_with_http_info(queue_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.update_llm_obs_annotation_queue".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_llm_obs_annotation_queue")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_llm_obs_annotation_queue"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.update_llm_obs_annotation_queue ...'
@@ -4887,12 +4527,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsAnnotationQueueLabelSchemaResponse, Integer, Hash)>] LLMObsAnnotationQueueLabelSchemaResponse data, response status code and response headers
     def update_llm_obs_annotation_queue_label_schema_with_http_info(queue_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.update_llm_obs_annotation_queue_label_schema".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_llm_obs_annotation_queue_label_schema")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_llm_obs_annotation_queue_label_schema"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.update_llm_obs_annotation_queue_label_schema ...'
@@ -5044,12 +4678,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsDatasetResponse, Integer, Hash)>] LLMObsDatasetResponse data, response status code and response headers
     def update_llm_obs_dataset_with_http_info(project_id, dataset_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.update_llm_obs_dataset".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_llm_obs_dataset")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_llm_obs_dataset"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.update_llm_obs_dataset ...'
@@ -5127,12 +4755,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsDatasetRecordsMutationResponse, Integer, Hash)>] LLMObsDatasetRecordsMutationResponse data, response status code and response headers
     def update_llm_obs_dataset_records_with_http_info(project_id, dataset_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.update_llm_obs_dataset_records".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_llm_obs_dataset_records")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_llm_obs_dataset_records"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.update_llm_obs_dataset_records ...'
@@ -5209,12 +4831,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsExperimentResponse, Integer, Hash)>] LLMObsExperimentResponse data, response status code and response headers
     def update_llm_obs_experiment_with_http_info(experiment_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.update_llm_obs_experiment".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_llm_obs_experiment")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_llm_obs_experiment"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.update_llm_obs_experiment ...'
@@ -5287,12 +4903,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsProjectResponse, Integer, Hash)>] LLMObsProjectResponse data, response status code and response headers
     def update_llm_obs_project_with_http_info(project_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.update_llm_obs_project".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_llm_obs_project")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_llm_obs_project"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.update_llm_obs_project ...'
@@ -5365,12 +4975,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsPromptResponse, Integer, Hash)>] LLMObsPromptResponse data, response status code and response headers
     def update_llm_obs_prompt_with_http_info(prompt_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.update_llm_obs_prompt".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_llm_obs_prompt")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_llm_obs_prompt"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.update_llm_obs_prompt ...'
@@ -5444,12 +5048,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsPromptVersionResponse, Integer, Hash)>] LLMObsPromptVersionResponse data, response status code and response headers
     def update_llm_obs_prompt_version_with_http_info(prompt_id, version, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.update_llm_obs_prompt_version".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_llm_obs_prompt_version")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_llm_obs_prompt_version"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.update_llm_obs_prompt_version ...'
@@ -5540,12 +5138,6 @@ module DatadogAPIClient::V2
     # @option opts [File] :file The records file to upload. Currently only CSV is supported. The file must include an `input` column. Optional columns include `id`, `expected_output`, `metadata`, and `tags`.
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def upload_llm_obs_dataset_records_file_with_http_info(project_id, dataset_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.upload_llm_obs_dataset_records_file".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.upload_llm_obs_dataset_records_file")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.upload_llm_obs_dataset_records_file"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.upload_llm_obs_dataset_records_file ...'
@@ -5630,12 +5222,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsAnnotationsResponse, Integer, Hash)>] LLMObsAnnotationsResponse data, response status code and response headers
     def upsert_llm_obs_annotations_with_http_info(queue_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.upsert_llm_obs_annotations".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.upsert_llm_obs_annotations")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.upsert_llm_obs_annotations"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.upsert_llm_obs_annotations ...'
@@ -5707,12 +5293,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsPatternsConfigResponse, Integer, Hash)>] LLMObsPatternsConfigResponse data, response status code and response headers
     def upsert_llm_obs_patterns_config_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.upsert_llm_obs_patterns_config".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.upsert_llm_obs_patterns_config")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.upsert_llm_obs_patterns_config"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.upsert_llm_obs_patterns_config ...'
