@@ -1,0 +1,98 @@
+require 'zeitwerk'
+
+module DatadogAPIClient::SensitiveDataScanner
+  class SensitiveDataScannerInflector < Zeitwerk::Inflector
+    def camelize(basename, abspath)
+      model_name = "#{abspath.match(%r{datadog_api_client/sensitive_data_scanner/(v[0-9])/})&.captures&.first}.#{basename}"
+      overrides[model_name] || basename.split('_').each(&:capitalize!).join
+    end
+
+    def overrides
+      @overrides ||= {
+        # Models
+          "v2.api_error_response" => "APIErrorResponse",
+          "v2.jsonapi_error_item" => "JSONAPIErrorItem",
+          "v2.jsonapi_error_item_source" => "JSONAPIErrorItemSource",
+          "v2.jsonapi_error_response" => "JSONAPIErrorResponse",
+          "v2.sensitive_data_scanner_config_request" => "SensitiveDataScannerConfigRequest",
+          "v2.sensitive_data_scanner_configuration" => "SensitiveDataScannerConfiguration",
+          "v2.sensitive_data_scanner_configuration_data" => "SensitiveDataScannerConfigurationData",
+          "v2.sensitive_data_scanner_configuration_relationships" => "SensitiveDataScannerConfigurationRelationships",
+          "v2.sensitive_data_scanner_configuration_type" => "SensitiveDataScannerConfigurationType",
+          "v2.sensitive_data_scanner_create_group_response" => "SensitiveDataScannerCreateGroupResponse",
+          "v2.sensitive_data_scanner_create_rule_response" => "SensitiveDataScannerCreateRuleResponse",
+          "v2.sensitive_data_scanner_custom_regex_rule_attributes" => "SensitiveDataScannerCustomRegexRuleAttributes",
+          "v2.sensitive_data_scanner_custom_regex_rule_type" => "SensitiveDataScannerCustomRegexRuleType",
+          "v2.sensitive_data_scanner_filter" => "SensitiveDataScannerFilter",
+          "v2.sensitive_data_scanner_get_config_included_item" => "SensitiveDataScannerGetConfigIncludedItem",
+          "v2.sensitive_data_scanner_get_config_response" => "SensitiveDataScannerGetConfigResponse",
+          "v2.sensitive_data_scanner_get_config_response_data" => "SensitiveDataScannerGetConfigResponseData",
+          "v2.sensitive_data_scanner_group" => "SensitiveDataScannerGroup",
+          "v2.sensitive_data_scanner_group_attributes" => "SensitiveDataScannerGroupAttributes",
+          "v2.sensitive_data_scanner_group_create" => "SensitiveDataScannerGroupCreate",
+          "v2.sensitive_data_scanner_group_create_request" => "SensitiveDataScannerGroupCreateRequest",
+          "v2.sensitive_data_scanner_group_data" => "SensitiveDataScannerGroupData",
+          "v2.sensitive_data_scanner_group_delete_request" => "SensitiveDataScannerGroupDeleteRequest",
+          "v2.sensitive_data_scanner_group_delete_response" => "SensitiveDataScannerGroupDeleteResponse",
+          "v2.sensitive_data_scanner_group_included_item" => "SensitiveDataScannerGroupIncludedItem",
+          "v2.sensitive_data_scanner_group_item" => "SensitiveDataScannerGroupItem",
+          "v2.sensitive_data_scanner_group_list" => "SensitiveDataScannerGroupList",
+          "v2.sensitive_data_scanner_group_relationships" => "SensitiveDataScannerGroupRelationships",
+          "v2.sensitive_data_scanner_group_response" => "SensitiveDataScannerGroupResponse",
+          "v2.sensitive_data_scanner_group_target" => "SensitiveDataScannerGroupTarget",
+          "v2.sensitive_data_scanner_group_target_type" => "SensitiveDataScannerGroupTargetType",
+          "v2.sensitive_data_scanner_group_type" => "SensitiveDataScannerGroupType",
+          "v2.sensitive_data_scanner_group_update" => "SensitiveDataScannerGroupUpdate",
+          "v2.sensitive_data_scanner_group_update_request" => "SensitiveDataScannerGroupUpdateRequest",
+          "v2.sensitive_data_scanner_group_update_response" => "SensitiveDataScannerGroupUpdateResponse",
+          "v2.sensitive_data_scanner_included_keyword_configuration" => "SensitiveDataScannerIncludedKeywordConfiguration",
+          "v2.sensitive_data_scanner_machine_learning_rule_attributes" => "SensitiveDataScannerMachineLearningRuleAttributes",
+          "v2.sensitive_data_scanner_machine_learning_rule_type" => "SensitiveDataScannerMachineLearningRuleType",
+          "v2.sensitive_data_scanner_meta_version_only" => "SensitiveDataScannerMetaVersionOnly",
+          "v2.sensitive_data_scanner_product" => "SensitiveDataScannerProduct",
+          "v2.sensitive_data_scanner_reorder_config" => "SensitiveDataScannerReorderConfig",
+          "v2.sensitive_data_scanner_reorder_groups_response" => "SensitiveDataScannerReorderGroupsResponse",
+          "v2.sensitive_data_scanner_rule" => "SensitiveDataScannerRule",
+          "v2.sensitive_data_scanner_rule_attributes" => "SensitiveDataScannerRuleAttributes",
+          "v2.sensitive_data_scanner_rule_create" => "SensitiveDataScannerRuleCreate",
+          "v2.sensitive_data_scanner_rule_create_request" => "SensitiveDataScannerRuleCreateRequest",
+          "v2.sensitive_data_scanner_rule_data" => "SensitiveDataScannerRuleData",
+          "v2.sensitive_data_scanner_rule_delete_request" => "SensitiveDataScannerRuleDeleteRequest",
+          "v2.sensitive_data_scanner_rule_delete_response" => "SensitiveDataScannerRuleDeleteResponse",
+          "v2.sensitive_data_scanner_rule_included_item" => "SensitiveDataScannerRuleIncludedItem",
+          "v2.sensitive_data_scanner_rule_priority" => "SensitiveDataScannerRulePriority",
+          "v2.sensitive_data_scanner_rule_relationships" => "SensitiveDataScannerRuleRelationships",
+          "v2.sensitive_data_scanner_rule_response" => "SensitiveDataScannerRuleResponse",
+          "v2.sensitive_data_scanner_rule_type" => "SensitiveDataScannerRuleType",
+          "v2.sensitive_data_scanner_rule_update" => "SensitiveDataScannerRuleUpdate",
+          "v2.sensitive_data_scanner_rule_update_request" => "SensitiveDataScannerRuleUpdateRequest",
+          "v2.sensitive_data_scanner_rule_update_response" => "SensitiveDataScannerRuleUpdateResponse",
+          "v2.sensitive_data_scanner_samplings" => "SensitiveDataScannerSamplings",
+          "v2.sensitive_data_scanner_standard_pattern" => "SensitiveDataScannerStandardPattern",
+          "v2.sensitive_data_scanner_standard_pattern_attributes" => "SensitiveDataScannerStandardPatternAttributes",
+          "v2.sensitive_data_scanner_standard_pattern_data" => "SensitiveDataScannerStandardPatternData",
+          "v2.sensitive_data_scanner_standard_patterns_response_data" => "SensitiveDataScannerStandardPatternsResponseData",
+          "v2.sensitive_data_scanner_standard_patterns_response_item" => "SensitiveDataScannerStandardPatternsResponseItem",
+          "v2.sensitive_data_scanner_standard_pattern_type" => "SensitiveDataScannerStandardPatternType",
+          "v2.sensitive_data_scanner_standard_regex_rule_attributes" => "SensitiveDataScannerStandardRegexRuleAttributes",
+          "v2.sensitive_data_scanner_standard_regex_rule_type" => "SensitiveDataScannerStandardRegexRuleType",
+          "v2.sensitive_data_scanner_standard_rule" => "SensitiveDataScannerStandardRule",
+          "v2.sensitive_data_scanner_standard_rule_data" => "SensitiveDataScannerStandardRuleData",
+          "v2.sensitive_data_scanner_standard_rule_type" => "SensitiveDataScannerStandardRuleType",
+          "v2.sensitive_data_scanner_suppressions" => "SensitiveDataScannerSuppressions",
+          "v2.sensitive_data_scanner_target_group_attributes" => "SensitiveDataScannerTargetGroupAttributes",
+          "v2.sensitive_data_scanner_target_group_data" => "SensitiveDataScannerTargetGroupData",
+          "v2.sensitive_data_scanner_target_group_list_response" => "SensitiveDataScannerTargetGroupListResponse",
+          "v2.sensitive_data_scanner_target_group_relationships" => "SensitiveDataScannerTargetGroupRelationships",
+          "v2.sensitive_data_scanner_target_group_response" => "SensitiveDataScannerTargetGroupResponse",
+          "v2.sensitive_data_scanner_target_rule_attributes" => "SensitiveDataScannerTargetRuleAttributes",
+          "v2.sensitive_data_scanner_target_rule_included_item" => "SensitiveDataScannerTargetRuleIncludedItem",
+          "v2.sensitive_data_scanner_target_rule_relationships" => "SensitiveDataScannerTargetRuleRelationships",
+          "v2.sensitive_data_scanner_text_replacement" => "SensitiveDataScannerTextReplacement",
+          "v2.sensitive_data_scanner_text_replacement_type" => "SensitiveDataScannerTextReplacementType",
+        # APIs
+        "v2.sensitive_data_scanner_api" => "SensitiveDataScannerAPI"
+        }
+    end
+  end
+end
