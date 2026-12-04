@@ -40,8 +40,28 @@ body = DatadogAPIClient::V2::ApplicationSecurityWafCustomRuleCreateRequest.new({
         }),
       ],
       enabled: false,
+      expire_at_seconds: 1767225600,
       name: "Block request from a bad useragent",
+      output: DatadogAPIClient::V2::ApplicationSecurityWafCustomRuleOutput.new({
+        attributes: [
+          DatadogAPIClient::V2::ApplicationSecurityWafCustomRuleOutputAttribute.new({
+            address: "server.request.headers.no_cookies",
+            key_path: [],
+            path: "custom.business_logic.login_method",
+            transformers: [],
+          }),
+        ],
+        event: true,
+        keep: true,
+      }),
       path_glob: "/api/search/*",
+      policies: [
+        DatadogAPIClient::V2::ApplicationSecurityWafCustomRulePolicy.new({
+          blocking: false,
+          enabled: true,
+          policy_id: "recommended",
+        }),
+      ],
       scope: [
         DatadogAPIClient::V2::ApplicationSecurityWafCustomRuleScope.new({
           env: "prod",
@@ -52,6 +72,9 @@ body = DatadogAPIClient::V2::ApplicationSecurityWafCustomRuleCreateRequest.new({
         category: DatadogAPIClient::V2::ApplicationSecurityWafCustomRuleTagsCategory::BUSINESS_LOGIC,
         type: "users.login.success",
       }),
+      transformers: [
+        DatadogAPIClient::V2::ApplicationSecurityWafCustomRuleTransformer::LOWERCASE,
+      ],
     }),
     type: DatadogAPIClient::V2::ApplicationSecurityWafCustomRuleType::CUSTOM_RULE,
   }),

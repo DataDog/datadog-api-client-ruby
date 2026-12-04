@@ -17,14 +17,16 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The definition of `ApplicationSecurityWafCustomRuleActionParameters` object.
+  # The parameters of the action. Required when the action is `block_request` or `redirect_request`.
   class ApplicationSecurityWafCustomRuleActionParameters
     include BaseGenericModel
 
-    # The location to redirect to when the WAF custom rule triggers.
+    # The location to redirect to when the WAF custom rule triggers. Used only with `redirect_request`,
+    # where it is required. Must be a path starting with `/` or an `http` or `https` URL.
     attr_accessor :location
 
     # The status code to return when the WAF custom rule triggers.
+    # With `redirect_request`, it must be 301, 302, 303, or 307.
     attr_accessor :status_code
 
     attr_accessor :additional_properties
