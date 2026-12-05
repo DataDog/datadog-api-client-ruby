@@ -12458,20 +12458,22 @@ module DatadogAPIClient::V2
     # Search remediation groups.
     #
     # Search the remediation groups of your organization. A remediation group gathers the open security findings
-    # that one change fixes, such as updating a package in a repository.
+    # that one change fixes, such as updating a package in a repository or upgrading an image.
     #
     # Each group comes from a grouping definition, which sets the finding type it covers and the kind object the
     # group returns:
     #
-    # | Grouping definition  | Finding type            | Kind object      |
-    # | -------------------- | ----------------------- | ---------------- |
-    # | `sca.package_update` | `library_vulnerability` | `package_update` |
+    # | Grouping definition    | Finding type                       | Kind object      |
+    # | ---------------------- | ---------------------------------- | ---------------- |
+    # | `sca.package_update`   | `library_vulnerability`            | `package_update` |
+    # | `cloudvm.image_update` | `host_and_container_vulnerability` | `image_update`   |
     #
     # Groups are computed from the attributes of security findings, described in the
     # [security findings schema](https://docs.datadoghq.com/security/guide/findings-schema/). The description of
     # each kind object lists the findings its grouping definition reads and the attribute each field comes from.
     #
-    # The search includes all open findings, regardless of when they were first detected.
+    # The search includes all open findings, regardless of when they were first detected. A closed group with no
+    # open findings is listed from its auto-closed findings.
     #
     # This endpoint requires the `cases_read` permission and either the `security_monitoring_findings_read` or
     # `appsec_vm_read` permission.
@@ -12479,7 +12481,9 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @option opts [Array<RemediationGroupFindingType>] :filter_finding_type Returns only groups whose grouping definition covers this `@finding_type` value. To match more than one finding type, repeat the parameter.
     # @option opts [String] :filter_query Returns only groups with at least one open finding that matches the query. Use the security findings search syntax with attributes from the [security findings schema](https://docs.datadoghq.com/security/guide/findings-schema/), prefixed by `@`. For example, `@severity:(critical OR high)` returns groups with at least one critical or high finding. The group's counts still include every finding in the group. The query can be at most 2048 bytes after JSON encoding, and the parameter can appear only once.
-    # @option opts [String] :sort Comma-separated list of sort fields. Prefix a field with `-` to sort in descending order. `findings.by_severity` sorts by the critical count, then high, medium, low, info, none, and unknown. `findings.total` sorts by the total finding count. By default, groups are sorted by critical count, then high count, then total finding count, all in descending order.
+    # @option opts [Array<RemediationGroupStatus>] :filter_status Returns only groups with this status. To match more than one status, repeat the parameter. Without it, groups of every status are returned. A closed group with neither open nor auto-closed findings is returned with zero counts, unless the request has `filter[query]`.
+    # @option opts [Array<String>] :filter_assignee_id Returns only groups whose case is assigned to this user, given as a user UUID. `unassigned` returns the groups whose case has no assignee and the groups with no case. To match more than one assignee, repeat the parameter, with at most 50 distinct values.
+    # @option opts [String] :sort Comma-separated list of sort fields. Prefix a field with `-` to sort in descending order. `findings.by_severity` sorts by the critical count, then high, medium, low, info, none, and unknown. `findings.total` sorts by the total finding count. By default, groups are sorted by critical count, then high count, then total finding count, all in descending order. Closed groups with no open findings come after the other groups, the group whose case changed most recently first.
     # @option opts [Integer] :page_size Number of groups in a page.
     # @option opts [Integer] :page_number Page to return, starting at 1.
     # @option opts [RemediationGroupInclude] :include Adds each group's case to `included`. `case` is the only supported value.
@@ -12494,6 +12498,9 @@ module DatadogAPIClient::V2
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.search_remediation_groups ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'filter_assignee_id'].nil? && opts[:'filter_assignee_id'].length > 50
+        fail ArgumentError, 'invalid value for "opts[:"filter_assignee_id"]" when calling SecurityMonitoringAPI.search_remediation_groups, number of items must be less than or equal to 50.'
       end
       if @api_client.config.client_side_validation && !opts[:'page_size'].nil? && opts[:'page_size'] > 100
         fail ArgumentError, 'invalid value for "opts[:"page_size"]" when calling SecurityMonitoringAPI.search_remediation_groups, must be smaller than or equal to 100.'
@@ -12518,6 +12525,8 @@ module DatadogAPIClient::V2
       query_params = opts[:query_params] || {}
       query_params[:'filter[finding_type]'] = @api_client.build_collection_param(opts[:'filter_finding_type'], :multi) if !opts[:'filter_finding_type'].nil?
       query_params[:'filter[query]'] = opts[:'filter_query'] if !opts[:'filter_query'].nil?
+      query_params[:'filter[status]'] = @api_client.build_collection_param(opts[:'filter_status'], :multi) if !opts[:'filter_status'].nil?
+      query_params[:'filter[assignee_id]'] = @api_client.build_collection_param(opts[:'filter_assignee_id'], :multi) if !opts[:'filter_assignee_id'].nil?
       query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
       query_params[:'page[size]'] = opts[:'page_size'] if !opts[:'page_size'].nil?
       query_params[:'page[number]'] = opts[:'page_number'] if !opts[:'page_number'].nil?
