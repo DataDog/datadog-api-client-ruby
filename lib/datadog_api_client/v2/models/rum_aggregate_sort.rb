@@ -30,7 +30,7 @@ module DatadogAPIClient::V2
     # The order to use, ascending or descending.
     attr_accessor :order
 
-    # The type of sorting algorithm. `alphabetical` sorts buckets by the facet value. `measure` sorts them by a computed aggregation.
+    # The type of sorting algorithm. `alphabetical` sorts buckets by the facet value, while `measure` sorts them by a computed aggregation. A sort that sets `aggregation` or `metric` must use `measure`.
     attr_accessor :type
 
     attr_accessor :additional_properties
