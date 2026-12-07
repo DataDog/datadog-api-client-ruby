@@ -31,7 +31,8 @@ module DatadogAPIClient::V2
           :'IssueTeam',
           :'IssuePullRequest',
           :'IssueWatch',
-          :'IssueSample'
+          :'IssueSample',
+          :'IssueStateChange'
         ]
       end
       # Builds the object
