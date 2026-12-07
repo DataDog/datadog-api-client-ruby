@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The user the issue is assigned to.
+  # A reference to a user, such as the user the issue is assigned to.
   class IssueUserReference
     include BaseGenericModel
 
