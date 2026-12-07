@@ -7930,6 +7930,7 @@ module DatadogAPIClient
           "v2.product_analytics_sankey_response" => "ProductAnalyticsSankeyResponse",
           "v2.product_analytics_sankey_response_attributes" => "ProductAnalyticsSankeyResponseAttributes",
           "v2.product_analytics_sankey_response_data" => "ProductAnalyticsSankeyResponseData",
+          "v2.product_analytics_sankey_response_meta" => "ProductAnalyticsSankeyResponseMeta",
           "v2.product_analytics_sankey_response_type" => "ProductAnalyticsSankeyResponseType",
           "v2.product_analytics_sankey_search" => "ProductAnalyticsSankeySearch",
           "v2.product_analytics_sankey_time" => "ProductAnalyticsSankeyTime",
