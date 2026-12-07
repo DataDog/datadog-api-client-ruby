@@ -17,11 +17,14 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Attributes for Google Cloud Usage Cost config patch request.
+  # Attributes for Google Cloud Usage Cost config patch request. Send `is_enabled` alone to change the account status, or `is_enabled: true` with `cud_metadata_config` to update the committed use discount (CUD) metadata export. A CUD metadata update never changes the account status.
   class GCPUsageCostConfigPatchRequestAttributes
     include BaseGenericModel
 
-    # Whether or not the Cloud Cost Management account is enabled.
+    # The BigQuery table that holds the Google Cloud committed use discount (CUD) metadata export. Send `project_id`, `dataset_id`, and `table_id` to set the export, or an empty object to turn it off.
+    attr_accessor :cud_metadata_config
+
+    # Whether or not the Cloud Cost Management account is enabled. Must be `true` when `cud_metadata_config` is sent. In that case, the account status doesn't change.
     attr_reader :is_enabled
 
     attr_accessor :additional_properties
@@ -30,6 +33,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'cud_metadata_config' => :'cud_metadata_config',
         :'is_enabled' => :'is_enabled'
       }
     end
@@ -38,6 +42,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'cud_metadata_config' => :'GCPCudMetadataConfigPatch',
         :'is_enabled' => :'Boolean'
       }
     end
@@ -59,6 +64,10 @@ module DatadogAPIClient::V2
           h[k.to_sym] = v
         end
       }
+
+      if attributes.key?(:'cud_metadata_config')
+        self.cud_metadata_config = attributes[:'cud_metadata_config']
+      end
 
       if attributes.key?(:'is_enabled')
         self.is_enabled = attributes[:'is_enabled']
@@ -109,6 +118,7 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          cud_metadata_config == o.cud_metadata_config &&
           is_enabled == o.is_enabled &&
           additional_properties == o.additional_properties
     end
@@ -117,7 +127,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [is_enabled, additional_properties].hash
+      [cud_metadata_config, is_enabled, additional_properties].hash
     end
   end
 end
