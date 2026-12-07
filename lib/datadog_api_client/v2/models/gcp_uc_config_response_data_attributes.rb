@@ -30,7 +30,7 @@ module DatadogAPIClient::V2
     # The `attributes` `created_at`.
     attr_accessor :created_at
 
-    # The BigQuery table the committed use discount (CUD) metadata is read from. Only returned when CUD metadata is configured for the account.
+    # The BigQuery table that holds the Google Cloud committed use discount (CUD) metadata export. Responses include it only when CUD metadata is configured for the account. CUD metadata is not available on the Government sites (US1-FED and US2-FED).
     attr_accessor :cud_metadata_config
 
     # The error codes reported for the committed use discount (CUD) metadata export. Only returned when CUD metadata is configured for the account.

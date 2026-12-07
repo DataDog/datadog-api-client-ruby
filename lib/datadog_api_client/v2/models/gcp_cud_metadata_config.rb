@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The BigQuery table the committed use discount (CUD) metadata is read from. Only returned when CUD metadata is configured for the account.
+  # The BigQuery table that holds the Google Cloud committed use discount (CUD) metadata export. Responses include it only when CUD metadata is configured for the account. CUD metadata is not available on the Government sites (US1-FED and US2-FED).
   class GCPCudMetadataConfig
     include BaseGenericModel
 
@@ -27,7 +27,7 @@ module DatadogAPIClient::V2
     # The Google Cloud project ID of the CUD metadata export.
     attr_reader :project_id
 
-    # The BigQuery table ID of the CUD metadata export.
+    # The BigQuery table ID of the CUD metadata export. Google names this table, so it is always `cud_subscriptions_export`.
     attr_reader :table_id
 
     attr_accessor :additional_properties
