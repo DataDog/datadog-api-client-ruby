@@ -21,8 +21,20 @@ module DatadogAPIClient::V2
   class JiraAccountAttributes
     include BaseGenericModel
 
-    # The consumer key for the Jira account
-    attr_reader :consumer_key
+    # The ID of the Atlassian OAuth 2.0 account linked to this Jira account. Only present for accounts connected with OAuth 2.0.
+    attr_accessor :atlassian_oauth_account_id
+
+    # The Atlassian cloud ID of the Jira site. Only present for accounts connected with OAuth 2.0.
+    attr_accessor :cloud_id
+
+    # The consumer key for the Jira account. Null for accounts connected with OAuth 2.0.
+    attr_accessor :consumer_key
+
+    # The Atlassian user that authorized the OAuth 2.0 connection. Only present for accounts connected with OAuth 2.0.
+    attr_accessor :external_user_account
+
+    # Timestamp when the OAuth 2.0 connection was installed. Only present for accounts connected with OAuth 2.0.
+    attr_accessor :installed_at
 
     # The URL of the Jira instance
     attr_reader :instance_url
@@ -30,15 +42,27 @@ module DatadogAPIClient::V2
     # Timestamp of the last webhook received
     attr_accessor :last_webhook_timestamp
 
+    # Status of the OAuth 2.0 connection for a Jira account. Only present for accounts connected with OAuth 2.0.
+    attr_accessor :status
+
+    # Details about the status of the OAuth 2.0 connection, such as the reason for an error.
+    attr_accessor :status_message
+
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
     # @!visibility private
     def self.attribute_map
       {
+        :'atlassian_oauth_account_id' => :'atlassian_oauth_account_id',
+        :'cloud_id' => :'cloud_id',
         :'consumer_key' => :'consumer_key',
+        :'external_user_account' => :'external_user_account',
+        :'installed_at' => :'installed_at',
         :'instance_url' => :'instance_url',
-        :'last_webhook_timestamp' => :'last_webhook_timestamp'
+        :'last_webhook_timestamp' => :'last_webhook_timestamp',
+        :'status' => :'status',
+        :'status_message' => :'status_message'
       }
     end
 
@@ -46,10 +70,24 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'atlassian_oauth_account_id' => :'UUID',
+        :'cloud_id' => :'UUID',
         :'consumer_key' => :'String',
+        :'external_user_account' => :'JiraAccountExternalUserAccount',
+        :'installed_at' => :'Time',
         :'instance_url' => :'String',
-        :'last_webhook_timestamp' => :'Time'
+        :'last_webhook_timestamp' => :'Time',
+        :'status' => :'JiraAccountStatus',
+        :'status_message' => :'String'
       }
+    end
+
+    # List of attributes with nullable: true
+    # @!visibility private
+    def self.openapi_nullable
+      Set.new([
+        :'consumer_key',
+      ])
     end
 
     # Initializes the object
@@ -70,8 +108,24 @@ module DatadogAPIClient::V2
         end
       }
 
+      if attributes.key?(:'atlassian_oauth_account_id')
+        self.atlassian_oauth_account_id = attributes[:'atlassian_oauth_account_id']
+      end
+
+      if attributes.key?(:'cloud_id')
+        self.cloud_id = attributes[:'cloud_id']
+      end
+
       if attributes.key?(:'consumer_key')
         self.consumer_key = attributes[:'consumer_key']
+      end
+
+      if attributes.key?(:'external_user_account')
+        self.external_user_account = attributes[:'external_user_account']
+      end
+
+      if attributes.key?(:'installed_at')
+        self.installed_at = attributes[:'installed_at']
       end
 
       if attributes.key?(:'instance_url')
@@ -81,25 +135,22 @@ module DatadogAPIClient::V2
       if attributes.key?(:'last_webhook_timestamp')
         self.last_webhook_timestamp = attributes[:'last_webhook_timestamp']
       end
+
+      if attributes.key?(:'status')
+        self.status = attributes[:'status']
+      end
+
+      if attributes.key?(:'status_message')
+        self.status_message = attributes[:'status_message']
+      end
     end
 
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     # @!visibility private
     def valid?
-      return false if @consumer_key.nil?
       return false if @instance_url.nil?
       true
-    end
-
-    # Custom attribute writer method with validation
-    # @param consumer_key [Object] Object to be assigned
-    # @!visibility private
-    def consumer_key=(consumer_key)
-      if consumer_key.nil?
-        fail ArgumentError, 'invalid value for "consumer_key", consumer_key cannot be nil.'
-      end
-      @consumer_key = consumer_key
     end
 
     # Custom attribute writer method with validation
@@ -138,9 +189,15 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          atlassian_oauth_account_id == o.atlassian_oauth_account_id &&
+          cloud_id == o.cloud_id &&
           consumer_key == o.consumer_key &&
+          external_user_account == o.external_user_account &&
+          installed_at == o.installed_at &&
           instance_url == o.instance_url &&
           last_webhook_timestamp == o.last_webhook_timestamp &&
+          status == o.status &&
+          status_message == o.status_message &&
           additional_properties == o.additional_properties
     end
 
@@ -148,7 +205,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [consumer_key, instance_url, last_webhook_timestamp, additional_properties].hash
+      [atlassian_oauth_account_id, cloud_id, consumer_key, external_user_account, installed_at, instance_url, last_webhook_timestamp, status, status_message, additional_properties].hash
     end
   end
 end
