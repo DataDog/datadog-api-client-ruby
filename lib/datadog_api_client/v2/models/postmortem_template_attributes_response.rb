@@ -28,7 +28,7 @@ module DatadogAPIClient::V2
     attr_reader :content
 
     # When the template was created.
-    attr_reader :created_at
+    attr_reader :created
 
     # Settings for a postmortem template stored in Google Docs. Required when `location` is `google_docs`.
     attr_accessor :google_docs_postmortem_settings
@@ -40,7 +40,7 @@ module DatadogAPIClient::V2
     attr_reader :location
 
     # When the template was last modified.
-    attr_reader :modified_at
+    attr_reader :modified
 
     # The name of the template.
     attr_reader :name
@@ -53,11 +53,11 @@ module DatadogAPIClient::V2
       {
         :'confluence_postmortem_settings' => :'confluence_postmortem_settings',
         :'content' => :'content',
-        :'created_at' => :'createdAt',
+        :'created' => :'created',
         :'google_docs_postmortem_settings' => :'google_docs_postmortem_settings',
         :'is_default' => :'is_default',
         :'location' => :'location',
-        :'modified_at' => :'modifiedAt',
+        :'modified' => :'modified',
         :'name' => :'name'
       }
     end
@@ -68,11 +68,11 @@ module DatadogAPIClient::V2
       {
         :'confluence_postmortem_settings' => :'ConfluencePostmortemSettings',
         :'content' => :'String',
-        :'created_at' => :'Time',
+        :'created' => :'Time',
         :'google_docs_postmortem_settings' => :'GoogleDocsPostmortemSettings',
         :'is_default' => :'Time',
         :'location' => :'PostmortemTemplateLocation',
-        :'modified_at' => :'Time',
+        :'modified' => :'Time',
         :'name' => :'String'
       }
     end
@@ -111,8 +111,8 @@ module DatadogAPIClient::V2
         self.content = attributes[:'content']
       end
 
-      if attributes.key?(:'created_at')
-        self.created_at = attributes[:'created_at']
+      if attributes.key?(:'created')
+        self.created = attributes[:'created']
       end
 
       if attributes.key?(:'google_docs_postmortem_settings')
@@ -127,8 +127,8 @@ module DatadogAPIClient::V2
         self.location = attributes[:'location']
       end
 
-      if attributes.key?(:'modified_at')
-        self.modified_at = attributes[:'modified_at']
+      if attributes.key?(:'modified')
+        self.modified = attributes[:'modified']
       end
 
       if attributes.key?(:'name')
@@ -141,9 +141,9 @@ module DatadogAPIClient::V2
     # @!visibility private
     def valid?
       return false if @content.nil?
-      return false if @created_at.nil?
+      return false if @created.nil?
       return false if @location.nil?
-      return false if @modified_at.nil?
+      return false if @modified.nil?
       return false if @name.nil?
       true
     end
@@ -159,13 +159,13 @@ module DatadogAPIClient::V2
     end
 
     # Custom attribute writer method with validation
-    # @param created_at [Object] Object to be assigned
+    # @param created [Object] Object to be assigned
     # @!visibility private
-    def created_at=(created_at)
-      if created_at.nil?
-        fail ArgumentError, 'invalid value for "created_at", created_at cannot be nil.'
+    def created=(created)
+      if created.nil?
+        fail ArgumentError, 'invalid value for "created", created cannot be nil.'
       end
-      @created_at = created_at
+      @created = created
     end
 
     # Custom attribute writer method with validation
@@ -179,13 +179,13 @@ module DatadogAPIClient::V2
     end
 
     # Custom attribute writer method with validation
-    # @param modified_at [Object] Object to be assigned
+    # @param modified [Object] Object to be assigned
     # @!visibility private
-    def modified_at=(modified_at)
-      if modified_at.nil?
-        fail ArgumentError, 'invalid value for "modified_at", modified_at cannot be nil.'
+    def modified=(modified)
+      if modified.nil?
+        fail ArgumentError, 'invalid value for "modified", modified cannot be nil.'
       end
-      @modified_at = modified_at
+      @modified = modified
     end
 
     # Custom attribute writer method with validation
@@ -226,11 +226,11 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           confluence_postmortem_settings == o.confluence_postmortem_settings &&
           content == o.content &&
-          created_at == o.created_at &&
+          created == o.created &&
           google_docs_postmortem_settings == o.google_docs_postmortem_settings &&
           is_default == o.is_default &&
           location == o.location &&
-          modified_at == o.modified_at &&
+          modified == o.modified &&
           name == o.name &&
           additional_properties == o.additional_properties
     end
@@ -239,7 +239,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [confluence_postmortem_settings, content, created_at, google_docs_postmortem_settings, is_default, location, modified_at, name, additional_properties].hash
+      [confluence_postmortem_settings, content, created, google_docs_postmortem_settings, is_default, location, modified, name, additional_properties].hash
     end
   end
 end
