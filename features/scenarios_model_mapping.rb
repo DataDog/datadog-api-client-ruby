@@ -4304,6 +4304,54 @@ ScenariosModelMappings = {
             "variant_id" => "UUID",
             "body" => "UpdateVariantRequest",
     },
+    "v2.ListFolders" => {
+            "filter_favorited" => "Boolean",
+            "filter_q" => "String",
+            "filter_author_id" => "String",
+            "filter_team_id" => "String",
+            "filter_root_only" => "Boolean",
+            "filter_resource_id" => "String",
+            "page_number" => "Integer",
+            "page_size" => "Integer",
+            "sort" => "String",
+    },
+    "v2.CreateFolder" => {
+            "body" => "FolderCreateRequest",
+    },
+    "v2.RemoveFolderItemParent" => {
+            "item" => "String",
+    },
+    "v2.UpdateFolderItemParent" => {
+            "item" => "String",
+            "body" => "FolderItemParentRequest",
+    },
+    "v2.AddFolderItemParent" => {
+            "item" => "String",
+            "body" => "FolderItemParentAddRequest",
+    },
+    "v2.DeleteFolder" => {
+            "folder_id" => "UUID",
+            "recursive_delete" => "Boolean",
+    },
+    "v2.GetFolder" => {
+            "folder_id" => "UUID",
+            "include" => "FolderInclude",
+    },
+    "v2.UpdateFolder" => {
+            "folder_id" => "UUID",
+            "body" => "FolderUpdateRequest",
+    },
+    "v2.ListFolderItems" => {
+            "folder_id" => "UUID",
+    },
+    "v2.RemoveFolderItems" => {
+            "folder_id" => "UUID",
+            "body" => "FolderItemsRequest",
+    },
+    "v2.AddFolderItems" => {
+            "folder_id" => "UUID",
+            "body" => "FolderItemsRequest",
+    },
     "v2.CreateForm" => {
             "body" => "CreateFormRequest",
     },
