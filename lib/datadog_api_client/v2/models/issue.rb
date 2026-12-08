@@ -27,7 +27,9 @@ module DatadogAPIClient::V2
     # Issue identifier.
     attr_reader :id
 
-    # Relationship between the issue and other resources, such as an assignee, case, teams, pull requests, watches, samples, or a Bits AI investigation.
+    # Resources linked to the issue, such as its assignee, case, teams, pull requests, watches, samples, and
+    # Bits AI investigation. The response omits a relationship the issue doesn't have, except `samples`, which is
+    # empty when the issue has no curated samples.
     attr_accessor :relationships
 
     # Type of the object.

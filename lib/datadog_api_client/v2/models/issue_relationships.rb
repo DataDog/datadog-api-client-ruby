@@ -17,15 +17,16 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Relationship between the issue and other resources, such as an assignee, case, teams, pull requests, watches, samples, or a Bits AI investigation.
+  # Resources linked to the issue, such as its assignee, case, teams, pull requests, watches, samples, and
+  # Bits AI investigation. The response omits a relationship the issue doesn't have, except `samples`, which is
+  # empty when the issue has no curated samples.
   class IssueRelationships
     include BaseGenericModel
 
     # Relationship between the issue and assignee.
     attr_accessor :assignee
 
-    # Bits AI investigation linked to the issue, returned when `bits_investigation` is requested
-    # in the `include` query parameter.
+    # Bits AI investigation linked to the issue.
     attr_accessor :bits_investigation
 
     # Relationship between the issue and case.
@@ -37,7 +38,7 @@ module DatadogAPIClient::V2
     # `GET /api/v2/cases/{case_id}/timelines`, where `case_id` is the ID in the `case` relationship.
     attr_accessor :lifecycle
 
-    # Relationship between the issue and its linked pull requests. Returned when `pull_requests` is included and the issue has linked pull requests.
+    # Relationship between the issue and its linked pull requests.
     attr_accessor :pull_requests
 
     # Relationship between the issue and its curated error samples.
@@ -46,7 +47,7 @@ module DatadogAPIClient::V2
     # Relationship between the issue and teams.
     attr_accessor :team_owners
 
-    # Relationship between the issue and its active watches. Returned when `watches` is included and the issue has an active watch.
+    # Relationship between the issue and its active watches.
     attr_accessor :watches
 
     attr_accessor :additional_properties

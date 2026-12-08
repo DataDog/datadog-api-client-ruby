@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Relationship between the issue and its linked pull requests. Returned when `pull_requests` is included and the issue has linked pull requests.
+  # Relationship between the issue and its linked pull requests.
   class IssuePullRequestsRelationship
     include BaseGenericModel
 
