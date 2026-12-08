@@ -17,16 +17,24 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Attributes of a remediation group. Each group includes one kind object, depending on its grouping definition.
+  # Attributes of a remediation group. Each group includes one remediation kind object, `package_update` or
+  # `image_update`, depending on its grouping definition.
   class RemediationGroupAttributes
     include BaseGenericModel
 
-    # Counts of the group's open findings. The counts include every finding in the group, including findings that
-    # don't match `filter[query]`.
+    # UUID of the user assigned to the group's case. Omitted when the group has no case or no assignee.
+    attr_accessor :assignee_id
+
+    # The group's findings details.
     attr_reader :findings
 
-    # Grouping definition that formed the group, such as `sca.package_update`.
+    # Grouping definition that formed the group: `sca.package_update` or `cloudvm.image_update`.
     attr_reader :grouping_definition_id
+
+    # A container image, base image, or package to upgrade, for a group of host and container vulnerabilities
+    # (`cloudvm.image_update`). The group gathers the open vulnerabilities of running production images that have
+    # a fix available, and groups them by `repository_id`, `grouping_location`, `remediation_kind`, and `action`.
+    attr_accessor :image_update
 
     # Who should fix the group: the code owners of the group's findings, from their `@git.codeowners` attribute,
     # and their Datadog teams, from their `team` tag. A group with no owners has empty `items` and a `total` of 0.
@@ -37,6 +45,10 @@ module DatadogAPIClient::V2
     # `@git.repository_id`, `@vulnerability.stack.ecosystem`, and `@remediation.recommended.name`.
     attr_accessor :package_update
 
+    # Status of the remediation group: `triage` when the group has no case, or `open`, `in_progress`, or `closed`,
+    # following the status of its case.
+    attr_reader :status
+
     # Title of the group, which describes the change to make.
     attr_reader :title
 
@@ -46,10 +58,13 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'assignee_id' => :'assignee_id',
         :'findings' => :'findings',
         :'grouping_definition_id' => :'grouping_definition_id',
+        :'image_update' => :'image_update',
         :'owners' => :'owners',
         :'package_update' => :'package_update',
+        :'status' => :'status',
         :'title' => :'title'
       }
     end
@@ -58,10 +73,13 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'assignee_id' => :'String',
         :'findings' => :'RemediationGroupFindings',
         :'grouping_definition_id' => :'String',
+        :'image_update' => :'RemediationGroupImageUpdate',
         :'owners' => :'RemediationGroupOwners',
         :'package_update' => :'RemediationGroupPackageUpdate',
+        :'status' => :'RemediationGroupStatus',
         :'title' => :'String'
       }
     end
@@ -84,6 +102,10 @@ module DatadogAPIClient::V2
         end
       }
 
+      if attributes.key?(:'assignee_id')
+        self.assignee_id = attributes[:'assignee_id']
+      end
+
       if attributes.key?(:'findings')
         self.findings = attributes[:'findings']
       end
@@ -92,12 +114,20 @@ module DatadogAPIClient::V2
         self.grouping_definition_id = attributes[:'grouping_definition_id']
       end
 
+      if attributes.key?(:'image_update')
+        self.image_update = attributes[:'image_update']
+      end
+
       if attributes.key?(:'owners')
         self.owners = attributes[:'owners']
       end
 
       if attributes.key?(:'package_update')
         self.package_update = attributes[:'package_update']
+      end
+
+      if attributes.key?(:'status')
+        self.status = attributes[:'status']
       end
 
       if attributes.key?(:'title')
@@ -112,6 +142,7 @@ module DatadogAPIClient::V2
       return false if @findings.nil?
       return false if @grouping_definition_id.nil?
       return false if @owners.nil?
+      return false if @status.nil?
       return false if @title.nil?
       true
     end
@@ -144,6 +175,16 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "owners", owners cannot be nil.'
       end
       @owners = owners
+    end
+
+    # Custom attribute writer method with validation
+    # @param status [Object] Object to be assigned
+    # @!visibility private
+    def status=(status)
+      if status.nil?
+        fail ArgumentError, 'invalid value for "status", status cannot be nil.'
+      end
+      @status = status
     end
 
     # Custom attribute writer method with validation
@@ -182,10 +223,13 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          assignee_id == o.assignee_id &&
           findings == o.findings &&
           grouping_definition_id == o.grouping_definition_id &&
+          image_update == o.image_update &&
           owners == o.owners &&
           package_update == o.package_update &&
+          status == o.status &&
           title == o.title &&
           additional_properties == o.additional_properties
     end
@@ -194,7 +238,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [findings, grouping_definition_id, owners, package_update, title, additional_properties].hash
+      [assignee_id, findings, grouping_definition_id, image_update, owners, package_update, status, title, additional_properties].hash
     end
   end
 end
