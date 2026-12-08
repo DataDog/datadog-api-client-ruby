@@ -94,6 +94,110 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Aggregate RUM session timeseries.
+    #
+    # @see #aggregate_rum_timeseries_with_http_info
+    def aggregate_rum_timeseries(session_id, application_id, timeseries_name, from, to, aggregations, opts = {})
+      data, _status_code, _headers = aggregate_rum_timeseries_with_http_info(session_id, application_id, timeseries_name, from, to, aggregations, opts)
+      data
+    end
+
+    # Aggregate RUM session timeseries.
+    #
+    # Compute min, max, avg, and sum over the samples in an inclusive time window for one RUM application, session, and timeseries name. The count is the number of included timestamps. Empty columns have null aggregation values. Invalid stored events and batches with incompatible value columns are skipped. If no valid events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors` array.
+    #
+    # @param session_id [UUID] Identifier of the RUM session.
+    # @param application_id [UUID] Identifier of the RUM application.
+    # @param timeseries_name [RUMTimeseriesName] Name of the `object-v2` timeseries to query.
+    # @param from [Integer] Inclusive window start in Unix milliseconds.
+    # @param to [Integer] Inclusive window end in Unix milliseconds. Must be greater than or equal to `from`.
+    # @param aggregations [Array<RUMTimeseriesAggregation>] Comma-separated operations per value column. Surrounding spaces and empty entries are ignored.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(RUMTimeseriesAggregateResponse, Integer, Hash)>] RUMTimeseriesAggregateResponse data, response status code and response headers
+    def aggregate_rum_timeseries_with_http_info(session_id, application_id, timeseries_name, from, to, aggregations, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: RUMAPI.aggregate_rum_timeseries ...'
+      end
+      # verify the required parameter 'session_id' is set
+      if @api_client.config.client_side_validation && session_id.nil?
+        fail ArgumentError, "Missing the required parameter 'session_id' when calling RUMAPI.aggregate_rum_timeseries"
+      end
+      # verify the required parameter 'application_id' is set
+      if @api_client.config.client_side_validation && application_id.nil?
+        fail ArgumentError, "Missing the required parameter 'application_id' when calling RUMAPI.aggregate_rum_timeseries"
+      end
+      # verify the required parameter 'timeseries_name' is set
+      if @api_client.config.client_side_validation && timeseries_name.nil?
+        fail ArgumentError, "Missing the required parameter 'timeseries_name' when calling RUMAPI.aggregate_rum_timeseries"
+      end
+      # verify enum value
+      allowable_values = ['cpu', 'memory']
+      if @api_client.config.client_side_validation && !allowable_values.include?(timeseries_name)
+        fail ArgumentError, "invalid value for \"timeseries_name\", must be one of #{allowable_values}"
+      end
+      # verify the required parameter 'from' is set
+      if @api_client.config.client_side_validation && from.nil?
+        fail ArgumentError, "Missing the required parameter 'from' when calling RUMAPI.aggregate_rum_timeseries"
+      end
+      # verify the required parameter 'to' is set
+      if @api_client.config.client_side_validation && to.nil?
+        fail ArgumentError, "Missing the required parameter 'to' when calling RUMAPI.aggregate_rum_timeseries"
+      end
+      # verify the required parameter 'aggregations' is set
+      if @api_client.config.client_side_validation && aggregations.nil?
+        fail ArgumentError, "Missing the required parameter 'aggregations' when calling RUMAPI.aggregate_rum_timeseries"
+      end
+      if @api_client.config.client_side_validation && aggregations.length < 1
+        fail ArgumentError, 'invalid value for "aggregations" when calling RUMAPI.aggregate_rum_timeseries, number of items must be greater than or equal to 1.'
+      end
+      # resource path
+      local_var_path = '/api/v2/rum/query/timeseries/aggregate'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'session_id'] = session_id
+      query_params[:'application_id'] = application_id
+      query_params[:'timeseries_name'] = timeseries_name
+      query_params[:'from'] = from
+      query_params[:'to'] = to
+      query_params[:'aggregations'] = @api_client.build_collection_param(aggregations, :csv)
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'RUMTimeseriesAggregateResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :aggregate_rum_timeseries,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: RUMAPI#aggregate_rum_timeseries\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create a new RUM application.
     #
     # @see #create_rum_application_with_http_info
@@ -1011,6 +1115,101 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: RUMAPI#list_sourcemaps\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Query RUM session timeseries.
+    #
+    # @see #query_rum_timeseries_with_http_info
+    def query_rum_timeseries(session_id, application_id, timeseries_name, from, to, opts = {})
+      data, _status_code, _headers = query_rum_timeseries_with_http_info(session_id, application_id, timeseries_name, from, to, opts)
+      data
+    end
+
+    # Query RUM session timeseries.
+    #
+    # Return `object-v2` samples in an inclusive time window for one RUM application, session, and timeseries name. The value columns are aligned with timestamps returned as decimal strings in Unix nanoseconds to preserve browser precision. Invalid stored events and batches with incompatible value columns are skipped. If no valid events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors` array.
+    #
+    # @param session_id [UUID] Identifier of the RUM session.
+    # @param application_id [UUID] Identifier of the RUM application.
+    # @param timeseries_name [RUMTimeseriesName] Name of the `object-v2` timeseries to query.
+    # @param from [Integer] Inclusive window start in Unix milliseconds.
+    # @param to [Integer] Inclusive window end in Unix milliseconds. Must be greater than or equal to `from`.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(RUMTimeseriesResponse, Integer, Hash)>] RUMTimeseriesResponse data, response status code and response headers
+    def query_rum_timeseries_with_http_info(session_id, application_id, timeseries_name, from, to, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: RUMAPI.query_rum_timeseries ...'
+      end
+      # verify the required parameter 'session_id' is set
+      if @api_client.config.client_side_validation && session_id.nil?
+        fail ArgumentError, "Missing the required parameter 'session_id' when calling RUMAPI.query_rum_timeseries"
+      end
+      # verify the required parameter 'application_id' is set
+      if @api_client.config.client_side_validation && application_id.nil?
+        fail ArgumentError, "Missing the required parameter 'application_id' when calling RUMAPI.query_rum_timeseries"
+      end
+      # verify the required parameter 'timeseries_name' is set
+      if @api_client.config.client_side_validation && timeseries_name.nil?
+        fail ArgumentError, "Missing the required parameter 'timeseries_name' when calling RUMAPI.query_rum_timeseries"
+      end
+      # verify enum value
+      allowable_values = ['cpu', 'memory']
+      if @api_client.config.client_side_validation && !allowable_values.include?(timeseries_name)
+        fail ArgumentError, "invalid value for \"timeseries_name\", must be one of #{allowable_values}"
+      end
+      # verify the required parameter 'from' is set
+      if @api_client.config.client_side_validation && from.nil?
+        fail ArgumentError, "Missing the required parameter 'from' when calling RUMAPI.query_rum_timeseries"
+      end
+      # verify the required parameter 'to' is set
+      if @api_client.config.client_side_validation && to.nil?
+        fail ArgumentError, "Missing the required parameter 'to' when calling RUMAPI.query_rum_timeseries"
+      end
+      # resource path
+      local_var_path = '/api/v2/rum/query/timeseries'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'session_id'] = session_id
+      query_params[:'application_id'] = application_id
+      query_params[:'timeseries_name'] = timeseries_name
+      query_params[:'from'] = from
+      query_params[:'to'] = to
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'RUMTimeseriesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :query_rum_timeseries,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: RUMAPI#query_rum_timeseries\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

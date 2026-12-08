@@ -6514,6 +6514,21 @@ ScenariosModelMappings = {
     "v2.SearchRUMEvents" => {
             "body" => "RUMSearchEventsRequest",
     },
+    "v2.QueryRUMTimeseries" => {
+            "session_id" => "UUID",
+            "application_id" => "UUID",
+            "timeseries_name" => "RUMTimeseriesName",
+            "from" => "Integer",
+            "to" => "Integer",
+    },
+    "v2.AggregateRUMTimeseries" => {
+            "session_id" => "UUID",
+            "application_id" => "UUID",
+            "timeseries_name" => "RUMTimeseriesName",
+            "from" => "Integer",
+            "to" => "Integer",
+            "aggregations" => "Array<RUMTimeseriesAggregation>",
+    },
     "v2.DeleteSourcemaps" => {
             "mapkind" => "SourcemapMapKind",
             "symbol_type" => "SourcemapSymbolType",
