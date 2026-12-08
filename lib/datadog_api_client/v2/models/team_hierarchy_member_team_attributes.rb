@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Available attributes of the requested team.
+  # Available attributes of the team.
   class TeamHierarchyMemberTeamAttributes
     include BaseGenericModel
 

@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # A user included in the hierarchy members response.
+  # An included user.
   class TeamHierarchyMemberUser
     include BaseGenericModel
 

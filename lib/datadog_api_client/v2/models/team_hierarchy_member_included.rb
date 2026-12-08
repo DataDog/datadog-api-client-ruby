@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # An included user or the requested team, distinguished by resource type.
+  # An included user or team, distinguished by resource type.
   module TeamHierarchyMemberIncluded
     class << self
       include BaseOneOfModel

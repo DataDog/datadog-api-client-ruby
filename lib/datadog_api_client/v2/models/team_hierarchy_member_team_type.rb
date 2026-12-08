@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Requested team resource type.
+  # Team resource type.
   class TeamHierarchyMemberTeamType
     include BaseEnumModel
 
