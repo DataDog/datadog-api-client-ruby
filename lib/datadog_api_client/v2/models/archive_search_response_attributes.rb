@@ -56,6 +56,12 @@ module DatadogAPIClient::V2
     # without indexing the results.
     attr_accessor :rehydration
 
+    # Link to the results of the Archive Search in Datadog. Only returned when the search is
+    # retrieved or listed, and only when `status` is `COMPLETED`, `QUOTA_REACHED` or
+    # `CANCELLED`. It points to the Log Explorer for a search with `rehydration`, and to the
+    # Archive Search results page otherwise.
+    attr_accessor :results_url
+
     # Current state of an Archive Search.
     attr_reader :status
 
@@ -79,6 +85,7 @@ module DatadogAPIClient::V2
         :'name' => :'name',
         :'query' => :'query',
         :'rehydration' => :'rehydration',
+        :'results_url' => :'results_url',
         :'status' => :'status',
         :'to' => :'to'
       }
@@ -99,6 +106,7 @@ module DatadogAPIClient::V2
         :'name' => :'String',
         :'query' => :'String',
         :'rehydration' => :'ArchiveSearchRehydration',
+        :'results_url' => :'String',
         :'status' => :'ArchiveSearchStatus',
         :'to' => :'Time'
       }
@@ -164,6 +172,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'rehydration')
         self.rehydration = attributes[:'rehydration']
+      end
+
+      if attributes.key?(:'results_url')
+        self.results_url = attributes[:'results_url']
       end
 
       if attributes.key?(:'status')
@@ -318,6 +330,7 @@ module DatadogAPIClient::V2
           name == o.name &&
           query == o.query &&
           rehydration == o.rehydration &&
+          results_url == o.results_url &&
           status == o.status &&
           to == o.to &&
           additional_properties == o.additional_properties
@@ -327,7 +340,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [archive_id, bytes_scanned, completed_at, created_at, description, events_scanned, expected_duration, from, name, query, rehydration, status, to, additional_properties].hash
+      [archive_id, bytes_scanned, completed_at, created_at, description, events_scanned, expected_duration, from, name, query, rehydration, results_url, status, to, additional_properties].hash
     end
   end
 end
