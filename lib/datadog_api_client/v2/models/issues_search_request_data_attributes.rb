@@ -30,14 +30,16 @@ module DatadogAPIClient::V2
     # The attribute to sort the search results by, in descending order. Defaults to `TOTAL_COUNT`.
     attr_accessor :order_by
 
-    # Persona for the search. Either `track` or `persona` must be specified.
-    # Ignored if `track` is specified.
+    # Type of application to search errors from: `BROWSER`, `MOBILE`, `BACKEND`, `AGENT` for Agent Observability,
+    # or `ALL`. Unlike `track`, `persona` also matches errors sent directly to Error Tracking.
+    # Specify `track` or `persona`. If you specify both, the search uses `track`.
     attr_accessor :persona
 
     # Search query following the event search syntax.
     attr_reader :query
 
-    # Filter issues by state. Multiple values are combined with OR logic.
+    # States to filter issues by. The search returns issues in any of the listed states, and in all states
+    # if you omit this field.
     attr_reader :states
 
     # Filter issues by team IDs. Multiple values are combined with OR logic.

@@ -11,8 +11,8 @@ body = DatadogAPIClient::V2::CaseInsightsRequest.new({
     attributes: DatadogAPIClient::V2::CaseInsightsAttributes.new({
       insights: [
         DatadogAPIClient::V2::CaseInsight.new({
-          ref: "/monitors/12345?q=total",
-          resource_id: "12345",
+          ref: "/security/signals?event=AQAAAYvzExampleSignalId",
+          resource_id: "AQAAAYvzExampleSignalId",
           type: DatadogAPIClient::V2::CaseInsightType::SECURITY_SIGNAL,
         }),
       ],

@@ -17,8 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Counts of the group's open findings. The counts include every finding in the group, including findings that
-  # don't match `filter[query]`.
+  # The group's findings details.
   class RemediationGroupFindings
     include BaseGenericModel
 
@@ -26,7 +25,17 @@ module DatadogAPIClient::V2
     # level, including levels with a count of zero.
     attr_reader :by_severity
 
-    # Number of open findings in the group.
+    # Query that selects exactly the findings that the counts cover, to use with the
+    # [search security findings endpoint](https://docs.datadoghq.com/api/latest/security-monitoring/#search-security-findings).
+    # It contains the grouping definition's search, the `@finding_type` it covers, and one exact term for each
+    # field that identifies the group, such as `repository_id`, `ecosystem`, and `package_name` for
+    # `package_update`. It searches for `@status:auto_closed` findings when the counts are of auto-closed
+    # findings. For `cloudvm.image_update`, it matches findings with no `@git.repository_id` when
+    # `repository_id` is `unknown`, and matches `grouping_location` against `@code_location.filename`, or
+    # against `@container_image.repository` for findings with no file.
+    attr_reader :query
+
+    # Number of findings in the group.
     attr_reader :total
 
     attr_accessor :additional_properties
@@ -36,6 +45,7 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'by_severity' => :'by_severity',
+        :'query' => :'query',
         :'total' => :'total'
       }
     end
@@ -45,6 +55,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'by_severity' => :'RemediationGroupFindingsBySeverity',
+        :'query' => :'String',
         :'total' => :'Integer'
       }
     end
@@ -71,6 +82,10 @@ module DatadogAPIClient::V2
         self.by_severity = attributes[:'by_severity']
       end
 
+      if attributes.key?(:'query')
+        self.query = attributes[:'query']
+      end
+
       if attributes.key?(:'total')
         self.total = attributes[:'total']
       end
@@ -81,6 +96,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def valid?
       return false if @by_severity.nil?
+      return false if @query.nil?
       return false if @total.nil?
       true
     end
@@ -93,6 +109,16 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "by_severity", by_severity cannot be nil.'
       end
       @by_severity = by_severity
+    end
+
+    # Custom attribute writer method with validation
+    # @param query [Object] Object to be assigned
+    # @!visibility private
+    def query=(query)
+      if query.nil?
+        fail ArgumentError, 'invalid value for "query", query cannot be nil.'
+      end
+      @query = query
     end
 
     # Custom attribute writer method with validation
@@ -132,6 +158,7 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           by_severity == o.by_severity &&
+          query == o.query &&
           total == o.total &&
           additional_properties == o.additional_properties
     end
@@ -140,7 +167,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [by_severity, total, additional_properties].hash
+      [by_severity, query, total, additional_properties].hash
     end
   end
 end

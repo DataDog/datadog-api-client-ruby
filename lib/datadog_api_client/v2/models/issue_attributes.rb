@@ -27,7 +27,8 @@ module DatadogAPIClient::V2
     # Type of the error that matches the issue.
     attr_accessor :error_type
 
-    # Path of the file where the issue occurred.
+    # Path of the file where the issue occurred. The value is empty when the stack trace is missing, obfuscated,
+    # or can't be parsed.
     attr_accessor :file_path
 
     # Timestamp of the first seen error in milliseconds since the Unix epoch.
@@ -36,7 +37,8 @@ module DatadogAPIClient::V2
     # The application version (for example, git commit hash) where the issue was first observed.
     attr_accessor :first_seen_version
 
-    # Name of the function where the issue occurred.
+    # Name of the function where the issue occurred. The value is empty when the stack trace is missing,
+    # obfuscated, or can't be parsed.
     attr_accessor :function_name
 
     # Error is a crash.
@@ -54,7 +56,8 @@ module DatadogAPIClient::V2
     # Platform associated with the issue.
     attr_accessor :platform
 
-    # Regression information for an issue that was previously resolved and then reopened.
+    # Regression information for an issue that was resolved and then reopened. Issues that never regressed don't
+    # have this field.
     attr_accessor :regression
 
     # Service name.

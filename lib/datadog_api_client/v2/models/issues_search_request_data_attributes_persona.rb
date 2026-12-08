@@ -17,8 +17,9 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Persona for the search. Either `track` or `persona` must be specified.
-  # Ignored if `track` is specified.
+  # Type of application to search errors from: `BROWSER`, `MOBILE`, `BACKEND`, `AGENT` for Agent Observability,
+  # or `ALL`. Unlike `track`, `persona` also matches errors sent directly to Error Tracking.
+  # Specify `track` or `persona`. If you specify both, the search uses `track`.
   class IssuesSearchRequestDataAttributesPersona
     include BaseEnumModel
 

@@ -23,6 +23,12 @@ module DatadogAPIClient::V2
   class ExecutionPolicyScope
     include BaseGenericModel
 
+    # Restricts the policy to specific AWS regions.
+    attr_accessor :aws
+
+    # Restricts the policy to specific Azure subscriptions.
+    attr_accessor :azure
+
     # Restricts the policy to specific Kubernetes namespaces.
     attr_accessor :kubernetes
 
@@ -41,6 +47,8 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'aws' => :'aws',
+        :'azure' => :'azure',
         :'kubernetes' => :'kubernetes',
         :'remote_action_rshell' => :'remote_action_rshell',
         :'scripts' => :'scripts',
@@ -52,6 +60,8 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'aws' => :'ExecutionPolicyAWSScope',
+        :'azure' => :'ExecutionPolicyAzureScope',
         :'kubernetes' => :'ExecutionPolicyKubernetesScope',
         :'remote_action_rshell' => :'ExecutionPolicyRemoteActionRshellScope',
         :'scripts' => :'ExecutionPolicyScriptScope',
@@ -76,6 +86,14 @@ module DatadogAPIClient::V2
           h[k.to_sym] = v
         end
       }
+
+      if attributes.key?(:'aws')
+        self.aws = attributes[:'aws']
+      end
+
+      if attributes.key?(:'azure')
+        self.azure = attributes[:'azure']
+      end
 
       if attributes.key?(:'kubernetes')
         self.kubernetes = attributes[:'kubernetes']
@@ -120,6 +138,8 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          aws == o.aws &&
+          azure == o.azure &&
           kubernetes == o.kubernetes &&
           remote_action_rshell == o.remote_action_rshell &&
           scripts == o.scripts &&
@@ -131,7 +151,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [kubernetes, remote_action_rshell, scripts, slack, additional_properties].hash
+      [aws, azure, kubernetes, remote_action_rshell, scripts, slack, additional_properties].hash
     end
   end
 end
