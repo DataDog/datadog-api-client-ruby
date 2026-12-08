@@ -25,6 +25,8 @@ module DatadogAPIClient::V2
     attr_accessor :id
 
     # Changes to apply to a datastore item using set operations.
+    # Top-level keys other than `ops_set` are treated as implicit set operations, so `{"status": "active"}` is equivalent to `{"ops_set": {"status": "active"}}`.
+    # Keys starting with `ops_` other than `ops_set` are rejected.
     attr_reader :item_changes
 
     # The primary key that identifies the item to update. Cannot exceed 256 characters.
