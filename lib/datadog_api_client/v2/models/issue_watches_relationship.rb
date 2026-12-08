@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Relationship between the issue and its active watches. Returned when `watches` is included and the issue has an active watch.
+  # Relationship between the issue and its active watches.
   class IssueWatchesRelationship
     include BaseGenericModel
 

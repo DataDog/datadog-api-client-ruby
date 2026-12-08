@@ -17,8 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Bits AI investigation linked to the issue, returned when `bits_investigation` is requested
-  # in the `include` query parameter.
+  # Bits AI investigation linked to the issue.
   class IssueBitsInvestigationRelationship
     include BaseGenericModel
 
