@@ -24,7 +24,7 @@ module DatadogAPIClient::V2
     # List following results with a cursor provided in the previous query.
     attr_accessor :cursor
 
-    # Maximum number of spans in the response.
+    # Maximum number of spans in the response. Use an integer, such as `25`, not a quoted number or a fractional value.
     attr_reader :limit
 
     attr_accessor :additional_properties

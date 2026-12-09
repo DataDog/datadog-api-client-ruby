@@ -22,6 +22,8 @@ module DatadogAPIClient::V2
     include BaseGenericModel
 
     # The minimum time for the requested spans, supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+    # Pass a string, such as `"now-15m"` or an ISO8601 timestamp. In JavaScript, use
+    # `startDate.toISOString()` to convert the start `Date` to a string before passing it.
     attr_accessor :from
 
     # The search query, following the
@@ -36,6 +38,8 @@ module DatadogAPIClient::V2
     attr_accessor :query
 
     # The maximum time for the requested spans, supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+    # Pass a string, such as `"now"` or an ISO8601 timestamp. In JavaScript, use
+    # `endDate.toISOString()` to convert the end `Date` to a string before passing it.
     attr_accessor :to
 
     attr_accessor :additional_properties
