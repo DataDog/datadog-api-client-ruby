@@ -88,6 +88,90 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Get the Error Tracking ingestion summary.
+    #
+    # @see #get_error_tracking_ingestion_summary_with_http_info
+    def get_error_tracking_ingestion_summary(filter_from, filter_to, opts = {})
+      data, _status_code, _headers = get_error_tracking_ingestion_summary_with_http_info(filter_from, filter_to, opts)
+      data
+    end
+
+    # Get the Error Tracking ingestion summary.
+    #
+    # Get counts of tracked and skipped errors per source over a time window, along with top breakdowns and event
+    # search queries for each entry.
+    # The response omits sources that you don't have read access to.
+    #
+    # @param filter_from [Integer] Start of the time window, in milliseconds since the Unix epoch. Must be before `filter[to]`.
+    # @param filter_to [Integer] End of the time window, in milliseconds since the Unix epoch.
+    # @param opts [Hash] the optional parameters
+    # @option opts [String] :filter_query Event search query to scope the ingestion summary.
+    # @option opts [Array<ErrorTrackingIngestionSource>] :filter_source Comma-separated list of sources to include. Allowed values are `apm`, `logs`, `rum`, and `llmobs`.
+    # @return [Array<(ErrorTrackingIngestionSummaryResponse, Integer, Hash)>] ErrorTrackingIngestionSummaryResponse data, response status code and response headers
+    def get_error_tracking_ingestion_summary_with_http_info(filter_from, filter_to, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_error_tracking_ingestion_summary".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_error_tracking_ingestion_summary")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_error_tracking_ingestion_summary"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ErrorTrackingAPI.get_error_tracking_ingestion_summary ...'
+      end
+      # verify the required parameter 'filter_from' is set
+      if @api_client.config.client_side_validation && filter_from.nil?
+        fail ArgumentError, "Missing the required parameter 'filter_from' when calling ErrorTrackingAPI.get_error_tracking_ingestion_summary"
+      end
+      # verify the required parameter 'filter_to' is set
+      if @api_client.config.client_side_validation && filter_to.nil?
+        fail ArgumentError, "Missing the required parameter 'filter_to' when calling ErrorTrackingAPI.get_error_tracking_ingestion_summary"
+      end
+      # resource path
+      local_var_path = '/api/v2/error-tracking/ingestion/summary'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'filter[from]'] = filter_from
+      query_params[:'filter[to]'] = filter_to
+      query_params[:'filter[query]'] = opts[:'filter_query'] if !opts[:'filter_query'].nil?
+      query_params[:'filter[source]'] = @api_client.build_collection_param(opts[:'filter_source'], :csv) if !opts[:'filter_source'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ErrorTrackingIngestionSummaryResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_error_tracking_ingestion_summary,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ErrorTrackingAPI#get_error_tracking_ingestion_summary\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get the details of an error tracking issue.
     #
     # @see #get_issue_with_http_info
@@ -240,6 +324,77 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ErrorTrackingAPI#get_issue_impact\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List Error Tracking skip reasons.
+    #
+    # @see #list_error_tracking_skip_reasons_with_http_info
+    def list_error_tracking_skip_reasons(opts = {})
+      data, _status_code, _headers = list_error_tracking_skip_reasons_with_http_info(opts)
+      data
+    end
+
+    # List Error Tracking skip reasons.
+    #
+    # List the reasons Error Tracking can skip errors. Each skip reason includes its category, severity, the settings page
+    # where it's managed, and per-source explanations, resolutions, and links.
+    #
+    # @param opts [Hash] the optional parameters
+    # @option opts [Array<String>] :filter_id Comma-separated list of skip reason IDs to return.
+    # @option opts [Array<ErrorTrackingIngestionSource>] :filter_source Comma-separated list of sources to include. Allowed values are `apm`, `logs`, `rum`, and `llmobs`.
+    # @return [Array<(ErrorTrackingSkipReasonsResponse, Integer, Hash)>] ErrorTrackingSkipReasonsResponse data, response status code and response headers
+    def list_error_tracking_skip_reasons_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_error_tracking_skip_reasons".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_error_tracking_skip_reasons")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_error_tracking_skip_reasons"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ErrorTrackingAPI.list_error_tracking_skip_reasons ...'
+      end
+      # resource path
+      local_var_path = '/api/v2/error-tracking/ingestion/skip_reasons'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'filter[id]'] = @api_client.build_collection_param(opts[:'filter_id'], :csv) if !opts[:'filter_id'].nil?
+      query_params[:'filter[source]'] = @api_client.build_collection_param(opts[:'filter_source'], :csv) if !opts[:'filter_source'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ErrorTrackingSkipReasonsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_error_tracking_skip_reasons,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ErrorTrackingAPI#list_error_tracking_skip_reasons\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
