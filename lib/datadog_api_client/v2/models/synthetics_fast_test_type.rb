@@ -23,5 +23,7 @@ module DatadogAPIClient::V2
 
     FAST_API = "fast-api".freeze
     FAST_BROWSER = "fast-browser".freeze
+    API = "api".freeze
+    NETWORK = "network".freeze
   end
 end

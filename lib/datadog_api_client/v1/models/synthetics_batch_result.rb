@@ -39,7 +39,8 @@ module DatadogAPIClient::V1
     # Number of times this result has been retried.
     attr_accessor :retries
 
-    # Determines whether the batch has passed, failed, or is in progress.
+    # Status of a CI batch or an individual run. A batch status is `in_progress`,
+    # `passed`, or `failed`. An individual run status can also be `skipped`.
     attr_accessor :status
 
     # Name of the test.

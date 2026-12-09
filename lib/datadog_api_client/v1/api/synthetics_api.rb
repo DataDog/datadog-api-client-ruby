@@ -167,7 +167,10 @@ module DatadogAPIClient::V1
 
     # Create an API test.
     #
-    # Create a Synthetic API test.
+    # Create a Synthetic API test. Set `status` to `paused` to create the test
+    # without enabling scheduled runs. If you omit `status`, it defaults to
+    # `live`. To verify a paused test, use the Trigger Synthetic tests endpoint
+    # before enabling scheduled runs.
     #
     # @param body [SyntheticsAPITest] Details of the test to create.
     # @param opts [Hash] the optional parameters
@@ -234,7 +237,10 @@ module DatadogAPIClient::V1
 
     # Create a browser test.
     #
-    # Create a Synthetic browser test.
+    # Create a Synthetic browser test. Set `status` to `paused` to create the
+    # test without enabling scheduled runs. If you omit `status`, it defaults
+    # to `live`. To verify a paused test, use the Trigger Synthetic tests endpoint
+    # before enabling scheduled runs.
     #
     # @param body [SyntheticsBrowserTest] Details of the test to create.
     # @param opts [Hash] the optional parameters
@@ -1320,7 +1326,12 @@ module DatadogAPIClient::V1
 
     # Get details of batch.
     #
-    # Get a batch's updated details.
+    # Get the status and individual results of a CI batch. Use the `batch_id`
+    # returned by the Trigger tests from CI/CD pipelines endpoint.
+    #
+    # Poll while `data.status` is `in_progress`. The batch has finished when
+    # `data.status` is `passed` or `failed`. Read `data.results` for individual
+    # run statuses.
     #
     # @param batch_id [String] The ID of the batch.
     # @param opts [Hash] the optional parameters
@@ -1718,7 +1729,9 @@ module DatadogAPIClient::V1
 
     # Patch a Synthetic test.
     #
-    # Patch the configuration of a Synthetic test with partial data.
+    # Apply JSON Patch operations to specific fields of a saved Synthetic test.
+    # Before editing an assertion or step by array index, retrieve the current
+    # test configuration to identify the entry you want to change.
     #
     # @param public_id [String] The public ID of the test to patch.
     # @param body [SyntheticsPatchTestBody] [JSON Patch](https://jsonpatch.com/) compliant list of operations
@@ -1867,7 +1880,11 @@ module DatadogAPIClient::V1
 
     # Trigger tests from CI/CD pipelines.
     #
-    # Trigger a set of Synthetic tests for continuous integration.
+    # Trigger Synthetic tests from a CI/CD pipeline. For on-demand runs outside
+    # CI/CD, use the Trigger Synthetic tests endpoint.
+    #
+    # Pass the run IDs in `results[].result_id` to the Poll for test results
+    # endpoint to check whether each run passed or failed.
     #
     # @param body [SyntheticsCITestBody] Details of the test to trigger.
     # @param opts [Hash] the optional parameters
@@ -1934,7 +1951,13 @@ module DatadogAPIClient::V1
 
     # Trigger Synthetic tests.
     #
-    # Trigger a set of Synthetic tests.
+    # Trigger on-demand runs for one or more saved Synthetic tests by public ID.
+    # Without overrides, each test runs with its saved configuration.
+    # To trigger runs from CI, use the Trigger tests from CI/CD pipelines endpoint.
+    #
+    # The response returns run IDs in `results[].result_id`. A test can return
+    # more than one run ID. Use the Poll for test results endpoint to check
+    # whether each run passed or failed.
     #
     # @param body [SyntheticsTriggerBody] The identifiers of the tests to trigger.
     # @param opts [Hash] the optional parameters
@@ -2001,7 +2024,8 @@ module DatadogAPIClient::V1
 
     # Edit an API test.
     #
-    # Edit the configuration of a Synthetic API test.
+    # Update the configuration of a saved Synthetic API test. To change
+    # specific fields, use the Patch a Synthetic test endpoint.
     #
     # @param public_id [String] The public ID of the test to get details from.
     # @param body [SyntheticsAPITest] New test details to be saved.
@@ -2073,7 +2097,8 @@ module DatadogAPIClient::V1
 
     # Edit a browser test.
     #
-    # Edit the configuration of a Synthetic browser test.
+    # Update the configuration of a saved Synthetic browser test. To change
+    # specific fields, use the Patch a Synthetic test endpoint.
     #
     # @param public_id [String] The public ID of the test to edit.
     # @param body [SyntheticsBrowserTest] New test details to be saved.
@@ -2289,7 +2314,10 @@ module DatadogAPIClient::V1
 
     # Pause or start a test.
     #
-    # Pause or start a Synthetic test by changing the status.
+    # Change whether a saved Synthetic test runs on a schedule. Set `new_status`
+    # to `live` to enable scheduled runs or `paused` to stop them. To start an
+    # on-demand run without changing the schedule, use the Trigger Synthetic
+    # tests endpoint.
     #
     # @param public_id [String] The public ID of the Synthetic test to update.
     # @param body [SyntheticsUpdateTestPauseStatusPayload] Status to set the given Synthetic test to.
