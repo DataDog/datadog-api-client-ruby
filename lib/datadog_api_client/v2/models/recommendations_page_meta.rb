@@ -24,13 +24,22 @@ module DatadogAPIClient::V2
     # Pagination metadata for a page of cost recommendations.
     attr_accessor :page
 
+    # The status view applied to the recommendations.
+    attr_accessor :view
+
+    # The time range read: the request's `from` and `to` resolved to the millisecond (a fractional
+    # time rounds up), or their defaults. The range includes the events with `from` <= timestamp < `to`.
+    attr_accessor :window
+
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
     # @!visibility private
     def self.attribute_map
       {
-        :'page' => :'page'
+        :'page' => :'page',
+        :'view' => :'view',
+        :'window' => :'window'
       }
     end
 
@@ -38,7 +47,9 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'page' => :'RecommendationsPageMetaPage'
+        :'page' => :'RecommendationsPageMetaPage',
+        :'view' => :'String',
+        :'window' => :'CostRecommendationWindow'
       }
     end
 
@@ -62,6 +73,14 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'page')
         self.page = attributes[:'page']
+      end
+
+      if attributes.key?(:'view')
+        self.view = attributes[:'view']
+      end
+
+      if attributes.key?(:'window')
+        self.window = attributes[:'window']
       end
     end
 
@@ -92,6 +111,8 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           page == o.page &&
+          view == o.view &&
+          window == o.window &&
           additional_properties == o.additional_properties
     end
 
@@ -99,7 +120,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [page, additional_properties].hash
+      [page, view, window, additional_properties].hash
     end
   end
 end

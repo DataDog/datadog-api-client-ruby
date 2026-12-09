@@ -21,13 +21,33 @@ module DatadogAPIClient::V2
   class CostRecommendationDataAttributes
     include BaseGenericModel
 
+    # Cloud provider of the resource, the same value as the `@cloud_provider` attribute.
+    attr_accessor :cloud_provider
+
+    # The parts of the recommendation's attributes selected by the request's `@` `projection` paths,
+    # with the event's structure and JSON types: `custom.a.b` holds the attribute `@a.b`. Present only
+    # when the request has `projection` and a path matched.
+    attr_accessor :custom
+
+    # Current daily cost of the resource, the same amount as the `@daily_cost` attribute. Multiply by 30
+    # for a monthly amount or by 365 for a yearly amount.
+    attr_accessor :daily_cost
+
     # Datadog resource key identifying the recommended resource.
     attr_accessor :dd_resource_key
 
+    # Effort to apply the recommendation (`low`, `medium`, or `high`), the same value as the `@effort`
+    # attribute. Sort by `@effort_ordinal` to order by effort.
+    attr_accessor :effort
+
     # Selected recommendation fields. Omitted when no requested fields match.
+    # Deprecated: use `projection` and the `custom` attribute instead.
     attr_accessor :extra_fields
 
-    # Estimated daily savings if the recommendation is applied.
+    # Estimated daily savings if the recommendation is applied, the same amount as the
+    # `@potential_daily_savings` attribute. Multiply by 30 for a monthly amount or by 365 for a yearly
+    # amount. For the amount in the currency of the cloud bill, add
+    # `@potential_daily_savings_details.bill.*` to the search `projection`.
     attr_accessor :potential_daily_savings
 
     # The kind of recommendation (for example, `terminate` or `rightsize`).
@@ -43,8 +63,27 @@ module DatadogAPIClient::V2
     # Resource type (for example, `aws_ec2_instance`).
     attr_accessor :resource_type
 
+    # Risk of applying the recommendation (`low`, `medium`, or `high`), the same value as the `@risk`
+    # attribute. Sort by `@risk_ordinal` to order by risk.
+    attr_accessor :risk
+
+    # Status of the recommendation (for example, `Open`, `In Progress`, `Completed`, or `Dismissed`).
+    # When the time range holds only the latest generation, this is the live status, including
+    # dismissals and work item changes made in the last few minutes; the `@status` attribute can lag
+    # behind it by up to about 3 minutes. Otherwise, for any range that includes an older generation
+    # (even one alone), it is the status stored with the row, the same value as `@status`.
+    attr_accessor :status
+
+    # The tags selected by the request's bare `projection` paths, by tag key: `tag.env` holds the values
+    # of the tag `env`. Present only when the request has `projection` and a tag matched.
+    attr_accessor :tag
+
     # Tags attached to the recommended resource.
     attr_accessor :tags
+
+    # Time of the generation this row comes from. Recommendations are generated once a day, so a
+    # request over several days returns one row per recommendation per generation.
+    attr_accessor :timestamp
 
     attr_accessor :additional_properties
 
@@ -52,14 +91,22 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'cloud_provider' => :'cloud_provider',
+        :'custom' => :'custom',
+        :'daily_cost' => :'daily_cost',
         :'dd_resource_key' => :'dd_resource_key',
+        :'effort' => :'effort',
         :'extra_fields' => :'extra_fields',
         :'potential_daily_savings' => :'potential_daily_savings',
         :'recommendation_type' => :'recommendation_type',
         :'recommender_id' => :'recommender_id',
         :'resource_id' => :'resource_id',
         :'resource_type' => :'resource_type',
-        :'tags' => :'tags'
+        :'risk' => :'risk',
+        :'status' => :'status',
+        :'tag' => :'tag',
+        :'tags' => :'tags',
+        :'timestamp' => :'timestamp'
       }
     end
 
@@ -67,14 +114,22 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'cloud_provider' => :'String',
+        :'custom' => :'Hash<String, Object>',
+        :'daily_cost' => :'CostRecommendationDataAttributesDailyCost',
         :'dd_resource_key' => :'String',
+        :'effort' => :'String',
         :'extra_fields' => :'Array<CostRecommendationExtraField>',
         :'potential_daily_savings' => :'CostRecommendationDataAttributesPotentialDailySavings',
         :'recommendation_type' => :'String',
         :'recommender_id' => :'String',
         :'resource_id' => :'String',
         :'resource_type' => :'String',
-        :'tags' => :'Array<String>'
+        :'risk' => :'String',
+        :'status' => :'String',
+        :'tag' => :'Hash<String, Array<String>>',
+        :'tags' => :'Array<String>',
+        :'timestamp' => :'Time'
       }
     end
 
@@ -96,8 +151,24 @@ module DatadogAPIClient::V2
         end
       }
 
+      if attributes.key?(:'cloud_provider')
+        self.cloud_provider = attributes[:'cloud_provider']
+      end
+
+      if attributes.key?(:'custom')
+        self.custom = attributes[:'custom']
+      end
+
+      if attributes.key?(:'daily_cost')
+        self.daily_cost = attributes[:'daily_cost']
+      end
+
       if attributes.key?(:'dd_resource_key')
         self.dd_resource_key = attributes[:'dd_resource_key']
+      end
+
+      if attributes.key?(:'effort')
+        self.effort = attributes[:'effort']
       end
 
       if attributes.key?(:'extra_fields')
@@ -126,10 +197,26 @@ module DatadogAPIClient::V2
         self.resource_type = attributes[:'resource_type']
       end
 
+      if attributes.key?(:'risk')
+        self.risk = attributes[:'risk']
+      end
+
+      if attributes.key?(:'status')
+        self.status = attributes[:'status']
+      end
+
+      if attributes.key?(:'tag')
+        self.tag = attributes[:'tag']
+      end
+
       if attributes.key?(:'tags')
         if (value = attributes[:'tags']).is_a?(Array)
           self.tags = value
         end
+      end
+
+      if attributes.key?(:'timestamp')
+        self.timestamp = attributes[:'timestamp']
       end
     end
 
@@ -159,14 +246,22 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          cloud_provider == o.cloud_provider &&
+          custom == o.custom &&
+          daily_cost == o.daily_cost &&
           dd_resource_key == o.dd_resource_key &&
+          effort == o.effort &&
           extra_fields == o.extra_fields &&
           potential_daily_savings == o.potential_daily_savings &&
           recommendation_type == o.recommendation_type &&
           recommender_id == o.recommender_id &&
           resource_id == o.resource_id &&
           resource_type == o.resource_type &&
+          risk == o.risk &&
+          status == o.status &&
+          tag == o.tag &&
           tags == o.tags &&
+          timestamp == o.timestamp &&
           additional_properties == o.additional_properties
     end
 
@@ -174,7 +269,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [dd_resource_key, extra_fields, potential_daily_savings, recommendation_type, recommender_id, resource_id, resource_type, tags, additional_properties].hash
+      [cloud_provider, custom, daily_cost, dd_resource_key, effort, extra_fields, potential_daily_savings, recommendation_type, recommender_id, resource_id, resource_type, risk, status, tag, tags, timestamp, additional_properties].hash
     end
   end
 end
