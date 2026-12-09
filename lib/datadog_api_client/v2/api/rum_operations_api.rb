@@ -597,8 +597,9 @@ module DatadogAPIClient::V2
 
     # Update a RUM operation.
     #
-    # Update an existing RUM operation. Fields omitted from the request body keep their existing value,
-    # with the exception of `journey_rum`, which is required and fully replaced on every update.
+    # Update an existing RUM operation. The `name`, `tags`, and `journey_rum` fields are required, and
+    # `journey_rum` is fully replaced on every update. When omitted, `display_name`, `category`,
+    # `application_id`, and `feature_ids` keep their existing value, and `description` is cleared.
     #
     # @param rum_operation_id [String] The unique identifier of the RUM operation to update.
     # @param body [RUMOperationUpdateRequest] 

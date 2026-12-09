@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # RUM application creation request attributes.
+  # RUM application creation request.
   class RUMApplicationCreateRequest
     include BaseGenericModel
 
