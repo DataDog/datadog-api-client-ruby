@@ -258,8 +258,8 @@ module DatadogAPIClient::V2
     # data.
     #
     # @param issue_id [String] The identifier of the issue.
-    # @param filter_from [Integer] Start of the time window, in milliseconds since the Unix epoch. Must be before `filter[to]`.
-    # @param filter_to [Integer] End of the time window, in milliseconds since the Unix epoch. Use the issue's `last_seen` to end the window at its latest error.
+    # @param filter_from [Integer] Start of the time window, inclusive, in milliseconds since the Unix epoch. The window is evaluated in whole seconds: `filter[from]` is rounded down to the second. Must be in an earlier second than `filter[to]`, otherwise the request returns 400.
+    # @param filter_to [Integer] End of the time window, exclusive, in milliseconds since the Unix epoch. The window is evaluated in whole seconds: `filter[to]` is rounded down to the second. To include the issue's latest error, use its `last_seen` plus 1000.
     # @param opts [Hash] the optional parameters
     # @return [Array<(IssueImpactResponse, Integer, Hash)>] IssueImpactResponse data, response status code and response headers
     def get_issue_impact_with_http_info(issue_id, filter_from, filter_to, opts = {})
