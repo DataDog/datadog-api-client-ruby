@@ -24,7 +24,7 @@ module DatadogAPIClient::V2
     # UUID of the team.
     attr_reader :id
 
-    # Requested team resource type.
+    # Team resource type.
     attr_reader :type
 
     attr_accessor :additional_properties

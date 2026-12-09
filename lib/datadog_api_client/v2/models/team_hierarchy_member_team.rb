@@ -17,17 +17,17 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The requested team, included at most once. Descendant teams are not included.
+  # An included team.
   class TeamHierarchyMemberTeam
     include BaseGenericModel
 
-    # Available attributes of the requested team.
+    # Available attributes of the team.
     attr_accessor :attributes
 
-    # UUID of the requested team.
+    # UUID of the team.
     attr_reader :id
 
-    # Requested team resource type.
+    # Team resource type.
     attr_reader :type
 
     attr_accessor :additional_properties
