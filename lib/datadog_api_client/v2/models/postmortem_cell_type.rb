@@ -21,6 +21,6 @@ module DatadogAPIClient::V2
   class PostmortemCellType
     include BaseEnumModel
 
-    MARKDOWN = "markdown".freeze
+    NOTEBOOK_CELLS = "notebook_cells".freeze
   end
 end
