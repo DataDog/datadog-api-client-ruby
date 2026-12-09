@@ -25,13 +25,18 @@ module DatadogAPIClient::V2
     # Duration of the bundling period.
     attr_reader :duration
 
+    # Whether alert bundling is enabled for this rule. **Note**: This field is in preview and is subject to change.
+    # If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+    attr_accessor :enabled
+
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
     # @!visibility private
     def self.attribute_map
       {
-        :'duration' => :'duration'
+        :'duration' => :'duration',
+        :'enabled' => :'enabled'
       }
     end
 
@@ -39,7 +44,8 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'duration' => :'Integer'
+        :'duration' => :'Integer',
+        :'enabled' => :'Boolean'
       }
     end
 
@@ -64,14 +70,17 @@ module DatadogAPIClient::V2
       if attributes.key?(:'duration')
         self.duration = attributes[:'duration']
       end
+
+      if attributes.key?(:'enabled')
+        self.enabled = attributes[:'enabled']
+      end
     end
 
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     # @!visibility private
     def valid?
-      return false if @duration.nil?
-      return false if @duration > 2147483647
+      return false if !@duration.nil? && @duration > 2147483647
       true
     end
 
@@ -79,10 +88,7 @@ module DatadogAPIClient::V2
     # @param duration [Object] Object to be assigned
     # @!visibility private
     def duration=(duration)
-      if duration.nil?
-        fail ArgumentError, 'invalid value for "duration", duration cannot be nil.'
-      end
-      if duration > 2147483647
+      if !duration.nil? && duration > 2147483647
         fail ArgumentError, 'invalid value for "duration", must be smaller than or equal to 2147483647.'
       end
       @duration = duration
@@ -115,6 +121,7 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           duration == o.duration &&
+          enabled == o.enabled &&
           additional_properties == o.additional_properties
     end
 
@@ -122,7 +129,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [duration, additional_properties].hash
+      [duration, enabled, additional_properties].hash
     end
   end
 end
