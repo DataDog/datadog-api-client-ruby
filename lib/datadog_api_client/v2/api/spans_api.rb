@@ -110,6 +110,9 @@ module DatadogAPIClient::V2
     # [Results are paginated][1].
     #
     # Use this endpoint to build complex spans filtering and search.
+    # Set `sort` to `timestamp` (oldest first) or `-timestamp` (newest first).
+    # Omit `page.cursor` for the first page. For subsequent pages, pass the response
+    # `meta.page.after` as `page.cursor` with the same filters and sort, until no cursor is returned.
     # This endpoint is rate limited to `50` requests per minute per organization.
     #
     # [1]: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
@@ -204,17 +207,19 @@ module DatadogAPIClient::V2
     # [Results are paginated][1].
     #
     # Use this endpoint to see your latest spans.
+    # Omit `page[cursor]` for the first page. For subsequent pages, pass the response
+    # `meta.page.after` as `page[cursor]` with the same filters and sort, until no cursor is returned.
     # This endpoint is rate limited to `50` requests per minute per organization.
     #
     # [1]: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
     #
     # @param opts [Hash] the optional parameters
     # @option opts [String] :filter_query The search query, following the [span search syntax](https://docs.datadoghq.com/tracing/trace_explorer/query_syntax/). Reserved fields (`service`, `env`, `version`, `resource_name`, `operation_name`, `status`, `span_id`, `trace_id`, `type`) take no `@` prefix, and neither do tags such as `host` or primary tags such as `datacenter`. Span attributes need one, for example `@span.kind:server` or `@http.status_code:500`. Wrap values that contain special characters such as `:`, `{`, `}`, `(`, `)`, or spaces in double quotes, for example `@http.route:"/api/v1/users/{id}"` or `resource_name:"GET /api/v1/users"`. Wildcards do not work inside quotes, so to combine a wildcard with special characters, escape each one with `\` instead, for example `resource_name:Clients\:\:*`.
-    # @option opts [String] :filter_from Minimum timestamp for requested spans. Supports date-time ISO8601, date math, and regular timestamps (milliseconds).
-    # @option opts [String] :filter_to Maximum timestamp for requested spans. Supports date-time ISO8601, date math, and regular timestamps (milliseconds).
-    # @option opts [SpansSort] :sort Order of spans in results.
+    # @option opts [String] :filter_from Minimum timestamp for requested spans. Supports date-time ISO8601, date math, and regular timestamps (milliseconds). Pass a string, such as `"now-15m"` or an ISO8601 timestamp. In JavaScript, use `startDate.toISOString()` to convert the start `Date` to a string before passing it.
+    # @option opts [String] :filter_to Maximum timestamp for requested spans. Supports date-time ISO8601, date math, and regular timestamps (milliseconds). Pass a string, such as `"now"` or an ISO8601 timestamp. In JavaScript, use `endDate.toISOString()` to convert the end `Date` to a string before passing it.
+    # @option opts [SpansSort] :sort Sort by `timestamp` for oldest first or `-timestamp` for newest first.
     # @option opts [String] :page_cursor List following results with a cursor provided in the previous query.
-    # @option opts [Integer] :page_limit Maximum number of spans in the response.
+    # @option opts [Integer] :page_limit Maximum number of spans in the response. Use an integer, such as `25`, not a quoted number or a fractional value.
     # @return [Array<(SpansListResponse, Integer, Hash)>] SpansListResponse data, response status code and response headers
     def list_spans_get_with_http_info(opts = {})
 
