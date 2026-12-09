@@ -27,6 +27,9 @@ module DatadogAPIClient::V2
     # List of scope names associated with the API key.
     attr_reader :api_key_scopes
 
+    # The UUID of the organization that owns the API key. Matches `data.id`.
+    attr_accessor :org_uuid
+
     # Whether the API key is valid.
     attr_reader :valid
 
@@ -38,6 +41,7 @@ module DatadogAPIClient::V2
       {
         :'api_key_id' => :'api_key_id',
         :'api_key_scopes' => :'api_key_scopes',
+        :'org_uuid' => :'org_uuid',
         :'valid' => :'valid'
       }
     end
@@ -48,6 +52,7 @@ module DatadogAPIClient::V2
       {
         :'api_key_id' => :'String',
         :'api_key_scopes' => :'Array<String>',
+        :'org_uuid' => :'String',
         :'valid' => :'Boolean'
       }
     end
@@ -78,6 +83,10 @@ module DatadogAPIClient::V2
         if (value = attributes[:'api_key_scopes']).is_a?(Array)
           self.api_key_scopes = value
         end
+      end
+
+      if attributes.key?(:'org_uuid')
+        self.org_uuid = attributes[:'org_uuid']
       end
 
       if attributes.key?(:'valid')
@@ -153,6 +162,7 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           api_key_id == o.api_key_id &&
           api_key_scopes == o.api_key_scopes &&
+          org_uuid == o.org_uuid &&
           valid == o.valid &&
           additional_properties == o.additional_properties
     end
@@ -161,7 +171,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [api_key_id, api_key_scopes, valid, additional_properties].hash
+      [api_key_id, api_key_scopes, org_uuid, valid, additional_properties].hash
     end
   end
 end
