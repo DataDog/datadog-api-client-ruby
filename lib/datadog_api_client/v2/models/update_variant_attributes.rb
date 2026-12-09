@@ -24,7 +24,8 @@ module DatadogAPIClient::V2
     # The display name of the variant.
     attr_accessor :name
 
-    # The value of the variant as a string.
+    # The new variant value. On an individual variant update, omitting the value or sending
+    # an empty string keeps the current value.
     attr_accessor :value
 
     attr_accessor :additional_properties

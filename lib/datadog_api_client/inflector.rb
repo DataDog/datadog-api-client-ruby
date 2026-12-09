@@ -4559,6 +4559,7 @@ module DatadogAPIClient
           "v2.feature_flag_change_event_suggestion_review" => "FeatureFlagChangeEventSuggestionReview",
           "v2.feature_flag_change_event_suggestion_status" => "FeatureFlagChangeEventSuggestionStatus",
           "v2.feature_flag_change_event_type" => "FeatureFlagChangeEventType",
+          "v2.feature_flag_creation_source" => "FeatureFlagCreationSource",
           "v2.feature_flag_distribution_channel" => "FeatureFlagDistributionChannel",
           "v2.feature_flag_environment" => "FeatureFlagEnvironment",
           "v2.feature_flag_environment_list_item" => "FeatureFlagEnvironmentListItem",

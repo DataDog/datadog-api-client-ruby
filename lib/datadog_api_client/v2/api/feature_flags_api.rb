@@ -35,14 +35,21 @@ module DatadogAPIClient::V2
     #
     # Archives a feature flag. Archived flags are
     # hidden from the main list but remain accessible and can be unarchived.
+    # If the flag requires approval, a Terraform-attributed archive returns 403 unless the caller
+    # has the Feature Flag Approvals Override permission.
     #
     # @param feature_flag_id [UUID] The ID of the feature flag.
     # @param opts [Hash] the optional parameters
+    # @option opts [FeatureFlagCreationSource] :creation_source Caller-reported history attribution. When omitted, requests whose User-Agent starts with `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source have no source recorded. A flag created, updated, or archived with `TF` attribution is marked as managed by Terraform. Values are case-sensitive. Empty, unrecognized, or repeated values return a 400 Bad Request response.
     # @return [Array<(FeatureFlagResponse, Integer, Hash)>] FeatureFlagResponse data, response status code and response headers
     def archive_feature_flag_with_http_info(feature_flag_id, opts = {})
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: FeatureFlagsAPI.archive_feature_flag ...'
+      end
+      allowable_values = ['UI', 'MCP', 'TF']
+      if @api_client.config.client_side_validation && opts[:'creation_source'] && !allowable_values.include?(opts[:'creation_source'])
+        fail ArgumentError, "invalid value for \"creation_source\", must be one of #{allowable_values}"
       end
       # verify the required parameter 'feature_flag_id' is set
       if @api_client.config.client_side_validation && feature_flag_id.nil?
@@ -53,6 +60,7 @@ module DatadogAPIClient::V2
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'creation_source'] = opts[:'creation_source'] if !opts[:'creation_source'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -180,11 +188,16 @@ module DatadogAPIClient::V2
     #
     # @param body [CreateFeatureFlagRequest] 
     # @param opts [Hash] the optional parameters
+    # @option opts [FeatureFlagCreationSource] :creation_source Caller-reported history attribution. When omitted, requests whose User-Agent starts with `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source have no source recorded. A flag created, updated, or archived with `TF` attribution is marked as managed by Terraform. Values are case-sensitive. Empty, unrecognized, or repeated values return a 400 Bad Request response.
     # @return [Array<(FeatureFlagResponse, Integer, Hash)>] FeatureFlagResponse data, response status code and response headers
     def create_feature_flag_with_http_info(body, opts = {})
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: FeatureFlagsAPI.create_feature_flag ...'
+      end
+      allowable_values = ['UI', 'MCP', 'TF']
+      if @api_client.config.client_side_validation && opts[:'creation_source'] && !allowable_values.include?(opts[:'creation_source'])
+        fail ArgumentError, "invalid value for \"creation_source\", must be one of #{allowable_values}"
       end
       # verify the required parameter 'body' is set
       if @api_client.config.client_side_validation && body.nil?
@@ -195,6 +208,7 @@ module DatadogAPIClient::V2
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'creation_source'] = opts[:'creation_source'] if !opts[:'creation_source'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -323,11 +337,16 @@ module DatadogAPIClient::V2
     # @param feature_flag_id [UUID] The ID of the feature flag.
     # @param body [CreateVariantRequest] 
     # @param opts [Hash] the optional parameters
+    # @option opts [FeatureFlagCreationSource] :creation_source Caller-reported history attribution. When omitted, requests whose User-Agent starts with `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source have no source recorded. A flag created, updated, or archived with `TF` attribution is marked as managed by Terraform. Values are case-sensitive. Empty, unrecognized, or repeated values return a 400 Bad Request response.
     # @return [Array<(VariantResponse, Integer, Hash)>] VariantResponse data, response status code and response headers
     def create_variant_for_feature_flag_with_http_info(feature_flag_id, body, opts = {})
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: FeatureFlagsAPI.create_variant_for_feature_flag ...'
+      end
+      allowable_values = ['UI', 'MCP', 'TF']
+      if @api_client.config.client_side_validation && opts[:'creation_source'] && !allowable_values.include?(opts[:'creation_source'])
+        fail ArgumentError, "invalid value for \"creation_source\", must be one of #{allowable_values}"
       end
       # verify the required parameter 'feature_flag_id' is set
       if @api_client.config.client_side_validation && feature_flag_id.nil?
@@ -342,6 +361,7 @@ module DatadogAPIClient::V2
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'creation_source'] = opts[:'creation_source'] if !opts[:'creation_source'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -462,11 +482,16 @@ module DatadogAPIClient::V2
     # @param feature_flag_id [UUID] The ID of the feature flag.
     # @param variant_id [UUID] The ID of the variant.
     # @param opts [Hash] the optional parameters
+    # @option opts [FeatureFlagCreationSource] :creation_source Caller-reported history attribution. When omitted, requests whose User-Agent starts with `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source have no source recorded. A flag created, updated, or archived with `TF` attribution is marked as managed by Terraform. Values are case-sensitive. Empty, unrecognized, or repeated values return a 400 Bad Request response.
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def delete_variant_from_feature_flag_with_http_info(feature_flag_id, variant_id, opts = {})
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: FeatureFlagsAPI.delete_variant_from_feature_flag ...'
+      end
+      allowable_values = ['UI', 'MCP', 'TF']
+      if @api_client.config.client_side_validation && opts[:'creation_source'] && !allowable_values.include?(opts[:'creation_source'])
+        fail ArgumentError, "invalid value for \"creation_source\", must be one of #{allowable_values}"
       end
       # verify the required parameter 'feature_flag_id' is set
       if @api_client.config.client_side_validation && feature_flag_id.nil?
@@ -481,6 +506,7 @@ module DatadogAPIClient::V2
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'creation_source'] = opts[:'creation_source'] if !opts[:'creation_source'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -1505,14 +1531,21 @@ module DatadogAPIClient::V2
     #
     # Unarchives a previously archived feature flag,
     # making it visible in the main list again.
+    # If the flag requires approval, a Terraform-attributed unarchive returns 403 unless the caller
+    # has the Feature Flag Approvals Override permission.
     #
     # @param feature_flag_id [UUID] The ID of the feature flag.
     # @param opts [Hash] the optional parameters
+    # @option opts [FeatureFlagCreationSource] :creation_source Caller-reported history attribution. When omitted, requests whose User-Agent starts with `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source have no source recorded. A flag created, updated, or archived with `TF` attribution is marked as managed by Terraform. Values are case-sensitive. Empty, unrecognized, or repeated values return a 400 Bad Request response.
     # @return [Array<(FeatureFlagResponse, Integer, Hash)>] FeatureFlagResponse data, response status code and response headers
     def unarchive_feature_flag_with_http_info(feature_flag_id, opts = {})
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: FeatureFlagsAPI.unarchive_feature_flag ...'
+      end
+      allowable_values = ['UI', 'MCP', 'TF']
+      if @api_client.config.client_side_validation && opts[:'creation_source'] && !allowable_values.include?(opts[:'creation_source'])
+        fail ArgumentError, "invalid value for \"creation_source\", must be one of #{allowable_values}"
       end
       # verify the required parameter 'feature_flag_id' is set
       if @api_client.config.client_side_validation && feature_flag_id.nil?
@@ -1523,6 +1556,7 @@ module DatadogAPIClient::V2
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'creation_source'] = opts[:'creation_source'] if !opts[:'creation_source'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -1655,14 +1689,32 @@ module DatadogAPIClient::V2
     # existing tag set (including any `team:` tag), so include every tag you
     # want to keep, not just the ones you're adding.
     #
+    # When the flag requires approval, a Terraform-attributed update requires the Feature Flag
+    # Approvals Override permission, even for a metadata-only edit. Without that permission
+    # the request returns 403.
+    #
+    # Include `variants` to replace the flag's variants in the same transaction as the other changes.
+    # If the flag requires approval and a request with `variants` edits or deletes existing
+    # variants or changes `distribution_channel`, the request returns 403 unless the caller has the
+    # Feature Flag Approvals Override permission. A 403 response creates no suggestion. The request
+    # returns 409 when a pending suggestion exists for a changed `distribution_channel`, or when a
+    # variant suggestion is pending and the request edits or deletes any existing variant. For
+    # non-Terraform requests, adding variants needs no approval and does not conflict with pending
+    # suggestions, the same as creating a single variant.
+    #
     # @param feature_flag_id [UUID] The ID of the feature flag.
     # @param body [UpdateFeatureFlagRequest] 
     # @param opts [Hash] the optional parameters
+    # @option opts [FeatureFlagCreationSource] :creation_source Caller-reported history attribution. When omitted, requests whose User-Agent starts with `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source have no source recorded. A flag created, updated, or archived with `TF` attribution is marked as managed by Terraform. Values are case-sensitive. Empty, unrecognized, or repeated values return a 400 Bad Request response.
     # @return [Array<(FeatureFlagResponse, Integer, Hash)>] FeatureFlagResponse data, response status code and response headers
     def update_feature_flag_with_http_info(feature_flag_id, body, opts = {})
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: FeatureFlagsAPI.update_feature_flag ...'
+      end
+      allowable_values = ['UI', 'MCP', 'TF']
+      if @api_client.config.client_side_validation && opts[:'creation_source'] && !allowable_values.include?(opts[:'creation_source'])
+        fail ArgumentError, "invalid value for \"creation_source\", must be one of #{allowable_values}"
       end
       # verify the required parameter 'feature_flag_id' is set
       if @api_client.config.client_side_validation && feature_flag_id.nil?
@@ -1677,6 +1729,7 @@ module DatadogAPIClient::V2
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'creation_source'] = opts[:'creation_source'] if !opts[:'creation_source'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -1890,11 +1943,16 @@ module DatadogAPIClient::V2
     # @param variant_id [UUID] The ID of the variant.
     # @param body [UpdateVariantRequest] 
     # @param opts [Hash] the optional parameters
+    # @option opts [FeatureFlagCreationSource] :creation_source Caller-reported history attribution. When omitted, requests whose User-Agent starts with `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source have no source recorded. A flag created, updated, or archived with `TF` attribution is marked as managed by Terraform. Values are case-sensitive. Empty, unrecognized, or repeated values return a 400 Bad Request response.
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def update_variant_for_feature_flag_with_http_info(feature_flag_id, variant_id, body, opts = {})
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: FeatureFlagsAPI.update_variant_for_feature_flag ...'
+      end
+      allowable_values = ['UI', 'MCP', 'TF']
+      if @api_client.config.client_side_validation && opts[:'creation_source'] && !allowable_values.include?(opts[:'creation_source'])
+        fail ArgumentError, "invalid value for \"creation_source\", must be one of #{allowable_values}"
       end
       # verify the required parameter 'feature_flag_id' is set
       if @api_client.config.client_side_validation && feature_flag_id.nil?
@@ -1913,6 +1971,7 @@ module DatadogAPIClient::V2
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'creation_source'] = opts[:'creation_source'] if !opts[:'creation_source'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

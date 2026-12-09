@@ -24,17 +24,32 @@ module DatadogAPIClient::V2
     # The description of the feature flag.
     attr_accessor :description
 
+    # The distribution channel for the feature flag.
+    attr_accessor :distribution_channel
+
     # JSON schema for validation when value_type is JSON.
     attr_accessor :json_schema
 
     # The name of the feature flag.
     attr_accessor :name
 
+    # Whether changes to this feature flag require approval. Setting it to `false` requires the
+    # Feature Flag Approvals Override permission.
+    attr_accessor :require_approval
+
     # Tags associated with the feature flag. This field replaces the full set of
     # existing tags; omit it to leave tags unchanged, or pass an empty array to
     # clear all tags. The owning team is set by including a tag of the form
     # `team:<team-handle>` in this array.
     attr_reader :tags
+
+    # The complete set of variants of the feature flag. Omit it to leave variants unchanged.
+    # Variants are matched by `key`: stored variants missing from the array are deleted, new keys
+    # are created, and existing variants keep their IDs. Moving a name from one surviving variant
+    # to another surviving variant in one request (such as swapping or chaining renames) is not
+    # supported and returns 409; names freed by variants omitted from the array can be reused in
+    # the same request. Must contain at least one variant.
+    attr_reader :variants
 
     attr_accessor :additional_properties
 
@@ -43,9 +58,12 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'description' => :'description',
+        :'distribution_channel' => :'distribution_channel',
         :'json_schema' => :'json_schema',
         :'name' => :'name',
-        :'tags' => :'tags'
+        :'require_approval' => :'require_approval',
+        :'tags' => :'tags',
+        :'variants' => :'variants'
       }
     end
 
@@ -54,9 +72,12 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'description' => :'String',
+        :'distribution_channel' => :'FeatureFlagDistributionChannel',
         :'json_schema' => :'String',
         :'name' => :'String',
-        :'tags' => :'Array<String>'
+        :'require_approval' => :'Boolean',
+        :'tags' => :'Array<String>',
+        :'variants' => :'Array<CreateVariant>'
       }
     end
 
@@ -90,6 +111,10 @@ module DatadogAPIClient::V2
         self.description = attributes[:'description']
       end
 
+      if attributes.key?(:'distribution_channel')
+        self.distribution_channel = attributes[:'distribution_channel']
+      end
+
       if attributes.key?(:'json_schema')
         self.json_schema = attributes[:'json_schema']
       end
@@ -98,9 +123,19 @@ module DatadogAPIClient::V2
         self.name = attributes[:'name']
       end
 
+      if attributes.key?(:'require_approval')
+        self.require_approval = attributes[:'require_approval']
+      end
+
       if attributes.key?(:'tags')
         if (value = attributes[:'tags']).is_a?(Array)
           self.tags = value
+        end
+      end
+
+      if attributes.key?(:'variants')
+        if (value = attributes[:'variants']).is_a?(Array)
+          self.variants = value
         end
       end
     end
@@ -110,6 +145,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def valid?
       return false if !@tags.nil? && @tags.length > 100
+      return false if !@variants.nil? && @variants.length < 1
       true
     end
 
@@ -121,6 +157,16 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "tags", number of items must be less than or equal to 100.'
       end
       @tags = tags
+    end
+
+    # Custom attribute writer method with validation
+    # @param variants [Object] Object to be assigned
+    # @!visibility private
+    def variants=(variants)
+      if !variants.nil? && variants.length < 1
+        fail ArgumentError, 'invalid value for "variants", number of items must be greater than or equal to 1.'
+      end
+      @variants = variants
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -150,9 +196,12 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           description == o.description &&
+          distribution_channel == o.distribution_channel &&
           json_schema == o.json_schema &&
           name == o.name &&
+          require_approval == o.require_approval &&
           tags == o.tags &&
+          variants == o.variants &&
           additional_properties == o.additional_properties
     end
 
@@ -160,7 +209,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [description, json_schema, name, tags, additional_properties].hash
+      [description, distribution_channel, json_schema, name, require_approval, tags, variants, additional_properties].hash
     end
   end
 end

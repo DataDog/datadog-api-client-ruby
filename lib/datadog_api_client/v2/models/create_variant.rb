@@ -27,7 +27,8 @@ module DatadogAPIClient::V2
     # The name of the variant.
     attr_reader :name
 
-    # The value of the variant as a string.
+    # The variant value. For a STRING flag, an explicit empty string is valid.
+    # Omitting the value or sending null returns 400.
     attr_reader :value
 
     attr_accessor :additional_properties

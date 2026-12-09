@@ -72,6 +72,9 @@ module DatadogAPIClient::V2
     # Tags associated with the feature flag.
     attr_accessor :tags
 
+    # Whether the flag is marked as managed by Terraform. The marker does not change permissions or approval requirements.
+    attr_accessor :terraform_managed
+
     # The timestamp when the feature flag was last updated.
     attr_accessor :updated_at
 
@@ -104,6 +107,7 @@ module DatadogAPIClient::V2
         :'staleness_status' => :'staleness_status',
         :'staleness_status_override' => :'staleness_status_override',
         :'tags' => :'tags',
+        :'terraform_managed' => :'terraform_managed',
         :'updated_at' => :'updated_at',
         :'value_type' => :'value_type',
         :'variants' => :'variants'
@@ -131,6 +135,7 @@ module DatadogAPIClient::V2
         :'staleness_status' => :'String',
         :'staleness_status_override' => :'FeatureFlagStalenessStatusOverride',
         :'tags' => :'Array<String>',
+        :'terraform_managed' => :'Boolean',
         :'updated_at' => :'Time',
         :'value_type' => :'ValueType',
         :'variants' => :'Array<Variant>'
@@ -234,6 +239,10 @@ module DatadogAPIClient::V2
         if (value = attributes[:'tags']).is_a?(Array)
           self.tags = value
         end
+      end
+
+      if attributes.key?(:'terraform_managed')
+        self.terraform_managed = attributes[:'terraform_managed']
       end
 
       if attributes.key?(:'updated_at')
@@ -356,6 +365,7 @@ module DatadogAPIClient::V2
           staleness_status == o.staleness_status &&
           staleness_status_override == o.staleness_status_override &&
           tags == o.tags &&
+          terraform_managed == o.terraform_managed &&
           updated_at == o.updated_at &&
           value_type == o.value_type &&
           variants == o.variants &&
@@ -366,7 +376,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [archived_at, bucketing_mode, created_at, created_by, description, distribution_channel, feature_flag_environments, is_favorite, json_schema, key, last_updated_by, name, require_approval, staleness_details, staleness_status, staleness_status_override, tags, updated_at, value_type, variants, additional_properties].hash
+      [archived_at, bucketing_mode, created_at, created_by, description, distribution_channel, feature_flag_environments, is_favorite, json_schema, key, last_updated_by, name, require_approval, staleness_details, staleness_status, staleness_status_override, tags, terraform_managed, updated_at, value_type, variants, additional_properties].hash
     end
   end
 end
