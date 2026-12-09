@@ -21,7 +21,8 @@ module DatadogAPIClient::V2
   class RecommendationsFilterRequestSortItems
     include BaseGenericModel
 
-    # Field to sort by (for example, `@potential_daily_savings`).
+    # Field to sort by (for example, `@potential_daily_savings`, or `timestamp` to order rows by
+    # generation).
     attr_accessor :expression
 
     # Sort direction, either `ASC` or `DESC` (case-insensitive).

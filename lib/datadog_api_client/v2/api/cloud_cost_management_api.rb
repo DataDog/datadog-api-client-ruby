@@ -4490,6 +4490,36 @@ module DatadogAPIClient::V2
     #
     # List cost recommendations matching a filter, with pagination and sorting.
     #
+    # Recommendations are generated once a day for each organization. Each run, called a generation,
+    # is a complete snapshot of the organization's recommendations, and all of its events carry the
+    # time of the run. The request reads the events with `from` <= timestamp < `to` (returned in
+    # `meta.window`). Any 24-hour range holds exactly one generation, so the default range, the last
+    # 24 hours, returns the current recommendations. A longer range returns every generation in it:
+    # each recommendation appears once per generation, and each row's `timestamp` is the time of its
+    # generation. For example, to get a resource's recommendation history, filter on
+    # `@dd_resource_key:<key>`, set `from` to `now-30d`, and sort by `timestamp` in ascending order.
+    # Leave out `from` and `to` to get only the current recommendations.
+    #
+    # In `filter`, `sort`, and `projection`, `@a.b` refers to the recommendation attribute `a.b`, which
+    # `projection` returns in `custom.a.b`, and a bare `a` refers to the tag `a`, which `projection`
+    # returns in `tag.a`.
+    #
+    # Savings and costs are daily amounts in the organization's Cloud Cost Management display currency,
+    # the same amounts as the `@potential_daily_savings` and `@daily_cost` attributes. Multiply them by 30
+    # for a monthly amount or by 365 for a yearly amount.
+    #
+    # Status is live when the time range holds only the latest generation, as the default range does:
+    # the `status` attribute, `view`, and a projected `@status` include dismissals and work item
+    # changes made in the last few minutes, which the `@status` attribute can take up to about
+    # 3 minutes to reflect. Otherwise, for any range that includes an older generation (even one alone),
+    # every row, including those of the latest generation, is returned as stored: `status`, a projected
+    # `@status`, and `view` use the stored status.
+    #
+    # To get the next page, send the same request with `page[token]` set to `meta.page.next_page_token`.
+    # With absolute `from` and `to`, the pages are stable. Without them, or with relative times such as
+    # `now-7d`, the time range moves with the current time, so a paging loop that runs while a
+    # generation enters or leaves the range can skip or repeat rows.
+    #
     # @param body [RecommendationsFilterRequest] 
     # @param opts [Hash] the optional parameters
     # @option opts [Integer] :page_size Number of results per page, from 1 to 5000. Defaults to 50.
@@ -4559,6 +4589,27 @@ module DatadogAPIClient::V2
         @api_client.config.logger.debug "API called: CloudCostManagementAPI#search_cost_recommendations\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
+    end
+
+    # Search cost recommendations.
+    #
+    # Provide a paginated version of {#search_cost_recommendations}, returning all items.
+    #
+    # To use it you need to use a block: search_cost_recommendations_with_pagination { |item| p item }
+    #
+    # @yield [CostRecommendationData] Paginated items
+    def search_cost_recommendations_with_pagination(body, opts = {})
+        api_version = "V2"
+        page_size = @api_client.get_attribute_from_path(opts, "page_size", 50)
+        @api_client.set_attribute_from_path(api_version, opts, "page_size", Integer, page_size)
+        while true do
+            response = search_cost_recommendations(body, opts)
+            @api_client.get_attribute_from_path(response, "data").each { |item| yield(item) }
+            if @api_client.get_attribute_from_path(response, "data").length == 0
+              break
+            end
+            @api_client.set_attribute_from_path(api_version, opts, "page_token", String, @api_client.get_attribute_from_path(response, "meta.page.next_page_token"))
+        end
     end
 
     # Update account filters.

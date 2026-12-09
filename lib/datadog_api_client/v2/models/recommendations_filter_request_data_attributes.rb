@@ -25,12 +25,37 @@ module DatadogAPIClient::V2
     # by dotted paths such as `tags.env` or wildcard patterns such as `*target*`.
     # Arrays are traversed without indexes. Matched objects and arrays are returned whole.
     # A maximum of 256 selectors can be requested. Selectors that match nothing return no field.
+    # Deprecated: use `projection`, which keeps the structure of the selected fields.
+    # A request can't have both `extra_fields` and `projection`.
     attr_reader :extra_fields
 
     # Filter expression applied to the recommendations. When supplied, this attribute overrides
     # `data.id`, including when empty. When omitted, `data.id` is used. If the resulting filter
     # is empty, it defaults to `*`. Scope, view, and pagination still apply.
     attr_accessor :filter
+
+    # Start of the time range to read, inclusive. Accepts an ISO 8601 date and time (for example,
+    # `2026-11-30T12:00:00Z`; a time without an offset is UTC), a date (`2026-11-30`, read as 00:00 UTC),
+    # a Unix timestamp, or date math. A number is a Unix timestamp in seconds when that is at most
+    # 10 years after the current time, and in milliseconds otherwise. Date math starts from `now`, or
+    # from a timestamp followed by `||` (for example, `2026-11-30||+12h`), and applies any number of
+    # `+` or `-` steps (for example, `now-7d`) and `/` rounding steps (for example, `now/d`), with the
+    # units `y`, `M`, `w`, `d`, `h` or `H` (hours), `m`, `s`, and `ms`. A step number is at most
+    # 2147483647, and smaller limits apply to some units. Rounding moves `from` back to the start of
+    # the unit. Times are resolved to the millisecond: a fractional time rounds up to the next
+    # millisecond, and `meta.window` shows the rounded range read. Times before 1970 or after 9999
+    # are rejected. Defaults to 1 day before `to`. A 1-day range holds exactly one generation, so
+    # leave out both `from` and `to` to read the current recommendations.
+    attr_accessor :from
+
+    # Parts of each recommendation event to return in the `custom` and `tag` attributes. `@a.b` selects
+    # the attribute `a.b`, returned in `custom.a.b`; a bare `a` selects the tag `a`, returned in `tag.a`.
+    # A `*` matches any characters within one path segment or tag key, for example `@actions.*_state`.
+    # Selected parts keep the event's structure and JSON types: arrays stay arrays, with only the
+    # selected fields in each element, and a path that ends on an object returns the whole object.
+    # The other attributes are still returned. A maximum of 256 paths can be requested. A request
+    # can't have both `projection` and `extra_fields`.
+    attr_reader :projection
 
     # Recommendations scope. Defaults to `ccm`; use `experiment` for experimental recommendations
     # or `*` for both. An empty value is treated as `ccm`.
@@ -39,8 +64,14 @@ module DatadogAPIClient::V2
     # Ordered list of sort clauses applied to the result set.
     attr_accessor :sort
 
+    # End of the time range to read, exclusive, in the same formats as `from`. Rounding moves `to`
+    # forward to the end of the unit. Defaults to now. `from` must be before `to`. A range that holds
+    # no whole millisecond or no generation returns no recommendations.
+    attr_accessor :to
+
     # Status view to return: `all`, `active` (not dismissed), `dismissed`, `open`, `in-progress`,
     # or `completed`. Defaults to `all`, which returns recommendations in every status.
+    # Unless the time range holds only the latest generation, rows match on their stored status.
     attr_accessor :view
 
     attr_accessor :additional_properties
@@ -51,8 +82,11 @@ module DatadogAPIClient::V2
       {
         :'extra_fields' => :'extra_fields',
         :'filter' => :'filter',
+        :'from' => :'from',
+        :'projection' => :'projection',
         :'scope' => :'scope',
         :'sort' => :'sort',
+        :'to' => :'to',
         :'view' => :'view'
       }
     end
@@ -63,8 +97,11 @@ module DatadogAPIClient::V2
       {
         :'extra_fields' => :'Array<String>',
         :'filter' => :'String',
+        :'from' => :'String',
+        :'projection' => :'Array<String>',
         :'scope' => :'RecommendationsFilterRequestScope',
         :'sort' => :'Array<RecommendationsFilterRequestSortItems>',
+        :'to' => :'String',
         :'view' => :'String'
       }
     end
@@ -97,6 +134,16 @@ module DatadogAPIClient::V2
         self.filter = attributes[:'filter']
       end
 
+      if attributes.key?(:'from')
+        self.from = attributes[:'from']
+      end
+
+      if attributes.key?(:'projection')
+        if (value = attributes[:'projection']).is_a?(Array)
+          self.projection = value
+        end
+      end
+
       if attributes.key?(:'scope')
         self.scope = attributes[:'scope']
       end
@@ -105,6 +152,10 @@ module DatadogAPIClient::V2
         if (value = attributes[:'sort']).is_a?(Array)
           self.sort = value
         end
+      end
+
+      if attributes.key?(:'to')
+        self.to = attributes[:'to']
       end
 
       if attributes.key?(:'view')
@@ -117,6 +168,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def valid?
       return false if !@extra_fields.nil? && @extra_fields.length > 256
+      return false if !@projection.nil? && @projection.length > 256
       true
     end
 
@@ -128,6 +180,16 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "extra_fields", number of items must be less than or equal to 256.'
       end
       @extra_fields = extra_fields
+    end
+
+    # Custom attribute writer method with validation
+    # @param projection [Object] Object to be assigned
+    # @!visibility private
+    def projection=(projection)
+      if !projection.nil? && projection.length > 256
+        fail ArgumentError, 'invalid value for "projection", number of items must be less than or equal to 256.'
+      end
+      @projection = projection
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -158,8 +220,11 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           extra_fields == o.extra_fields &&
           filter == o.filter &&
+          from == o.from &&
+          projection == o.projection &&
           scope == o.scope &&
           sort == o.sort &&
+          to == o.to &&
           view == o.view &&
           additional_properties == o.additional_properties
     end
@@ -168,7 +233,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [extra_fields, filter, scope, sort, view, additional_properties].hash
+      [extra_fields, filter, from, projection, scope, sort, to, view, additional_properties].hash
     end
   end
 end
