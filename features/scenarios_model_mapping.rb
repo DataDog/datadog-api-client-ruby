@@ -4199,6 +4199,7 @@ ScenariosModelMappings = {
             "page_offset" => "Integer",
     },
     "v2.CreateFeatureFlag" => {
+            "creation_source" => "FeatureFlagCreationSource",
             "body" => "CreateFeatureFlagRequest",
     },
     "v2.ListFeatureFlagsEnvironments" => {
@@ -4264,10 +4265,12 @@ ScenariosModelMappings = {
             "feature_flag_id" => "UUID",
     },
     "v2.UpdateFeatureFlag" => {
+            "creation_source" => "FeatureFlagCreationSource",
             "feature_flag_id" => "UUID",
             "body" => "UpdateFeatureFlagRequest",
     },
     "v2.ArchiveFeatureFlag" => {
+            "creation_source" => "FeatureFlagCreationSource",
             "feature_flag_id" => "UUID",
     },
     "v2.CreateAllocationsForFeatureFlagInEnvironment" => {
@@ -4289,17 +4292,21 @@ ScenariosModelMappings = {
             "environment_id" => "UUID",
     },
     "v2.UnarchiveFeatureFlag" => {
+            "creation_source" => "FeatureFlagCreationSource",
             "feature_flag_id" => "UUID",
     },
     "v2.CreateVariantForFeatureFlag" => {
+            "creation_source" => "FeatureFlagCreationSource",
             "feature_flag_id" => "UUID",
             "body" => "CreateVariantRequest",
     },
     "v2.DeleteVariantFromFeatureFlag" => {
+            "creation_source" => "FeatureFlagCreationSource",
             "feature_flag_id" => "UUID",
             "variant_id" => "UUID",
     },
     "v2.UpdateVariantForFeatureFlag" => {
+            "creation_source" => "FeatureFlagCreationSource",
             "feature_flag_id" => "UUID",
             "variant_id" => "UUID",
             "body" => "UpdateVariantRequest",
