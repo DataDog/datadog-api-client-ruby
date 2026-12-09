@@ -22,7 +22,9 @@ module DatadogAPIClient::V2
     include BaseEnumModel
 
     CLOUD_FUNCTION = "cloud_function".freeze
+    CLOUD_RUN_JOB = "cloud_run_job".freeze
     CLOUD_RUN_REVISION = "cloud_run_revision".freeze
+    CLOUD_RUN_WORKER_POOL = "cloud_run_worker_pool".freeze
     GCE_INSTANCE = "gce_instance".freeze
   end
 end
