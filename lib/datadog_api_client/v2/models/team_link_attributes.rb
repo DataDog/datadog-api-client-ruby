@@ -17,11 +17,11 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Team link attributes
+  # Team link attributes. A team can have at most 15 links.
   class TeamLinkAttributes
     include BaseGenericModel
 
-    # The link's label
+    # The link's label. Can't be blank.
     attr_reader :label
 
     # The link's position, used to sort links for the team
@@ -30,7 +30,7 @@ module DatadogAPIClient::V2
     # ID of the team the link is associated with
     attr_accessor :team_id
 
-    # The URL for the link
+    # The URL for the link. Must use the `http`, `https`, `ftp`, or `ftps` scheme.
     attr_reader :url
 
     attr_accessor :additional_properties
@@ -100,6 +100,7 @@ module DatadogAPIClient::V2
       return false if @label.to_s.length > 256
       return false if !@position.nil? && @position > 2147483647
       return false if @url.nil?
+      return false if @url.to_s.length > 8192
       true
     end
 
@@ -132,6 +133,9 @@ module DatadogAPIClient::V2
     def url=(url)
       if url.nil?
         fail ArgumentError, 'invalid value for "url", url cannot be nil.'
+      end
+      if url.to_s.length > 8192
+        fail ArgumentError, 'invalid value for "url", the character length must be smaller than or equal to 8192.'
       end
       @url = url
     end

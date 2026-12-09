@@ -21,26 +21,26 @@ module DatadogAPIClient::V2
   class TeamCreateAttributes
     include BaseGenericModel
 
-    # Unicode representation of the avatar for the team, limited to a single grapheme
+    # Unicode representation of the avatar for the team, limited to a single grapheme of at most 64 bytes.
     attr_accessor :avatar
 
     # Banner selection for the team
-    attr_accessor :banner
+    attr_reader :banner
 
     # Free-form markdown description/content for the team's homepage
-    attr_accessor :description
+    attr_reader :description
 
-    # The team's identifier
+    # The team's identifier. Limited to 195 bytes.
     attr_reader :handle
 
-    # Collection of hidden modules for the team
-    attr_accessor :hidden_modules
+    # Collection of hidden modules for the team. Duplicates are removed, then at most 64 modules are allowed.
+    attr_reader :hidden_modules
 
-    # The name of the team
+    # The name of the team. Can't be blank.
     attr_reader :name
 
-    # Collection of visible modules for the team
-    attr_accessor :visible_modules
+    # Collection of visible modules for the team. Duplicates are removed, then at most 64 modules are allowed.
+    attr_reader :visible_modules
 
     attr_accessor :additional_properties
 
@@ -136,11 +136,39 @@ module DatadogAPIClient::V2
     # @return true if the model is valid
     # @!visibility private
     def valid?
+      return false if !@banner.nil? && @banner > 15
+      return false if !@banner.nil? && @banner < 0
+      return false if !@description.nil? && @description.to_s.length > 16384
       return false if @handle.nil?
       return false if @handle.to_s.length > 195
+      return false if !@hidden_modules.nil? && @hidden_modules.length > 64
       return false if @name.nil?
       return false if @name.to_s.length > 200
+      return false if !@visible_modules.nil? && @visible_modules.length > 64
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param banner [Object] Object to be assigned
+    # @!visibility private
+    def banner=(banner)
+      if !banner.nil? && banner > 15
+        fail ArgumentError, 'invalid value for "banner", must be smaller than or equal to 15.'
+      end
+      if !banner.nil? && banner < 0
+        fail ArgumentError, 'invalid value for "banner", must be greater than or equal to 0.'
+      end
+      @banner = banner
+    end
+
+    # Custom attribute writer method with validation
+    # @param description [Object] Object to be assigned
+    # @!visibility private
+    def description=(description)
+      if !description.nil? && description.to_s.length > 16384
+        fail ArgumentError, 'invalid value for "description", the character length must be smaller than or equal to 16384.'
+      end
+      @description = description
     end
 
     # Custom attribute writer method with validation
@@ -157,6 +185,16 @@ module DatadogAPIClient::V2
     end
 
     # Custom attribute writer method with validation
+    # @param hidden_modules [Object] Object to be assigned
+    # @!visibility private
+    def hidden_modules=(hidden_modules)
+      if !hidden_modules.nil? && hidden_modules.length > 64
+        fail ArgumentError, 'invalid value for "hidden_modules", number of items must be less than or equal to 64.'
+      end
+      @hidden_modules = hidden_modules
+    end
+
+    # Custom attribute writer method with validation
     # @param name [Object] Object to be assigned
     # @!visibility private
     def name=(name)
@@ -167,6 +205,16 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "name", the character length must be smaller than or equal to 200.'
       end
       @name = name
+    end
+
+    # Custom attribute writer method with validation
+    # @param visible_modules [Object] Object to be assigned
+    # @!visibility private
+    def visible_modules=(visible_modules)
+      if !visible_modules.nil? && visible_modules.length > 64
+        fail ArgumentError, 'invalid value for "visible_modules", number of items must be less than or equal to 64.'
+      end
+      @visible_modules = visible_modules
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
