@@ -1731,6 +1731,14 @@ ScenariosModelMappings = {
     "v2.GetInvestigation" => {
             "id" => "String",
     },
+    "v2.ResumeInvestigation" => {
+            "id" => "String",
+            "body" => "ResumeInvestigationRequest",
+    },
+    "v2.SteerInvestigation" => {
+            "id" => "String",
+            "body" => "SteerInvestigationRequest",
+    },
     "v2.CreateAiGatewayBudget" => {
             "body" => "AiGatewayBudgetCreateRequest",
     },
