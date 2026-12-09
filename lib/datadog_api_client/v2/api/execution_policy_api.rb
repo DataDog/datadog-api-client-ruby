@@ -39,12 +39,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(ExecutionPolicyResponse, Integer, Hash)>] ExecutionPolicyResponse data, response status code and response headers
     def create_execution_policy_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.create_execution_policy".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_execution_policy")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_execution_policy"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ExecutionPolicyAPI.create_execution_policy ...'
@@ -112,12 +106,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def delete_execution_policy_with_http_info(policy_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.delete_execution_policy".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_execution_policy")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_execution_policy"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ExecutionPolicyAPI.delete_execution_policy ...'
@@ -183,12 +171,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(ExecutionPolicyResponse, Integer, Hash)>] ExecutionPolicyResponse data, response status code and response headers
     def get_execution_policy_with_http_info(policy_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.get_execution_policy".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_execution_policy")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_execution_policy"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ExecutionPolicyAPI.get_execution_policy ...'
@@ -261,12 +243,6 @@ module DatadogAPIClient::V2
     # @option opts [Array<String>] :sort The sort order for the results. Prefix a field with `-` to sort in descending order. Valid fields are `name`, `effect`, `integration`, `created_at`, and `updated_at`.
     # @return [Array<(ExecutionPolicyListResponse, Integer, Hash)>] ExecutionPolicyListResponse data, response status code and response headers
     def list_execution_policies_with_http_info(opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_execution_policies".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_execution_policies")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_execution_policies"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ExecutionPolicyAPI.list_execution_policies ...'
@@ -330,6 +306,28 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # List execution policies.
+    #
+    # Provide a paginated version of {#list_execution_policies}, returning all items.
+    #
+    # To use it you need to use a block: list_execution_policies_with_pagination { |item| p item }
+    #
+    # @yield [ExecutionPolicyResponseData] Paginated items
+    def list_execution_policies_with_pagination(opts = {})
+        api_version = "V2"
+        page_size = @api_client.get_attribute_from_path(opts, "page_size", 100)
+        @api_client.set_attribute_from_path(api_version, opts, "page_size", Integer, page_size)
+        @api_client.set_attribute_from_path(api_version, opts, "page_number", Integer, 0)
+        while true do
+            response = list_execution_policies(opts)
+            @api_client.get_attribute_from_path(response, "data").each { |item| yield(item) }
+            if @api_client.get_attribute_from_path(response, "data").length < page_size
+              break
+            end
+            @api_client.set_attribute_from_path(api_version, opts, "page_number", Integer, @api_client.get_attribute_from_path(opts, "page_number", 0) + 1)
+        end
+    end
+
     # Update an execution policy.
     #
     # @see #update_execution_policy_with_http_info
@@ -348,12 +346,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(ExecutionPolicyResponse, Integer, Hash)>] ExecutionPolicyResponse data, response status code and response headers
     def update_execution_policy_with_http_info(policy_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.update_execution_policy".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_execution_policy")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_execution_policy"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ExecutionPolicyAPI.update_execution_policy ...'

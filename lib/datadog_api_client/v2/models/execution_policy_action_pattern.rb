@@ -22,8 +22,8 @@ module DatadogAPIClient::V2
     include BaseGenericModel
 
     # The fully qualified action names this policy matches. Use `*` to match all actions
-    # of the integration, or a fully qualified name prefixed with the integration's action
-    # namespace (for example `com.datadoghq.script.*` for the Script integration).
+    # of the integration, or a fully qualified name prefixed with the action
+    # namespace of the integration (for example `com.datadoghq.script.*` for the Script integration).
     attr_reader :action_fqns
 
     # The integration the action pattern applies to.
