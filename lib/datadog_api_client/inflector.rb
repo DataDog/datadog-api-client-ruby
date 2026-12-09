@@ -7766,6 +7766,7 @@ module DatadogAPIClient
           "v2.postmortem_cell" => "PostmortemCell",
           "v2.postmortem_cell_attributes" => "PostmortemCellAttributes",
           "v2.postmortem_cell_definition" => "PostmortemCellDefinition",
+          "v2.postmortem_cell_definition_type" => "PostmortemCellDefinitionType",
           "v2.postmortem_cell_type" => "PostmortemCellType",
           "v2.postmortem_template_attributes_request" => "PostmortemTemplateAttributesRequest",
           "v2.postmortem_template_attributes_response" => "PostmortemTemplateAttributesResponse",

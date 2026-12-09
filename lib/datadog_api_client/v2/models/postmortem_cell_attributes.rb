@@ -21,8 +21,8 @@ module DatadogAPIClient::V2
   class PostmortemCellAttributes
     include BaseGenericModel
 
-    # Definition of a postmortem cell
-    attr_accessor :definition
+    # Definition of a postmortem Markdown cell
+    attr_reader :definition
 
     attr_accessor :additional_properties
 
@@ -63,6 +63,24 @@ module DatadogAPIClient::V2
       if attributes.key?(:'definition')
         self.definition = attributes[:'definition']
       end
+    end
+
+    # Check to see if the all the properties in the model are valid
+    # @return true if the model is valid
+    # @!visibility private
+    def valid?
+      return false if @definition.nil?
+      true
+    end
+
+    # Custom attribute writer method with validation
+    # @param definition [Object] Object to be assigned
+    # @!visibility private
+    def definition=(definition)
+      if definition.nil?
+        fail ArgumentError, 'invalid value for "definition", definition cannot be nil.'
+      end
+      @definition = definition
     end
 
     # Returns the object in the form of hash, with additionalProperties support.

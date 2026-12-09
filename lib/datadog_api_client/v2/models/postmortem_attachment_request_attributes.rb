@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class PostmortemAttachmentRequestAttributes
     include BaseGenericModel
 
-    # The cells of the postmortem
+    # The cells of a postmortem stored in Datadog Notebooks
     attr_accessor :cells
 
     # The content of the postmortem
@@ -30,7 +30,7 @@ module DatadogAPIClient::V2
     # The ID of the postmortem template
     attr_accessor :postmortem_template_id
 
-    # The title of the postmortem
+    # The title of the postmortem. Ignored for Datadog Notebooks postmortems, which are named `Postmortem IR-<number>: <incident title>`.
     attr_accessor :title
 
     attr_accessor :additional_properties

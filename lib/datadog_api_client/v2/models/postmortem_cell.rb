@@ -17,18 +17,15 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # A cell in the postmortem
+  # A cell in the postmortem, in the format of a Notebooks API cell
   class PostmortemCell
     include BaseGenericModel
 
     # Attributes of a postmortem cell
-    attr_accessor :attributes
-
-    # The unique identifier of the cell
-    attr_accessor :id
+    attr_reader :attributes
 
     # The postmortem cell resource type.
-    attr_accessor :type
+    attr_reader :type
 
     attr_accessor :additional_properties
 
@@ -37,7 +34,6 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'attributes' => :'attributes',
-        :'id' => :'id',
         :'type' => :'type'
       }
     end
@@ -47,7 +43,6 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'attributes' => :'PostmortemCellAttributes',
-        :'id' => :'String',
         :'type' => :'PostmortemCellType'
       }
     end
@@ -74,13 +69,38 @@ module DatadogAPIClient::V2
         self.attributes = attributes[:'attributes']
       end
 
-      if attributes.key?(:'id')
-        self.id = attributes[:'id']
-      end
-
       if attributes.key?(:'type')
         self.type = attributes[:'type']
       end
+    end
+
+    # Check to see if the all the properties in the model are valid
+    # @return true if the model is valid
+    # @!visibility private
+    def valid?
+      return false if @attributes.nil?
+      return false if @type.nil?
+      true
+    end
+
+    # Custom attribute writer method with validation
+    # @param attributes [Object] Object to be assigned
+    # @!visibility private
+    def attributes=(attributes)
+      if attributes.nil?
+        fail ArgumentError, 'invalid value for "attributes", attributes cannot be nil.'
+      end
+      @attributes = attributes
+    end
+
+    # Custom attribute writer method with validation
+    # @param type [Object] Object to be assigned
+    # @!visibility private
+    def type=(type)
+      if type.nil?
+        fail ArgumentError, 'invalid value for "type", type cannot be nil.'
+      end
+      @type = type
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -110,7 +130,6 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           attributes == o.attributes &&
-          id == o.id &&
           type == o.type &&
           additional_properties == o.additional_properties
     end
@@ -119,7 +138,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [attributes, id, type, additional_properties].hash
+      [attributes, type, additional_properties].hash
     end
   end
 end

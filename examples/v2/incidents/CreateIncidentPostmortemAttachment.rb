@@ -14,11 +14,11 @@ body = DatadogAPIClient::V2::PostmortemAttachmentRequest.new({
         DatadogAPIClient::V2::PostmortemCell.new({
           attributes: DatadogAPIClient::V2::PostmortemCellAttributes.new({
             definition: DatadogAPIClient::V2::PostmortemCellDefinition.new({
-              content: '## Incident Summary\nThis incident was caused by...',
+              text: '## Incident Summary\nThis incident was caused by...',
+              type: DatadogAPIClient::V2::PostmortemCellDefinitionType::MARKDOWN,
             }),
           }),
-          id: "cell-1",
-          type: DatadogAPIClient::V2::PostmortemCellType::MARKDOWN,
+          type: DatadogAPIClient::V2::PostmortemCellType::NOTEBOOK_CELLS,
         }),
       ],
       content: '# Incident Report - IR-123\n[...]',
