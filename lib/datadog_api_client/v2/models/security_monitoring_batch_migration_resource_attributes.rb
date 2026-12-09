@@ -48,6 +48,9 @@ module DatadogAPIClient::V2
     # or the name of a system actor.
     attr_accessor :last_updated_by
 
+    # How many of the logs the translated rule matches are analyzed by Cloud SIEM.
+    attr_accessor :log_coverage
+
     # The name of the resource.
     attr_reader :name
 
@@ -82,6 +85,7 @@ module DatadogAPIClient::V2
         :'input_type' => :'inputType',
         :'last_updated_at' => :'lastUpdatedAt',
         :'last_updated_by' => :'lastUpdatedBy',
+        :'log_coverage' => :'logCoverage',
         :'name' => :'name',
         :'output' => :'output',
         :'output_type' => :'outputType',
@@ -102,6 +106,7 @@ module DatadogAPIClient::V2
         :'input_type' => :'SecurityMonitoringBatchMigrationResourceInputType',
         :'last_updated_at' => :'Time',
         :'last_updated_by' => :'String',
+        :'log_coverage' => :'SecurityMonitoringBatchMigrationResourceLogCoverage',
         :'name' => :'String',
         :'output' => :'Hash<String, Object>',
         :'output_type' => :'String',
@@ -114,6 +119,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_nullable
       Set.new([
+        :'log_coverage',
         :'output',
       ])
     end
@@ -166,6 +172,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'last_updated_by')
         self.last_updated_by = attributes[:'last_updated_by']
+      end
+
+      if attributes.key?(:'log_coverage')
+        self.log_coverage = attributes[:'log_coverage']
       end
 
       if attributes.key?(:'name')
@@ -318,6 +328,7 @@ module DatadogAPIClient::V2
           input_type == o.input_type &&
           last_updated_at == o.last_updated_at &&
           last_updated_by == o.last_updated_by &&
+          log_coverage == o.log_coverage &&
           name == o.name &&
           output == o.output &&
           output_type == o.output_type &&
@@ -330,7 +341,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [batch_id, created_at, created_by, description, input, input_type, last_updated_at, last_updated_by, name, output, output_type, rule_id, status, additional_properties].hash
+      [batch_id, created_at, created_by, description, input, input_type, last_updated_at, last_updated_by, log_coverage, name, output, output_type, rule_id, status, additional_properties].hash
     end
   end
 end
