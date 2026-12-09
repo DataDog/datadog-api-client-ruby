@@ -36,6 +36,9 @@ module DatadogAPIClient::V2
     attr_accessor :limit
 
     # The value to use for spans that don't have the facet used to group by.
+    # Spans that lack the facet are left out of the results unless this is set.
+    # With several group-by entries, only spans that carry every facet without a `missing` value are counted,
+    # so a combined grouping can come back empty.
     attr_accessor :missing
 
     # A sort rule. With `type: alphabetical` (the default), buckets are sorted by facet value
