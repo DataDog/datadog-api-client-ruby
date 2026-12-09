@@ -19,6 +19,7 @@ body = DatadogAPIClient::V2::MonitorNotificationRuleCreateRequest.new({
         "slack-test-channel",
       ],
       bundle_config: DatadogAPIClient::V2::MonitorNotificationRuleBundleConfig.new({
+        enabled: true,
         duration: 3600,
       }),
     }),
