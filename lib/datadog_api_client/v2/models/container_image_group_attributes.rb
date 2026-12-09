@@ -50,7 +50,7 @@ module DatadogAPIClient::V2
       {
         :'count' => :'Integer',
         :'name' => :'String',
-        :'tags' => :'Object'
+        :'tags' => :'Hash<String, String>'
       }
     end
 

@@ -43,7 +43,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'count' => :'Integer',
-        :'tags' => :'Object'
+        :'tags' => :'Hash<String, String>'
       }
     end
 
