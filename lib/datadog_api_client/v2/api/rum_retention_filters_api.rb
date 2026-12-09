@@ -738,7 +738,7 @@ module DatadogAPIClient::V2
     # Returns RUM retention filter objects without attributes from the request body when the request is successful.
     #
     # @param app_id [String] RUM application ID.
-    # @param body [RumRetentionFiltersOrderRequest] New definition of the RUM retention filter.
+    # @param body [RumRetentionFiltersOrderRequest] The list of RUM retention filter IDs along with their corresponding type to reorder.
     # @param opts [Hash] the optional parameters
     # @return [Array<(RumRetentionFiltersOrderResponse, Integer, Hash)>] RumRetentionFiltersOrderResponse data, response status code and response headers
     def order_retention_filters_with_http_info(app_id, body, opts = {})

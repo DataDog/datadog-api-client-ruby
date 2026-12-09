@@ -28,7 +28,7 @@ module DatadogAPIClient::V2
     # Average start time relative to view start in milliseconds.
     attr_reader :avg_start_time_ms
 
-    # Cache hit rate as a percentage.
+    # Cache hit rate as a ratio between 0 and 1, computed over cached and downloaded requests.
     attr_reader :cache_hit_rate_pct
 
     # Number of requests served from cache.
