@@ -7022,6 +7022,38 @@ ScenariosModelMappings = {
             "content_encoding" => "STIXContentEncoding",
             "body" => "STIXBundleRequest",
     },
+    "v2.UpdateSecurityAgentGlobalKnowledge" => {
+            "body" => "SecurityAgentGlobalKnowledgeUpdateRequest",
+    },
+    "v2.ListSecurityAgentGlobalKnowledgeVersions" => {
+            "page_number" => "Integer",
+            "page_size" => "Integer",
+    },
+    "v2.ListSecurityAgentGuidance" => {
+            "filter_status" => "String",
+            "filter_tag" => "String",
+            "filter_query" => "String",
+            "page_number" => "Integer",
+            "page_size" => "Integer",
+    },
+    "v2.CreateSecurityAgentGuidance" => {
+            "body" => "SecurityAgentGuidanceCreateRequest",
+    },
+    "v2.DeleteSecurityAgentGuidance" => {
+            "guidance_id" => "String",
+    },
+    "v2.GetSecurityAgentGuidance" => {
+            "guidance_id" => "String",
+    },
+    "v2.UpdateSecurityAgentGuidance" => {
+            "guidance_id" => "String",
+            "body" => "SecurityAgentGuidanceUpdateRequest",
+    },
+    "v2.ListSecurityAgentGuidanceVersions" => {
+            "guidance_id" => "String",
+            "page_number" => "Integer",
+            "page_size" => "Integer",
+    },
     "v2.ListSecurityAgentInvestigations" => {
             "filter_signal_id" => "String",
             "filter_title" => "String",
@@ -7067,6 +7099,31 @@ ScenariosModelMappings = {
     },
     "v2.UpdateSecurityAgentOutreachPolicyRules" => {
             "body" => "SecurityAgentOutreachRulesUpdateRequest",
+    },
+    "v2.ListSecurityAgentSituationalKnowledge" => {
+            "filter_status" => "String",
+            "filter_tag" => "String",
+            "filter_query" => "String",
+            "page_number" => "Integer",
+            "page_size" => "Integer",
+    },
+    "v2.CreateSecurityAgentSituationalKnowledge" => {
+            "body" => "SecurityAgentSituationalKnowledgeCreateRequest",
+    },
+    "v2.DeleteSecurityAgentSituationalKnowledge" => {
+            "knowledge_id" => "String",
+    },
+    "v2.GetSecurityAgentSituationalKnowledge" => {
+            "knowledge_id" => "String",
+    },
+    "v2.UpdateSecurityAgentSituationalKnowledge" => {
+            "knowledge_id" => "String",
+            "body" => "SecurityAgentSituationalKnowledgeUpdateRequest",
+    },
+    "v2.ListSecurityAgentSituationalKnowledgeVersions" => {
+            "knowledge_id" => "String",
+            "page_number" => "Integer",
+            "page_size" => "Integer",
     },
     "v2.ReorderScanningGroups" => {
             "body" => "SensitiveDataScannerConfigRequest",
