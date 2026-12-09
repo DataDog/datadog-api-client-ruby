@@ -4253,12 +4253,18 @@ ScenariosModelMappings = {
             "environment_id" => "UUID",
             "include_suggestion_events" => "Boolean",
     },
+    "v2.CreateSavedFilter" => {
+            "body" => "CreateSavedFilterRequest",
+    },
     "v2.GetSavedFilter" => {
             "saved_filter_id" => "UUID",
     },
     "v2.UpdateSavedFilterAttributes" => {
             "saved_filter_id" => "UUID",
             "body" => "PatchSavedFilterRequest",
+    },
+    "v2.ArchiveSavedFilter" => {
+            "saved_filter_id" => "UUID",
     },
     "v2.GetFeatureFlag" => {
             "feature_flag_id" => "UUID",

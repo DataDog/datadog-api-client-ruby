@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # A replacement saved filter targeting rule.
+  # A saved filter targeting rule to create or replace.
   class SavedFilterTargetingRuleRequest
     include BaseGenericModel
 

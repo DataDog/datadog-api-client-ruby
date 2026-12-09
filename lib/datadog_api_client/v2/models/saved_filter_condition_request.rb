@@ -27,6 +27,9 @@ module DatadogAPIClient::V2
     # The comparison operator used by a saved filter condition.
     attr_reader :operator
 
+    # Nested saved-filter references are not supported. Omit this field or send null. All non-null values are rejected.
+    attr_reader :saved_filter_id
+
     # Values used by the condition operator. Values must satisfy the selected operator and the organization targeting limits.
     attr_reader :value
 
@@ -38,6 +41,7 @@ module DatadogAPIClient::V2
       {
         :'attribute' => :'attribute',
         :'operator' => :'operator',
+        :'saved_filter_id' => :'saved_filter_id',
         :'value' => :'value'
       }
     end
@@ -48,8 +52,17 @@ module DatadogAPIClient::V2
       {
         :'attribute' => :'String',
         :'operator' => :'SavedFilterConditionOperator',
+        :'saved_filter_id' => :'String',
         :'value' => :'Array<String>'
       }
+    end
+
+    # List of attributes with nullable: true
+    # @!visibility private
+    def self.openapi_nullable
+      Set.new([
+        :'saved_filter_id',
+      ])
     end
 
     # Initializes the object
@@ -78,6 +91,10 @@ module DatadogAPIClient::V2
         self.operator = attributes[:'operator']
       end
 
+      if attributes.key?(:'saved_filter_id')
+        self.saved_filter_id = attributes[:'saved_filter_id']
+      end
+
       if attributes.key?(:'value')
         if (value = attributes[:'value']).is_a?(Array)
           self.value = value
@@ -92,6 +109,8 @@ module DatadogAPIClient::V2
       return false if @attribute.nil?
       return false if @attribute.to_s.length < 1
       return false if @operator.nil?
+      pattern = Regexp.new(/[^\s\S]/)
+      return false if !@saved_filter_id.nil? && @saved_filter_id !~ pattern
       return false if @value.nil?
       return false if @value.length < 1
       true
@@ -118,6 +137,17 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "operator", operator cannot be nil.'
       end
       @operator = operator
+    end
+
+    # Custom attribute writer method with validation
+    # @param saved_filter_id [Object] Object to be assigned
+    # @!visibility private
+    def saved_filter_id=(saved_filter_id)
+      pattern = Regexp.new(/[^\s\S]/)
+      if !saved_filter_id.nil? && saved_filter_id !~ pattern
+        fail ArgumentError, "invalid value for \"saved_filter_id\", must conform to the pattern #{pattern}."
+      end
+      @saved_filter_id = saved_filter_id
     end
 
     # Custom attribute writer method with validation
@@ -161,6 +191,7 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           attribute == o.attribute &&
           operator == o.operator &&
+          saved_filter_id == o.saved_filter_id &&
           value == o.value &&
           additional_properties == o.additional_properties
     end
@@ -169,7 +200,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [attribute, operator, value, additional_properties].hash
+      [attribute, operator, saved_filter_id, value, additional_properties].hash
     end
   end
 end
