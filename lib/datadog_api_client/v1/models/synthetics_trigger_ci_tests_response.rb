@@ -21,7 +21,7 @@ module DatadogAPIClient::V1
   class SyntheticsTriggerCITestsResponse
     include BaseGenericModel
 
-    # The public ID of the batch triggered.
+    # The CI batch ID, or `null` if no CI batch was created.
     attr_accessor :batch_id
 
     # List of Synthetic locations.

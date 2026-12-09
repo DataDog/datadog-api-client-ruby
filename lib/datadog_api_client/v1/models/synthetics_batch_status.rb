@@ -17,12 +17,14 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V1
-  # Determines whether the batch has passed, failed, or is in progress.
+  # Status of a CI batch or an individual run. A batch status is `in_progress`,
+  # `passed`, or `failed`. An individual run status can also be `skipped`.
   class SyntheticsBatchStatus
     include BaseEnumModel
 
     PASSED = "passed".freeze
     SKIPPED = "skipped".freeze
     FAILED = "failed".freeze
+    IN_PROGRESS = "in_progress".freeze
   end
 end
