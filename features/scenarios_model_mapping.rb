@@ -3841,6 +3841,16 @@ ScenariosModelMappings = {
             "page_offset" => "Integer",
             "page_limit" => "Integer",
     },
+    "v2.ListErrorTrackingSkipReasons" => {
+            "filter_id" => "Array<String>",
+            "filter_source" => "Array<ErrorTrackingIngestionSource>",
+    },
+    "v2.GetErrorTrackingIngestionSummary" => {
+            "filter_from" => "Integer",
+            "filter_to" => "Integer",
+            "filter_query" => "String",
+            "filter_source" => "Array<ErrorTrackingIngestionSource>",
+    },
     "v2.SearchIssues" => {
             "include" => "Array<SearchIssuesIncludeQueryParameterItem>",
             "body" => "IssuesSearchRequest",
