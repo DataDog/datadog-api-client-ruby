@@ -1623,6 +1623,7 @@ module DatadogAPIClient
           "v2.ai_gateway_routing_rule_create_attributes" => "AiGatewayRoutingRuleCreateAttributes",
           "v2.ai_gateway_routing_rule_create_data" => "AiGatewayRoutingRuleCreateData",
           "v2.ai_gateway_routing_rule_create_request" => "AiGatewayRoutingRuleCreateRequest",
+          "v2.ai_gateway_routing_rule_fallback_status_code" => "AiGatewayRoutingRuleFallbackStatusCode",
           "v2.ai_gateway_routing_rule_list_response" => "AiGatewayRoutingRuleListResponse",
           "v2.ai_gateway_routing_rule_replace_attributes" => "AiGatewayRoutingRuleReplaceAttributes",
           "v2.ai_gateway_routing_rule_replace_data" => "AiGatewayRoutingRuleReplaceData",
