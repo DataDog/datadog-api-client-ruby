@@ -5380,6 +5380,10 @@ ScenariosModelMappings = {
     "v2.UpdateIPAllowlist" => {
             "body" => "IPAllowlistUpdateRequest",
     },
+    "v2.GetClusterAutoscalingPeriodicRecommendations" => {
+            "cluster_name" => "String",
+            "filter_cluster_id" => "String",
+    },
     "v2.SubmitLog" => {
             "content_encoding" => "ContentEncoding",
             "ddtags" => "String",
