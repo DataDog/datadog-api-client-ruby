@@ -27,7 +27,7 @@ module DatadogAPIClient::V2
     # A list of origin patterns allowed for cross-origin session tracking.
     attr_accessor :allowed_tracking_origins
 
-    # The ID of the RUM application this configuration belongs to.
+    # RUM application ID.
     attr_reader :application_id
 
     # A list of dynamic option key-value pairs.
@@ -92,7 +92,7 @@ module DatadogAPIClient::V2
       {
         :'allowed_tracing_urls' => :'Array<RumSdkConfigTracingUrlConfig>',
         :'allowed_tracking_origins' => :'Array<RumSdkConfigMatchOption>',
-        :'application_id' => :'String',
+        :'application_id' => :'UUID',
         :'context' => :'Array<RumSdkConfigDynamicOptionPair>',
         :'default_privacy_level' => :'String',
         :'enable_privacy_for_action_name' => :'Boolean',
