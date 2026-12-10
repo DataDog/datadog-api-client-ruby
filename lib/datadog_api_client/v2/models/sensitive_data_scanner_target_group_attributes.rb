@@ -27,8 +27,15 @@ module DatadogAPIClient::V2
     # Whether or not the group is enabled.
     attr_reader :is_enabled
 
+    # How the rules of the scanning group are managed. A `managed` group includes every library rule
+    # with one of its subscribed rule labels. A `user` group only includes the rules added to it.
+    attr_accessor :management_mode
+
     # Name of the group.
     attr_reader :name
+
+    # Labels of the library rules included in a managed group. Empty for a user group.
+    attr_accessor :subscribed_rule_labels
 
     # Targets the scanning group applies to. A scanning group has a single target for now.
     attr_reader :targets
@@ -41,7 +48,9 @@ module DatadogAPIClient::V2
       {
         :'description' => :'description',
         :'is_enabled' => :'is_enabled',
+        :'management_mode' => :'management_mode',
         :'name' => :'name',
+        :'subscribed_rule_labels' => :'subscribed_rule_labels',
         :'targets' => :'targets'
       }
     end
@@ -52,7 +61,9 @@ module DatadogAPIClient::V2
       {
         :'description' => :'String',
         :'is_enabled' => :'Boolean',
+        :'management_mode' => :'SensitiveDataScannerGroupManagementMode',
         :'name' => :'String',
+        :'subscribed_rule_labels' => :'Array<String>',
         :'targets' => :'Array<SensitiveDataScannerGroupTarget>'
       }
     end
@@ -83,8 +94,18 @@ module DatadogAPIClient::V2
         self.is_enabled = attributes[:'is_enabled']
       end
 
+      if attributes.key?(:'management_mode')
+        self.management_mode = attributes[:'management_mode']
+      end
+
       if attributes.key?(:'name')
         self.name = attributes[:'name']
+      end
+
+      if attributes.key?(:'subscribed_rule_labels')
+        if (value = attributes[:'subscribed_rule_labels']).is_a?(Array)
+          self.subscribed_rule_labels = value
+        end
       end
 
       if attributes.key?(:'targets')
@@ -173,7 +194,9 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           description == o.description &&
           is_enabled == o.is_enabled &&
+          management_mode == o.management_mode &&
           name == o.name &&
+          subscribed_rule_labels == o.subscribed_rule_labels &&
           targets == o.targets &&
           additional_properties == o.additional_properties
     end
@@ -182,7 +205,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [description, is_enabled, name, targets, additional_properties].hash
+      [description, is_enabled, management_mode, name, subscribed_rule_labels, targets, additional_properties].hash
     end
   end
 end

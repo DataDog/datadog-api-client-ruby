@@ -9601,6 +9601,7 @@ module DatadogAPIClient
           "v2.sensitive_data_scanner_group_included_item" => "SensitiveDataScannerGroupIncludedItem",
           "v2.sensitive_data_scanner_group_item" => "SensitiveDataScannerGroupItem",
           "v2.sensitive_data_scanner_group_list" => "SensitiveDataScannerGroupList",
+          "v2.sensitive_data_scanner_group_management_mode" => "SensitiveDataScannerGroupManagementMode",
           "v2.sensitive_data_scanner_group_relationships" => "SensitiveDataScannerGroupRelationships",
           "v2.sensitive_data_scanner_group_response" => "SensitiveDataScannerGroupResponse",
           "v2.sensitive_data_scanner_group_target" => "SensitiveDataScannerGroupTarget",
