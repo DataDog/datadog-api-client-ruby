@@ -12,6 +12,9 @@ body = DatadogAPIClient::V2::AiGatewayRoutingRuleCreateRequest.new({
     attributes: DatadogAPIClient::V2::AiGatewayRoutingRuleCreateAttributes.new({
       description: "Routes coding traffic to the fastest available model.",
       display_name: "Coding fallback",
+      fallback_status_codes: [
+        DatadogAPIClient::V2::AiGatewayRoutingRuleFallbackStatusCode::BAD_REQUEST,
+      ],
       initial_bindings: [
         DatadogAPIClient::V2::AiGatewayProviderInitialBinding.new({
           principals: [

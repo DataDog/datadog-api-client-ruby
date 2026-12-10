@@ -48,7 +48,7 @@ module DatadogAPIClient::V1
     # This is not included in responses for `monitor` based SLOs.
     attr_accessor :series
 
-    # mapping of string timeframe to the SLO threshold.
+    # Mapping of string timeframe to the SLO threshold.
     attr_accessor :thresholds
 
     # The `to` timestamp in epoch seconds.
