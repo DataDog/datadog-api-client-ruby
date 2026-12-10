@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class RumRecoverySessionInput
     include BaseGenericModel
 
-    # RUM application ID.
+    # Application UUID.
     attr_reader :application_id
 
     # Session UUID.

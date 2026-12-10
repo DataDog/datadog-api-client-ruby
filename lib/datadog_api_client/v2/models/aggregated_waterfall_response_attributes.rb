@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class AggregatedWaterfallResponseAttributes
     include BaseGenericModel
 
-    # RUM application ID.
+    # The RUM application ID that was analyzed.
     attr_reader :application_id
 
     # Performance criteria used to filter view instances by a metric threshold, or null if no

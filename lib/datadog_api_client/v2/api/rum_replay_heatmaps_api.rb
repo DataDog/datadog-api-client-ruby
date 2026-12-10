@@ -171,7 +171,7 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @option opts [String] :filter_device_type Device type to filter snapshots.
     # @option opts [Integer] :page_limit Maximum number of snapshots to return.
-    # @option opts [UUID] :filter_application_id Filter by application ID.
+    # @option opts [String] :filter_application_id Filter by application ID.
     # @return [Array<(SnapshotArray, Integer, Hash)>] SnapshotArray data, response status code and response headers
     def list_replay_heatmap_snapshots_with_http_info(filter_view_name, opts = {})
 
