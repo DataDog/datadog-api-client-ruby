@@ -4479,6 +4479,99 @@ ScenariosModelMappings = {
             "ts_start" => "Integer",
             "ts_end" => "Integer",
     },
+    "v2.ListGPUBenchmarks" => {
+            "filter_name" => "String",
+            "filter_deployment_source" => "GpuBenchmarkDeploymentSource",
+            "filter_deployment_tag_key" => "GpuBenchmarkDeploymentTagKey",
+            "filter_deployment_name" => "String",
+            "filter_deployment_env" => "String",
+            "filter_deployment_namespace" => "String",
+            "filter_deployment_datacenter" => "String",
+            "page_limit" => "Integer",
+            "page_offset" => "Integer",
+    },
+    "v2.CreateGPUBenchmark" => {
+            "body" => "GpuBenchmarkCreateRequest",
+    },
+    "v2.ListGPUBenchmarkDatasets" => {
+            "page_limit" => "Integer",
+            "page_offset" => "Integer",
+    },
+    "v2.CreateGPUBenchmarkDataset" => {
+            "body" => "GpuBenchmarkDatasetCreateRequest",
+    },
+    "v2.DeleteGPUBenchmarkDataset" => {
+            "dataset_id" => "UUID",
+    },
+    "v2.GetGPUBenchmarkDataset" => {
+            "dataset_id" => "UUID",
+    },
+    "v2.CompleteGPUBenchmarkDataset" => {
+            "dataset_id" => "UUID",
+            "body" => "GpuBenchmarkDatasetCompleteRequest",
+    },
+    "v2.UploadGPUBenchmarkDatasetPart" => {
+            "dataset_id" => "UUID",
+            "part" => "Integer",
+            "file" => "File",
+    },
+    "v2.GetGPUBenchmarkRun" => {
+            "run_id" => "UUID",
+    },
+    "v2.CancelGPUBenchmarkRun" => {
+            "run_id" => "UUID",
+    },
+    "v2.CompareGPUBenchmarkRun" => {
+            "run_id" => "UUID",
+            "with" => "UUID",
+    },
+    "v2.DeclareGPUBenchmarkRunEndpointConfig" => {
+            "run_id" => "UUID",
+            "body" => "GpuBenchmarkEndpointConfigRequest",
+    },
+    "v2.GetGPUBenchmarkSweep" => {
+            "sweep_id" => "UUID",
+    },
+    "v2.CancelGPUBenchmarkSweep" => {
+            "sweep_id" => "UUID",
+    },
+    "v2.CompareGPUBenchmarkSweep" => {
+            "sweep_id" => "UUID",
+            "with" => "UUID",
+    },
+    "v2.TestGPUBenchmarkConnection" => {
+            "body" => "GpuBenchmarkConnectionTestRequest",
+    },
+    "v2.DeleteGPUBenchmark" => {
+            "benchmark_id" => "UUID",
+    },
+    "v2.GetGPUBenchmark" => {
+            "benchmark_id" => "UUID",
+    },
+    "v2.UpdateGPUBenchmark" => {
+            "benchmark_id" => "UUID",
+            "body" => "GpuBenchmarkUpdateRequest",
+    },
+    "v2.ListGPUBenchmarkRuns" => {
+            "benchmark_id" => "UUID",
+            "filter_sweep_id" => "UUID",
+            "page_limit" => "Integer",
+            "page_offset" => "Integer",
+    },
+    "v2.CreateGPUBenchmarkRun" => {
+            "benchmark_id" => "UUID",
+            "idempotency_key" => "String",
+    },
+    "v2.ListGPUBenchmarkSweeps" => {
+            "benchmark_id" => "UUID",
+            "page_limit" => "Integer",
+            "page_offset" => "Integer",
+    },
+    "v2.CreateGPUBenchmarkSweep" => {
+            "benchmark_id" => "UUID",
+            "idempotency_key" => "String",
+            "body" => "GpuBenchmarkSweepCreateRequest",
+    },
     "v2.CreateHamrOrgConnection" => {
             "body" => "HamrOrgConnectionRequest",
     },
