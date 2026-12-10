@@ -7162,6 +7162,40 @@ ScenariosModelMappings = {
             "content_encoding" => "STIXContentEncoding",
             "body" => "STIXBundleRequest",
     },
+    "v2.ListSecurityAgentSituationalKnowledge" => {
+            "q" => "String",
+            "status" => "SecurityAgentSituationalKnowledgeNonDeletedStatus",
+            "author_uuid" => "Array<String>",
+            "knowledge_id" => "Array<String>",
+            "expires_before" => "Time",
+            "expires_after" => "Time",
+            "sort" => "String",
+            "page_number" => "Integer",
+            "page_size" => "Integer",
+    },
+    "v2.CreateSecurityAgentSituationalKnowledge" => {
+            "body" => "SecurityAgentSituationalKnowledgeRequest",
+    },
+    "v2.GetSecurityAgentSituationalKnowledgeCounts" => {
+            "q" => "String",
+            "status" => "SecurityAgentSituationalKnowledgeNonDeletedStatus",
+            "author_uuid" => "Array<String>",
+            "knowledge_id" => "Array<String>",
+            "expires_before" => "Time",
+            "expires_after" => "Time",
+            "group_by" => "Array<SecurityAgentSituationalKnowledgeGroupBy>",
+    },
+    "v2.DeleteSecurityAgentSituationalKnowledge" => {
+            "knowledge_id" => "String",
+            "expected_version" => "Integer",
+    },
+    "v2.GetSecurityAgentSituationalKnowledge" => {
+            "knowledge_id" => "String",
+    },
+    "v2.UpdateSecurityAgentSituationalKnowledge" => {
+            "knowledge_id" => "String",
+            "body" => "SecurityAgentSituationalKnowledgeRequest",
+    },
     "v2.ListSecurityAgentInvestigations" => {
             "filter_signal_id" => "String",
             "filter_title" => "String",

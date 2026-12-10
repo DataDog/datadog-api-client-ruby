@@ -284,6 +284,157 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Create a situational knowledge entry.
+    #
+    # @see #create_security_agent_situational_knowledge_with_http_info
+    def create_security_agent_situational_knowledge(body, opts = {})
+      data, _status_code, _headers = create_security_agent_situational_knowledge_with_http_info(body, opts)
+      data
+    end
+
+    # Create a situational knowledge entry.
+    #
+    # Create a situational knowledge entry. The server assigns its `knowledge_id`. A new entry's `status` must be
+    # `enabled` or `disabled`.
+    #
+    # @param body [SecurityAgentSituationalKnowledgeRequest] The entry to create.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentSituationalKnowledgeResponse, Integer, Hash)>] SecurityAgentSituationalKnowledgeResponse data, response status code and response headers
+    def create_security_agent_situational_knowledge_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.create_security_agent_situational_knowledge".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_security_agent_situational_knowledge")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_security_agent_situational_knowledge"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.create_security_agent_situational_knowledge ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling BitsSecurityAnalystAPI.create_security_agent_situational_knowledge"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/analyst_situational_knowledge'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentSituationalKnowledgeResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :create_security_agent_situational_knowledge,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#create_security_agent_situational_knowledge\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Delete a situational knowledge entry.
+    #
+    # @see #delete_security_agent_situational_knowledge_with_http_info
+    def delete_security_agent_situational_knowledge(knowledge_id, opts = {})
+      data, _status_code, _headers = delete_security_agent_situational_knowledge_with_http_info(knowledge_id, opts)
+      data
+    end
+
+    # Delete a situational knowledge entry.
+    #
+    # Delete a situational knowledge entry and return it with status `deleted`. Deleting a deleted entry changes
+    # nothing.
+    #
+    # @param knowledge_id [String] The ID of the situational knowledge entry.
+    # @param opts [Hash] the optional parameters
+    # @option opts [Integer] :expected_version The version of the entry the caller reviewed. When set, the request fails with `409` if the entry changed since.
+    # @return [Array<(SecurityAgentSituationalKnowledgeResponse, Integer, Hash)>] SecurityAgentSituationalKnowledgeResponse data, response status code and response headers
+    def delete_security_agent_situational_knowledge_with_http_info(knowledge_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.delete_security_agent_situational_knowledge".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_security_agent_situational_knowledge")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_security_agent_situational_knowledge"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.delete_security_agent_situational_knowledge ...'
+      end
+      # verify the required parameter 'knowledge_id' is set
+      if @api_client.config.client_side_validation && knowledge_id.nil?
+        fail ArgumentError, "Missing the required parameter 'knowledge_id' when calling BitsSecurityAnalystAPI.delete_security_agent_situational_knowledge"
+      end
+      if @api_client.config.client_side_validation && !opts[:'expected_version'].nil? && opts[:'expected_version'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"expected_version"]" when calling BitsSecurityAnalystAPI.delete_security_agent_situational_knowledge, must be greater than or equal to 1.'
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/analyst_situational_knowledge/{knowledge_id}'.sub('{knowledge_id}', CGI.escape(knowledge_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'expected_version'] = opts[:'expected_version'] if !opts[:'expected_version'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentSituationalKnowledgeResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :delete_security_agent_situational_knowledge,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#delete_security_agent_situational_knowledge\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get a Bits Security Analyst investigation.
     #
     # @see #get_security_agent_investigation_with_http_info
@@ -429,6 +580,171 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Get a situational knowledge entry.
+    #
+    # @see #get_security_agent_situational_knowledge_with_http_info
+    def get_security_agent_situational_knowledge(knowledge_id, opts = {})
+      data, _status_code, _headers = get_security_agent_situational_knowledge_with_http_info(knowledge_id, opts)
+      data
+    end
+
+    # Get a situational knowledge entry.
+    #
+    # Get one situational knowledge entry. Returns `404` for an entry the list does not return, such as a deleted
+    # entry.
+    #
+    # @param knowledge_id [String] The ID of the situational knowledge entry.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentSituationalKnowledgeResponse, Integer, Hash)>] SecurityAgentSituationalKnowledgeResponse data, response status code and response headers
+    def get_security_agent_situational_knowledge_with_http_info(knowledge_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_security_agent_situational_knowledge".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_security_agent_situational_knowledge")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_security_agent_situational_knowledge"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.get_security_agent_situational_knowledge ...'
+      end
+      # verify the required parameter 'knowledge_id' is set
+      if @api_client.config.client_side_validation && knowledge_id.nil?
+        fail ArgumentError, "Missing the required parameter 'knowledge_id' when calling BitsSecurityAnalystAPI.get_security_agent_situational_knowledge"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/analyst_situational_knowledge/{knowledge_id}'.sub('{knowledge_id}', CGI.escape(knowledge_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentSituationalKnowledgeResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_security_agent_situational_knowledge,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#get_security_agent_situational_knowledge\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Count situational knowledge entries.
+    #
+    # @see #get_security_agent_situational_knowledge_counts_with_http_info
+    def get_security_agent_situational_knowledge_counts(group_by, opts = {})
+      data, _status_code, _headers = get_security_agent_situational_knowledge_counts_with_http_info(group_by, opts)
+      data
+    end
+
+    # Count situational knowledge entries.
+    #
+    # Count the organization's situational knowledge entries that match the filters, grouped by the `group_by`
+    # fields. Returns one bucket per combination of the grouped values, at most 50 buckets, largest first.
+    #
+    # @param group_by [Array<SecurityAgentSituationalKnowledgeGroupBy>] The fields to group by. Repeat the parameter to group by several fields.
+    # @param opts [Hash] the optional parameters
+    # @option opts [String] :q Keyword filter on title and content, at most 256 bytes. Matches partial words, reordered words, and small typos.
+    # @option opts [SecurityAgentSituationalKnowledgeNonDeletedStatus] :status Only return entries with this status. When omitted, returns entries of every status except `deleted`.
+    # @option opts [Array<String>] :author_uuid Only return entries saved by one of these users. Repeat the parameter for several users, at most 100.
+    # @option opts [Array<String>] :knowledge_id Only return the entries with these IDs. Repeat the parameter for several entries, at most 100. IDs with no matching entry are left out.
+    # @option opts [Time] :expires_before Only return entries that expire strictly before this time. Entries that never expire are left out.
+    # @option opts [Time] :expires_after Only return entries that expire at or after this time, and entries that never expire.
+    # @return [Array<(SecurityAgentSituationalKnowledgeCountsResponse, Integer, Hash)>] SecurityAgentSituationalKnowledgeCountsResponse data, response status code and response headers
+    def get_security_agent_situational_knowledge_counts_with_http_info(group_by, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_security_agent_situational_knowledge_counts".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_security_agent_situational_knowledge_counts")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_security_agent_situational_knowledge_counts"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.get_security_agent_situational_knowledge_counts ...'
+      end
+      allowable_values = ['pending_approval', 'enabled', 'disabled']
+      if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
+        fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
+      end
+      # verify the required parameter 'group_by' is set
+      if @api_client.config.client_side_validation && group_by.nil?
+        fail ArgumentError, "Missing the required parameter 'group_by' when calling BitsSecurityAnalystAPI.get_security_agent_situational_knowledge_counts"
+      end
+      if @api_client.config.client_side_validation && group_by.length < 1
+        fail ArgumentError, 'invalid value for "group_by" when calling BitsSecurityAnalystAPI.get_security_agent_situational_knowledge_counts, number of items must be greater than or equal to 1.'
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/analyst_situational_knowledge/counts'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'group_by'] = @api_client.build_collection_param(group_by, :multi)
+      query_params[:'q'] = opts[:'q'] if !opts[:'q'].nil?
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'author_uuid'] = @api_client.build_collection_param(opts[:'author_uuid'], :multi) if !opts[:'author_uuid'].nil?
+      query_params[:'knowledge_id'] = @api_client.build_collection_param(opts[:'knowledge_id'], :multi) if !opts[:'knowledge_id'].nil?
+      query_params[:'expires_before'] = opts[:'expires_before'] if !opts[:'expires_before'].nil?
+      query_params[:'expires_after'] = opts[:'expires_after'] if !opts[:'expires_after'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentSituationalKnowledgeCountsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_security_agent_situational_knowledge_counts,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+      new_options[:query_string_normalizer] = HTTParty::Request::NON_RAILS_QUERY_STRING_NORMALIZER
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#get_security_agent_situational_knowledge_counts\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List Bits Security Analyst investigations.
     #
     # @see #list_security_agent_investigations_with_http_info
@@ -534,6 +850,103 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#list_security_agent_investigations\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List situational knowledge entries.
+    #
+    # @see #list_security_agent_situational_knowledge_with_http_info
+    def list_security_agent_situational_knowledge(opts = {})
+      data, _status_code, _headers = list_security_agent_situational_knowledge_with_http_info(opts)
+      data
+    end
+
+    # List situational knowledge entries.
+    #
+    # List the organization's situational knowledge: short notes that Bits Security Analyst reads in the
+    # investigations they apply to. Entries are filtered, sorted, and paginated; `meta.total_count` is the size of
+    # the filtered set. Deleted entries are never returned.
+    #
+    # @param opts [Hash] the optional parameters
+    # @option opts [String] :q Keyword filter on title and content, at most 256 bytes. Matches partial words, reordered words, and small typos.
+    # @option opts [SecurityAgentSituationalKnowledgeNonDeletedStatus] :status Only return entries with this status. When omitted, returns entries of every status except `deleted`.
+    # @option opts [Array<String>] :author_uuid Only return entries saved by one of these users. Repeat the parameter for several users, at most 100.
+    # @option opts [Array<String>] :knowledge_id Only return the entries with these IDs. Repeat the parameter for several entries, at most 100. IDs with no matching entry are left out.
+    # @option opts [Time] :expires_before Only return entries that expire strictly before this time. Entries that never expire are left out.
+    # @option opts [Time] :expires_after Only return entries that expire at or after this time, and entries that never expire.
+    # @option opts [String] :sort Comma-separated sort keys; prefix a key with `-` for descending order, like `status,-modified_at`. Allowed keys: `modified_at`, `created_at`, `expiration_time`, `status`, `author_uuid`, `description`. Defaults to `-modified_at`.
+    # @option opts [Integer] :page_number The 1-indexed page to return. Defaults to 1.
+    # @option opts [Integer] :page_size The maximum number of entries per page. Defaults to 10; values above 50 are capped at 50.
+    # @return [Array<(SecurityAgentSituationalKnowledgeListResponse, Integer, Hash)>] SecurityAgentSituationalKnowledgeListResponse data, response status code and response headers
+    def list_security_agent_situational_knowledge_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_security_agent_situational_knowledge".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_security_agent_situational_knowledge")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_security_agent_situational_knowledge"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.list_security_agent_situational_knowledge ...'
+      end
+      allowable_values = ['pending_approval', 'enabled', 'disabled']
+      if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
+        fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_number'].nil? && opts[:'page_number'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page_number"]" when calling BitsSecurityAnalystAPI.list_security_agent_situational_knowledge, must be greater than or equal to 1.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_size'].nil? && opts[:'page_size'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page_size"]" when calling BitsSecurityAnalystAPI.list_security_agent_situational_knowledge, must be greater than or equal to 1.'
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/analyst_situational_knowledge'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'q'] = opts[:'q'] if !opts[:'q'].nil?
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'author_uuid'] = @api_client.build_collection_param(opts[:'author_uuid'], :multi) if !opts[:'author_uuid'].nil?
+      query_params[:'knowledge_id'] = @api_client.build_collection_param(opts[:'knowledge_id'], :multi) if !opts[:'knowledge_id'].nil?
+      query_params[:'expires_before'] = opts[:'expires_before'] if !opts[:'expires_before'].nil?
+      query_params[:'expires_after'] = opts[:'expires_after'] if !opts[:'expires_after'].nil?
+      query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
+      query_params[:'page[number]'] = opts[:'page_number'] if !opts[:'page_number'].nil?
+      query_params[:'page[size]'] = opts[:'page_size'] if !opts[:'page_size'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentSituationalKnowledgeListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_security_agent_situational_knowledge,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+      new_options[:query_string_normalizer] = HTTParty::Request::NON_RAILS_QUERY_STRING_NORMALIZER
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#list_security_agent_situational_knowledge\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -755,6 +1168,89 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#update_security_agent_outreach_policy_rules\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update a situational knowledge entry.
+    #
+    # @see #update_security_agent_situational_knowledge_with_http_info
+    def update_security_agent_situational_knowledge(knowledge_id, body, opts = {})
+      data, _status_code, _headers = update_security_agent_situational_knowledge_with_http_info(knowledge_id, body, opts)
+      data
+    end
+
+    # Update a situational knowledge entry.
+    #
+    # Replace a situational knowledge entry with the given fields. Each change increments `version`; sending the
+    # current fields again changes nothing.
+    #
+    # To approve an entry Bits Security Analyst suggested (status `pending_approval`), send the reviewed fields
+    # with `approve: true`, `status: enabled`, and the reviewed `expected_version`. Editing a pending entry also
+    # requires `expected_version`.
+    #
+    # @param knowledge_id [String] The ID of the situational knowledge entry.
+    # @param body [SecurityAgentSituationalKnowledgeRequest] The new fields of the entry.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentSituationalKnowledgeResponse, Integer, Hash)>] SecurityAgentSituationalKnowledgeResponse data, response status code and response headers
+    def update_security_agent_situational_knowledge_with_http_info(knowledge_id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_security_agent_situational_knowledge".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_security_agent_situational_knowledge")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_security_agent_situational_knowledge"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.update_security_agent_situational_knowledge ...'
+      end
+      # verify the required parameter 'knowledge_id' is set
+      if @api_client.config.client_side_validation && knowledge_id.nil?
+        fail ArgumentError, "Missing the required parameter 'knowledge_id' when calling BitsSecurityAnalystAPI.update_security_agent_situational_knowledge"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling BitsSecurityAnalystAPI.update_security_agent_situational_knowledge"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/analyst_situational_knowledge/{knowledge_id}'.sub('{knowledge_id}', CGI.escape(knowledge_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentSituationalKnowledgeResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_security_agent_situational_knowledge,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#update_security_agent_situational_knowledge\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
