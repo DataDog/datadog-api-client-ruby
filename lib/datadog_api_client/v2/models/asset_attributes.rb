@@ -39,7 +39,7 @@ module DatadogAPIClient::V2
     # List of teams that own the asset.
     attr_accessor :teams
 
-    # The asset type
+    # The asset type. `ServerlessFunction` is deprecated and no longer returned or accepted by the API; use `ServerlessFunctionCode` instead.
     attr_reader :type
 
     # Asset version.

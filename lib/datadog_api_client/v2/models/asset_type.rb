@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The asset type
+  # The asset type. `ServerlessFunction` is deprecated and no longer returned or accepted by the API; use `ServerlessFunctionCode` instead.
   class AssetType
     include BaseEnumModel
 
@@ -27,5 +27,6 @@ module DatadogAPIClient::V2
     HOSTIMAGE = "HostImage".freeze
     IMAGE = "Image".freeze
     SERVERLESSFUNCTION = "ServerlessFunction".freeze
+    SERVERLESSFUNCTIONCODE = "ServerlessFunctionCode".freeze
   end
 end
