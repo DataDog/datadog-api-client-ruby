@@ -7065,6 +7065,16 @@ ScenariosModelMappings = {
             "content_encoding" => "STIXContentEncoding",
             "body" => "STIXBundleRequest",
     },
+    "v2.DeleteSecurityAgentActionConnection" => {
+            "source_id" => "String",
+    },
+    "v2.GetSecurityAgentActionConnection" => {
+            "source_id" => "String",
+    },
+    "v2.UpdateSecurityAgentActionConnection" => {
+            "source_id" => "String",
+            "body" => "SecurityAgentActionConnectionUpdateRequest",
+    },
     "v2.ListSecurityAgentInvestigations" => {
             "filter_signal_id" => "String",
             "filter_title" => "String",
@@ -7110,6 +7120,28 @@ ScenariosModelMappings = {
     },
     "v2.UpdateSecurityAgentOutreachPolicyRules" => {
             "body" => "SecurityAgentOutreachRulesUpdateRequest",
+    },
+    "v2.ListSecurityAgentRuleActivations" => {
+            "filter_compatible" => "Boolean",
+            "filter_enabled" => "Boolean",
+            "page_number" => "Integer",
+            "page_size" => "Integer",
+    },
+    "v2.UpdateSecurityAgentRuleActivations" => {
+            "body" => "SecurityAgentRuleActivationsBulkUpdateRequest",
+    },
+    "v2.DeleteSecurityAgentRuleActivation" => {
+            "rule_id" => "String",
+    },
+    "v2.GetSecurityAgentRuleActivation" => {
+            "rule_id" => "String",
+    },
+    "v2.UpdateSecurityAgentRuleActivation" => {
+            "rule_id" => "String",
+            "body" => "SecurityAgentRuleActivationUpdateRequest",
+    },
+    "v2.UpdateSecurityAgentSettings" => {
+            "body" => "SecurityAgentSettingsUpdateRequest",
     },
     "v2.ReorderScanningGroups" => {
             "body" => "SensitiveDataScannerConfigRequest",

@@ -197,6 +197,221 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Delete an action connection binding.
+    #
+    # @see #delete_security_agent_action_connection_with_http_info
+    def delete_security_agent_action_connection(source_id, opts = {})
+      delete_security_agent_action_connection_with_http_info(source_id, opts)
+      nil
+    end
+
+    # Delete an action connection binding.
+    #
+    # Remove the Workflow Automation action connection binding for an external source in Bits Security Analyst.
+    #
+    # @param source_id [String] The external source identifier (for example, `urlscan`, `sentinelone`, or `crowdstrike`).
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def delete_security_agent_action_connection_with_http_info(source_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.delete_security_agent_action_connection".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_security_agent_action_connection")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_security_agent_action_connection"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.delete_security_agent_action_connection ...'
+      end
+      # verify the required parameter 'source_id' is set
+      if @api_client.config.client_side_validation && source_id.nil?
+        fail ArgumentError, "Missing the required parameter 'source_id' when calling BitsSecurityAnalystAPI.delete_security_agent_action_connection"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/security_agent/action_connections/{source_id}'.sub('{source_id}', CGI.escape(source_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :delete_security_agent_action_connection,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#delete_security_agent_action_connection\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Deactivate a detection rule.
+    #
+    # @see #delete_security_agent_rule_activation_with_http_info
+    def delete_security_agent_rule_activation(rule_id, opts = {})
+      delete_security_agent_rule_activation_with_http_info(rule_id, opts)
+      nil
+    end
+
+    # Deactivate a detection rule.
+    #
+    # Disable Bits Security Analyst investigations for a single Cloud SIEM detection rule. This endpoint skips
+    # compatibility checks so deprecated or deleted detection rules can always be cleanly deactivated.
+    #
+    # @param rule_id [String] The Cloud SIEM detection rule ID.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def delete_security_agent_rule_activation_with_http_info(rule_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.delete_security_agent_rule_activation".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_security_agent_rule_activation")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_security_agent_rule_activation"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.delete_security_agent_rule_activation ...'
+      end
+      # verify the required parameter 'rule_id' is set
+      if @api_client.config.client_side_validation && rule_id.nil?
+        fail ArgumentError, "Missing the required parameter 'rule_id' when calling BitsSecurityAnalystAPI.delete_security_agent_rule_activation"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/security_agent/rule_activations/{rule_id}'.sub('{rule_id}', CGI.escape(rule_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :delete_security_agent_rule_activation,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#delete_security_agent_rule_activation\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get an action connection binding.
+    #
+    # @see #get_security_agent_action_connection_with_http_info
+    def get_security_agent_action_connection(source_id, opts = {})
+      data, _status_code, _headers = get_security_agent_action_connection_with_http_info(source_id, opts)
+      data
+    end
+
+    # Get an action connection binding.
+    #
+    # Get the Workflow Automation action connection binding configured for a specific external source in Bits
+    # Security Analyst.
+    #
+    # @param source_id [String] The external source identifier (for example, `urlscan`, `sentinelone`, or `crowdstrike`).
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentActionConnectionResponse, Integer, Hash)>] SecurityAgentActionConnectionResponse data, response status code and response headers
+    def get_security_agent_action_connection_with_http_info(source_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_security_agent_action_connection".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_security_agent_action_connection")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_security_agent_action_connection"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.get_security_agent_action_connection ...'
+      end
+      # verify the required parameter 'source_id' is set
+      if @api_client.config.client_side_validation && source_id.nil?
+        fail ArgumentError, "Missing the required parameter 'source_id' when calling BitsSecurityAnalystAPI.get_security_agent_action_connection"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/security_agent/action_connections/{source_id}'.sub('{source_id}', CGI.escape(source_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentActionConnectionResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_security_agent_action_connection,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#get_security_agent_action_connection\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get a Bits Security Analyst investigation.
     #
     # @see #get_security_agent_investigation_with_http_info
@@ -339,6 +554,214 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Get a detection rule activation.
+    #
+    # @see #get_security_agent_rule_activation_with_http_info
+    def get_security_agent_rule_activation(rule_id, opts = {})
+      data, _status_code, _headers = get_security_agent_rule_activation_with_http_info(rule_id, opts)
+      data
+    end
+
+    # Get a detection rule activation.
+    #
+    # Get the Bits Security Analyst activation status and compatibility metadata for a single Cloud SIEM detection
+    # rule.
+    #
+    # @param rule_id [String] The Cloud SIEM detection rule ID.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentRuleActivationResponse, Integer, Hash)>] SecurityAgentRuleActivationResponse data, response status code and response headers
+    def get_security_agent_rule_activation_with_http_info(rule_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_security_agent_rule_activation".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_security_agent_rule_activation")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_security_agent_rule_activation"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.get_security_agent_rule_activation ...'
+      end
+      # verify the required parameter 'rule_id' is set
+      if @api_client.config.client_side_validation && rule_id.nil?
+        fail ArgumentError, "Missing the required parameter 'rule_id' when calling BitsSecurityAnalystAPI.get_security_agent_rule_activation"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/security_agent/rule_activations/{rule_id}'.sub('{rule_id}', CGI.escape(rule_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentRuleActivationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_security_agent_rule_activation,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#get_security_agent_rule_activation\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get Bits Security Analyst settings.
+    #
+    # @see #get_security_agent_settings_with_http_info
+    def get_security_agent_settings(opts = {})
+      data, _status_code, _headers = get_security_agent_settings_with_http_info(opts)
+      data
+    end
+
+    # Get Bits Security Analyst settings.
+    #
+    # Get the organization's Bits Security Analyst configuration settings, including activation state, minimum signal
+    # severity, filter query, signal grouping settings, rule tuning thresholds, and standalone mode.
+    #
+    # Organizations that have not saved custom settings return `200 OK` with the default values.
+    #
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentSettingsResponse, Integer, Hash)>] SecurityAgentSettingsResponse data, response status code and response headers
+    def get_security_agent_settings_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_security_agent_settings".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_security_agent_settings")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_security_agent_settings"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.get_security_agent_settings ...'
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/security_agent/settings'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentSettingsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_security_agent_settings,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#get_security_agent_settings\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List action connection bindings.
+    #
+    # @see #list_security_agent_action_connections_with_http_info
+    def list_security_agent_action_connections(opts = {})
+      data, _status_code, _headers = list_security_agent_action_connections_with_http_info(opts)
+      data
+    end
+
+    # List action connection bindings.
+    #
+    # List all external tool action connection bindings configured for Bits Security Analyst in the organization.
+    # Each binding maps a supported external source identifier to a Workflow Automation action connection UUID.
+    #
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentActionConnectionListResponse, Integer, Hash)>] SecurityAgentActionConnectionListResponse data, response status code and response headers
+    def list_security_agent_action_connections_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_security_agent_action_connections".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_security_agent_action_connections")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_security_agent_action_connections"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.list_security_agent_action_connections ...'
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/security_agent/action_connections'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentActionConnectionListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_security_agent_action_connections,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#list_security_agent_action_connections\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List Bits Security Analyst investigations.
     #
     # @see #list_security_agent_investigations_with_http_info
@@ -448,6 +871,90 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # List detection rule activations.
+    #
+    # @see #list_security_agent_rule_activations_with_http_info
+    def list_security_agent_rule_activations(opts = {})
+      data, _status_code, _headers = list_security_agent_rule_activations_with_http_info(opts)
+      data
+    end
+
+    # List detection rule activations.
+    #
+    # List Cloud SIEM detection rule activation states for Bits Security Analyst with optional compatibility and
+    # enabled filters and offset pagination.
+    #
+    # @param opts [Hash] the optional parameters
+    # @option opts [Boolean] :filter_compatible Filter detection rules by whether they are compatible with Bits Security Analyst.
+    # @option opts [Boolean] :filter_enabled Filter detection rules by whether Bits Security Analyst investigation is enabled.
+    # @option opts [Integer] :page_number Zero-indexed page number to return.
+    # @option opts [Integer] :page_size Number of rule activations per page (`1` to `100`).
+    # @return [Array<(SecurityAgentRuleActivationListResponse, Integer, Hash)>] SecurityAgentRuleActivationListResponse data, response status code and response headers
+    def list_security_agent_rule_activations_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_security_agent_rule_activations".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_security_agent_rule_activations")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_security_agent_rule_activations"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.list_security_agent_rule_activations ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_number'].nil? && opts[:'page_number'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"page_number"]" when calling BitsSecurityAnalystAPI.list_security_agent_rule_activations, must be greater than or equal to 0.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_size'].nil? && opts[:'page_size'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"page_size"]" when calling BitsSecurityAnalystAPI.list_security_agent_rule_activations, must be smaller than or equal to 100.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_size'].nil? && opts[:'page_size'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page_size"]" when calling BitsSecurityAnalystAPI.list_security_agent_rule_activations, must be greater than or equal to 1.'
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/security_agent/rule_activations'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'filter[compatible]'] = opts[:'filter_compatible'] if !opts[:'filter_compatible'].nil?
+      query_params[:'filter[enabled]'] = opts[:'filter_enabled'] if !opts[:'filter_enabled'].nil?
+      query_params[:'page[number]'] = opts[:'page_number'] if !opts[:'page_number'].nil?
+      query_params[:'page[size]'] = opts[:'page_size'] if !opts[:'page_size'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentRuleActivationListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_security_agent_rule_activations,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#list_security_agent_rule_activations\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Remove an allowed outreach domain.
     #
     # @see #remove_security_agent_outreach_policy_domain_with_http_info
@@ -515,6 +1022,87 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#remove_security_agent_outreach_policy_domain\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Set an action connection binding.
+    #
+    # @see #update_security_agent_action_connection_with_http_info
+    def update_security_agent_action_connection(source_id, body, opts = {})
+      data, _status_code, _headers = update_security_agent_action_connection_with_http_info(source_id, body, opts)
+      data
+    end
+
+    # Set an action connection binding.
+    #
+    # Bind a Workflow Automation action connection UUID to an external source for Bits Security Analyst. Only
+    # supported external source identifiers are accepted. Sensitive integrations (such as `sentinelone` and
+    # `crowdstrike`) must be enabled for your organization, and return `403 Forbidden` otherwise. To enable them,
+    # contact [Datadog support](https://docs.datadoghq.com/help/).
+    #
+    # @param source_id [String] The external source identifier (for example, `urlscan`, `sentinelone`, or `crowdstrike`).
+    # @param body [SecurityAgentActionConnectionUpdateRequest] Action connection binding attributes.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentActionConnectionResponse, Integer, Hash)>] SecurityAgentActionConnectionResponse data, response status code and response headers
+    def update_security_agent_action_connection_with_http_info(source_id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_security_agent_action_connection".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_security_agent_action_connection")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_security_agent_action_connection"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.update_security_agent_action_connection ...'
+      end
+      # verify the required parameter 'source_id' is set
+      if @api_client.config.client_side_validation && source_id.nil?
+        fail ArgumentError, "Missing the required parameter 'source_id' when calling BitsSecurityAnalystAPI.update_security_agent_action_connection"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling BitsSecurityAnalystAPI.update_security_agent_action_connection"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/security_agent/action_connections/{source_id}'.sub('{source_id}', CGI.escape(source_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentActionConnectionResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_security_agent_action_connection,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#update_security_agent_action_connection\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -665,6 +1253,242 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#update_security_agent_outreach_policy_rules\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Set a detection rule activation.
+    #
+    # @see #update_security_agent_rule_activation_with_http_info
+    def update_security_agent_rule_activation(rule_id, body, opts = {})
+      data, _status_code, _headers = update_security_agent_rule_activation_with_http_info(rule_id, body, opts)
+      data
+    end
+
+    # Set a detection rule activation.
+    #
+    # Enable or disable Bits Security Analyst investigations for a single Cloud SIEM detection rule. Enabling a rule
+    # requires the rule to be compatible with Bits Security Analyst.
+    #
+    # @param rule_id [String] The Cloud SIEM detection rule ID.
+    # @param body [SecurityAgentRuleActivationUpdateRequest] Activation state for the detection rule.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentRuleActivationResponse, Integer, Hash)>] SecurityAgentRuleActivationResponse data, response status code and response headers
+    def update_security_agent_rule_activation_with_http_info(rule_id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_security_agent_rule_activation".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_security_agent_rule_activation")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_security_agent_rule_activation"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.update_security_agent_rule_activation ...'
+      end
+      # verify the required parameter 'rule_id' is set
+      if @api_client.config.client_side_validation && rule_id.nil?
+        fail ArgumentError, "Missing the required parameter 'rule_id' when calling BitsSecurityAnalystAPI.update_security_agent_rule_activation"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling BitsSecurityAnalystAPI.update_security_agent_rule_activation"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/security_agent/rule_activations/{rule_id}'.sub('{rule_id}', CGI.escape(rule_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentRuleActivationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_security_agent_rule_activation,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#update_security_agent_rule_activation\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Bulk update detection rule activations.
+    #
+    # @see #update_security_agent_rule_activations_with_http_info
+    def update_security_agent_rule_activations(body, opts = {})
+      data, _status_code, _headers = update_security_agent_rule_activations_with_http_info(body, opts)
+      data
+    end
+
+    # Bulk update detection rule activations.
+    #
+    # Enable or disable Bits Security Analyst investigations for multiple Cloud SIEM detection rules in a single
+    # request.
+    #
+    # @param body [SecurityAgentRuleActivationsBulkUpdateRequest] List of rule activation updates to apply.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentRuleActivationsBulkUpdateResponse, Integer, Hash)>] SecurityAgentRuleActivationsBulkUpdateResponse data, response status code and response headers
+    def update_security_agent_rule_activations_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_security_agent_rule_activations".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_security_agent_rule_activations")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_security_agent_rule_activations"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.update_security_agent_rule_activations ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling BitsSecurityAnalystAPI.update_security_agent_rule_activations"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/security_agent/rule_activations'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentRuleActivationsBulkUpdateResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_security_agent_rule_activations,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Patch, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#update_security_agent_rule_activations\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update Bits Security Analyst settings.
+    #
+    # @see #update_security_agent_settings_with_http_info
+    def update_security_agent_settings(body, opts = {})
+      data, _status_code, _headers = update_security_agent_settings_with_http_info(body, opts)
+      data
+    end
+
+    # Update Bits Security Analyst settings.
+    #
+    # Partially update the organization's Bits Security Analyst configuration settings. Omitted fields remain
+    # unchanged.
+    #
+    # Setting `activated: true` through this API enables investigations without automatically activating
+    # compatible detection rules. Setting `activated: false` pauses investigations non-destructively while
+    # preserving active rules, `filter_query`, and `min_severity` (unlike the deactivate toggle in the Datadog app,
+    # which resets configuration).
+    #
+    # Updating `grouping_settings` requires signal grouping to be enabled for your organization, and returns
+    # `403 Forbidden` otherwise. To enable it, contact [Datadog support](https://docs.datadoghq.com/help/).
+    # Each strategy ID is verified against Cloud SIEM.
+    #
+    # @param body [SecurityAgentSettingsUpdateRequest] Settings attributes to update.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentSettingsResponse, Integer, Hash)>] SecurityAgentSettingsResponse data, response status code and response headers
+    def update_security_agent_settings_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_security_agent_settings".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_security_agent_settings")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_security_agent_settings"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.update_security_agent_settings ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling BitsSecurityAnalystAPI.update_security_agent_settings"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/security_agent/settings'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentSettingsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_security_agent_settings,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Patch, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#update_security_agent_settings\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
