@@ -21,6 +21,9 @@ module DatadogAPIClient::V2
   class SyntheticsDowntimeTimeSlotRecurrenceResponse
     include BaseGenericModel
 
+    # A specific date and time used to define the start or end of a Synthetics downtime time slot.
+    attr_accessor :_end
+
     # The recurrence frequency of a Synthetics downtime time slot.
     attr_reader :frequency
 
@@ -42,6 +45,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'_end' => :'end',
         :'frequency' => :'frequency',
         :'interval' => :'interval',
         :'_until' => :'until',
@@ -54,6 +58,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'_end' => :'SyntheticsDowntimeTimeSlotDate',
         :'frequency' => :'SyntheticsDowntimeFrequency',
         :'interval' => :'Integer',
         :'_until' => :'SyntheticsDowntimeTimeSlotDate',
@@ -79,6 +84,10 @@ module DatadogAPIClient::V2
           h[k.to_sym] = v
         end
       }
+
+      if attributes.key?(:'_end')
+        self._end = attributes[:'_end']
+      end
 
       if attributes.key?(:'frequency')
         self.frequency = attributes[:'frequency']
@@ -171,6 +180,7 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          _end == o._end &&
           frequency == o.frequency &&
           interval == o.interval &&
           _until == o._until &&
@@ -183,7 +193,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [frequency, interval, _until, weekday_positions, weekdays, additional_properties].hash
+      [_end, frequency, interval, _until, weekday_positions, weekdays, additional_properties].hash
     end
   end
 end
