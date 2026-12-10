@@ -21,6 +21,9 @@ module DatadogAPIClient::V2
   class SBOMMetadataComponent
     include BaseGenericModel
 
+    # An identifier that can be used to reference the component elsewhere in the BOM. It is built as `<asset_type>|<asset_name>`.
+    attr_accessor :bom_ref
+
     # The name of the component. This will often be a shortened, single name of the component.
     attr_accessor :name
 
@@ -33,6 +36,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'bom_ref' => :'bom-ref',
         :'name' => :'name',
         :'type' => :'type'
       }
@@ -42,6 +46,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'bom_ref' => :'String',
         :'name' => :'String',
         :'type' => :'String'
       }
@@ -64,6 +69,10 @@ module DatadogAPIClient::V2
           h[k.to_sym] = v
         end
       }
+
+      if attributes.key?(:'bom_ref')
+        self.bom_ref = attributes[:'bom_ref']
+      end
 
       if attributes.key?(:'name')
         self.name = attributes[:'name']
@@ -100,6 +109,7 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          bom_ref == o.bom_ref &&
           name == o.name &&
           type == o.type &&
           additional_properties == o.additional_properties
@@ -109,7 +119,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [name, type, additional_properties].hash
+      [bom_ref, name, type, additional_properties].hash
     end
   end
 end
