@@ -7162,6 +7162,9 @@ ScenariosModelMappings = {
             "content_encoding" => "STIXContentEncoding",
             "body" => "STIXBundleRequest",
     },
+    "v2.UpdateSecurityAgentGlobalKnowledge" => {
+            "body" => "SecurityAgentGlobalKnowledgeUpdateRequest",
+    },
     "v2.ListSecurityAgentInvestigations" => {
             "filter_signal_id" => "String",
             "filter_title" => "String",

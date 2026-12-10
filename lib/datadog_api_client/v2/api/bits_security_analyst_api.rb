@@ -284,6 +284,74 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Get the global knowledge.
+    #
+    # @see #get_security_agent_global_knowledge_with_http_info
+    def get_security_agent_global_knowledge(opts = {})
+      data, _status_code, _headers = get_security_agent_global_knowledge_with_http_info(opts)
+      data
+    end
+
+    # Get the global knowledge.
+    #
+    # Get the organization's global knowledge: one free-text document that Bits Security Analyst reads in every
+    # investigation. An organization that never saved it gets an empty document with `version` 0 and a null
+    # `knowledge_id`.
+    #
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentGlobalKnowledgeResponse, Integer, Hash)>] SecurityAgentGlobalKnowledgeResponse data, response status code and response headers
+    def get_security_agent_global_knowledge_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_security_agent_global_knowledge".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_security_agent_global_knowledge")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_security_agent_global_knowledge"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.get_security_agent_global_knowledge ...'
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/analyst_global_knowledge'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentGlobalKnowledgeResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_security_agent_global_knowledge,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#get_security_agent_global_knowledge\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get a Bits Security Analyst investigation.
     #
     # @see #get_security_agent_investigation_with_http_info
@@ -605,6 +673,81 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#remove_security_agent_outreach_policy_domain\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update the global knowledge.
+    #
+    # @see #update_security_agent_global_knowledge_with_http_info
+    def update_security_agent_global_knowledge(body, opts = {})
+      data, _status_code, _headers = update_security_agent_global_knowledge_with_http_info(body, opts)
+      data
+    end
+
+    # Update the global knowledge.
+    #
+    # Replace the organization's global knowledge with the given content and return the saved document. Each
+    # change increments `version`; sending the current content again changes nothing. An empty `content` clears the
+    # document.
+    #
+    # @param body [SecurityAgentGlobalKnowledgeUpdateRequest] The new content of the global knowledge.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentGlobalKnowledgeResponse, Integer, Hash)>] SecurityAgentGlobalKnowledgeResponse data, response status code and response headers
+    def update_security_agent_global_knowledge_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_security_agent_global_knowledge".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_security_agent_global_knowledge")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_security_agent_global_knowledge"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.update_security_agent_global_knowledge ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling BitsSecurityAnalystAPI.update_security_agent_global_knowledge"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/analyst_global_knowledge'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentGlobalKnowledgeResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_security_agent_global_knowledge,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#update_security_agent_global_knowledge\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
