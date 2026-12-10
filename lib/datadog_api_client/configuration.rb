@@ -679,6 +679,7 @@ module DatadogAPIClient
             "v2.list_jira_accounts": false,
             "v2.list_jira_issue_templates": false,
             "v2.update_jira_issue_template": false,
+            "v2.get_cluster_autoscaling_periodic_recommendations": false,
             "v2.cancel_archive_search": false,
             "v2.create_archive_search": false,
             "v2.get_archive_search": false,
