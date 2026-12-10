@@ -32,6 +32,10 @@ module DatadogAPIClient::V2
     # Saved route revision. A mismatched value returns 409 without changes.
     attr_accessor :expected_updated_at
 
+    # Provider statuses on which a request moves on to the rule's next target, as it does for 429 and 5xx.
+    # Omit it or send null to keep the saved list. Send an empty array to restore the default behavior.
+    attr_accessor :fallback_status_codes
+
     # Parent-local saved occurrence IDs explicitly removed from the submitted tiers. IDs must be distinct, belong to this route, and not also be retained.
     attr_accessor :removed_target_ids
 
@@ -47,6 +51,7 @@ module DatadogAPIClient::V2
         :'description' => :'description',
         :'display_name' => :'display_name',
         :'expected_updated_at' => :'expected_updated_at',
+        :'fallback_status_codes' => :'fallback_status_codes',
         :'removed_target_ids' => :'removed_target_ids',
         :'tiers' => :'tiers'
       }
@@ -59,6 +64,7 @@ module DatadogAPIClient::V2
         :'description' => :'String',
         :'display_name' => :'String',
         :'expected_updated_at' => :'Time',
+        :'fallback_status_codes' => :'Array<AiGatewayRoutingRuleFallbackStatusCode>',
         :'removed_target_ids' => :'Array<Integer>',
         :'tiers' => :'Array<AiGatewayRoutingRuleTierRequest>'
       }
@@ -70,6 +76,7 @@ module DatadogAPIClient::V2
       Set.new([
         :'description',
         :'display_name',
+        :'fallback_status_codes',
       ])
     end
 
@@ -101,6 +108,12 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'expected_updated_at')
         self.expected_updated_at = attributes[:'expected_updated_at']
+      end
+
+      if attributes.key?(:'fallback_status_codes')
+        if (value = attributes[:'fallback_status_codes']).is_a?(Array)
+          self.fallback_status_codes = value
+        end
       end
 
       if attributes.key?(:'removed_target_ids')
@@ -163,6 +176,7 @@ module DatadogAPIClient::V2
           description == o.description &&
           display_name == o.display_name &&
           expected_updated_at == o.expected_updated_at &&
+          fallback_status_codes == o.fallback_status_codes &&
           removed_target_ids == o.removed_target_ids &&
           tiers == o.tiers &&
           additional_properties == o.additional_properties
@@ -172,7 +186,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [description, display_name, expected_updated_at, removed_target_ids, tiers, additional_properties].hash
+      [description, display_name, expected_updated_at, fallback_status_codes, removed_target_ids, tiers, additional_properties].hash
     end
   end
 end

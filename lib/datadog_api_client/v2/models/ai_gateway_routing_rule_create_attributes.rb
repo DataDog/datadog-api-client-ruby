@@ -29,6 +29,11 @@ module DatadogAPIClient::V2
     # Leading and trailing spaces are trimmed, and a blank value is the same as none.
     attr_accessor :display_name
 
+    # Provider statuses on which a request moves on to the rule's next target, as it does for 429 and 5xx.
+    # Omit it or send an empty array to keep the default behavior, where these statuses are returned to the caller.
+    # A request that every target rejects returns the last target's response.
+    attr_accessor :fallback_status_codes
+
     # Reserved for initial View and Edit permissions. Supplying this attribute returns HTTP 400 and doesn't
     # create the route. Create the route, then set its permissions through the restriction policy API.
     attr_accessor :initial_bindings
@@ -47,6 +52,7 @@ module DatadogAPIClient::V2
       {
         :'description' => :'description',
         :'display_name' => :'display_name',
+        :'fallback_status_codes' => :'fallback_status_codes',
         :'initial_bindings' => :'initial_bindings',
         :'slug' => :'slug',
         :'tiers' => :'tiers'
@@ -59,6 +65,7 @@ module DatadogAPIClient::V2
       {
         :'description' => :'String',
         :'display_name' => :'String',
+        :'fallback_status_codes' => :'Array<AiGatewayRoutingRuleFallbackStatusCode>',
         :'initial_bindings' => :'Array<AiGatewayProviderInitialBinding>',
         :'slug' => :'String',
         :'tiers' => :'Array<AiGatewayRoutingRuleTierRequest>'
@@ -98,6 +105,12 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'display_name')
         self.display_name = attributes[:'display_name']
+      end
+
+      if attributes.key?(:'fallback_status_codes')
+        if (value = attributes[:'fallback_status_codes']).is_a?(Array)
+          self.fallback_status_codes = value
+        end
       end
 
       if attributes.key?(:'initial_bindings')
@@ -186,6 +199,7 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           description == o.description &&
           display_name == o.display_name &&
+          fallback_status_codes == o.fallback_status_codes &&
           initial_bindings == o.initial_bindings &&
           slug == o.slug &&
           tiers == o.tiers &&
@@ -196,7 +210,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [description, display_name, initial_bindings, slug, tiers, additional_properties].hash
+      [description, display_name, fallback_status_codes, initial_bindings, slug, tiers, additional_properties].hash
     end
   end
 end
