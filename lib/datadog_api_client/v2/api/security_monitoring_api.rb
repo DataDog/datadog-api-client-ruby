@@ -2449,6 +2449,79 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Create a findings notification rule.
+    #
+    # @see #create_security_findings_notification_rule_with_http_info
+    def create_security_findings_notification_rule(body, opts = {})
+      data, _status_code, _headers = create_security_findings_notification_rule_with_http_info(body, opts)
+      data
+    end
+
+    # Create a findings notification rule.
+    #
+    # Create a notification rule for security findings and return the created rule. An organization can have at most 1,000 findings notification rules; past that, the request returns 429. Rule names must be unique in the organization (case-insensitive); a duplicate name returns 409. Trial organizations can't use email address targets: the request returns 400.
+    #
+    # @param body [CreateFindingNotificationRuleRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(FindingNotificationRuleResponse, Integer, Hash)>] FindingNotificationRuleResponse data, response status code and response headers
+    def create_security_findings_notification_rule_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.create_security_findings_notification_rule".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_security_findings_notification_rule")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_security_findings_notification_rule"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.create_security_findings_notification_rule ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling SecurityMonitoringAPI.create_security_findings_notification_rule"
+      end
+      # resource path
+      local_var_path = '/api/v2/security/findings/notification_rules'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'FindingNotificationRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :create_security_findings_notification_rule,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#create_security_findings_notification_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create a batch migration.
     #
     # @see #create_security_monitoring_batch_migration_with_http_info
@@ -4132,6 +4205,77 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: SecurityMonitoringAPI#delete_security_findings_automation_ticket_creation_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Delete a findings notification rule.
+    #
+    # @see #delete_security_findings_notification_rule_with_http_info
+    def delete_security_findings_notification_rule(notification_rule_id, opts = {})
+      delete_security_findings_notification_rule_with_http_info(notification_rule_id, opts)
+      nil
+    end
+
+    # Delete a findings notification rule.
+    #
+    # Delete a notification rule for security findings.
+    #
+    # @param notification_rule_id [String] The ID of the notification rule, as returned in `data[].id` by `ListSecurityFindingsNotificationRules` or `CreateSecurityFindingsNotificationRule`.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def delete_security_findings_notification_rule_with_http_info(notification_rule_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.delete_security_findings_notification_rule".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_security_findings_notification_rule")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_security_findings_notification_rule"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.delete_security_findings_notification_rule ...'
+      end
+      # verify the required parameter 'notification_rule_id' is set
+      if @api_client.config.client_side_validation && notification_rule_id.nil?
+        fail ArgumentError, "Missing the required parameter 'notification_rule_id' when calling SecurityMonitoringAPI.delete_security_findings_notification_rule"
+      end
+      # resource path
+      local_var_path = '/api/v2/security/findings/notification_rules/{notification_rule_id}'.sub('{notification_rule_id}', CGI.escape(notification_rule_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :delete_security_findings_notification_rule,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#delete_security_findings_notification_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -7034,6 +7178,77 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: SecurityMonitoringAPI#get_security_findings_automation_ticket_creation_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get a findings notification rule.
+    #
+    # @see #get_security_findings_notification_rule_with_http_info
+    def get_security_findings_notification_rule(notification_rule_id, opts = {})
+      data, _status_code, _headers = get_security_findings_notification_rule_with_http_info(notification_rule_id, opts)
+      data
+    end
+
+    # Get a findings notification rule.
+    #
+    # Get the details of a notification rule for security findings.
+    #
+    # @param notification_rule_id [String] The ID of the notification rule, as returned in `data[].id` by `ListSecurityFindingsNotificationRules` or `CreateSecurityFindingsNotificationRule`.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(FindingNotificationRuleResponse, Integer, Hash)>] FindingNotificationRuleResponse data, response status code and response headers
+    def get_security_findings_notification_rule_with_http_info(notification_rule_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_security_findings_notification_rule".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_security_findings_notification_rule")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_security_findings_notification_rule"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.get_security_findings_notification_rule ...'
+      end
+      # verify the required parameter 'notification_rule_id' is set
+      if @api_client.config.client_side_validation && notification_rule_id.nil?
+        fail ArgumentError, "Missing the required parameter 'notification_rule_id' when calling SecurityMonitoringAPI.get_security_findings_notification_rule"
+      end
+      # resource path
+      local_var_path = '/api/v2/security/findings/notification_rules/{notification_rule_id}'.sub('{notification_rule_id}', CGI.escape(notification_rule_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'FindingNotificationRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_security_findings_notification_rule,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#get_security_findings_notification_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -10207,7 +10422,8 @@ module DatadogAPIClient::V2
     # mute, due date, inbox, and ticket creation rules, so those rules see the modified severity.
     # To override the severity of specific findings by ID, use `UpdateFindingsSeverity` instead.
     # The response lists rules in evaluation order: Datadog checks each finding against the severity modifier
-    # rules in this order and applies the first one that would change the finding's severity. To change the order, use
+    # rules in this order and applies the first one that would change the severity of the finding.
+    # To change the order, use
     # `ReorderSecurityFindingsAutomationSeverityModifierRules`.
     #
     # @param opts [Hash] the optional parameters
@@ -10361,6 +10577,85 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: SecurityMonitoringAPI#list_security_findings_automation_ticket_creation_rules\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get all findings notification rules.
+    #
+    # @see #list_security_findings_notification_rules_with_http_info
+    def list_security_findings_notification_rules(opts = {})
+      data, _status_code, _headers = list_security_findings_notification_rules_with_http_info(opts)
+      data
+    end
+
+    # Get all findings notification rules.
+    #
+    # Returns the list of notification rules for security findings. Invalid `page[number]` or `page[size]` values return a 400.
+    #
+    # @param opts [Hash] the optional parameters
+    # @option opts [Integer] :page_size The number of notification rules per page. Maximum is 1000.
+    # @option opts [Integer] :page_number The page number to return, starting at 0.
+    # @return [Array<(FindingNotificationRuleListResponse, Integer, Hash)>] FindingNotificationRuleListResponse data, response status code and response headers
+    def list_security_findings_notification_rules_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_security_findings_notification_rules".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_security_findings_notification_rules")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_security_findings_notification_rules"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.list_security_findings_notification_rules ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_size'].nil? && opts[:'page_size'] > 1000
+        fail ArgumentError, 'invalid value for "opts[:"page_size"]" when calling SecurityMonitoringAPI.list_security_findings_notification_rules, must be smaller than or equal to 1000.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_size'].nil? && opts[:'page_size'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page_size"]" when calling SecurityMonitoringAPI.list_security_findings_notification_rules, must be greater than or equal to 1.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_number'].nil? && opts[:'page_number'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"page_number"]" when calling SecurityMonitoringAPI.list_security_findings_notification_rules, must be greater than or equal to 0.'
+      end
+      # resource path
+      local_var_path = '/api/v2/security/findings/notification_rules'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'page[size]'] = opts[:'page_size'] if !opts[:'page_size'].nil?
+      query_params[:'page[number]'] = opts[:'page_number'] if !opts[:'page_number'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'FindingNotificationRuleListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_security_findings_notification_rules,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#list_security_findings_notification_rules\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -12155,7 +12450,8 @@ module DatadogAPIClient::V2
     # Reorder severity modifier rules.
     #
     # Set the order in which severity modifier rules are evaluated for the current organization.
-    # Datadog checks each finding against the severity modifier rules in this order and applies only the first rule that would change the finding's severity.
+    # Datadog checks each finding against the severity modifier rules in this order and applies only
+    # the first rule that would change the severity of the finding.
     # The first item in `data` is evaluated first.
     # `data` must list every severity modifier rule exactly once, using the IDs that
     # `ListSecurityFindingsAutomationSeverityModifierRules` returns. If a rule is missing, unknown, or listed twice, the
@@ -12840,6 +13136,79 @@ module DatadogAPIClient::V2
             end
             @api_client.set_attribute_from_path(api_version, opts, "body.page.cursor", SecurityMonitoringSignalListRequest, @api_client.get_attribute_from_path(response, "meta.page.after"))
         end
+    end
+
+    # Send a findings notification preview.
+    #
+    # @see #send_security_findings_notification_preview_with_http_info
+    def send_security_findings_notification_preview(body, opts = {})
+      data, _status_code, _headers = send_security_findings_notification_preview_with_http_info(body, opts)
+      data
+    end
+
+    # Send a findings notification preview.
+    #
+    # Send a test notification for an unsaved notification rule, to check that its targets are configured correctly. No rule is saved. Trial organizations can't use email address targets: the request returns 400. For dynamic routing, the test notification is sent to the fallback target. The response has one preview result per finding type in the rule. `success` means a matching finding was found and the test notification was queued. `default` means no matching finding was found and a placeholder test notification was queued instead. `error` means the test notification couldn't be built or queued. A queued notification can still fail to reach its target later, for example when the target's integration isn't configured, and the response doesn't report it.
+    #
+    # @param body [PreviewFindingNotificationRuleRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(FindingNotificationPreviewResponse, Integer, Hash)>] FindingNotificationPreviewResponse data, response status code and response headers
+    def send_security_findings_notification_preview_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.send_security_findings_notification_preview".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.send_security_findings_notification_preview")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.send_security_findings_notification_preview"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.send_security_findings_notification_preview ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling SecurityMonitoringAPI.send_security_findings_notification_preview"
+      end
+      # resource path
+      local_var_path = '/api/v2/security/findings/notification_rules/preview'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'FindingNotificationPreviewResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :send_security_findings_notification_preview,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#send_security_findings_notification_preview\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
     end
 
     # Test a notification rule.
@@ -14013,6 +14382,84 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: SecurityMonitoringAPI#update_security_findings_automation_ticket_creation_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update a findings notification rule.
+    #
+    # @see #update_security_findings_notification_rule_with_http_info
+    def update_security_findings_notification_rule(notification_rule_id, body, opts = {})
+      data, _status_code, _headers = update_security_findings_notification_rule_with_http_info(notification_rule_id, body, opts)
+      data
+    end
+
+    # Update a findings notification rule.
+    #
+    # Update a notification rule for security findings by replacing all of its attributes. Rule names must be unique in the organization (case-insensitive); a duplicate name returns 409. Trial organizations can't use email address targets: the request returns 400.
+    #
+    # @param notification_rule_id [String] The ID of the notification rule, as returned in `data[].id` by `ListSecurityFindingsNotificationRules` or `CreateSecurityFindingsNotificationRule`.
+    # @param body [UpdateFindingNotificationRuleRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(FindingNotificationRuleResponse, Integer, Hash)>] FindingNotificationRuleResponse data, response status code and response headers
+    def update_security_findings_notification_rule_with_http_info(notification_rule_id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_security_findings_notification_rule".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_security_findings_notification_rule")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_security_findings_notification_rule"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.update_security_findings_notification_rule ...'
+      end
+      # verify the required parameter 'notification_rule_id' is set
+      if @api_client.config.client_side_validation && notification_rule_id.nil?
+        fail ArgumentError, "Missing the required parameter 'notification_rule_id' when calling SecurityMonitoringAPI.update_security_findings_notification_rule"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling SecurityMonitoringAPI.update_security_findings_notification_rule"
+      end
+      # resource path
+      local_var_path = '/api/v2/security/findings/notification_rules/{notification_rule_id}'.sub('{notification_rule_id}', CGI.escape(notification_rule_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'FindingNotificationRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_security_findings_notification_rule,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#update_security_findings_notification_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
