@@ -30,7 +30,7 @@ module DatadogAPIClient::V2
     # Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
     attr_reader :action
 
-    # The Unix timestamp in milliseconds when the rule was created.
+    # The Unix timestamp in milliseconds (UTC) when the rule was created.
     attr_reader :created_at
 
     # The user or Datadog system who created the rule.
@@ -39,7 +39,7 @@ module DatadogAPIClient::V2
     # Whether the severity modifier rule is enabled.
     attr_reader :enabled
 
-    # The Unix timestamp in milliseconds when the rule was last modified.
+    # The Unix timestamp in milliseconds (UTC) when the rule was last modified.
     attr_reader :modified_at
 
     # The user or Datadog system who last modified the rule.
