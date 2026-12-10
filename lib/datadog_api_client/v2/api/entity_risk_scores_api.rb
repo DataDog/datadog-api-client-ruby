@@ -113,7 +113,7 @@ module DatadogAPIClient::V2
     # @option opts [Integer] :page_number Page number to return (1-indexed).
     # @option opts [String] :page_query_id Query ID for pagination consistency.
     # @option opts [String] :filter_sort Sort order for results. Format: `field:direction` where direction is `asc` or `desc`. Supported fields: `riskScore`, `lastDetected`, `firstDetected`, `entityName`, `signalsDetected`.
-    # @option opts [String] :filter_query Supports filtering by entity attributes, risk scores, severity, and more. Example: `severity:critical AND entityType:aws_iam_user`
+    # @option opts [String] :filter_query Supports filtering by entity attributes, risk scores, severity, and more. Terms take the form `field:value` and can be combined with the boolean operators `AND` and `OR`. Example: `severity:critical AND entityType:aws_iam_user`
     # @option opts [Array<String>] :entity_type Filter by entity type(s). Can specify multiple values.
     # @return [Array<(SecurityEntityRiskScoresResponse, Integer, Hash)>] SecurityEntityRiskScoresResponse data, response status code and response headers
     def list_entity_risk_scores_with_http_info(opts = {})
