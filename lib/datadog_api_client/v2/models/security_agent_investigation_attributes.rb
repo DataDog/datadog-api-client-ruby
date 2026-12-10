@@ -25,6 +25,10 @@ module DatadogAPIClient::V2
     # Summary of the investigation's findings.
     attr_accessor :conclusion
 
+    # The organization's context knowledge that the verdict relied on. Only returned when requested in
+    # `fields[investigations]`.
+    attr_accessor :context_knowledge
+
     # When the investigation started.
     attr_accessor :created_at
 
@@ -33,6 +37,10 @@ module DatadogAPIClient::V2
 
     # The evidence the verdict rests on.
     attr_accessor :key_evidence
+
+    # Process trees around the processes the alert was raised on, for endpoint detection signals. Only
+    # returned when requested in `fields[investigations]`.
+    attr_accessor :process_lineage
 
     # Suggested responses to the signal.
     attr_accessor :response_suggestions
@@ -46,9 +54,17 @@ module DatadogAPIClient::V2
     # ID of the signal, in its V1 form.
     attr_accessor :signal_id
 
+    # Signals the same detection rule generated in the 30 days up to the investigation, including this one.
+    # Absent when the count is unavailable.
+    attr_accessor :signal_occurrences
+
     # State of the investigation: `investigating` while it runs, `completed` after it has a result, or `failed`
     # when it produced no result before its timeout.
     attr_accessor :state
+
+    # The full analysis of each step and the entities it looked at, in the order of `steps`. Only returned
+    # when requested in `fields[investigations]`.
+    attr_accessor :step_details
 
     # The steps of the investigation, in order.
     attr_accessor :steps
@@ -59,6 +75,13 @@ module DatadogAPIClient::V2
     # Verdict of the investigation. Only completed investigations have one.
     attr_accessor :verdict
 
+    # Subcategory of the verdict, such as `sample_or_testing_activity` or `spam`. Absent when none applies,
+    # or when it only repeats the verdict.
+    attr_accessor :verdict_category
+
+    # The full reasoning behind the verdict. Only returned when requested in `fields[investigations]`.
+    attr_accessor :verdict_reasoning
+
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -66,17 +89,23 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'conclusion' => :'conclusion',
+        :'context_knowledge' => :'context_knowledge',
         :'created_at' => :'created_at',
         :'key_entities' => :'key_entities',
         :'key_evidence' => :'key_evidence',
+        :'process_lineage' => :'process_lineage',
         :'response_suggestions' => :'response_suggestions',
         :'rule_id' => :'rule_id',
         :'signal' => :'signal',
         :'signal_id' => :'signal_id',
+        :'signal_occurrences' => :'signal_occurrences',
         :'state' => :'state',
+        :'step_details' => :'step_details',
         :'steps' => :'steps',
         :'updated_at' => :'updated_at',
-        :'verdict' => :'verdict'
+        :'verdict' => :'verdict',
+        :'verdict_category' => :'verdict_category',
+        :'verdict_reasoning' => :'verdict_reasoning'
       }
     end
 
@@ -85,17 +114,23 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'conclusion' => :'String',
+        :'context_knowledge' => :'Array<SecurityAgentInvestigationContextKnowledge>',
         :'created_at' => :'Time',
         :'key_entities' => :'SecurityAgentInvestigationKeyEntities',
         :'key_evidence' => :'Array<SecurityAgentInvestigationKeyEvidence>',
+        :'process_lineage' => :'Array<SecurityAgentInvestigationProcessLineage>',
         :'response_suggestions' => :'SecurityAgentInvestigationResponseSuggestions',
         :'rule_id' => :'String',
         :'signal' => :'SecurityAgentInvestigationSignal',
         :'signal_id' => :'String',
+        :'signal_occurrences' => :'SecurityAgentInvestigationSignalOccurrences',
         :'state' => :'SecurityAgentInvestigationState',
+        :'step_details' => :'Array<SecurityAgentInvestigationStepDetail>',
         :'steps' => :'Array<SecurityAgentInvestigationStep>',
         :'updated_at' => :'Time',
-        :'verdict' => :'SecurityAgentInvestigationVerdict'
+        :'verdict' => :'SecurityAgentInvestigationVerdict',
+        :'verdict_category' => :'String',
+        :'verdict_reasoning' => :'String'
       }
     end
 
@@ -121,6 +156,12 @@ module DatadogAPIClient::V2
         self.conclusion = attributes[:'conclusion']
       end
 
+      if attributes.key?(:'context_knowledge')
+        if (value = attributes[:'context_knowledge']).is_a?(Array)
+          self.context_knowledge = value
+        end
+      end
+
       if attributes.key?(:'created_at')
         self.created_at = attributes[:'created_at']
       end
@@ -132,6 +173,12 @@ module DatadogAPIClient::V2
       if attributes.key?(:'key_evidence')
         if (value = attributes[:'key_evidence']).is_a?(Array)
           self.key_evidence = value
+        end
+      end
+
+      if attributes.key?(:'process_lineage')
+        if (value = attributes[:'process_lineage']).is_a?(Array)
+          self.process_lineage = value
         end
       end
 
@@ -151,8 +198,18 @@ module DatadogAPIClient::V2
         self.signal_id = attributes[:'signal_id']
       end
 
+      if attributes.key?(:'signal_occurrences')
+        self.signal_occurrences = attributes[:'signal_occurrences']
+      end
+
       if attributes.key?(:'state')
         self.state = attributes[:'state']
+      end
+
+      if attributes.key?(:'step_details')
+        if (value = attributes[:'step_details']).is_a?(Array)
+          self.step_details = value
+        end
       end
 
       if attributes.key?(:'steps')
@@ -167,6 +224,14 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'verdict')
         self.verdict = attributes[:'verdict']
+      end
+
+      if attributes.key?(:'verdict_category')
+        self.verdict_category = attributes[:'verdict_category']
+      end
+
+      if attributes.key?(:'verdict_reasoning')
+        self.verdict_reasoning = attributes[:'verdict_reasoning']
       end
     end
 
@@ -197,17 +262,23 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           conclusion == o.conclusion &&
+          context_knowledge == o.context_knowledge &&
           created_at == o.created_at &&
           key_entities == o.key_entities &&
           key_evidence == o.key_evidence &&
+          process_lineage == o.process_lineage &&
           response_suggestions == o.response_suggestions &&
           rule_id == o.rule_id &&
           signal == o.signal &&
           signal_id == o.signal_id &&
+          signal_occurrences == o.signal_occurrences &&
           state == o.state &&
+          step_details == o.step_details &&
           steps == o.steps &&
           updated_at == o.updated_at &&
           verdict == o.verdict &&
+          verdict_category == o.verdict_category &&
+          verdict_reasoning == o.verdict_reasoning &&
           additional_properties == o.additional_properties
     end
 
@@ -215,7 +286,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [conclusion, created_at, key_entities, key_evidence, response_suggestions, rule_id, signal, signal_id, state, steps, updated_at, verdict, additional_properties].hash
+      [conclusion, context_knowledge, created_at, key_entities, key_evidence, process_lineage, response_suggestions, rule_id, signal, signal_id, signal_occurrences, state, step_details, steps, updated_at, verdict, verdict_category, verdict_reasoning, additional_properties].hash
     end
   end
 end
