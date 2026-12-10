@@ -26,9 +26,6 @@ body = DatadogAPIClient::V1::Monitor.new({
         job_type: "databricks.job",
         query_dialect: "aastra",
         run_filter: "env:prod",
-        monitor_options: DatadogAPIClient::V1::MonitorFormulaAndFunctionDataJobsMonitorOptions.new({
-          alert_on_every_failure: true,
-        }),
       }),
     ],
   }),
