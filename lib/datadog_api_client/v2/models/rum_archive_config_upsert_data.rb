@@ -24,7 +24,7 @@ module DatadogAPIClient::V2
     # Archive configuration to save. When enabled is true, retention_days is required and must be 30, 90, or 180. When disabled, retention_days can be omitted.
     attr_reader :attributes
 
-    # Resource identifier.
+    # RUM application ID.
     attr_reader :id
 
     # JSON:API resource type.
@@ -47,7 +47,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'attributes' => :'RumArchiveConfigUpsertAttributes',
-        :'id' => :'String',
+        :'id' => :'UUID',
         :'type' => :'RumArchiveConfigType'
       }
     end
