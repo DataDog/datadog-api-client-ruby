@@ -30,7 +30,7 @@ module DatadogAPIClient::V2
     # Claim used by legacy identity_pattern mappings and in identity logs.
     attr_accessor :identity_claim_name
 
-    # HTTPS issuer URL that must match the token issuer. For oidc_discovery, signing keys are located through the issuer discovery document.
+    # HTTPS issuer URL that must match the token issuer. For `oidc_discovery`, signing keys are located through the issuer discovery document.
     attr_reader :issuer_url
 
     # HTTPS JSON Web Key Set URL. Required when `discovery_type` is `direct_jwks`.
