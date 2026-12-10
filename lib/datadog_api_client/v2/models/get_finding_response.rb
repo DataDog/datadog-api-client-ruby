@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class GetFindingResponse
     include BaseGenericModel
 
-    # A single finding with with message and resource configuration.
+    # A single finding with message and resource configuration.
     attr_reader :data
 
     attr_accessor :additional_properties

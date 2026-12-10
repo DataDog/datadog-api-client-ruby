@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # A single finding with with message and resource configuration.
+  # A single finding with message and resource configuration.
   class DetailedFinding
     include BaseGenericModel
 
