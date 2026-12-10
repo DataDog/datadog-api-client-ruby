@@ -24,7 +24,7 @@ module DatadogAPIClient::V2
     # The action to take when the inbox rule matches a finding.
     attr_reader :action
 
-    # The Unix timestamp in milliseconds when the rule definition was created. The definition is authored by Datadog.
+    # The Unix timestamp in milliseconds (UTC) when the rule definition was created. The definition is authored by Datadog.
     attr_reader :created_at
 
     # The user or Datadog system who created the rule.
@@ -33,7 +33,7 @@ module DatadogAPIClient::V2
     # Whether the default inbox rule is enabled for the organization.
     attr_reader :enabled
 
-    # The Unix timestamp in milliseconds when the rule was last modified.
+    # The Unix timestamp in milliseconds (UTC) when the rule was last modified.
     attr_reader :modified_at
 
     # The user or Datadog system who last modified the rule.
