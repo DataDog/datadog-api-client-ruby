@@ -8049,10 +8049,6 @@ ScenariosModelMappings = {
     "v2.GetAWSCloudAuthIntakeMapping" => {
             "intake_mapping_id" => "String",
     },
-    "v2.UpdateAWSCloudAuthIntakeMapping" => {
-            "intake_mapping_id" => "String",
-            "body" => "AWSCloudAuthIntakeMappingUpdateRequest",
-    },
     "v2.CreateAWSCloudAuthPersonaMapping" => {
             "body" => "AWSCloudAuthPersonaMappingCreateRequest",
     },
