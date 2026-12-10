@@ -24,17 +24,13 @@ module DatadogAPIClient::V2
     # AWS caller ARN pattern allowed to authenticate for telemetry submission. ARN syntax and AWS integration membership are validated by the server. For an assumed role, use the STS assumed-role ARN with a trailing /* wildcard to match its sessions.
     attr_reader :arn_pattern
 
-    # Workload capabilities enabled on the intake mapping. The only supported value is `par_enrollment`, which allows Private Action Runner enrollment through this mapping. Adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping. If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
-    attr_accessor :capabilities
-
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
     # @!visibility private
     def self.attribute_map
       {
-        :'arn_pattern' => :'arn_pattern',
-        :'capabilities' => :'capabilities'
+        :'arn_pattern' => :'arn_pattern'
       }
     end
 
@@ -42,8 +38,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'arn_pattern' => :'String',
-        :'capabilities' => :'Array<String>'
+        :'arn_pattern' => :'String'
       }
     end
 
@@ -68,12 +63,6 @@ module DatadogAPIClient::V2
       if attributes.key?(:'arn_pattern')
         self.arn_pattern = attributes[:'arn_pattern']
       end
-
-      if attributes.key?(:'capabilities')
-        if (value = attributes[:'capabilities']).is_a?(Array)
-          self.capabilities = value
-        end
-      end
     end
 
     # Check to see if the all the properties in the model are valid
@@ -81,7 +70,6 @@ module DatadogAPIClient::V2
     # @!visibility private
     def valid?
       return false if @arn_pattern.nil?
-      return false if @arn_pattern.to_s.length > 2048
       return false if @arn_pattern.to_s.length < 1
       true
     end
@@ -92,9 +80,6 @@ module DatadogAPIClient::V2
     def arn_pattern=(arn_pattern)
       if arn_pattern.nil?
         fail ArgumentError, 'invalid value for "arn_pattern", arn_pattern cannot be nil.'
-      end
-      if arn_pattern.to_s.length > 2048
-        fail ArgumentError, 'invalid value for "arn_pattern", the character length must be smaller than or equal to 2048.'
       end
       if arn_pattern.to_s.length < 1
         fail ArgumentError, 'invalid value for "arn_pattern", the character length must be great than or equal to 1.'
@@ -129,7 +114,6 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           arn_pattern == o.arn_pattern &&
-          capabilities == o.capabilities &&
           additional_properties == o.additional_properties
     end
 
@@ -137,7 +121,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [arn_pattern, capabilities, additional_properties].hash
+      [arn_pattern, additional_properties].hash
     end
   end
 end

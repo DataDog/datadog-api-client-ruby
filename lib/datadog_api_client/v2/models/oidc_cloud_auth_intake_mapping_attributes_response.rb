@@ -21,9 +21,6 @@ module DatadogAPIClient::V2
   class OIDCCloudAuthIntakeMappingAttributesResponse
     include BaseGenericModel
 
-    # Workload capabilities enabled on the intake mapping. The only supported value is `par_enrollment`, which allows Private Action Runner enrollment through this mapping. Adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping. If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
-    attr_accessor :capabilities
-
     # Claim conditions that a token must match. A mapping uses either `claim_matchers` or `identity_pattern`.
     attr_accessor :claim_matchers
 
@@ -52,7 +49,6 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
-        :'capabilities' => :'capabilities',
         :'claim_matchers' => :'claim_matchers',
         :'created_at' => :'created_at',
         :'created_by' => :'created_by',
@@ -67,7 +63,6 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'capabilities' => :'Array<String>',
         :'claim_matchers' => :'Array<OIDCCloudAuthClaimMatcher>',
         :'created_at' => :'Time',
         :'created_by' => :'UUID',
@@ -95,12 +90,6 @@ module DatadogAPIClient::V2
           h[k.to_sym] = v
         end
       }
-
-      if attributes.key?(:'capabilities')
-        if (value = attributes[:'capabilities']).is_a?(Array)
-          self.capabilities = value
-        end
-      end
 
       if attributes.key?(:'claim_matchers')
         if (value = attributes[:'claim_matchers']).is_a?(Array)
@@ -159,7 +148,6 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          capabilities == o.capabilities &&
           claim_matchers == o.claim_matchers &&
           created_at == o.created_at &&
           created_by == o.created_by &&
@@ -174,7 +162,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [capabilities, claim_matchers, created_at, created_by, identity_pattern, provider_id, updated_at, updated_by, additional_properties].hash
+      [claim_matchers, created_at, created_by, identity_pattern, provider_id, updated_at, updated_by, additional_properties].hash
     end
   end
 end

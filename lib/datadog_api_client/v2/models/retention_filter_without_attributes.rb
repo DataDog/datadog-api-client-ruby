@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The retention filter object .
+  # The retention filter object.
   class RetentionFilterWithoutAttributes
     include BaseGenericModel
 

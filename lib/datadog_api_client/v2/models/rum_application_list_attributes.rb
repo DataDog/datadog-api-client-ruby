@@ -30,7 +30,7 @@ module DatadogAPIClient::V2
     # Fraction (0 to 1) of APM-correlated RUM sessions with Session Replay when flat sampling is enabled.
     attr_reader :apm_rum_flat_sampling_replay_sample_rate
 
-    # ID of the RUM application.
+    # RUM application ID.
     attr_reader :application_id
 
     # Timestamp in ms of the creation date.
@@ -133,7 +133,7 @@ module DatadogAPIClient::V2
         :'api_key_id' => :'Integer',
         :'apm_rum_flat_sampling_replay_enabled' => :'Boolean',
         :'apm_rum_flat_sampling_replay_sample_rate' => :'Float',
-        :'application_id' => :'String',
+        :'application_id' => :'UUID',
         :'created_at' => :'Integer',
         :'created_by_handle' => :'String',
         :'disabled_at' => :'Integer',

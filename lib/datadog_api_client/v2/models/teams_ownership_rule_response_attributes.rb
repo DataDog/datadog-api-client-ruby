@@ -56,7 +56,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'application_id' => :'String',
+        :'application_id' => :'UUID',
         :'match_type' => :'TeamsOwnershipMatchType',
         :'service' => :'String',
         :'teams' => :'Array<TeamsOwnershipRuleTeamMapping>',
