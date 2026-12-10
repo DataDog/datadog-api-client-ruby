@@ -524,6 +524,143 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Get the health of a batch of rules.
+    #
+    # @see #batch_get_security_monitoring_rule_health_with_http_info
+    def batch_get_security_monitoring_rule_health(body, opts = {})
+      data, _status_code, _headers = batch_get_security_monitoring_rule_health_with_http_info(body, opts)
+      data
+    end
+
+    # Get the health of a batch of rules.
+    #
+    # Get the health status of up to 500 Cloud SIEM detection rules, in the order of the
+    # requested rule IDs. A rule without health data is returned with the status `UNSUPPORTED`.
+    #
+    # @param body [SecurityMonitoringRuleHealthBatchGetRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityMonitoringRuleHealthListResponse, Integer, Hash)>] SecurityMonitoringRuleHealthListResponse data, response status code and response headers
+    def batch_get_security_monitoring_rule_health_with_http_info(body, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.batch_get_security_monitoring_rule_health ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling SecurityMonitoringAPI.batch_get_security_monitoring_rule_health"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/rules/health/batch'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityMonitoringRuleHealthListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :batch_get_security_monitoring_rule_health,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#batch_get_security_monitoring_rule_health\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Record hygiene actions for a batch of rules.
+    #
+    # @see #batch_record_security_monitoring_rule_hygiene_actions_with_http_info
+    def batch_record_security_monitoring_rule_hygiene_actions(body, opts = {})
+      data, _status_code, _headers = batch_record_security_monitoring_rule_hygiene_actions_with_http_info(body, opts)
+      data
+    end
+
+    # Record hygiene actions for a batch of rules.
+    #
+    # Record a hygiene action for each of up to 500 Cloud SIEM detection rules. Each rule ID
+    # can appear only once per request. If any rule has no health data, no action is recorded
+    # and the request fails with a `404`.
+    #
+    # @param body [SecurityMonitoringRuleHygieneActionBatchRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityMonitoringRuleHygieneActionListResponse, Integer, Hash)>] SecurityMonitoringRuleHygieneActionListResponse data, response status code and response headers
+    def batch_record_security_monitoring_rule_hygiene_actions_with_http_info(body, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.batch_record_security_monitoring_rule_hygiene_actions ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling SecurityMonitoringAPI.batch_record_security_monitoring_rule_hygiene_actions"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/rules/hygiene/actions/batch'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityMonitoringRuleHygieneActionListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :batch_record_security_monitoring_rule_hygiene_actions,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#batch_record_security_monitoring_rule_hygiene_actions\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Bulk convert rules to Terraform.
     #
     # @see #bulk_convert_existing_security_monitoring_rules_with_http_info
@@ -7837,6 +7974,143 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Get a rule's health.
+    #
+    # @see #get_security_monitoring_rule_health_with_http_info
+    def get_security_monitoring_rule_health(rule_id, opts = {})
+      data, _status_code, _headers = get_security_monitoring_rule_health_with_http_info(rule_id, opts)
+      data
+    end
+
+    # Get a rule's health.
+    #
+    # Get the health detail of a Cloud SIEM detection rule, including the presence of each
+    # field the rule's queries rely on. The status reflects any `MUTED` or `ACK` hygiene
+    # action recorded on the rule.
+    #
+    # @param rule_id [String] The ID of the rule.
+    # @param opts [Hash] the optional parameters
+    # @option opts [Boolean] :include_log_counts Set to `true` to include each field's 30-day log count history (`logCounts`) in `fieldPresence`.
+    # @option opts [Boolean] :include_field_gates Set to `true` to include each field's drift gates (`gates`) in `fieldPresence`.
+    # @return [Array<(SecurityMonitoringRuleHealthResponse, Integer, Hash)>] SecurityMonitoringRuleHealthResponse data, response status code and response headers
+    def get_security_monitoring_rule_health_with_http_info(rule_id, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.get_security_monitoring_rule_health ...'
+      end
+      # verify the required parameter 'rule_id' is set
+      if @api_client.config.client_side_validation && rule_id.nil?
+        fail ArgumentError, "Missing the required parameter 'rule_id' when calling SecurityMonitoringAPI.get_security_monitoring_rule_health"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/rules/{rule_id}/health'.sub('{rule_id}', CGI.escape(rule_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'includeLogCounts'] = opts[:'include_log_counts'] if !opts[:'include_log_counts'].nil?
+      query_params[:'includeFieldGates'] = opts[:'include_field_gates'] if !opts[:'include_field_gates'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityMonitoringRuleHealthResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_security_monitoring_rule_health,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#get_security_monitoring_rule_health\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get a rule's hygiene action.
+    #
+    # @see #get_security_monitoring_rule_hygiene_action_with_http_info
+    def get_security_monitoring_rule_hygiene_action(rule_id, opts = {})
+      data, _status_code, _headers = get_security_monitoring_rule_hygiene_action_with_http_info(rule_id, opts)
+      data
+    end
+
+    # Get a rule's hygiene action.
+    #
+    # Get the latest hygiene action recorded on a Cloud SIEM detection rule. A rule without
+    # any recorded action is returned with the action `NO_ACTION`.
+    #
+    # @param rule_id [String] The ID of the rule.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityMonitoringRuleHygieneActionResponse, Integer, Hash)>] SecurityMonitoringRuleHygieneActionResponse data, response status code and response headers
+    def get_security_monitoring_rule_hygiene_action_with_http_info(rule_id, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.get_security_monitoring_rule_hygiene_action ...'
+      end
+      # verify the required parameter 'rule_id' is set
+      if @api_client.config.client_side_validation && rule_id.nil?
+        fail ArgumentError, "Missing the required parameter 'rule_id' when calling SecurityMonitoringAPI.get_security_monitoring_rule_hygiene_action"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/rules/{rule_id}/hygiene/actions'.sub('{rule_id}', CGI.escape(rule_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityMonitoringRuleHygieneActionResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_security_monitoring_rule_hygiene_action,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#get_security_monitoring_rule_hygiene_action\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get a rule proposal.
     #
     # @see #get_security_monitoring_rule_proposal_with_http_info
@@ -11126,6 +11400,73 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # List rule health.
+    #
+    # @see #list_security_monitoring_rule_health_with_http_info
+    def list_security_monitoring_rule_health(opts = {})
+      data, _status_code, _headers = list_security_monitoring_rule_health_with_http_info(opts)
+      data
+    end
+
+    # List rule health.
+    #
+    # List the health status of your organization's Cloud SIEM detection rules. The status
+    # reflects any `MUTED` or `ACK` hygiene action recorded on the rule.
+    #
+    # @param opts [Hash] the optional parameters
+    # @option opts [SecurityMonitoringRuleHealthStatus] :status Filter rules by health status, case-insensitive. Filters on the status returned in the response, after any `MUTED` or `ACK` override.
+    # @return [Array<(SecurityMonitoringRuleHealthListResponse, Integer, Hash)>] SecurityMonitoringRuleHealthListResponse data, response status code and response headers
+    def list_security_monitoring_rule_health_with_http_info(opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.list_security_monitoring_rule_health ...'
+      end
+      allowable_values = ['UNSUPPORTED', 'MONITORING', 'NEEDS_ATTENTION', 'MUTED', 'ACK']
+      if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
+        fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/rules/health'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityMonitoringRuleHealthListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_security_monitoring_rule_health,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#list_security_monitoring_rule_health\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List rules.
     #
     # @see #list_security_monitoring_rules_with_http_info
@@ -12196,6 +12537,82 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: SecurityMonitoringAPI#publish_security_monitoring_batch_migration\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Record a rule's hygiene action.
+    #
+    # @see #record_security_monitoring_rule_hygiene_action_with_http_info
+    def record_security_monitoring_rule_hygiene_action(rule_id, body, opts = {})
+      data, _status_code, _headers = record_security_monitoring_rule_hygiene_action_with_http_info(rule_id, body, opts)
+      data
+    end
+
+    # Record a rule's hygiene action.
+    #
+    # Record a hygiene action on a Cloud SIEM detection rule. `MUTED` overrides the rule's
+    # health status for 30 days. `ACK` overrides it until the rule's detection logic changes and
+    # the rule has health data for the new version. Updates that only change the rule's name,
+    # message, tags, or notifications do not end an `ACK`. `NO_ACTION` clears any previous
+    # override.
+    #
+    # @param rule_id [String] The ID of the rule.
+    # @param body [SecurityMonitoringRuleHygieneActionRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityMonitoringRuleHygieneActionResponse, Integer, Hash)>] SecurityMonitoringRuleHygieneActionResponse data, response status code and response headers
+    def record_security_monitoring_rule_hygiene_action_with_http_info(rule_id, body, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.record_security_monitoring_rule_hygiene_action ...'
+      end
+      # verify the required parameter 'rule_id' is set
+      if @api_client.config.client_side_validation && rule_id.nil?
+        fail ArgumentError, "Missing the required parameter 'rule_id' when calling SecurityMonitoringAPI.record_security_monitoring_rule_hygiene_action"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling SecurityMonitoringAPI.record_security_monitoring_rule_hygiene_action"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/rules/{rule_id}/hygiene/actions'.sub('{rule_id}', CGI.escape(rule_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityMonitoringRuleHygieneActionResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :record_security_monitoring_rule_hygiene_action,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#record_security_monitoring_rule_hygiene_action\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
