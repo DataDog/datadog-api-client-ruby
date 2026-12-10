@@ -25,11 +25,17 @@ module DatadogAPIClient::V2
     RULE_ID = "rule_id".freeze
     STATE = "state".freeze
     VERDICT = "verdict".freeze
+    VERDICT_CATEGORY = "verdict_category".freeze
     CONCLUSION = "conclusion".freeze
+    VERDICT_REASONING = "verdict_reasoning".freeze
     SIGNAL = "signal".freeze
+    SIGNAL_OCCURRENCES = "signal_occurrences".freeze
     KEY_ENTITIES = "key_entities".freeze
     KEY_EVIDENCE = "key_evidence".freeze
     STEPS = "steps".freeze
+    STEP_DETAILS = "step_details".freeze
+    PROCESS_LINEAGE = "process_lineage".freeze
+    CONTEXT_KNOWLEDGE = "context_knowledge".freeze
     RESPONSE_SUGGESTIONS = "response_suggestions".freeze
     CREATED_AT = "created_at".freeze
     UPDATED_AT = "updated_at".freeze

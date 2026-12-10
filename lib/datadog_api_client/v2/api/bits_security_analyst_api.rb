@@ -295,11 +295,14 @@ module DatadogAPIClient::V2
     # Get a Bits Security Analyst investigation.
     #
     # Get a Bits Security Analyst investigation by its ID, with its verdict, conclusion, evidence, steps, and
-    # response suggestions. While the investigation is running, the response has a `Retry-After` header.
+    # response suggestions. To also get the full reasoning behind the verdict, the analysis of each step, the
+    # process trees, or the context knowledge the verdict used, request `verdict_reasoning`, `step_details`,
+    # `process_lineage`, or `context_knowledge` in `fields[investigations]`. While the investigation is running,
+    # the response has a `Retry-After` header.
     #
     # @param investigation_id [String] The ID of the investigation, as returned by the list.
     # @param opts [Hash] the optional parameters
-    # @option opts [Array<SecurityAgentInvestigationField>] :fields_investigations Attributes to return, comma-separated. Defaults to all attributes.
+    # @option opts [Array<SecurityAgentInvestigationField>] :fields_investigations Attributes to return, comma-separated. Defaults to every attribute except `verdict_reasoning`, `step_details`, `process_lineage`, and `context_knowledge`, which are only returned when requested.
     # @return [Array<(SecurityAgentInvestigationResponse, Integer, Hash)>] SecurityAgentInvestigationResponse data, response status code and response headers
     def get_security_agent_investigation_with_http_info(investigation_id, opts = {})
       unstable_enabled = @api_client.config.unstable_operations["v2.get_security_agent_investigation".to_sym]
