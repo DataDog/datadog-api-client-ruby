@@ -23,6 +23,112 @@ module DatadogAPIClient::V2
       @api_client = api_client
     end
 
+    # Aggregate cost recommendations.
+    #
+    # @see #aggregate_cost_recommendations_with_http_info
+    def aggregate_cost_recommendations(body, opts = {})
+      data, _status_code, _headers = aggregate_cost_recommendations_with_http_info(body, opts)
+      data
+    end
+
+    # Aggregate cost recommendations.
+    #
+    # Compute counts, sums, and other aggregations over cost recommendations, grouped by fields and
+    # optionally over time. Use it for totals and breakdowns, and `SearchCostRecommendations` to list
+    # the recommendations themselves.
+    #
+    # Recommendations are generated once a day for each organization. Each run, called a generation,
+    # is a complete snapshot of the organization's recommendations, and all of its events carry the
+    # time of the run. The request aggregates the events with `from` <= timestamp < `to` (returned in
+    # `meta.window`). Any 24-hour range holds exactly one generation, so the default range, the last
+    # 24 hours, aggregates the current recommendations. A compute without `type` is a `total`, one value
+    # per bucket, unless it sets `interval` or the range holds more than one generation; then it is a
+    # `timeseries`. With `interval: 1d`, the default, each point is one generation, and its `time` is
+    # 00:00 UTC on the day of that generation. `interval` is a whole number of days, and a timeseries can have
+    # at most 100 points. A `type: total` compute over more than one generation aggregates every
+    # generation in the range, so `count` counts each recommendation once per generation it is in;
+    # use `cardinality` of `@id` to count distinct recommendations.
+    #
+    # `@a.b` refers to the recommendation attribute `a.b` (`custom.a.b` in a search `projection`), and a
+    # bare `a` refers to the tag `a` (`tag.a` in a search `projection`). Group by `@cloud_provider`
+    # along with `@resource_type`, because a resource type name isn't unique across cloud providers.
+    #
+    # Savings and costs are daily amounts, so a `sum` over one generation, such as the default range or a
+    # point with `interval: 1d`, is a daily total: multiply it by 30 for a monthly amount or by 365 for a
+    # yearly amount. A `sum` over several generations adds up each generation's daily amount.
+    # Any compute on `@potential_daily_savings` or `@daily_cost`, except `count` and `cardinality`, is
+    # monetary. Datadog never combines amounts in different currencies, so the response also groups the
+    # buckets by currency and gives it in each bucket's `currency`. Computes on other money attributes
+    # aren't grouped by currency; add their currency attribute to `group_by` yourself.
+    #
+    # Buckets use the status recorded with each recommendation, which can take up to about 3 minutes to
+    # reflect a dismissal or work item change. `meta.recently_changed` says how many matching
+    # recommendations changed status in that time, so may be counted under their previous status.
+    #
+    # The response isn't paginated: each `group_by` field returns at most its `limit` buckets. A request
+    # that doesn't complete in time returns a 504 error; retry it later.
+    #
+    # @param body [RecommendationsAggregateRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(RecommendationsAggregateResponse, Integer, Hash)>] RecommendationsAggregateResponse data, response status code and response headers
+    def aggregate_cost_recommendations_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.aggregate_cost_recommendations".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.aggregate_cost_recommendations")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.aggregate_cost_recommendations"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CloudCostManagementAPI.aggregate_cost_recommendations ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling CloudCostManagementAPI.aggregate_cost_recommendations"
+      end
+      # resource path
+      local_var_path = '/api/v2/cost/recommendations/aggregate'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'RecommendationsAggregateResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :aggregate_cost_recommendations,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CloudCostManagementAPI#aggregate_cost_recommendations\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create Cloud Cost Management AWS CUR config.
     #
     # @see #create_cost_awscur_config_with_http_info
@@ -4505,8 +4611,9 @@ module DatadogAPIClient::V2
     # returns in `tag.a`.
     #
     # Savings and costs are daily amounts in the organization's Cloud Cost Management display currency,
-    # the same amounts as the `@potential_daily_savings` and `@daily_cost` attributes. Multiply them by 30
-    # for a monthly amount or by 365 for a yearly amount.
+    # the same amounts as the `@potential_daily_savings` and `@daily_cost` attributes and the monetary
+    # computes of `AggregateCostRecommendations`. Multiply them by 30 for a monthly amount or by 365 for
+    # a yearly amount.
     #
     # Status is live when the time range holds only the latest generation, as the default range does:
     # the `status` attribute, `view`, and a projected `@status` include dismissals and work item

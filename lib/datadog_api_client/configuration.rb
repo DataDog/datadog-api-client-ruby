@@ -403,6 +403,7 @@ module DatadogAPIClient
             "v2.validate_security_monitoring_integration_config": false,
             "v2.validate_security_monitoring_integration_credentials": false,
             "v2.get_rule_based_view": false,
+            "v2.aggregate_cost_recommendations": false,
             "v2.create_unit_cost": false,
             "v2.delete_unit_cost": false,
             "v2.get_commitments_commitment_list": false,

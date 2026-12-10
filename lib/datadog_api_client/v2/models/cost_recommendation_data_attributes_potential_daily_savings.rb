@@ -28,7 +28,8 @@ module DatadogAPIClient::V2
     attr_accessor :amount
 
     # ISO 4217 currency code for the amount, the organization's Cloud Cost Management display currency
-    # (the `@potential_daily_savings_currency` attribute). It is the same currency as `daily_cost`.
+    # (the `@potential_daily_savings_currency` attribute). It is the same currency as `daily_cost` and
+    # the monetary computes of `AggregateCostRecommendations`.
     attr_accessor :currency
 
     attr_accessor :additional_properties
