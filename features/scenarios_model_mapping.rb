@@ -2512,6 +2512,26 @@ ScenariosModelMappings = {
     "v2.MuteSecurityFindings" => {
             "body" => "MuteFindingsRequest",
     },
+    "v2.ListSecurityFindingsNotificationRules" => {
+            "page_size" => "Integer",
+            "page_number" => "Integer",
+    },
+    "v2.CreateSecurityFindingsNotificationRule" => {
+            "body" => "CreateFindingNotificationRuleRequest",
+    },
+    "v2.SendSecurityFindingsNotificationPreview" => {
+            "body" => "PreviewFindingNotificationRuleRequest",
+    },
+    "v2.DeleteSecurityFindingsNotificationRule" => {
+            "notification_rule_id" => "String",
+    },
+    "v2.GetSecurityFindingsNotificationRule" => {
+            "notification_rule_id" => "String",
+    },
+    "v2.UpdateSecurityFindingsNotificationRule" => {
+            "notification_rule_id" => "String",
+            "body" => "UpdateFindingNotificationRuleRequest",
+    },
     "v2.SearchSecurityFindings" => {
             "body" => "SecurityFindingsSearchRequest",
     },
