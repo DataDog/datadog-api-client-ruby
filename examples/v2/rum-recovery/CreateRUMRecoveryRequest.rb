@@ -9,7 +9,7 @@ body = DatadogAPIClient::V2::RumRecoveryCreateRequest.new({
       request_type: DatadogAPIClient::V2::RumRecoverySessionsRequestType::SESSIONS,
       sessions: [
         DatadogAPIClient::V2::RumRecoverySessionInput.new({
-          application_id: "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690",
+          application_id: "abcd1234-0000-0000-abcd-1234abcd5678",
           session_id: "00000000-0000-4000-8000-000000000001",
         }),
       ],
