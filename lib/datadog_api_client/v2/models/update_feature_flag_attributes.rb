@@ -37,6 +37,12 @@ module DatadogAPIClient::V2
     # Feature Flag Approvals Override permission.
     attr_accessor :require_approval
 
+    # The lifecycle to set. `ACTIVE` makes the flag temporary; `PERMANENT` excludes it from
+    # staleness detection. Either value clears any snooze; omit the field to keep the lifecycle.
+    # Do not copy the top-level `staleness_status` from a response into this field: that legacy
+    # response field is always `ACTIVE`.
+    attr_accessor :staleness_status
+
     # Tags associated with the feature flag. This field replaces the full set of
     # existing tags; omit it to leave tags unchanged, or pass an empty array to
     # clear all tags. The owning team is set by including a tag of the form
@@ -62,6 +68,7 @@ module DatadogAPIClient::V2
         :'json_schema' => :'json_schema',
         :'name' => :'name',
         :'require_approval' => :'require_approval',
+        :'staleness_status' => :'staleness_status',
         :'tags' => :'tags',
         :'variants' => :'variants'
       }
@@ -76,6 +83,7 @@ module DatadogAPIClient::V2
         :'json_schema' => :'String',
         :'name' => :'String',
         :'require_approval' => :'Boolean',
+        :'staleness_status' => :'UpdateFeatureFlagStalenessStatus',
         :'tags' => :'Array<String>',
         :'variants' => :'Array<CreateVariant>'
       }
@@ -125,6 +133,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'require_approval')
         self.require_approval = attributes[:'require_approval']
+      end
+
+      if attributes.key?(:'staleness_status')
+        self.staleness_status = attributes[:'staleness_status']
       end
 
       if attributes.key?(:'tags')
@@ -200,6 +212,7 @@ module DatadogAPIClient::V2
           json_schema == o.json_schema &&
           name == o.name &&
           require_approval == o.require_approval &&
+          staleness_status == o.staleness_status &&
           tags == o.tags &&
           variants == o.variants &&
           additional_properties == o.additional_properties
@@ -209,7 +222,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [description, distribution_channel, json_schema, name, require_approval, tags, variants, additional_properties].hash
+      [description, distribution_channel, json_schema, name, require_approval, staleness_status, tags, variants, additional_properties].hash
     end
   end
 end
