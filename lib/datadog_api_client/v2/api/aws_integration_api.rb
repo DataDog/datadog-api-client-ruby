@@ -1373,5 +1373,83 @@ module DatadogAPIClient::V2
       end
       return data, status_code, headers
     end
+
+    # Validate AWS managed policy.
+    #
+    # @see #validate_aws_managed_policy_with_http_info
+    def validate_aws_managed_policy(body, opts = {})
+      data, _status_code, _headers = validate_aws_managed_policy_with_http_info(body, opts)
+      data
+    end
+
+    # Validate AWS managed policy.
+    #
+    # Check whether an AWS managed IAM policy, such as `SecurityAudit`, is attached to the IAM role
+    # or IAM user that Datadog uses for an AWS account integration. The check runs live against AWS
+    # and does not change the integration.
+    #
+    # A `status` of `VALIDATION_STATUS_CREDENTIAL_ERROR` or `VALIDATION_STATUS_PERMISSION_ERROR` means
+    # Datadog could not complete the check, not that the policy is missing.
+    #
+    # @param body [AWSManagedPolicyValidationRequest] The AWS account and the managed policy to check.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(AWSManagedPolicyValidationResponse, Integer, Hash)>] AWSManagedPolicyValidationResponse data, response status code and response headers
+    def validate_aws_managed_policy_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.validate_aws_managed_policy".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.validate_aws_managed_policy")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.validate_aws_managed_policy"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AWSIntegrationAPI.validate_aws_managed_policy ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling AWSIntegrationAPI.validate_aws_managed_policy"
+      end
+      # resource path
+      local_var_path = '/api/v2/integration/aws/validate_managed_policy'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AWSManagedPolicyValidationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :validate_aws_managed_policy,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AWSIntegrationAPI#validate_aws_managed_policy\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
   end
 end
