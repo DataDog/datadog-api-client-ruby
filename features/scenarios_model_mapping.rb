@@ -3328,6 +3328,9 @@ ScenariosModelMappings = {
             "page_token" => "String",
             "body" => "RecommendationsFilterRequest",
     },
+    "v2.AggregateCostRecommendations" => {
+            "body" => "RecommendationsAggregateRequest",
+    },
     "v2.ListCostTagDescriptions" => {
             "filter_cloud" => "String",
     },
