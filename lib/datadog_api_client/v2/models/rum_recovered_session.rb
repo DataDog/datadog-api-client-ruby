@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class RumRecoveredSession
     include BaseGenericModel
 
-    # Application UUID.
+    # RUM application ID.
     attr_reader :application_id
 
     # Failure details, if present.
