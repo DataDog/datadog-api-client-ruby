@@ -13,6 +13,9 @@ body = DatadogAPIClient::V2::AiGatewayRoutingRuleReplaceRequest.new({
       description: "Routes coding traffic to the fastest available model.",
       display_name: "Coding fallback",
       expected_updated_at: "2026-08-24T12:00:00Z",
+      fallback_status_codes: [
+        DatadogAPIClient::V2::AiGatewayRoutingRuleFallbackStatusCode::BAD_REQUEST,
+      ],
       removed_target_ids: [
         901,
       ],
