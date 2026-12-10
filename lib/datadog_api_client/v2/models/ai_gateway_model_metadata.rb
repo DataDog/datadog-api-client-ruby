@@ -63,6 +63,9 @@ module DatadogAPIClient::V2
     # Model release date.
     attr_reader :release_date
 
+    # Day, in UTC, the serving provider says it stops serving the model. Present only when the provider's own API publishes one.
+    attr_reader :retirement_date
+
     # Provenance for model metadata enrichment.
     attr_reader :source
 
@@ -89,6 +92,7 @@ module DatadogAPIClient::V2
         :'reasoning' => :'reasoning',
         :'reference_pricing' => :'reference_pricing',
         :'release_date' => :'release_date',
+        :'retirement_date' => :'retirement_date',
         :'source' => :'source',
         :'status' => :'status'
       }
@@ -112,6 +116,7 @@ module DatadogAPIClient::V2
         :'reasoning' => :'AiGatewayModelReasoning',
         :'reference_pricing' => :'Array<AiGatewayModelReferencePrice>',
         :'release_date' => :'String',
+        :'retirement_date' => :'String',
         :'source' => :'AiGatewayModelMetadataSource',
         :'status' => :'AiGatewayModelMetadataStatus'
       }
@@ -193,6 +198,10 @@ module DatadogAPIClient::V2
         self.release_date = attributes[:'release_date']
       end
 
+      if attributes.key?(:'retirement_date')
+        self.retirement_date = attributes[:'retirement_date']
+      end
+
       if attributes.key?(:'source')
         self.source = attributes[:'source']
       end
@@ -213,6 +222,8 @@ module DatadogAPIClient::V2
       return false if @modalities.nil?
       pattern = Regexp.new(/^\d{4}-\d{2}(-\d{2})?$/)
       return false if !@release_date.nil? && @release_date !~ pattern
+      pattern = Regexp.new(/^\d{4}-\d{2}-\d{2}$/)
+      return false if !@retirement_date.nil? && @retirement_date !~ pattern
       return false if @source.nil?
       return false if @status.nil?
       true
@@ -268,6 +279,17 @@ module DatadogAPIClient::V2
         fail ArgumentError, "invalid value for \"release_date\", must conform to the pattern #{pattern}."
       end
       @release_date = release_date
+    end
+
+    # Custom attribute writer method with validation
+    # @param retirement_date [Object] Object to be assigned
+    # @!visibility private
+    def retirement_date=(retirement_date)
+      pattern = Regexp.new(/^\d{4}-\d{2}-\d{2}$/)
+      if !retirement_date.nil? && retirement_date !~ pattern
+        fail ArgumentError, "invalid value for \"retirement_date\", must conform to the pattern #{pattern}."
+      end
+      @retirement_date = retirement_date
     end
 
     # Custom attribute writer method with validation
@@ -330,6 +352,7 @@ module DatadogAPIClient::V2
           reasoning == o.reasoning &&
           reference_pricing == o.reference_pricing &&
           release_date == o.release_date &&
+          retirement_date == o.retirement_date &&
           source == o.source &&
           status == o.status &&
           additional_properties == o.additional_properties
@@ -339,7 +362,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [capabilities, description, display_name, family, kind, knowledge_cutoff, last_updated, lifecycle, limits, modalities, open_weights, reasoning, reference_pricing, release_date, source, status, additional_properties].hash
+      [capabilities, description, display_name, family, kind, knowledge_cutoff, last_updated, lifecycle, limits, modalities, open_weights, reasoning, reference_pricing, release_date, retirement_date, source, status, additional_properties].hash
     end
   end
 end
