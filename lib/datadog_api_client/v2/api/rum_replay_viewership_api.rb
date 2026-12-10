@@ -248,7 +248,7 @@ module DatadogAPIClient::V2
     # @option opts [Integer] :filter_watched_at_end End timestamp in milliseconds for watched_at filter.
     # @option opts [String] :filter_session_ids Comma-separated list of session IDs to filter by.
     # @option opts [Integer] :page_size Number of items per page.
-    # @option opts [UUID] :filter_application_id Filter by application ID.
+    # @option opts [String] :filter_application_id Filter by application ID.
     # @return [Array<(ViewershipHistorySessionArray, Integer, Hash)>] ViewershipHistorySessionArray data, response status code and response headers
     def list_rum_replay_viewership_history_sessions_with_http_info(opts = {})
 

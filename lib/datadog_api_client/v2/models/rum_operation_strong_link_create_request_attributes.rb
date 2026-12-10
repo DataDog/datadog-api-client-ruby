@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class RUMOperationStrongLinkCreateRequestAttributes
     include BaseGenericModel
 
-    # RUM application ID.
+    # The RUM application ID used when creating a stub operation from `operation_name`.
     attr_accessor :application_id
 
     # A description of the link.

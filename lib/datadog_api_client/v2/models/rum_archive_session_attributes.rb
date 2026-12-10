@@ -27,7 +27,7 @@ module DatadogAPIClient::V2
     # Session anonymous id, or null when unavailable.
     attr_accessor :anonymous_id
 
-    # RUM application ID.
+    # Application UUID.
     attr_reader :application_id
 
     # Session country, or null when unavailable.

@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class AggregatedLongTasksRequestAttributes
     include BaseGenericModel
 
-    # RUM application ID.
+    # The RUM application ID to analyze.
     attr_reader :application_id
 
     # Performance criteria to filter view instances by a metric threshold. When criteria are

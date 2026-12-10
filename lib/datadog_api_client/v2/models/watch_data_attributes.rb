@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class WatchDataAttributes
     include BaseGenericModel
 
-    # RUM application ID.
+    # Unique identifier of the RUM application containing the session.
     attr_reader :application_id
 
     # Data source type indicating the origin of the session data (e.g., rum or product_analytics).
@@ -50,7 +50,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'application_id' => :'UUID',
+        :'application_id' => :'String',
         :'data_source' => :'String',
         :'event_id' => :'String',
         :'timestamp' => :'Time'

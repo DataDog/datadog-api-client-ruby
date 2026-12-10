@@ -47,7 +47,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'attributes' => :'RUMApplicationAttributes',
-        :'id' => :'UUID',
+        :'id' => :'String',
         :'type' => :'RUMApplicationType'
       }
     end

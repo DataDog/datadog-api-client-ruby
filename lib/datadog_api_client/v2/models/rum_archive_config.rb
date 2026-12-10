@@ -24,7 +24,7 @@ module DatadogAPIClient::V2
     # Archive configuration.
     attr_reader :attributes
 
-    # RUM application ID.
+    # Resource identifier.
     attr_reader :id
 
     # JSON:API resource type.
@@ -47,7 +47,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'attributes' => :'RumArchiveConfigAttributes',
-        :'id' => :'UUID',
+        :'id' => :'String',
         :'type' => :'RumArchiveConfigType'
       }
     end

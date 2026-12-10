@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class SnapshotDataAttributes
     include BaseGenericModel
 
-    # RUM application ID.
+    # Unique identifier of the RUM application.
     attr_accessor :application_id
 
     # Timestamp when the snapshot was created.
@@ -94,7 +94,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'application_id' => :'UUID',
+        :'application_id' => :'String',
         :'created_at' => :'Time',
         :'created_by' => :'String',
         :'created_by_handle' => :'String',
