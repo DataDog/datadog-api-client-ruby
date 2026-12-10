@@ -24,7 +24,10 @@ module DatadogAPIClient::V2
     # AWS caller ARN pattern allowed to authenticate for telemetry submission. ARN syntax and AWS integration membership are validated by the server. For an assumed role, use the STS assumed-role ARN with a trailing /* wildcard to match its sessions.
     attr_reader :arn_pattern
 
-    # Whether the mapping allows Private Action Runner enrollment. This attribute may be omitted when enrollment is disabled. Enrollment permission is managed separately from the ARN pattern.
+    # Workload capabilities enabled on the intake mapping. The only supported value is `par_enrollment`, which allows Private Action Runner enrollment through this mapping. Adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping. If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+    attr_accessor :capabilities
+
+    # Deprecated. Use `capabilities` instead. Whether Private Action Runner enrollment is enabled for this mapping.
     attr_accessor :par_enrollment_enabled
 
     attr_accessor :additional_properties
@@ -34,6 +37,7 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'arn_pattern' => :'arn_pattern',
+        :'capabilities' => :'capabilities',
         :'par_enrollment_enabled' => :'par_enrollment_enabled'
       }
     end
@@ -43,6 +47,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'arn_pattern' => :'String',
+        :'capabilities' => :'Array<String>',
         :'par_enrollment_enabled' => :'Boolean'
       }
     end
@@ -67,6 +72,12 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'arn_pattern')
         self.arn_pattern = attributes[:'arn_pattern']
+      end
+
+      if attributes.key?(:'capabilities')
+        if (value = attributes[:'capabilities']).is_a?(Array)
+          self.capabilities = value
+        end
       end
 
       if attributes.key?(:'par_enrollment_enabled')
@@ -119,6 +130,7 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           arn_pattern == o.arn_pattern &&
+          capabilities == o.capabilities &&
           par_enrollment_enabled == o.par_enrollment_enabled &&
           additional_properties == o.additional_properties
     end
@@ -127,7 +139,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [arn_pattern, par_enrollment_enabled, additional_properties].hash
+      [arn_pattern, capabilities, par_enrollment_enabled, additional_properties].hash
     end
   end
 end
