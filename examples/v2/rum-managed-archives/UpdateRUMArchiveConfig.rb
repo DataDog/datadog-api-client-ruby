@@ -9,8 +9,8 @@ body = DatadogAPIClient::V2::RumArchiveConfigUpsertRequest.new({
       enabled: true,
       retention_days: 90,
     }),
-    id: "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690",
+    id: "abcd1234-0000-0000-abcd-1234abcd5678",
     type: DatadogAPIClient::V2::RumArchiveConfigType::RUM_ARCHIVE_CONFIG,
   }),
 })
-p api_instance.update_rum_archive_config("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690", body)
+p api_instance.update_rum_archive_config("9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d", body)

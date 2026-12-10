@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class RUMOperationRequestAttributes
     include BaseGenericModel
 
-    # The RUM application ID the operation belongs to.
+    # RUM application ID.
     attr_accessor :application_id
 
     # The category of the RUM operation.

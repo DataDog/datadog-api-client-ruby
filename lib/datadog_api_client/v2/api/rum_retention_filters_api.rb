@@ -36,7 +36,7 @@ module DatadogAPIClient::V2
     # Create an exclusion filter for a RUM application.
     # Returns the created exclusion filter when the request is successful.
     #
-    # @param app_id [String] RUM application ID.
+    # @param app_id [UUID] RUM application ID.
     # @param body [RumExclusionFilterCreateRequest] The definition of the new RUM exclusion filter.
     # @param opts [Hash] the optional parameters
     # @return [Array<(RumExclusionFilterResponse, Integer, Hash)>] RumExclusionFilterResponse data, response status code and response headers
@@ -109,7 +109,7 @@ module DatadogAPIClient::V2
     # Create a RUM retention filter for a RUM application.
     # Returns RUM retention filter objects from the request body when the request is successful.
     #
-    # @param app_id [String] RUM application ID.
+    # @param app_id [UUID] RUM application ID.
     # @param body [RumRetentionFilterCreateRequest] The definition of the new RUM retention filter.
     # @param opts [Hash] the optional parameters
     # @return [Array<(RumRetentionFilterResponse, Integer, Hash)>] RumRetentionFilterResponse data, response status code and response headers
@@ -183,7 +183,7 @@ module DatadogAPIClient::V2
     # The built-in Error Tracking exclusion filter (`error_tracking_exclusion_filter`) cannot be deleted;
     # attempting to do so returns a `405 Method Not Allowed` response.
     #
-    # @param app_id [String] RUM application ID.
+    # @param app_id [UUID] RUM application ID.
     # @param ef_id [String] Exclusion filter ID.
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
@@ -253,7 +253,7 @@ module DatadogAPIClient::V2
     #
     # Delete a RUM retention filter for a RUM application.
     #
-    # @param app_id [String] RUM application ID.
+    # @param app_id [UUID] RUM application ID.
     # @param rf_id [String] Retention filter ID.
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
@@ -323,7 +323,7 @@ module DatadogAPIClient::V2
     #
     # Get a single exclusion filter for a RUM application.
     #
-    # @param app_id [String] RUM application ID.
+    # @param app_id [UUID] RUM application ID.
     # @param ef_id [String] Exclusion filter ID.
     # @param opts [Hash] the optional parameters
     # @return [Array<(RumExclusionFilterResponse, Integer, Hash)>] RumExclusionFilterResponse data, response status code and response headers
@@ -393,7 +393,7 @@ module DatadogAPIClient::V2
     #
     # Get a permanent RUM retention filter for a RUM application by its identifier.
     #
-    # @param app_id [String] RUM application ID.
+    # @param app_id [UUID] RUM application ID.
     # @param permanent_rf_id [RumPermanentRetentionFilterID] The identifier of the permanent RUM retention filter.
     # @param opts [Hash] the optional parameters
     # @return [Array<(RumPermanentRetentionFilterResponse, Integer, Hash)>] RumPermanentRetentionFilterResponse data, response status code and response headers
@@ -468,7 +468,7 @@ module DatadogAPIClient::V2
     #
     # Get a RUM retention filter for a RUM application.
     #
-    # @param app_id [String] RUM application ID.
+    # @param app_id [UUID] RUM application ID.
     # @param rf_id [String] Retention filter ID.
     # @param opts [Hash] the optional parameters
     # @return [Array<(RumRetentionFilterResponse, Integer, Hash)>] RumRetentionFilterResponse data, response status code and response headers
@@ -539,7 +539,7 @@ module DatadogAPIClient::V2
     # Get the list of exclusion filters for a RUM application.
     # The built-in Error Tracking exclusion filter (`error_tracking_exclusion_filter`) is always returned first.
     #
-    # @param app_id [String] RUM application ID.
+    # @param app_id [UUID] RUM application ID.
     # @param opts [Hash] the optional parameters
     # @return [Array<(RumExclusionFiltersResponse, Integer, Hash)>] RumExclusionFiltersResponse data, response status code and response headers
     def list_exclusion_filters_with_http_info(app_id, opts = {})
@@ -606,7 +606,7 @@ module DatadogAPIClient::V2
     # Permanent retention filters are predefined filters that cannot be created or deleted.
     # For each filter, the `editability` block indicates which cross-product fields can be updated.
     #
-    # @param app_id [String] RUM application ID.
+    # @param app_id [UUID] RUM application ID.
     # @param opts [Hash] the optional parameters
     # @return [Array<(RumPermanentRetentionFiltersResponse, Integer, Hash)>] RumPermanentRetentionFiltersResponse data, response status code and response headers
     def list_permanent_retention_filters_with_http_info(app_id, opts = {})
@@ -671,7 +671,7 @@ module DatadogAPIClient::V2
     #
     # Get the list of RUM retention filters for a RUM application.
     #
-    # @param app_id [String] RUM application ID.
+    # @param app_id [UUID] RUM application ID.
     # @param opts [Hash] the optional parameters
     # @return [Array<(RumRetentionFiltersResponse, Integer, Hash)>] RumRetentionFiltersResponse data, response status code and response headers
     def list_retention_filters_with_http_info(app_id, opts = {})
@@ -737,7 +737,7 @@ module DatadogAPIClient::V2
     # Order RUM retention filters for a RUM application.
     # Returns RUM retention filter objects without attributes from the request body when the request is successful.
     #
-    # @param app_id [String] RUM application ID.
+    # @param app_id [UUID] RUM application ID.
     # @param body [RumRetentionFiltersOrderRequest] The list of RUM retention filter IDs along with their corresponding type to reorder.
     # @param opts [Hash] the optional parameters
     # @return [Array<(RumRetentionFiltersOrderResponse, Integer, Hash)>] RumRetentionFiltersOrderResponse data, response status code and response headers
@@ -812,7 +812,7 @@ module DatadogAPIClient::V2
     # updated; `name`, `event_type`, and `query` must be omitted.
     # Returns the updated exclusion filter when the request is successful.
     #
-    # @param app_id [String] RUM application ID.
+    # @param app_id [UUID] RUM application ID.
     # @param ef_id [String] Exclusion filter ID.
     # @param body [RumExclusionFilterUpdateRequest] New definition of the RUM exclusion filter.
     # @param opts [Hash] the optional parameters
@@ -891,7 +891,7 @@ module DatadogAPIClient::V2
     # Only fields marked as editable in the `editability` block of the filter can be updated.
     # Updating a non-editable field returns a `400` response.
     #
-    # @param app_id [String] RUM application ID.
+    # @param app_id [UUID] RUM application ID.
     # @param permanent_rf_id [RumPermanentRetentionFilterID] The identifier of the permanent RUM retention filter.
     # @param body [RumPermanentRetentionFilterUpdateRequest] New configuration of the permanent RUM retention filter.
     # @param opts [Hash] the optional parameters
@@ -974,7 +974,7 @@ module DatadogAPIClient::V2
     # Update a RUM retention filter for a RUM application.
     # Returns RUM retention filter objects from the request body when the request is successful.
     #
-    # @param app_id [String] RUM application ID.
+    # @param app_id [UUID] RUM application ID.
     # @param rf_id [String] Retention filter ID.
     # @param body [RumRetentionFilterUpdateRequest] New definition of the RUM retention filter.
     # @param opts [Hash] the optional parameters

@@ -9,7 +9,7 @@ api_instance = DatadogAPIClient::V2::RumReplayHeatmapsAPI.new
 body = DatadogAPIClient::V2::SnapshotCreateRequest.new({
   data: DatadogAPIClient::V2::SnapshotCreateRequestData.new({
     attributes: DatadogAPIClient::V2::SnapshotCreateRequestDataAttributes.new({
-      application_id: "aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb",
+      application_id: "abcd1234-0000-0000-abcd-1234abcd5678",
       device_type: "desktop",
       event_id: "11111111-2222-3333-4444-555555555555",
       is_device_type_selected_by_user: false,
