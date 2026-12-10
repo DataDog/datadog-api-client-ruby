@@ -5156,6 +5156,9 @@ ScenariosModelMappings = {
     "v2.ValidateAWSCCMConfig" => {
             "body" => "AWSCcmConfigValidationRequest",
     },
+    "v2.ValidateAWSManagedPolicy" => {
+            "body" => "AWSManagedPolicyValidationRequest",
+    },
     "v2.CreateGCPSTSAccount" => {
             "body" => "GCPSTSServiceAccountCreateRequest",
     },
