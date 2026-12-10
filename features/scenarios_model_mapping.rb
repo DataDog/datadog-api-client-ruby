@@ -7162,6 +7162,22 @@ ScenariosModelMappings = {
             "content_encoding" => "STIXContentEncoding",
             "body" => "STIXBundleRequest",
     },
+    "v2.ListSecurityAgentProceduralKnowledge" => {
+            "status" => "SecurityAgentProceduralKnowledgeStatus",
+    },
+    "v2.CreateSecurityAgentProceduralKnowledge" => {
+            "body" => "SecurityAgentProceduralKnowledgeRequest",
+    },
+    "v2.DeleteSecurityAgentProceduralKnowledge" => {
+            "knowledge_id" => "String",
+    },
+    "v2.GetSecurityAgentProceduralKnowledge" => {
+            "knowledge_id" => "String",
+    },
+    "v2.UpdateSecurityAgentProceduralKnowledge" => {
+            "knowledge_id" => "String",
+            "body" => "SecurityAgentProceduralKnowledgeRequest",
+    },
     "v2.ListSecurityAgentInvestigations" => {
             "filter_signal_id" => "String",
             "filter_title" => "String",

@@ -284,6 +284,153 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Create a procedural knowledge entry.
+    #
+    # @see #create_security_agent_procedural_knowledge_with_http_info
+    def create_security_agent_procedural_knowledge(body, opts = {})
+      data, _status_code, _headers = create_security_agent_procedural_knowledge_with_http_info(body, opts)
+      data
+    end
+
+    # Create a procedural knowledge entry.
+    #
+    # Create a procedure. The server assigns its `knowledge_id`. The name must be unique among the organization's
+    # procedures. A procedure without tags applies to every investigation; an organization can have at most 5.
+    # `status` defaults to `enabled`.
+    #
+    # @param body [SecurityAgentProceduralKnowledgeRequest] The procedure to create.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentProceduralKnowledgeResponse, Integer, Hash)>] SecurityAgentProceduralKnowledgeResponse data, response status code and response headers
+    def create_security_agent_procedural_knowledge_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.create_security_agent_procedural_knowledge".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_security_agent_procedural_knowledge")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_security_agent_procedural_knowledge"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.create_security_agent_procedural_knowledge ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling BitsSecurityAnalystAPI.create_security_agent_procedural_knowledge"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/analyst_procedural_knowledge'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentProceduralKnowledgeResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :create_security_agent_procedural_knowledge,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#create_security_agent_procedural_knowledge\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Delete a procedural knowledge entry.
+    #
+    # @see #delete_security_agent_procedural_knowledge_with_http_info
+    def delete_security_agent_procedural_knowledge(knowledge_id, opts = {})
+      data, _status_code, _headers = delete_security_agent_procedural_knowledge_with_http_info(knowledge_id, opts)
+      data
+    end
+
+    # Delete a procedural knowledge entry.
+    #
+    # Delete a procedure and return it with status `deleted`. Bits Security Analyst stops following it. Deleting
+    # a deleted procedure changes nothing.
+    #
+    # @param knowledge_id [String] The ID of the procedure.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentProceduralKnowledgeResponse, Integer, Hash)>] SecurityAgentProceduralKnowledgeResponse data, response status code and response headers
+    def delete_security_agent_procedural_knowledge_with_http_info(knowledge_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.delete_security_agent_procedural_knowledge".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_security_agent_procedural_knowledge")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_security_agent_procedural_knowledge"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.delete_security_agent_procedural_knowledge ...'
+      end
+      # verify the required parameter 'knowledge_id' is set
+      if @api_client.config.client_side_validation && knowledge_id.nil?
+        fail ArgumentError, "Missing the required parameter 'knowledge_id' when calling BitsSecurityAnalystAPI.delete_security_agent_procedural_knowledge"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/analyst_procedural_knowledge/{knowledge_id}'.sub('{knowledge_id}', CGI.escape(knowledge_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentProceduralKnowledgeResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :delete_security_agent_procedural_knowledge,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#delete_security_agent_procedural_knowledge\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get a Bits Security Analyst investigation.
     #
     # @see #get_security_agent_investigation_with_http_info
@@ -429,6 +576,77 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Get a procedural knowledge entry.
+    #
+    # @see #get_security_agent_procedural_knowledge_with_http_info
+    def get_security_agent_procedural_knowledge(knowledge_id, opts = {})
+      data, _status_code, _headers = get_security_agent_procedural_knowledge_with_http_info(knowledge_id, opts)
+      data
+    end
+
+    # Get a procedural knowledge entry.
+    #
+    # Get a procedure by its ID. A deleted procedure returns `404`.
+    #
+    # @param knowledge_id [String] The ID of the procedure.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentProceduralKnowledgeResponse, Integer, Hash)>] SecurityAgentProceduralKnowledgeResponse data, response status code and response headers
+    def get_security_agent_procedural_knowledge_with_http_info(knowledge_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_security_agent_procedural_knowledge".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_security_agent_procedural_knowledge")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_security_agent_procedural_knowledge"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.get_security_agent_procedural_knowledge ...'
+      end
+      # verify the required parameter 'knowledge_id' is set
+      if @api_client.config.client_side_validation && knowledge_id.nil?
+        fail ArgumentError, "Missing the required parameter 'knowledge_id' when calling BitsSecurityAnalystAPI.get_security_agent_procedural_knowledge"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/analyst_procedural_knowledge/{knowledge_id}'.sub('{knowledge_id}', CGI.escape(knowledge_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentProceduralKnowledgeResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_security_agent_procedural_knowledge,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#get_security_agent_procedural_knowledge\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List Bits Security Analyst investigations.
     #
     # @see #list_security_agent_investigations_with_http_info
@@ -534,6 +752,79 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#list_security_agent_investigations\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List procedural knowledge entries.
+    #
+    # @see #list_security_agent_procedural_knowledge_with_http_info
+    def list_security_agent_procedural_knowledge(opts = {})
+      data, _status_code, _headers = list_security_agent_procedural_knowledge_with_http_info(opts)
+      data
+    end
+
+    # List procedural knowledge entries.
+    #
+    # List the organization's procedural knowledge: step-by-step procedures Bits Security Analyst follows in the
+    # investigations whose signal tags match their scope. Deleted procedures are never returned.
+    #
+    # @param opts [Hash] the optional parameters
+    # @option opts [SecurityAgentProceduralKnowledgeStatus] :status Only return procedures with this status. When omitted, returns both `enabled` and `disabled`.
+    # @return [Array<(SecurityAgentProceduralKnowledgeListResponse, Integer, Hash)>] SecurityAgentProceduralKnowledgeListResponse data, response status code and response headers
+    def list_security_agent_procedural_knowledge_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_security_agent_procedural_knowledge".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_security_agent_procedural_knowledge")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_security_agent_procedural_knowledge"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.list_security_agent_procedural_knowledge ...'
+      end
+      allowable_values = ['enabled', 'disabled']
+      if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
+        fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/analyst_procedural_knowledge'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentProceduralKnowledgeListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_security_agent_procedural_knowledge,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#list_security_agent_procedural_knowledge\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -755,6 +1046,85 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#update_security_agent_outreach_policy_rules\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update a procedural knowledge entry.
+    #
+    # @see #update_security_agent_procedural_knowledge_with_http_info
+    def update_security_agent_procedural_knowledge(knowledge_id, body, opts = {})
+      data, _status_code, _headers = update_security_agent_procedural_knowledge_with_http_info(knowledge_id, body, opts)
+      data
+    end
+
+    # Update a procedural knowledge entry.
+    #
+    # Replace a procedure with the given fields. Each change increments `version`; sending the current fields again
+    # changes nothing. An omitted `status` or `tags` keeps its current value; `tags: []` removes the scope.
+    #
+    # @param knowledge_id [String] The ID of the procedure.
+    # @param body [SecurityAgentProceduralKnowledgeRequest] The new fields of the procedure.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentProceduralKnowledgeResponse, Integer, Hash)>] SecurityAgentProceduralKnowledgeResponse data, response status code and response headers
+    def update_security_agent_procedural_knowledge_with_http_info(knowledge_id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_security_agent_procedural_knowledge".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_security_agent_procedural_knowledge")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_security_agent_procedural_knowledge"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.update_security_agent_procedural_knowledge ...'
+      end
+      # verify the required parameter 'knowledge_id' is set
+      if @api_client.config.client_side_validation && knowledge_id.nil?
+        fail ArgumentError, "Missing the required parameter 'knowledge_id' when calling BitsSecurityAnalystAPI.update_security_agent_procedural_knowledge"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling BitsSecurityAnalystAPI.update_security_agent_procedural_knowledge"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/analyst_procedural_knowledge/{knowledge_id}'.sub('{knowledge_id}', CGI.escape(knowledge_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentProceduralKnowledgeResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_security_agent_procedural_knowledge,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#update_security_agent_procedural_knowledge\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
