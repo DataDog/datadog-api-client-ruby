@@ -281,7 +281,7 @@ module DatadogAPIClient::V2
     # The application is disabled and its client token is revoked, so the RUM SDK stops sending events for it. The application cannot be re-enabled through the API, and its application ID cannot be reused.
     # Deleting an application with Product Analytics enabled requires the `product_analytics_apps_write` permission.
     #
-    # @param id [String] ID of the RUM application, returned as `application_id` by `GetRUMApplications` and `CreateRUMApplication`.
+    # @param id [UUID] ID of the RUM application, returned as `application_id` by `GetRUMApplications` and `CreateRUMApplication`.
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def delete_rum_application_with_http_info(id, opts = {})
@@ -292,10 +292,6 @@ module DatadogAPIClient::V2
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling RUMAPI.delete_rum_application"
-      end
-      pattern = Regexp.new("^[a-zA-Z0-9:-]+$")
-      if @api_client.config.client_side_validation && id !~ pattern
-        fail ArgumentError, "invalid value for 'id' when calling RUMAPI.delete_rum_application, must conform to the pattern #{pattern}."
       end
       # resource path
       local_var_path = '/api/v2/rum/applications/{id}'.sub('{id}', CGI.escape(id.to_s).gsub('%2F', '/'))
@@ -473,7 +469,7 @@ module DatadogAPIClient::V2
     # Get the RUM application with the given ID in your organization.
     # Unlike `GetRUMApplications`, the response includes the `client_token` used to initialize the RUM SDK.
     #
-    # @param id [String] ID of the RUM application, returned as `application_id` by `GetRUMApplications` and `CreateRUMApplication`.
+    # @param id [UUID] ID of the RUM application, returned as `application_id` by `GetRUMApplications` and `CreateRUMApplication`.
     # @param opts [Hash] the optional parameters
     # @return [Array<(RUMApplicationResponse, Integer, Hash)>] RUMApplicationResponse data, response status code and response headers
     def get_rum_application_with_http_info(id, opts = {})
@@ -484,10 +480,6 @@ module DatadogAPIClient::V2
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling RUMAPI.get_rum_application"
-      end
-      pattern = Regexp.new("^[a-zA-Z0-9:-]+$")
-      if @api_client.config.client_side_validation && id !~ pattern
-        fail ArgumentError, "invalid value for 'id' when calling RUMAPI.get_rum_application, must conform to the pattern #{pattern}."
       end
       # resource path
       local_var_path = '/api/v2/rum/applications/{id}'.sub('{id}', CGI.escape(id.to_s).gsub('%2F', '/'))
@@ -1420,7 +1412,7 @@ module DatadogAPIClient::V2
     # Update the RUM application with the given ID in your organization.
     # This is a partial update: only the attributes present in the request are changed. `data.id` must match the `id` path parameter.
     #
-    # @param id [String] ID of the RUM application, returned as `application_id` by `GetRUMApplications` and `CreateRUMApplication`.
+    # @param id [UUID] ID of the RUM application, returned as `application_id` by `GetRUMApplications` and `CreateRUMApplication`.
     # @param body [RUMApplicationUpdateRequest] 
     # @param opts [Hash] the optional parameters
     # @return [Array<(RUMApplicationResponse, Integer, Hash)>] RUMApplicationResponse data, response status code and response headers
@@ -1432,10 +1424,6 @@ module DatadogAPIClient::V2
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling RUMAPI.update_rum_application"
-      end
-      pattern = Regexp.new("^[a-zA-Z0-9:-]+$")
-      if @api_client.config.client_side_validation && id !~ pattern
-        fail ArgumentError, "invalid value for 'id' when calling RUMAPI.update_rum_application, must conform to the pattern #{pattern}."
       end
       # verify the required parameter 'body' is set
       if @api_client.config.client_side_validation && body.nil?

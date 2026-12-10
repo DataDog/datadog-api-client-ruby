@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class SnapshotCreateRequestDataAttributes
     include BaseGenericModel
 
-    # Unique identifier of the RUM application.
+    # RUM application ID.
     attr_reader :application_id
 
     # Device type used when capturing the snapshot (e.g., desktop, mobile, tablet).
@@ -70,7 +70,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'application_id' => :'String',
+        :'application_id' => :'UUID',
         :'device_type' => :'String',
         :'event_id' => :'String',
         :'is_device_type_selected_by_user' => :'Boolean',

@@ -6565,7 +6565,7 @@ ScenariosModelMappings = {
             "filter_device_type" => "String",
             "filter_view_name" => "String",
             "page_limit" => "Integer",
-            "filter_application_id" => "String",
+            "filter_application_id" => "UUID",
     },
     "v2.CreateReplayHeatmapSnapshot" => {
             "body" => "SnapshotCreateRequest",
@@ -6637,13 +6637,13 @@ ScenariosModelMappings = {
             "body" => "RUMApplicationCreateRequest",
     },
     "v2.DeleteRUMApplication" => {
-            "id" => "String",
+            "id" => "UUID",
     },
     "v2.GetRUMApplication" => {
-            "id" => "String",
+            "id" => "UUID",
     },
     "v2.UpdateRUMApplication" => {
-            "id" => "String",
+            "id" => "UUID",
             "body" => "RUMApplicationUpdateRequest",
     },
     "v2.ListRUMEvents" => {
@@ -6754,58 +6754,58 @@ ScenariosModelMappings = {
             "body" => "ServiceRepositoryInfoRequest",
     },
     "v2.OrderRetentionFilters" => {
-            "app_id" => "String",
+            "app_id" => "UUID",
             "body" => "RumRetentionFiltersOrderRequest",
     },
     "v2.ListRetentionFilters" => {
-            "app_id" => "String",
+            "app_id" => "UUID",
     },
     "v2.CreateRetentionFilter" => {
-            "app_id" => "String",
+            "app_id" => "UUID",
             "body" => "RumRetentionFilterCreateRequest",
     },
     "v2.ListExclusionFilters" => {
-            "app_id" => "String",
+            "app_id" => "UUID",
     },
     "v2.CreateExclusionFilter" => {
-            "app_id" => "String",
+            "app_id" => "UUID",
             "body" => "RumExclusionFilterCreateRequest",
     },
     "v2.DeleteExclusionFilter" => {
-            "app_id" => "String",
+            "app_id" => "UUID",
             "ef_id" => "String",
     },
     "v2.GetExclusionFilter" => {
-            "app_id" => "String",
+            "app_id" => "UUID",
             "ef_id" => "String",
     },
     "v2.UpdateExclusionFilter" => {
-            "app_id" => "String",
+            "app_id" => "UUID",
             "ef_id" => "String",
             "body" => "RumExclusionFilterUpdateRequest",
     },
     "v2.ListPermanentRetentionFilters" => {
-            "app_id" => "String",
+            "app_id" => "UUID",
     },
     "v2.GetPermanentRetentionFilter" => {
-            "app_id" => "String",
+            "app_id" => "UUID",
             "permanent_rf_id" => "RumPermanentRetentionFilterID",
     },
     "v2.UpdatePermanentRetentionFilter" => {
-            "app_id" => "String",
+            "app_id" => "UUID",
             "permanent_rf_id" => "RumPermanentRetentionFilterID",
             "body" => "RumPermanentRetentionFilterUpdateRequest",
     },
     "v2.DeleteRetentionFilter" => {
-            "app_id" => "String",
+            "app_id" => "UUID",
             "rf_id" => "String",
     },
     "v2.GetRetentionFilter" => {
-            "app_id" => "String",
+            "app_id" => "UUID",
             "rf_id" => "String",
     },
     "v2.UpdateRetentionFilter" => {
-            "app_id" => "String",
+            "app_id" => "UUID",
             "rf_id" => "String",
             "body" => "RumRetentionFilterUpdateRequest",
     },
@@ -7017,7 +7017,7 @@ ScenariosModelMappings = {
             "filter_watched_at_end" => "Integer",
             "filter_session_ids" => "String",
             "page_size" => "Integer",
-            "filter_application_id" => "String",
+            "filter_application_id" => "UUID",
     },
     "v2.ListScorecardCampaigns" => {
             "page_limit" => "Integer",
