@@ -59,7 +59,7 @@ module DatadogAPIClient::V1
     # The name of the service level objective object.
     attr_accessor :name
 
-    # calculated status and error budget remaining.
+    # Calculated status and error budget remaining.
     attr_accessor :overall_status
 
     # A metric-based SLO. **Required if type is `metric`**. Note that Datadog only allows the sum by aggregator
