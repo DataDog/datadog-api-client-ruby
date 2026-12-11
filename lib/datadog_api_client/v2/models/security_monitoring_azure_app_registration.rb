@@ -24,6 +24,9 @@ module DatadogAPIClient::V2
     # The client ID of the App Registration.
     attr_reader :client_id
 
+    # The display name of the App Registration, if known.
+    attr_accessor :display_name
+
     # The number of errors encountered while crawling resources for this App Registration.
     attr_reader :error_count
 
@@ -43,6 +46,7 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'client_id' => :'client_id',
+        :'display_name' => :'display_name',
         :'error_count' => :'error_count',
         :'resource_collection_enabled' => :'resource_collection_enabled',
         :'subscription_count' => :'subscription_count',
@@ -55,6 +59,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'client_id' => :'String',
+        :'display_name' => :'String',
         :'error_count' => :'Integer',
         :'resource_collection_enabled' => :'Boolean',
         :'subscription_count' => :'Integer',
@@ -82,6 +87,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'client_id')
         self.client_id = attributes[:'client_id']
+      end
+
+      if attributes.key?(:'display_name')
+        self.display_name = attributes[:'display_name']
       end
 
       if attributes.key?(:'error_count')
@@ -190,6 +199,7 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           client_id == o.client_id &&
+          display_name == o.display_name &&
           error_count == o.error_count &&
           resource_collection_enabled == o.resource_collection_enabled &&
           subscription_count == o.subscription_count &&
@@ -201,7 +211,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [client_id, error_count, resource_collection_enabled, subscription_count, tenant_id, additional_properties].hash
+      [client_id, display_name, error_count, resource_collection_enabled, subscription_count, tenant_id, additional_properties].hash
     end
   end
 end
