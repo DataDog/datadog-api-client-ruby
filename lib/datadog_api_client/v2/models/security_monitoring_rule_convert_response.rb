@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class SecurityMonitoringRuleConvertResponse
     include BaseGenericModel
 
-    # the ID of the rule.
+    # The ID of the rule.
     attr_accessor :rule_id
 
     # Terraform string as a result of converting the rule from JSON.
