@@ -483,7 +483,8 @@ module DatadogAPIClient::V1
 
     # Get a monitor's details.
     #
-    # Get details about the specified monitor from your organization.
+    # Get a monitor’s configuration and current status. To see when it alerted, recovered, or recorded a
+    # re-notification, use the Search events endpoint and filter by `@monitor.id`.
     #
     # @param monitor_id [Integer] The ID of the monitor
     # @param opts [Hash] the optional parameters
