@@ -39,7 +39,7 @@ module DatadogAPIClient::V2
     # Title
     attr_reader :title
 
-    # Work item type UUID
+    # Work item type UUID. Use the project's `default_work_type_id` (from the project endpoints) when there is no preference.
     attr_reader :type_id
 
     attr_accessor :additional_properties
