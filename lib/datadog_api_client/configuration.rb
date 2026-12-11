@@ -220,6 +220,8 @@ module DatadogAPIClient
             "v2.get_open_api": false,
             "v2.list_apis": false,
             "v2.update_open_api": false,
+            "v2.resume_investigation": false,
+            "v2.steer_investigation": false,
             "v2.bulk_create_ai_gateway_models": false,
             "v2.create_ai_gateway_budget": false,
             "v2.create_ai_gateway_data_capture_override": false,
