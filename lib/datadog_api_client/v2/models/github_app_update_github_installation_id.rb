@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The installation ID of the GitHub App.
+  # The installation ID from the URL after installing the app on your org: github.com/organizations/{org}/settings/installations/{id}
   module GithubAppUpdateGithubInstallationId
     class << self
       include BaseOneOfModel

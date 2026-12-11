@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # PEM-encoded RSA private key for the GitHub App.
+  # PEM-encoded RSA private key generated from the GitHub App settings page.
   module GithubAppPrivateKey
     class << self
       include BaseOneOfModel
