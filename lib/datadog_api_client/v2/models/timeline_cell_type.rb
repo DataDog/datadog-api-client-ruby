@@ -17,10 +17,29 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The type of content in the timeline cell. Currently only `COMMENT` is supported in this endpoint.
+  # The type of the timeline event. `COMMENT` cells carry a comment message, `CASE_CREATED` the work item's initial fields, `CASE_LIFECYCLE` a status change, `ATTRIBUTE_UPDATE` and `CUSTOM_ATTRIBUTE_UPDATED` a field change. The other types have no typed content, so strictly typed clients receive their `cell_content` unparsed.
   class TimelineCellType
     include BaseEnumModel
 
     COMMENT = "COMMENT".freeze
+    ATTRIBUTE_UPDATE = "ATTRIBUTE_UPDATE".freeze
+    CASE_LIFECYCLE = "CASE_LIFECYCLE".freeze
+    CASE_CREATED = "CASE_CREATED".freeze
+    INTEGRATION = "INTEGRATION".freeze
+    NOTEBOOK_ADDED = "NOTEBOOK_ADDED".freeze
+    AUTO_CLOSED = "AUTO_CLOSED".freeze
+    PROJECT_UPDATED = "PROJECT_UPDATED".freeze
+    EC_SIGNALS_DELETED = "EC_SIGNALS_DELETED".freeze
+    CUSTOM = "CUSTOM".freeze
+    RECOMMENDATION_ERROR_TRACKING_FIX = "RECOMMENDATION_ERROR_TRACKING_FIX".freeze
+    CASE_LINK_AFFECTED = "CASE_LINK_AFFECTED".freeze
+    CASE_MERGED = "CASE_MERGED".freeze
+    CUSTOM_ATTRIBUTE_UPDATED = "CUSTOM_ATTRIBUTE_UPDATED".freeze
+    ATTACHMENT = "ATTACHMENT".freeze
+    REVIEW_DECISIONS_REQUESTED = "REVIEW_DECISIONS_REQUESTED".freeze
+    REVIEW_DECISION_RESOLVED = "REVIEW_DECISION_RESOLVED".freeze
+    REVIEW_DELETED = "REVIEW_DELETED".freeze
+    REVIEW_UPDATED = "REVIEW_UPDATED".freeze
+    AGENT_SESSION_STARTED = "AGENT_SESSION_STARTED".freeze
   end
 end
