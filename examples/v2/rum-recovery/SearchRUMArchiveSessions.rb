@@ -5,16 +5,13 @@ api_instance = DatadogAPIClient::V2::RUMRecoveryAPI.new
 
 body = DatadogAPIClient::V2::RumArchiveSessionsSearchRequest.new({
   data: DatadogAPIClient::V2::RumArchiveSessionsSearchData.new({
-    attributes: DatadogAPIClient::V2::RumArchiveSessionsSearchAttributes.new({
-      cursor: "example",
-      from: 1789905600000,
-      hide_retained: false,
-      limit: 0,
-      query: "service:web",
-      to: 1789992000000,
-    }),
-    id: "11111111-1111-4111-8111-111111111111",
     type: "rum_archive_sessions_request",
+    attributes: DatadogAPIClient::V2::RumArchiveSessionsSearchAttributes.new({
+      query: "service:rum18600-fixture",
+      from: 1636024271000,
+      to: 1636629071000,
+      limit: 1,
+    }),
   }),
 })
 p api_instance.search_rum_archive_sessions(body)
