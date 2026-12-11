@@ -21,6 +21,9 @@ module DatadogAPIClient::V2
   class ApplicationSecurityWafCustomRuleActionParameters
     include BaseGenericModel
 
+    # The gRPC status code to return when the WAF custom rule blocks a gRPC request. Used only with `block_request`.
+    attr_accessor :grpc_status_code
+
     # The location to redirect to when the WAF custom rule triggers. Used only with `redirect_request`,
     # where it is required. Must be a path starting with `/` or an `http` or `https` URL.
     attr_accessor :location
@@ -29,14 +32,20 @@ module DatadogAPIClient::V2
     # With `redirect_request`, it must be 301, 302, 303, or 307.
     attr_accessor :status_code
 
+    # The type of the blocking response body. Used only with `block_request`. Tracers support `auto`,
+    # `html`, and `json`.
+    attr_accessor :type
+
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
     # @!visibility private
     def self.attribute_map
       {
+        :'grpc_status_code' => :'grpc_status_code',
         :'location' => :'location',
-        :'status_code' => :'status_code'
+        :'status_code' => :'status_code',
+        :'type' => :'type'
       }
     end
 
@@ -44,8 +53,10 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'grpc_status_code' => :'Integer',
         :'location' => :'String',
-        :'status_code' => :'Integer'
+        :'status_code' => :'Integer',
+        :'type' => :'String'
       }
     end
 
@@ -67,12 +78,20 @@ module DatadogAPIClient::V2
         end
       }
 
+      if attributes.key?(:'grpc_status_code')
+        self.grpc_status_code = attributes[:'grpc_status_code']
+      end
+
       if attributes.key?(:'location')
         self.location = attributes[:'location']
       end
 
       if attributes.key?(:'status_code')
         self.status_code = attributes[:'status_code']
+      end
+
+      if attributes.key?(:'type')
+        self.type = attributes[:'type']
       end
     end
 
@@ -102,8 +121,10 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          grpc_status_code == o.grpc_status_code &&
           location == o.location &&
           status_code == o.status_code &&
+          type == o.type &&
           additional_properties == o.additional_properties
     end
 
@@ -111,7 +132,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [location, status_code, additional_properties].hash
+      [grpc_status_code, location, status_code, type, additional_properties].hash
     end
   end
 end
