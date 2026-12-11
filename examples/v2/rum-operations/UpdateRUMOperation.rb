@@ -20,7 +20,7 @@ body = DatadogAPIClient::V2::RUMOperationUpdateRequest.new({
       tags: [
         "team:rum-backend",
       ],
-      journey_rum: DatadogAPIClient::V2::RUMOperationJourneyRum.new({
+      journey_rum: DatadogAPIClient::V2::RUMOperationJourneyRUM.new({
         rum_steps: [
           DatadogAPIClient::V2::RUMOperationJourneyStep.new({
             type: DatadogAPIClient::V2::RUMOperationJourneyStepType::START,

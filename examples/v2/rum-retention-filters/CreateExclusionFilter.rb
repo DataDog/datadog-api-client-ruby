@@ -4,15 +4,15 @@ require "datadog_api_client"
 DatadogAPIClient.configure do |config|
   config.access_token = ENV["DD_BEARER_TOKEN"]
 end
-api_instance = DatadogAPIClient::V2::RumRetentionFiltersAPI.new
+api_instance = DatadogAPIClient::V2::RUMRetentionFiltersAPI.new
 
-body = DatadogAPIClient::V2::RumExclusionFilterCreateRequest.new({
-  data: DatadogAPIClient::V2::RumExclusionFilterCreateData.new({
-    type: DatadogAPIClient::V2::RumExclusionFilterType::EXCLUSION_FILTERS,
-    attributes: DatadogAPIClient::V2::RumExclusionFilterCreateAttributes.new({
-      name: "Example-Rum-Retention-Filter",
+body = DatadogAPIClient::V2::RUMExclusionFilterCreateRequest.new({
+  data: DatadogAPIClient::V2::RUMExclusionFilterCreateData.new({
+    type: DatadogAPIClient::V2::RUMExclusionFilterType::EXCLUSION_FILTERS,
+    attributes: DatadogAPIClient::V2::RUMExclusionFilterCreateAttributes.new({
+      name: "Example-RUM-Retention-Filter",
       enabled: true,
-      event_type: DatadogAPIClient::V2::RumExclusionFilterEventType::ERROR,
+      event_type: DatadogAPIClient::V2::RUMExclusionFilterEventType::ERROR,
       query: "@error.message:*extension*",
     }),
   }),
