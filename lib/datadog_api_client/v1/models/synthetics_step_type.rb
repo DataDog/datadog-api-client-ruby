@@ -31,6 +31,7 @@ module DatadogAPIClient::V1
     ASSERT_PAGE_CONTAINS = "assertPageContains".freeze
     ASSERT_PAGE_LACKS = "assertPageLacks".freeze
     ASSERT_REQUESTS = "assertRequests".freeze
+    ASSERT_VIDEO_PLAYING = "assertVideoPlaying".freeze
     CLICK = "click".freeze
     DRAG = "drag".freeze
     DROP = "drop".freeze
