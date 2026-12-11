@@ -6513,6 +6513,7 @@ module DatadogAPIClient
           "v2.llm_obs_span_attributes" => "LLMObsSpanAttributes",
           "v2.llm_obs_span_data" => "LLMObsSpanData",
           "v2.llm_obs_span_evaluation_metric" => "LLMObsSpanEvaluationMetric",
+          "v2.llm_obs_span_evaluation_metric_error" => "LLMObsSpanEvaluationMetricError",
           "v2.llm_obs_span_filter" => "LLMObsSpanFilter",
           "v2.llm_obs_span_io" => "LLMObsSpanIO",
           "v2.llm_obs_span_message" => "LLMObsSpanMessage",
