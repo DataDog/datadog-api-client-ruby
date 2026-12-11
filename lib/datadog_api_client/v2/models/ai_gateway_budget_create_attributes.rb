@@ -39,7 +39,9 @@ module DatadogAPIClient::V2
     # Optional Datadog Team scope.
     attr_accessor :team_id
 
-    # Initialize current-period spend from historical priced LLM Observability spans. Defaults to false. Unsupported for template budgets; failures can be retried with an update.
+    # Initialize current-period spend from historical priced LLM Observability spans. For a template budget,
+    # each per-value counter is initialized from its own historical spend. Defaults to false. Failures can be
+    # retried with an update.
     attr_accessor :track_existing
 
     # Optional user scope.

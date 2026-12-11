@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Mutable attributes of an AI Gateway budget.
+  # Mutable attributes of an AI Gateway budget. Only the attributes sent are changed.
   class AiGatewayBudgetUpdateAttributes
     include BaseGenericModel
 
@@ -33,14 +33,49 @@ module DatadogAPIClient::V2
     # Action taken when spend exceeds the budget.
     attr_accessor :enforcement
 
+    # The `scope_updated_at` value the client last read, in RFC 3339 format, or an empty string if the scope has
+    # never changed. Omit to skip the check. The comparison uses millisecond precision, so a value that
+    # round-trips through a date type with millisecond precision still matches. When the update sends a scope
+    # attribute or sets `track_existing` to `true`, and the saved scope has changed since, the update returns 409.
+    # The check detects only scope changes whose timestamps differ at millisecond precision.
+    attr_reader :expected_scope_updated_at
+
     # Human-readable resource name.
     attr_reader :name
 
     # Optional reason recorded with an active-period capacity adjustment.
     attr_reader :reason
 
-    # Initialize current-period spend from historical priced LLM Observability spans. Defaults to false. Unsupported for template budgets; failures can be retried with an update.
+    # Replaces the selector of a template budget. Applies only to budgets with a selector. Send the same
+    # dimensions with the same `per_value` flags as the saved selector; only the `values` of each entry can
+    # change. An entry with `per_value` set to `true` can switch between a list and any value (`values`
+    # omitted), and its list must keep at least two values. An entry with `per_value` set to `false` that lists
+    # values must keep a list. Omit to keep the current selector.
+    attr_reader :selector
+
+    # Replaces all scope tags of a budget without a selector. An empty object clears them. Omit to keep the
+    # current tags. Keys must be nonempty and at most 256 characters, and reserved metadata keys are rejected.
+    attr_accessor :tags
+
+    # Replaces the Datadog Team scope with a Team UUID. An empty string clears it. Omit to keep the current
+    # Team scope. Applies only to budgets without a selector.
+    attr_reader :team_id
+
+    # Recount current-period spend from historical priced LLM Observability spans. Each counter is adjusted by
+    # the difference between the spend that matches the budget's current scope this period and the spend already
+    # charged to the budget, and never goes below zero. Charges recorded after the recount starts are kept. After
+    # a scope change, the recount adds earlier spend that now matches and removes spend that no longer matches,
+    # down to zero when the new scope has none. For a template budget, each counter is recounted. Defaults to
+    # false. When false, spend already counted in the current period is kept. The response's
+    # `track_existing_status` reports whether the recount succeeded. To retry a failed recount, including one that
+    # followed a scope change, send an update with `track_existing` set to `true` and the `scope_updated_at` from
+    # the failed recount's response as `expected_scope_updated_at`, so the retry recounts the same scope. A 409
+    # means the scope changed since; read the budget again before retrying.
     attr_accessor :track_existing
+
+    # Replaces the user scope with a user UUID. An empty string clears it. Omit to keep the current user scope.
+    # Applies only to budgets without a selector.
+    attr_reader :user_id
 
     # Fraction of capacity at which to issue a warning.
     attr_reader :warning_threshold
@@ -55,9 +90,14 @@ module DatadogAPIClient::V2
         :'capacity_microcents' => :'capacity_microcents',
         :'enabled' => :'enabled',
         :'enforcement' => :'enforcement',
+        :'expected_scope_updated_at' => :'expected_scope_updated_at',
         :'name' => :'name',
         :'reason' => :'reason',
+        :'selector' => :'selector',
+        :'tags' => :'tags',
+        :'team_id' => :'team_id',
         :'track_existing' => :'track_existing',
+        :'user_id' => :'user_id',
         :'warning_threshold' => :'warning_threshold'
       }
     end
@@ -70,9 +110,14 @@ module DatadogAPIClient::V2
         :'capacity_microcents' => :'Integer',
         :'enabled' => :'Boolean',
         :'enforcement' => :'AiGatewayBudgetEnforcement',
+        :'expected_scope_updated_at' => :'String',
         :'name' => :'String',
         :'reason' => :'String',
+        :'selector' => :'Array<AiGatewayBudgetSelectorEntry>',
+        :'tags' => :'Hash<String, String>',
+        :'team_id' => :'String',
         :'track_existing' => :'Boolean',
+        :'user_id' => :'String',
         :'warning_threshold' => :'Float'
       }
     end
@@ -111,6 +156,10 @@ module DatadogAPIClient::V2
         self.enforcement = attributes[:'enforcement']
       end
 
+      if attributes.key?(:'expected_scope_updated_at')
+        self.expected_scope_updated_at = attributes[:'expected_scope_updated_at']
+      end
+
       if attributes.key?(:'name')
         self.name = attributes[:'name']
       end
@@ -119,8 +168,26 @@ module DatadogAPIClient::V2
         self.reason = attributes[:'reason']
       end
 
+      if attributes.key?(:'selector')
+        if (value = attributes[:'selector']).is_a?(Array)
+          self.selector = value
+        end
+      end
+
+      if attributes.key?(:'tags')
+        self.tags = attributes[:'tags']
+      end
+
+      if attributes.key?(:'team_id')
+        self.team_id = attributes[:'team_id']
+      end
+
       if attributes.key?(:'track_existing')
         self.track_existing = attributes[:'track_existing']
+      end
+
+      if attributes.key?(:'user_id')
+        self.user_id = attributes[:'user_id']
       end
 
       if attributes.key?(:'warning_threshold')
@@ -133,8 +200,18 @@ module DatadogAPIClient::V2
     # @!visibility private
     def valid?
       return false if !@capacity_microcents.nil? && @capacity_microcents < 1
+      return false if !@expected_scope_updated_at.nil? && @expected_scope_updated_at.to_s.length > 64
+      pattern = Regexp.new(/^(\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(\.\d+)?([Zz]|[+-]\d{2}:\d{2}))?$/)
+      return false if !@expected_scope_updated_at.nil? && @expected_scope_updated_at !~ pattern
       return false if !@name.nil? && @name.to_s.length < 1
       return false if !@reason.nil? && @reason.to_s.length > 1024
+      return false if !@selector.nil? && @selector.length < 1
+      return false if !@team_id.nil? && @team_id.to_s.length > 36
+      pattern = Regexp.new(/^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})?$/)
+      return false if !@team_id.nil? && @team_id !~ pattern
+      return false if !@user_id.nil? && @user_id.to_s.length > 36
+      pattern = Regexp.new(/^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})?$/)
+      return false if !@user_id.nil? && @user_id !~ pattern
       return false if !@warning_threshold.nil? && @warning_threshold > 1
       return false if !@warning_threshold.nil? && @warning_threshold <= 0
       true
@@ -148,6 +225,20 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "capacity_microcents", must be greater than or equal to 1.'
       end
       @capacity_microcents = capacity_microcents
+    end
+
+    # Custom attribute writer method with validation
+    # @param expected_scope_updated_at [Object] Object to be assigned
+    # @!visibility private
+    def expected_scope_updated_at=(expected_scope_updated_at)
+      if !expected_scope_updated_at.nil? && expected_scope_updated_at.to_s.length > 64
+        fail ArgumentError, 'invalid value for "expected_scope_updated_at", the character length must be smaller than or equal to 64.'
+      end
+      pattern = Regexp.new(/^(\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(\.\d+)?([Zz]|[+-]\d{2}:\d{2}))?$/)
+      if !expected_scope_updated_at.nil? && expected_scope_updated_at !~ pattern
+        fail ArgumentError, "invalid value for \"expected_scope_updated_at\", must conform to the pattern #{pattern}."
+      end
+      @expected_scope_updated_at = expected_scope_updated_at
     end
 
     # Custom attribute writer method with validation
@@ -168,6 +259,44 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "reason", the character length must be smaller than or equal to 1024.'
       end
       @reason = reason
+    end
+
+    # Custom attribute writer method with validation
+    # @param selector [Object] Object to be assigned
+    # @!visibility private
+    def selector=(selector)
+      if !selector.nil? && selector.length < 1
+        fail ArgumentError, 'invalid value for "selector", number of items must be greater than or equal to 1.'
+      end
+      @selector = selector
+    end
+
+    # Custom attribute writer method with validation
+    # @param team_id [Object] Object to be assigned
+    # @!visibility private
+    def team_id=(team_id)
+      if !team_id.nil? && team_id.to_s.length > 36
+        fail ArgumentError, 'invalid value for "team_id", the character length must be smaller than or equal to 36.'
+      end
+      pattern = Regexp.new(/^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})?$/)
+      if !team_id.nil? && team_id !~ pattern
+        fail ArgumentError, "invalid value for \"team_id\", must conform to the pattern #{pattern}."
+      end
+      @team_id = team_id
+    end
+
+    # Custom attribute writer method with validation
+    # @param user_id [Object] Object to be assigned
+    # @!visibility private
+    def user_id=(user_id)
+      if !user_id.nil? && user_id.to_s.length > 36
+        fail ArgumentError, 'invalid value for "user_id", the character length must be smaller than or equal to 36.'
+      end
+      pattern = Regexp.new(/^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})?$/)
+      if !user_id.nil? && user_id !~ pattern
+        fail ArgumentError, "invalid value for \"user_id\", must conform to the pattern #{pattern}."
+      end
+      @user_id = user_id
     end
 
     # Custom attribute writer method with validation
@@ -213,9 +342,14 @@ module DatadogAPIClient::V2
           capacity_microcents == o.capacity_microcents &&
           enabled == o.enabled &&
           enforcement == o.enforcement &&
+          expected_scope_updated_at == o.expected_scope_updated_at &&
           name == o.name &&
           reason == o.reason &&
+          selector == o.selector &&
+          tags == o.tags &&
+          team_id == o.team_id &&
           track_existing == o.track_existing &&
+          user_id == o.user_id &&
           warning_threshold == o.warning_threshold &&
           additional_properties == o.additional_properties
     end
@@ -224,7 +358,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [apply_to_current_period, capacity_microcents, enabled, enforcement, name, reason, track_existing, warning_threshold, additional_properties].hash
+      [apply_to_current_period, capacity_microcents, enabled, enforcement, expected_scope_updated_at, name, reason, selector, tags, team_id, track_existing, user_id, warning_threshold, additional_properties].hash
     end
   end
 end

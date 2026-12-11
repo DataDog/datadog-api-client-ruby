@@ -54,6 +54,12 @@ module DatadogAPIClient::V2
     # Whether provider or model scope metadata was withheld. Omit unchanged scope fields on an unrelated update to preserve their saved values.
     attr_reader :scope_restricted
 
+    # Time when the budget's scope (its user, Team, tags, or selector values) last changed. Null if the scope
+    # has not changed since the budget was created. Send it back as `expected_scope_updated_at`, or send an empty
+    # string when it is null; the comparison uses millisecond precision, so a value that round-trips through a
+    # date type with millisecond precision still matches.
+    attr_accessor :scope_updated_at
+
     # Dimension rules for a template budget. A nonempty selector creates independent counters for matched instances. Omit or pass an empty selector for a legacy fixed-scope budget.
     attr_accessor :selector
 
@@ -98,6 +104,7 @@ module DatadogAPIClient::V2
         :'name' => :'name',
         :'reporting_summary' => :'reporting_summary',
         :'scope_restricted' => :'scope_restricted',
+        :'scope_updated_at' => :'scope_updated_at',
         :'selector' => :'selector',
         :'tags' => :'tags',
         :'team_id' => :'team_id',
@@ -125,6 +132,7 @@ module DatadogAPIClient::V2
         :'name' => :'String',
         :'reporting_summary' => :'AiGatewayBudgetReportingSummary',
         :'scope_restricted' => :'Boolean',
+        :'scope_updated_at' => :'Time',
         :'selector' => :'Array<AiGatewayBudgetSelectorEntry>',
         :'tags' => :'Hash<String, String>',
         :'team_id' => :'UUID',
@@ -142,6 +150,7 @@ module DatadogAPIClient::V2
     def self.openapi_nullable
       Set.new([
         :'monitor_id',
+        :'scope_updated_at',
         :'selector',
       ])
     end
@@ -206,6 +215,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'scope_restricted')
         self.scope_restricted = attributes[:'scope_restricted']
+      end
+
+      if attributes.key?(:'scope_updated_at')
+        self.scope_updated_at = attributes[:'scope_updated_at']
       end
 
       if attributes.key?(:'selector')
@@ -456,6 +469,7 @@ module DatadogAPIClient::V2
           name == o.name &&
           reporting_summary == o.reporting_summary &&
           scope_restricted == o.scope_restricted &&
+          scope_updated_at == o.scope_updated_at &&
           selector == o.selector &&
           tags == o.tags &&
           team_id == o.team_id &&
@@ -472,7 +486,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [capacity_microcents, created_at, created_by, current_period_capacity_microcents, current_spend_microcents, enabled, enforcement, monitor_id, name, reporting_summary, scope_restricted, selector, tags, team_id, updated_at, user_id, warning_threshold, window_end, window_policy, window_start, additional_properties].hash
+      [capacity_microcents, created_at, created_by, current_period_capacity_microcents, current_spend_microcents, enabled, enforcement, monitor_id, name, reporting_summary, scope_restricted, scope_updated_at, selector, tags, team_id, updated_at, user_id, warning_threshold, window_end, window_policy, window_start, additional_properties].hash
     end
   end
 end

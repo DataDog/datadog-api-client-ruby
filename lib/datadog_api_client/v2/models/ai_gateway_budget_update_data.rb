@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class AiGatewayBudgetUpdateData
     include BaseGenericModel
 
-    # Mutable attributes of an AI Gateway budget.
+    # Mutable attributes of an AI Gateway budget. Only the attributes sent are changed.
     attr_reader :attributes
 
     # Resource identifier. Must match the budget ID in the path.
