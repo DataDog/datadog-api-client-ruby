@@ -3928,6 +3928,22 @@ ScenariosModelMappings = {
     "v2.GetEvent" => {
             "event_id" => "String",
     },
+    "v2.UpdateEventPipelineOrder" => {
+            "body" => "EventPipelineOrderUpdateRequest",
+    },
+    "v2.CreateEventPipeline" => {
+            "body" => "EventPipelineCreateRequest",
+    },
+    "v2.DeleteEventPipeline" => {
+            "pipeline_id" => "String",
+    },
+    "v2.GetEventPipeline" => {
+            "pipeline_id" => "String",
+    },
+    "v2.UpdateEventPipeline" => {
+            "pipeline_id" => "String",
+            "body" => "EventPipelineUpdateRequest",
+    },
     "v2.ListExperiments" => {
             "concluded_since" => "Time",
             "created_since" => "Time",
