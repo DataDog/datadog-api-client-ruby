@@ -6,6 +6,9 @@ DatadogAPIClient.configure do |config|
 end
 api_instance = DatadogAPIClient::V2::RumRetentionFiltersAPI.new
 
+# there is a valid "rum_application" in the system
+RUM_APPLICATION_DATA_ID = ENV["RUM_APPLICATION_DATA_ID"]
+
 body = DatadogAPIClient::V2::RumExclusionFilterCreateRequest.new({
   data: DatadogAPIClient::V2::RumExclusionFilterCreateData.new({
     type: DatadogAPIClient::V2::RumExclusionFilterType::EXCLUSION_FILTERS,
@@ -17,4 +20,4 @@ body = DatadogAPIClient::V2::RumExclusionFilterCreateRequest.new({
     }),
   }),
 })
-p api_instance.create_exclusion_filter("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690", body)
+p api_instance.create_exclusion_filter(RUM_APPLICATION_DATA_ID, body)
