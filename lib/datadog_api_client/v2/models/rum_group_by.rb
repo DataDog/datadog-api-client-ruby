@@ -29,6 +29,8 @@ module DatadogAPIClient::V2
     attr_accessor :histogram
 
     # The maximum buckets to return for this group-by.
+    # The product of all group-by limits (the bucket count for a histogram; a `limit` of 0 or less counts as 10,000) must not exceed 10,000 by default.
+    # With a `timeseries` compute, that product times the number of time buckets must also not exceed 400,000 by default.
     attr_accessor :limit
 
     # The value to use for events that don't have the facet used to group by.
