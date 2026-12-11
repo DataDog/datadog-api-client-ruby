@@ -6081,6 +6081,9 @@ ScenariosModelMappings = {
             "filter_position" => "String",
             "filter_at_ts" => "String",
     },
+    "v2.GetOnCallTeam" => {
+            "team_id" => "String",
+    },
     "v2.GetTeamOnCallUsers" => {
             "include" => "String",
             "team_id" => "String",
