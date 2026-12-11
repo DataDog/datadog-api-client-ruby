@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Hostname of the GitHub Enterprise Server. Omit this field for github.com.
+  # Override for GitHub Enterprise Server (leave blank for github.com).
   module GithubPersonalAccessTokenUpdateHostname
     class << self
       include BaseOneOfModel

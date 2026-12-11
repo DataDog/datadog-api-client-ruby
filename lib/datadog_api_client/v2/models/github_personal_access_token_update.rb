@@ -24,7 +24,7 @@ module DatadogAPIClient::V2
     # GitHub personal access token.
     attr_accessor :access_token
 
-    # Hostname of the GitHub Enterprise Server. Omit this field for github.com.
+    # Override for GitHub Enterprise Server (leave blank for github.com).
     attr_accessor :hostname
 
     # The credential type for `GithubPersonalAccessToken`.

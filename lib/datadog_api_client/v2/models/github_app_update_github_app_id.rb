@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The numeric ID of the GitHub App.
+  # The numeric ID of your GitHub App, found on the app settings page.
   module GithubAppUpdateGithubAppId
     class << self
       include BaseOneOfModel
