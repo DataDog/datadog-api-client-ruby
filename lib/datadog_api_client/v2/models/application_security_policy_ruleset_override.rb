@@ -26,7 +26,7 @@ module DatadogAPIClient::V2
     # When blocking is enabled, the ruleset will block the traffic it matches.
     attr_reader :blocking
 
-    # When false, this ruleset will not match any traffic.
+    # When false, this ruleset will not match any traffic. Responses always return `true`.
     attr_reader :enabled
 
     # The identifier of the ruleset to override.

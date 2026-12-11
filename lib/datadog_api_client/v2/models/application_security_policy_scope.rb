@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class ApplicationSecurityPolicyScope
     include BaseGenericModel
 
-    # The environment scope for the WAF policy.
+    # The environment scope for the WAF policy. Responses return `none` for a scope entry without an environment.
     attr_reader :env
 
     # The service scope for the WAF policy.
