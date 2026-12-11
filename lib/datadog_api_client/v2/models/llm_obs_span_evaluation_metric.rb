@@ -21,11 +21,29 @@ module DatadogAPIClient::V2
   class LLMObsSpanEvaluationMetric
     include BaseGenericModel
 
+    # Action taken based on the evaluation result.
+    attr_accessor :action
+
     # Assessment result (e.g., pass or fail).
     attr_accessor :assessment
 
+    # Error information for an evaluation that failed or was skipped.
+    attr_accessor :error
+
     # Type of the evaluation metric (e.g., score, categorical, boolean).
     attr_accessor :eval_metric_type
+
+    # Granularity of the evaluation (e.g., span, trace, session).
+    attr_accessor :eval_scope
+
+    # Version of the custom evaluator configuration that produced this result.
+    attr_accessor :eval_version
+
+    # Raw output from the LLM call used to determine the evaluation result.
+    attr_accessor :llm_output
+
+    # Arbitrary JSON data associated with the evaluation.
+    attr_accessor :metadata
 
     # Human-readable reasoning for the evaluation result.
     attr_accessor :reasoning
@@ -45,8 +63,14 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'action' => :'action',
         :'assessment' => :'assessment',
+        :'error' => :'error',
         :'eval_metric_type' => :'eval_metric_type',
+        :'eval_scope' => :'eval_scope',
+        :'eval_version' => :'eval_version',
+        :'llm_output' => :'llm_output',
+        :'metadata' => :'metadata',
         :'reasoning' => :'reasoning',
         :'status' => :'status',
         :'tags' => :'tags',
@@ -58,8 +82,14 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'action' => :'String',
         :'assessment' => :'String',
+        :'error' => :'LLMObsSpanEvaluationMetricError',
         :'eval_metric_type' => :'String',
+        :'eval_scope' => :'String',
+        :'eval_version' => :'String',
+        :'llm_output' => :'String',
+        :'metadata' => :'Hash<String, Object>',
         :'reasoning' => :'String',
         :'status' => :'String',
         :'tags' => :'Array<String>',
@@ -85,12 +115,36 @@ module DatadogAPIClient::V2
         end
       }
 
+      if attributes.key?(:'action')
+        self.action = attributes[:'action']
+      end
+
       if attributes.key?(:'assessment')
         self.assessment = attributes[:'assessment']
       end
 
+      if attributes.key?(:'error')
+        self.error = attributes[:'error']
+      end
+
       if attributes.key?(:'eval_metric_type')
         self.eval_metric_type = attributes[:'eval_metric_type']
+      end
+
+      if attributes.key?(:'eval_scope')
+        self.eval_scope = attributes[:'eval_scope']
+      end
+
+      if attributes.key?(:'eval_version')
+        self.eval_version = attributes[:'eval_version']
+      end
+
+      if attributes.key?(:'llm_output')
+        self.llm_output = attributes[:'llm_output']
+      end
+
+      if attributes.key?(:'metadata')
+        self.metadata = attributes[:'metadata']
       end
 
       if attributes.key?(:'reasoning')
@@ -138,8 +192,14 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          action == o.action &&
           assessment == o.assessment &&
+          error == o.error &&
           eval_metric_type == o.eval_metric_type &&
+          eval_scope == o.eval_scope &&
+          eval_version == o.eval_version &&
+          llm_output == o.llm_output &&
+          metadata == o.metadata &&
           reasoning == o.reasoning &&
           status == o.status &&
           tags == o.tags &&
@@ -151,7 +211,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [assessment, eval_metric_type, reasoning, status, tags, value, additional_properties].hash
+      [action, assessment, error, eval_metric_type, eval_scope, eval_version, llm_output, metadata, reasoning, status, tags, value, additional_properties].hash
     end
   end
 end
