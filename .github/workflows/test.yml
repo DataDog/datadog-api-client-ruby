@@ -47,14 +47,12 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Set up Ruby ${{ matrix.ruby-version }}
-        if: hashFiles('package-mapping.json') != ''
         uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
         with:
           ruby-version: ${{ matrix.ruby-version }}
           bundler-cache: true
           cache-version: ${{ vars.CACHE_VERSION }}
       - name: Run the scenarios against the generated test server
-        if: hashFiles('package-mapping.json') != ''
         run: ./run-tests.sh
         env:
           DD_USE_GENERATED_TESTS: "true"
