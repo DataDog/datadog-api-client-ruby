@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The `OktaAPITokenUpdate` `api_token`.
+  # Your [Okta API token](https://developer.okta.com/docs/guides/create-an-api-token/main/). Note: don't provide the `SSWS ` prefix.
   module OktaAPITokenUpdateApiToken
     class << self
       include BaseOneOfModel
