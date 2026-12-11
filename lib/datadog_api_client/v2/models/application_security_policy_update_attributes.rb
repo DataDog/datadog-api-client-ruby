@@ -31,7 +31,7 @@ module DatadogAPIClient::V2
     # The name of the WAF policy.
     attr_reader :name
 
-    # Presets enabled on this policy.
+    # Presets enabled on this policy. Unknown presets are ignored.
     attr_reader :protection_presets
 
     # Rule overrides applied by the policy.
@@ -70,7 +70,7 @@ module DatadogAPIClient::V2
         :'description' => :'String',
         :'is_default' => :'Boolean',
         :'name' => :'String',
-        :'protection_presets' => :'Array<String>',
+        :'protection_presets' => :'Array<ApplicationSecurityPolicyProtectionPreset>',
         :'rules' => :'Array<ApplicationSecurityPolicyRuleOverride>',
         :'rulesets' => :'Array<ApplicationSecurityPolicyRulesetOverride>',
         :'scope' => :'Array<ApplicationSecurityPolicyScope>',

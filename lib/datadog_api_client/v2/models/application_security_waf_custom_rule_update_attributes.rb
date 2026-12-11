@@ -21,10 +21,10 @@ module DatadogAPIClient::V2
   class ApplicationSecurityWafCustomRuleUpdateAttributes
     include BaseGenericModel
 
-    # The definition of `ApplicationSecurityWafCustomRuleAction` object.
+    # The action to take when the WAF custom rule blocks a request. Cannot be combined with `output`.
     attr_accessor :action
 
-    # Indicates whether the WAF custom rule will block the request.
+    # Indicates whether the WAF custom rule will block the request. A `business_logic` rule cannot be blocking.
     attr_reader :blocking
 
     # Conditions for which the WAF Custom Rule will triggers, all conditions needs to match in order for the WAF
@@ -34,11 +34,20 @@ module DatadogAPIClient::V2
     # Indicates whether the WAF custom rule is enabled.
     attr_reader :enabled
 
-    # The name of the WAF custom rule.
+    # The Unix timestamp, in seconds, at which the WAF custom rule expires.
+    attr_accessor :expire_at_seconds
+
+    # The name of the WAF custom rule. If another rule has the same name, the rule is renamed to `<name> - N`, with `N` the first number that makes the name unique.
     attr_reader :name
+
+    # What the WAF custom rule produces when it matches, instead of an action. Cannot be combined with `action`.
+    attr_accessor :output
 
     # The path glob for the WAF custom rule.
     attr_accessor :path_glob
+
+    # Per-policy settings of the WAF custom rule.
+    attr_accessor :policies
 
     # The scope of the WAF custom rule.
     attr_accessor :scope
@@ -46,6 +55,9 @@ module DatadogAPIClient::V2
     # Tags associated with the WAF Custom Rule. The concatenation of category and type will form the security
     # activity field associated with the traces.
     attr_reader :tags
+
+    # The transformers applied to the inputs before the conditions are evaluated. At most 10.
+    attr_reader :transformers
 
     attr_accessor :additional_properties
 
@@ -57,10 +69,14 @@ module DatadogAPIClient::V2
         :'blocking' => :'blocking',
         :'conditions' => :'conditions',
         :'enabled' => :'enabled',
+        :'expire_at_seconds' => :'expire_at_seconds',
         :'name' => :'name',
+        :'output' => :'output',
         :'path_glob' => :'path_glob',
+        :'policies' => :'policies',
         :'scope' => :'scope',
-        :'tags' => :'tags'
+        :'tags' => :'tags',
+        :'transformers' => :'transformers'
       }
     end
 
@@ -72,10 +88,14 @@ module DatadogAPIClient::V2
         :'blocking' => :'Boolean',
         :'conditions' => :'Array<ApplicationSecurityWafCustomRuleCondition>',
         :'enabled' => :'Boolean',
+        :'expire_at_seconds' => :'Integer',
         :'name' => :'String',
+        :'output' => :'ApplicationSecurityWafCustomRuleOutput',
         :'path_glob' => :'String',
+        :'policies' => :'Array<ApplicationSecurityWafCustomRulePolicy>',
         :'scope' => :'Array<ApplicationSecurityWafCustomRuleScope>',
-        :'tags' => :'ApplicationSecurityWafCustomRuleTags'
+        :'tags' => :'ApplicationSecurityWafCustomRuleTags',
+        :'transformers' => :'Array<ApplicationSecurityWafCustomRuleTransformer>'
       }
     end
 
@@ -115,12 +135,26 @@ module DatadogAPIClient::V2
         self.enabled = attributes[:'enabled']
       end
 
+      if attributes.key?(:'expire_at_seconds')
+        self.expire_at_seconds = attributes[:'expire_at_seconds']
+      end
+
       if attributes.key?(:'name')
         self.name = attributes[:'name']
       end
 
+      if attributes.key?(:'output')
+        self.output = attributes[:'output']
+      end
+
       if attributes.key?(:'path_glob')
         self.path_glob = attributes[:'path_glob']
+      end
+
+      if attributes.key?(:'policies')
+        if (value = attributes[:'policies']).is_a?(Array)
+          self.policies = value
+        end
       end
 
       if attributes.key?(:'scope')
@@ -131,6 +165,12 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'tags')
         self.tags = attributes[:'tags']
+      end
+
+      if attributes.key?(:'transformers')
+        if (value = attributes[:'transformers']).is_a?(Array)
+          self.transformers = value
+        end
       end
     end
 
@@ -143,6 +183,7 @@ module DatadogAPIClient::V2
       return false if @enabled.nil?
       return false if @name.nil?
       return false if @tags.nil?
+      return false if !@transformers.nil? && @transformers.length > 10
       true
     end
 
@@ -196,6 +237,16 @@ module DatadogAPIClient::V2
       @tags = tags
     end
 
+    # Custom attribute writer method with validation
+    # @param transformers [Object] Object to be assigned
+    # @!visibility private
+    def transformers=(transformers)
+      if !transformers.nil? && transformers.length > 10
+        fail ArgumentError, 'invalid value for "transformers", number of items must be less than or equal to 10.'
+      end
+      @transformers = transformers
+    end
+
     # Returns the object in the form of hash, with additionalProperties support.
     # @return [Hash] Returns the object in the form of hash
     # @!visibility private
@@ -226,10 +277,14 @@ module DatadogAPIClient::V2
           blocking == o.blocking &&
           conditions == o.conditions &&
           enabled == o.enabled &&
+          expire_at_seconds == o.expire_at_seconds &&
           name == o.name &&
+          output == o.output &&
           path_glob == o.path_glob &&
+          policies == o.policies &&
           scope == o.scope &&
           tags == o.tags &&
+          transformers == o.transformers &&
           additional_properties == o.additional_properties
     end
 
@@ -237,7 +292,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [action, blocking, conditions, enabled, name, path_glob, scope, tags, additional_properties].hash
+      [action, blocking, conditions, enabled, expire_at_seconds, name, output, path_glob, policies, scope, tags, transformers, additional_properties].hash
     end
   end
 end

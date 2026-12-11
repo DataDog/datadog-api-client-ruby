@@ -17,7 +17,9 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The type of the value to compare against. Only used with the equals and !equals operator.
+  # The type of the value to compare against. Used only with the `equals`, `!equals`, `greater_than`, and
+  # `lower_than` operators. The `greater_than` and `lower_than` operators accept only `signed`, `unsigned`, and
+  # `float`.
   class ApplicationSecurityWafCustomRuleConditionParametersType
     include BaseEnumModel
 

@@ -17,14 +17,14 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The definition of `ApplicationSecurityWafCustomRuleAction` object.
+  # The action to take when the WAF custom rule blocks a request. Cannot be combined with `output`.
   class ApplicationSecurityWafCustomRuleAction
     include BaseGenericModel
 
-    # Override the default action to take when the WAF custom rule would block.
-    attr_accessor :action
+    # The type of action to take when the WAF custom rule blocks a request.
+    attr_reader :action
 
-    # The definition of `ApplicationSecurityWafCustomRuleActionParameters` object.
+    # The parameters of the action. Required when the action is `block_request` or `redirect_request`.
     attr_accessor :parameters
 
     attr_accessor :additional_properties
@@ -72,6 +72,24 @@ module DatadogAPIClient::V2
       if attributes.key?(:'parameters')
         self.parameters = attributes[:'parameters']
       end
+    end
+
+    # Check to see if the all the properties in the model are valid
+    # @return true if the model is valid
+    # @!visibility private
+    def valid?
+      return false if @action.nil?
+      true
+    end
+
+    # Custom attribute writer method with validation
+    # @param action [Object] Object to be assigned
+    # @!visibility private
+    def action=(action)
+      if action.nil?
+        fail ArgumentError, 'invalid value for "action", action cannot be nil.'
+      end
+      @action = action
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
