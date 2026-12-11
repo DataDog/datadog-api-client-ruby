@@ -45,6 +45,12 @@ module DatadogAPIClient::V2
     # Whether provider or model scope metadata was withheld. Omit unchanged scope fields on an unrelated update to preserve their saved values.
     attr_reader :scope_restricted
 
+    # Time when the budget's scope (its user, Team, tags, or selector values) last changed. Null if the scope
+    # has not changed since the budget was created. Send it back as `expected_scope_updated_at`, or send an empty
+    # string when it is null; the comparison uses millisecond precision, so a value that round-trips through a
+    # date type with millisecond precision still matches.
+    attr_accessor :scope_updated_at
+
     # Dimension rules for a template budget. A nonempty selector creates independent counters for matched instances. Omit or pass an empty selector for a legacy fixed-scope budget.
     attr_accessor :selector
 
@@ -53,6 +59,11 @@ module DatadogAPIClient::V2
 
     # Optional Datadog Team scope.
     attr_accessor :team_id
+
+    # Result of the `track_existing` recount. Present on update responses only when the request sets
+    # `track_existing` to `true`. A failed recount leaves the other changes, including a scope change, saved.
+    # Retry it with another update.
+    attr_accessor :track_existing_status
 
     # Time when the resource was last updated.
     attr_reader :updated_at
@@ -80,9 +91,11 @@ module DatadogAPIClient::V2
         :'monitor_id' => :'monitor_id',
         :'name' => :'name',
         :'scope_restricted' => :'scope_restricted',
+        :'scope_updated_at' => :'scope_updated_at',
         :'selector' => :'selector',
         :'tags' => :'tags',
         :'team_id' => :'team_id',
+        :'track_existing_status' => :'track_existing_status',
         :'updated_at' => :'updated_at',
         :'user_id' => :'user_id',
         :'warning_threshold' => :'warning_threshold',
@@ -102,9 +115,11 @@ module DatadogAPIClient::V2
         :'monitor_id' => :'Integer',
         :'name' => :'String',
         :'scope_restricted' => :'Boolean',
+        :'scope_updated_at' => :'Time',
         :'selector' => :'Array<AiGatewayBudgetSelectorEntry>',
         :'tags' => :'Hash<String, String>',
         :'team_id' => :'UUID',
+        :'track_existing_status' => :'AiGatewayBudgetTrackExistingStatus',
         :'updated_at' => :'Time',
         :'user_id' => :'UUID',
         :'warning_threshold' => :'Float',
@@ -117,6 +132,7 @@ module DatadogAPIClient::V2
     def self.openapi_nullable
       Set.new([
         :'monitor_id',
+        :'scope_updated_at',
         :'selector',
       ])
     end
@@ -171,6 +187,10 @@ module DatadogAPIClient::V2
         self.scope_restricted = attributes[:'scope_restricted']
       end
 
+      if attributes.key?(:'scope_updated_at')
+        self.scope_updated_at = attributes[:'scope_updated_at']
+      end
+
       if attributes.key?(:'selector')
         if (value = attributes[:'selector']).is_a?(Array)
           self.selector = value
@@ -183,6 +203,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'team_id')
         self.team_id = attributes[:'team_id']
+      end
+
+      if attributes.key?(:'track_existing_status')
+        self.track_existing_status = attributes[:'track_existing_status']
       end
 
       if attributes.key?(:'updated_at')
@@ -364,9 +388,11 @@ module DatadogAPIClient::V2
           monitor_id == o.monitor_id &&
           name == o.name &&
           scope_restricted == o.scope_restricted &&
+          scope_updated_at == o.scope_updated_at &&
           selector == o.selector &&
           tags == o.tags &&
           team_id == o.team_id &&
+          track_existing_status == o.track_existing_status &&
           updated_at == o.updated_at &&
           user_id == o.user_id &&
           warning_threshold == o.warning_threshold &&
@@ -378,7 +404,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [capacity_microcents, created_at, created_by, enabled, enforcement, monitor_id, name, scope_restricted, selector, tags, team_id, updated_at, user_id, warning_threshold, window_policy, additional_properties].hash
+      [capacity_microcents, created_at, created_by, enabled, enforcement, monitor_id, name, scope_restricted, scope_updated_at, selector, tags, team_id, track_existing_status, updated_at, user_id, warning_threshold, window_policy, additional_properties].hash
     end
   end
 end

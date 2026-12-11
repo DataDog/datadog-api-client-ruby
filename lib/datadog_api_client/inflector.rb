@@ -1417,6 +1417,7 @@ module DatadogAPIClient
           "v2.ai_gateway_budget_resource" => "AiGatewayBudgetResource",
           "v2.ai_gateway_budget_response" => "AiGatewayBudgetResponse",
           "v2.ai_gateway_budget_selector_entry" => "AiGatewayBudgetSelectorEntry",
+          "v2.ai_gateway_budget_track_existing_status" => "AiGatewayBudgetTrackExistingStatus",
           "v2.ai_gateway_budget_type" => "AiGatewayBudgetType",
           "v2.ai_gateway_budget_update_attributes" => "AiGatewayBudgetUpdateAttributes",
           "v2.ai_gateway_budget_update_data" => "AiGatewayBudgetUpdateData",
