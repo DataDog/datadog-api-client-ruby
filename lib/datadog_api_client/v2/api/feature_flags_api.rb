@@ -593,6 +593,82 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Create a saved filter.
+    #
+    # @see #create_saved_filter_with_http_info
+    def create_saved_filter(body, opts = {})
+      data, _status_code, _headers = create_saved_filter_with_http_info(body, opts)
+      data
+    end
+
+    # Create a saved filter.
+    #
+    # Creates a saved filter: a reusable set of targeting conditions that many feature flags can reference.
+    # Datadog generates the saved filter ID; use the `data.id` returned in the response to reference the filter
+    # from dependent operations.
+    # Supports both `RULES` and `LIST` filters. Must contain at least one targeting rule.
+    # Filter names are unique within an organization, so a name that is already in use returns `409 Conflict`.
+    # Saved filters cannot reference other saved filters; a condition carrying a saved filter reference returns
+    # `400 Bad Request`. A saved filter can be referenced from a feature flag's allocation targeting rules and
+    # from experiment protocol targeting rules.
+    # The optional `migration_metadata` attribute is returned by this operation and by the list operation, which
+    # lets a migration tool recognize the filters it has already imported and make a re-run idempotent.
+    #
+    # @param body [CreateSavedFilterRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SavedFilterResponse, Integer, Hash)>] SavedFilterResponse data, response status code and response headers
+    def create_saved_filter_with_http_info(body, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FeatureFlagsAPI.create_saved_filter ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling FeatureFlagsAPI.create_saved_filter"
+      end
+      # resource path
+      local_var_path = '/api/v2/feature-flags/saved-filters'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SavedFilterResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :create_saved_filter,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FeatureFlagsAPI#create_saved_filter\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Add a variant to a feature flag.
     #
     # @see #create_variant_for_feature_flag_with_http_info
@@ -1689,6 +1765,80 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: FeatureFlagsAPI#list_feature_flags_environments\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List saved filters.
+    #
+    # @see #list_saved_filters_with_http_info
+    def list_saved_filters(opts = {})
+      data, _status_code, _headers = list_saved_filters_with_http_info(opts)
+      data
+    end
+
+    # List saved filters.
+    #
+    # Returns a page of saved filters for the organization, each with the number of feature flags that reference it.
+    # Page size is fixed at 50; paginate by stepping `offset`. The `meta.total` field carries the full count.
+    # Each item includes `migration_metadata` when present, which lets a migration tool match filters against its
+    # source system without fetching each one individually.
+    #
+    # @param opts [Hash] the optional parameters
+    # @option opts [String] :search Filter saved filters by a case-insensitive substring match on the name.
+    # @option opts [Integer] :offset The page offset. Must be zero or greater. Page size is fixed at 50.
+    # @option opts [Boolean] :include_archived If `true`, include archived saved filters. Defaults to `false`.
+    # @option opts [Boolean] :include_rules If `true`, include the full targeting rules and conditions for each saved filter. Defaults to `false`.
+    # @return [Array<(SavedFiltersListResponse, Integer, Hash)>] SavedFiltersListResponse data, response status code and response headers
+    def list_saved_filters_with_http_info(opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FeatureFlagsAPI.list_saved_filters ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'offset'].nil? && opts[:'offset'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"offset"]" when calling FeatureFlagsAPI.list_saved_filters, must be greater than or equal to 0.'
+      end
+      # resource path
+      local_var_path = '/api/v2/feature-flags/saved-filters'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'search'] = opts[:'search'] if !opts[:'search'].nil?
+      query_params[:'offset'] = opts[:'offset'] if !opts[:'offset'].nil?
+      query_params[:'include_archived'] = opts[:'include_archived'] if !opts[:'include_archived'].nil?
+      query_params[:'include_rules'] = opts[:'include_rules'] if !opts[:'include_rules'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SavedFiltersListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_saved_filters,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FeatureFlagsAPI#list_saved_filters\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
