@@ -36,5 +36,7 @@ module DatadogAPIClient::V2
     NOT_EXISTS = "!exists".freeze
     EQUALS = "equals".freeze
     NOT_EQUALS = "!equals".freeze
+    GREATER_THAN = "greater_than".freeze
+    LOWER_THAN = "lower_than".freeze
   end
 end

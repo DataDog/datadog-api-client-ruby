@@ -17,12 +17,15 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Target WAF rules based either on an identifier or tags.
+  # Target WAF rules based either on an identifier or tags. When `rule_id` is set, `tags` is ignored.
   class ApplicationSecurityWafExclusionFilterRulesTarget
     include BaseGenericModel
 
     # Target a single WAF rule based on its identifier.
     attr_accessor :rule_id
+
+    # The name of the WAF rule targeted by `rule_id`.
+    attr_accessor :rule_name
 
     # Target multiple WAF rules based on their tags.
     attr_accessor :tags
@@ -34,6 +37,7 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'rule_id' => :'rule_id',
+        :'rule_name' => :'rule_name',
         :'tags' => :'tags'
       }
     end
@@ -43,6 +47,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'rule_id' => :'String',
+        :'rule_name' => :'String',
         :'tags' => :'ApplicationSecurityWafExclusionFilterRulesTargetTags'
       }
     end
@@ -67,6 +72,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'rule_id')
         self.rule_id = attributes[:'rule_id']
+      end
+
+      if attributes.key?(:'rule_name')
+        self.rule_name = attributes[:'rule_name']
       end
 
       if attributes.key?(:'tags')
@@ -101,6 +110,7 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           rule_id == o.rule_id &&
+          rule_name == o.rule_name &&
           tags == o.tags &&
           additional_properties == o.additional_properties
     end
@@ -109,7 +119,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [rule_id, tags, additional_properties].hash
+      [rule_id, rule_name, tags, additional_properties].hash
     end
   end
 end

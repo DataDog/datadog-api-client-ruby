@@ -17,12 +17,14 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The category of the WAF Rule, can be either `business_logic`, `attack_attempt` or `security_response`.
+  # The category of the WAF rule: `business_logic`, `attack_attempt`, `security_response`, or `api_security`.
+  # A `business_logic` rule cannot be blocking.
   class ApplicationSecurityWafCustomRuleTagsCategory
     include BaseEnumModel
 
     ATTACK_ATTEMPT = "attack_attempt".freeze
     BUSINESS_LOGIC = "business_logic".freeze
     SECURITY_RESPONSE = "security_response".freeze
+    API_SECURITY = "api_security".freeze
   end
 end

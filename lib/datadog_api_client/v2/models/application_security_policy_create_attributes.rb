@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class ApplicationSecurityPolicyCreateAttributes
     include BaseGenericModel
 
-    # When creating a new policy, clone the policy indicated by this identifier.
+    # When creating a new policy, clone the policy indicated by this identifier. The new policy copies the base policy's protection presets. For a custom base policy, it also copies the description, version, and rule overrides. Fields sent in the request override the copied values. The base policy's scope is not copied. An unknown identifier returns a `404` error.
     attr_reader :based_on
 
     # Description of the WAF policy.
@@ -34,7 +34,7 @@ module DatadogAPIClient::V2
     # The name of the WAF policy.
     attr_reader :name
 
-    # Presets enabled on this policy.
+    # Presets enabled on this policy. Unknown presets are ignored.
     attr_accessor :protection_presets
 
     # Rule overrides applied by the policy.
@@ -75,7 +75,7 @@ module DatadogAPIClient::V2
         :'description' => :'String',
         :'is_default' => :'Boolean',
         :'name' => :'String',
-        :'protection_presets' => :'Array<String>',
+        :'protection_presets' => :'Array<ApplicationSecurityPolicyProtectionPreset>',
         :'rules' => :'Array<ApplicationSecurityPolicyRuleOverride>',
         :'rulesets' => :'Array<ApplicationSecurityPolicyRulesetOverride>',
         :'scope' => :'Array<ApplicationSecurityPolicyScope>',
