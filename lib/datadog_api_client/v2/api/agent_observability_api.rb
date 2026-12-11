@@ -1204,12 +1204,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def delete_llm_obs_custom_eval_config_with_http_info(eval_name, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.delete_llm_obs_custom_eval_config".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_llm_obs_custom_eval_config")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_llm_obs_custom_eval_config"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.delete_llm_obs_custom_eval_config ...'
@@ -1219,7 +1213,7 @@ module DatadogAPIClient::V2
         fail ArgumentError, "Missing the required parameter 'eval_name' when calling AgentObservabilityAPI.delete_llm_obs_custom_eval_config"
       end
       # resource path
-      local_var_path = '/api/unstable/llm-obs/config/evaluators/custom/{eval_name}'.sub('{eval_name}', CGI.escape(eval_name.to_s).gsub('%2F', '/'))
+      local_var_path = '/api/v2/llm-obs/v1/evaluators/custom/{eval_name}'.sub('{eval_name}', CGI.escape(eval_name.to_s).gsub('%2F', '/'))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -2084,12 +2078,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsCustomEvalConfigResponse, Integer, Hash)>] LLMObsCustomEvalConfigResponse data, response status code and response headers
     def get_llm_obs_custom_eval_config_with_http_info(eval_name, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.get_llm_obs_custom_eval_config".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_llm_obs_custom_eval_config")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_llm_obs_custom_eval_config"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.get_llm_obs_custom_eval_config ...'
@@ -2099,7 +2087,7 @@ module DatadogAPIClient::V2
         fail ArgumentError, "Missing the required parameter 'eval_name' when calling AgentObservabilityAPI.get_llm_obs_custom_eval_config"
       end
       # resource path
-      local_var_path = '/api/unstable/llm-obs/config/evaluators/custom/{eval_name}'.sub('{eval_name}', CGI.escape(eval_name.to_s).gsub('%2F', '/'))
+      local_var_path = '/api/v2/llm-obs/v1/evaluators/custom/{eval_name}'.sub('{eval_name}', CGI.escape(eval_name.to_s).gsub('%2F', '/'))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -2557,18 +2545,12 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(LLMObsCustomEvalConfigListResponse, Integer, Hash)>] LLMObsCustomEvalConfigListResponse data, response status code and response headers
     def list_llm_obs_custom_eval_configs_with_http_info(opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_custom_eval_configs".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_custom_eval_configs")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_custom_eval_configs"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_custom_eval_configs ...'
       end
       # resource path
-      local_var_path = '/api/unstable/llm-obs/config/evaluators/custom'
+      local_var_path = '/api/v2/llm-obs/v1/evaluators/custom'
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -4599,12 +4581,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def update_llm_obs_custom_eval_config_with_http_info(eval_name, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.update_llm_obs_custom_eval_config".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_llm_obs_custom_eval_config")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_llm_obs_custom_eval_config"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.update_llm_obs_custom_eval_config ...'
@@ -4618,7 +4594,7 @@ module DatadogAPIClient::V2
         fail ArgumentError, "Missing the required parameter 'body' when calling AgentObservabilityAPI.update_llm_obs_custom_eval_config"
       end
       # resource path
-      local_var_path = '/api/unstable/llm-obs/config/evaluators/custom/{eval_name}'.sub('{eval_name}', CGI.escape(eval_name.to_s).gsub('%2F', '/'))
+      local_var_path = '/api/v2/llm-obs/v1/evaluators/custom/{eval_name}'.sub('{eval_name}', CGI.escape(eval_name.to_s).gsub('%2F', '/'))
 
       # query parameters
       query_params = opts[:query_params] || {}

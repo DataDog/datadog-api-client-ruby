@@ -901,310 +901,6 @@ ScenariosModelMappings = {
     "v2.GetFleetScheduleV2" => {
             "id" => "String",
     },
-    "v2.DeleteLLMObsCustomEvalConfig" => {
-            "eval_name" => "String",
-    },
-    "v2.GetLLMObsCustomEvalConfig" => {
-            "eval_name" => "String",
-    },
-    "v2.UpdateLLMObsCustomEvalConfig" => {
-            "eval_name" => "String",
-            "body" => "LLMObsCustomEvalConfigUpdateRequest",
-    },
-    "v2.GetLLMObsAnnotatedInteractionsByTraceIDs" => {
-            "content_ids" => "Array<String>",
-            "offset" => "Integer",
-            "limit" => "Integer",
-    },
-    "v2.ListLLMObsAnnotationQueues" => {
-            "project_id" => "String",
-            "queue_ids" => "Array<String>",
-    },
-    "v2.CreateLLMObsAnnotationQueue" => {
-            "body" => "LLMObsAnnotationQueueRequest",
-    },
-    "v2.DeleteLLMObsAnnotationQueue" => {
-            "queue_id" => "String",
-    },
-    "v2.UpdateLLMObsAnnotationQueue" => {
-            "queue_id" => "String",
-            "body" => "LLMObsAnnotationQueueUpdateRequest",
-    },
-    "v2.GetLLMObsAnnotatedInteractions" => {
-            "queue_id" => "String",
-    },
-    "v2.GetLLMObsAnnotatedInteraction" => {
-            "queue_id" => "String",
-            "interaction_id" => "String",
-            "limit" => "Integer",
-            "cursor" => "String",
-    },
-    "v2.UpsertLLMObsAnnotations" => {
-            "queue_id" => "String",
-            "body" => "LLMObsAnnotationsRequest",
-    },
-    "v2.DeleteLLMObsAnnotations" => {
-            "queue_id" => "String",
-            "body" => "LLMObsDeleteAnnotationsRequest",
-    },
-    "v2.CreateLLMObsAnnotationQueueInteractions" => {
-            "queue_id" => "String",
-            "body" => "LLMObsAnnotationQueueInteractionsRequest",
-    },
-    "v2.DeleteLLMObsAnnotationQueueInteractions" => {
-            "queue_id" => "String",
-            "body" => "LLMObsDeleteAnnotationQueueInteractionsRequest",
-    },
-    "v2.GetLLMObsAnnotationQueueLabelSchema" => {
-            "queue_id" => "String",
-    },
-    "v2.UpdateLLMObsAnnotationQueueLabelSchema" => {
-            "queue_id" => "String",
-            "body" => "LLMObsAnnotationQueueLabelSchemaUpdateRequest",
-    },
-    "v2.AggregateLLMObsExperimentation" => {
-            "body" => "LLMObsExperimentationAnalyticsRequest",
-    },
-    "v2.SearchLLMObsExperimentation" => {
-            "body" => "LLMObsExperimentationSearchRequest",
-    },
-    "v2.SimpleSearchLLMObsExperimentation" => {
-            "body" => "LLMObsExperimentationSimpleSearchRequest",
-    },
-    "v2.ListLLMObsExperiments" => {
-            "filter_project_id" => "String",
-            "filter_dataset_id" => "String",
-            "filter_id" => "String",
-            "filter_name" => "String",
-            "filter_experiment" => "String",
-            "filter_metadata" => "String",
-            "filter_parent_experiment_id" => "String",
-            "filter_is_deleted" => "Boolean",
-            "include_user_data" => "Boolean",
-            "include_dataset_names" => "Boolean",
-            "page_cursor" => "String",
-            "page_limit" => "Integer",
-    },
-    "v2.CreateLLMObsExperiment" => {
-            "body" => "LLMObsExperimentRequest",
-    },
-    "v2.DeleteLLMObsExperiments" => {
-            "body" => "LLMObsDeleteExperimentsRequest",
-    },
-    "v2.UpdateLLMObsExperiment" => {
-            "experiment_id" => "String",
-            "body" => "LLMObsExperimentUpdateRequest",
-    },
-    "v2.ListLLMObsExperimentEventsV1" => {
-            "experiment_id" => "String",
-    },
-    "v2.CreateLLMObsExperimentEvents" => {
-            "experiment_id" => "String",
-            "body" => "LLMObsExperimentEventsRequest",
-    },
-    "v2.ListLLMObsIntegrationAccounts" => {
-            "integration" => "LLMObsIntegrationName",
-    },
-    "v2.CreateLLMObsIntegrationInference" => {
-            "integration" => "LLMObsIntegrationName",
-            "account_id" => "String",
-            "body" => "LLMObsIntegrationInferenceRequest",
-    },
-    "v2.ListLLMObsIntegrationModels" => {
-            "integration" => "LLMObsIntegrationName",
-            "account_id" => "String",
-    },
-    "v2.ListLLMObsProjects" => {
-            "filter_id" => "String",
-            "filter_name" => "String",
-            "page_cursor" => "String",
-            "page_limit" => "Integer",
-    },
-    "v2.CreateLLMObsProject" => {
-            "body" => "LLMObsProjectRequest",
-    },
-    "v2.DeleteLLMObsProjects" => {
-            "body" => "LLMObsDeleteProjectsRequest",
-    },
-    "v2.UpdateLLMObsProject" => {
-            "project_id" => "String",
-            "body" => "LLMObsProjectUpdateRequest",
-    },
-    "v2.ListLLMObsPrompts" => {
-            "filter_prompt_id" => "String",
-    },
-    "v2.CreateLLMObsPrompt" => {
-            "body" => "LLMObsCreatePromptRequest",
-    },
-    "v2.DeleteLLMObsPrompt" => {
-            "prompt_id" => "String",
-    },
-    "v2.GetLLMObsPrompt" => {
-            "prompt_id" => "String",
-            "label" => "String",
-    },
-    "v2.UpdateLLMObsPrompt" => {
-            "prompt_id" => "String",
-            "body" => "LLMObsUpdatePromptRequest",
-    },
-    "v2.ListLLMObsPromptVersions" => {
-            "prompt_id" => "String",
-    },
-    "v2.CreateLLMObsPromptVersion" => {
-            "prompt_id" => "String",
-            "body" => "LLMObsCreatePromptVersionRequest",
-    },
-    "v2.GetLLMObsPromptVersion" => {
-            "prompt_id" => "String",
-            "version" => "Integer",
-    },
-    "v2.UpdateLLMObsPromptVersion" => {
-            "prompt_id" => "String",
-            "version" => "Integer",
-            "body" => "LLMObsUpdatePromptVersionRequest",
-    },
-    "v2.ListLLMObsSpans" => {
-            "filter_from" => "String",
-            "filter_to" => "String",
-            "filter_query" => "String",
-            "filter_span_id" => "String",
-            "filter_trace_id" => "String",
-            "filter_span_kind" => "String",
-            "filter_span_name" => "String",
-            "filter_ml_app" => "String",
-            "page_limit" => "Integer",
-            "page_cursor" => "String",
-            "sort" => "String",
-            "include_attachments" => "Boolean",
-    },
-    "v2.SearchLLMObsSpans" => {
-            "body" => "LLMObsSearchSpansRequest",
-    },
-    "v2.ListLLMObsPatternsClusteredPoints" => {
-            "topic_id" => "String",
-            "page_size" => "Integer",
-            "page_token" => "String",
-    },
-    "v2.UpsertLLMObsPatternsConfig" => {
-            "body" => "LLMObsPatternsConfigUpsertRequest",
-    },
-    "v2.DeleteLLMObsPatternsConfig" => {
-            "config_id" => "String",
-    },
-    "v2.ListLLMObsPatternsRuns" => {
-            "config_id" => "String",
-    },
-    "v2.TriggerLLMObsPatterns" => {
-            "body" => "LLMObsPatternsTriggerRequest",
-    },
-    "v2.GetLLMObsPatternsRunStatus" => {
-            "config_id" => "String",
-    },
-    "v2.ListLLMObsPatternsTopics" => {
-            "config_id" => "String",
-            "run_id" => "String",
-    },
-    "v2.ListLLMObsPatternsTopicsWithClusteredPoints" => {
-            "config_id" => "String",
-            "run_id" => "String",
-            "include_metrics" => "Boolean",
-    },
-    "v2.ListLLMObsDatasets" => {
-            "project_id" => "String",
-            "filter_name" => "String",
-            "filter_id" => "String",
-            "page_cursor" => "String",
-            "page_limit" => "Integer",
-    },
-    "v2.CreateLLMObsDataset" => {
-            "project_id" => "String",
-            "body" => "LLMObsDatasetRequest",
-    },
-    "v2.DeleteLLMObsDatasets" => {
-            "project_id" => "String",
-            "body" => "LLMObsDeleteDatasetsRequest",
-    },
-    "v2.UpdateLLMObsDataset" => {
-            "project_id" => "String",
-            "dataset_id" => "String",
-            "body" => "LLMObsDatasetUpdateRequest",
-    },
-    "v2.BatchUpdateLLMObsDataset" => {
-            "project_id" => "String",
-            "dataset_id" => "String",
-            "body" => "LLMObsDatasetBatchUpdateRequest",
-    },
-    "v2.CloneLLMObsDataset" => {
-            "project_id" => "String",
-            "dataset_id" => "String",
-            "body" => "LLMObsDatasetCloneRequest",
-    },
-    "v2.GetLLMObsDatasetDraftState" => {
-            "project_id" => "String",
-            "dataset_id" => "String",
-    },
-    "v2.LockLLMObsDatasetDraftState" => {
-            "project_id" => "String",
-            "dataset_id" => "String",
-    },
-    "v2.UnlockLLMObsDatasetDraftState" => {
-            "project_id" => "String",
-            "dataset_id" => "String",
-    },
-    "v2.ExportLLMObsDataset" => {
-            "project_id" => "String",
-            "dataset_id" => "String",
-            "format" => "LLMObsDatasetExportFormat",
-            "version" => "Integer",
-    },
-    "v2.ListLLMObsDatasetRecords" => {
-            "project_id" => "String",
-            "dataset_id" => "String",
-            "filter_version" => "Integer",
-            "page_cursor" => "String",
-            "page_limit" => "Integer",
-    },
-    "v2.UpdateLLMObsDatasetRecords" => {
-            "project_id" => "String",
-            "dataset_id" => "String",
-            "body" => "LLMObsDatasetRecordsUpdateRequest",
-    },
-    "v2.CreateLLMObsDatasetRecords" => {
-            "project_id" => "String",
-            "dataset_id" => "String",
-            "body" => "LLMObsDatasetRecordsRequest",
-    },
-    "v2.DeleteLLMObsDatasetRecords" => {
-            "project_id" => "String",
-            "dataset_id" => "String",
-            "body" => "LLMObsDeleteDatasetRecordsRequest",
-    },
-    "v2.RestoreLLMObsDatasetVersion" => {
-            "project_id" => "String",
-            "dataset_id" => "String",
-            "body" => "LLMObsDatasetRestoreVersionRequest",
-    },
-    "v2.ListLLMObsDatasetVersions" => {
-            "project_id" => "String",
-            "dataset_id" => "String",
-    },
-    "v2.ListLLMObsExperimentEventsV2" => {
-            "experiment_id" => "String",
-    },
-    "v2.UploadLLMObsDatasetRecordsFile" => {
-            "project_id" => "String",
-            "dataset_id" => "String",
-            "deduplicate" => "Boolean",
-            "overwrite" => "Boolean",
-            "tags" => "Array<String>",
-            "include_user_data" => "Boolean",
-            "file" => "File",
-    },
-    "v2.ListLLMObsExperimentEvents" => {
-            "experiment_id" => "String",
-            "page_limit" => "Integer",
-            "page_cursor" => "String",
-    },
     "v2.CreateDatastore" => {
             "body" => "CreateAppsDatastoreRequest",
     },
@@ -5511,6 +5207,310 @@ ScenariosModelMappings = {
     "v2.GetClusterAutoscalingPeriodicRecommendations" => {
             "cluster_name" => "String",
             "filter_cluster_id" => "String",
+    },
+    "v2.GetLLMObsAnnotatedInteractionsByTraceIDs" => {
+            "content_ids" => "Array<String>",
+            "offset" => "Integer",
+            "limit" => "Integer",
+    },
+    "v2.ListLLMObsAnnotationQueues" => {
+            "project_id" => "String",
+            "queue_ids" => "Array<String>",
+    },
+    "v2.CreateLLMObsAnnotationQueue" => {
+            "body" => "LLMObsAnnotationQueueRequest",
+    },
+    "v2.DeleteLLMObsAnnotationQueue" => {
+            "queue_id" => "String",
+    },
+    "v2.UpdateLLMObsAnnotationQueue" => {
+            "queue_id" => "String",
+            "body" => "LLMObsAnnotationQueueUpdateRequest",
+    },
+    "v2.GetLLMObsAnnotatedInteractions" => {
+            "queue_id" => "String",
+    },
+    "v2.GetLLMObsAnnotatedInteraction" => {
+            "queue_id" => "String",
+            "interaction_id" => "String",
+            "limit" => "Integer",
+            "cursor" => "String",
+    },
+    "v2.UpsertLLMObsAnnotations" => {
+            "queue_id" => "String",
+            "body" => "LLMObsAnnotationsRequest",
+    },
+    "v2.DeleteLLMObsAnnotations" => {
+            "queue_id" => "String",
+            "body" => "LLMObsDeleteAnnotationsRequest",
+    },
+    "v2.CreateLLMObsAnnotationQueueInteractions" => {
+            "queue_id" => "String",
+            "body" => "LLMObsAnnotationQueueInteractionsRequest",
+    },
+    "v2.DeleteLLMObsAnnotationQueueInteractions" => {
+            "queue_id" => "String",
+            "body" => "LLMObsDeleteAnnotationQueueInteractionsRequest",
+    },
+    "v2.GetLLMObsAnnotationQueueLabelSchema" => {
+            "queue_id" => "String",
+    },
+    "v2.UpdateLLMObsAnnotationQueueLabelSchema" => {
+            "queue_id" => "String",
+            "body" => "LLMObsAnnotationQueueLabelSchemaUpdateRequest",
+    },
+    "v2.DeleteLLMObsCustomEvalConfig" => {
+            "eval_name" => "String",
+    },
+    "v2.GetLLMObsCustomEvalConfig" => {
+            "eval_name" => "String",
+    },
+    "v2.UpdateLLMObsCustomEvalConfig" => {
+            "eval_name" => "String",
+            "body" => "LLMObsCustomEvalConfigUpdateRequest",
+    },
+    "v2.AggregateLLMObsExperimentation" => {
+            "body" => "LLMObsExperimentationAnalyticsRequest",
+    },
+    "v2.SearchLLMObsExperimentation" => {
+            "body" => "LLMObsExperimentationSearchRequest",
+    },
+    "v2.SimpleSearchLLMObsExperimentation" => {
+            "body" => "LLMObsExperimentationSimpleSearchRequest",
+    },
+    "v2.ListLLMObsExperiments" => {
+            "filter_project_id" => "String",
+            "filter_dataset_id" => "String",
+            "filter_id" => "String",
+            "filter_name" => "String",
+            "filter_experiment" => "String",
+            "filter_metadata" => "String",
+            "filter_parent_experiment_id" => "String",
+            "filter_is_deleted" => "Boolean",
+            "include_user_data" => "Boolean",
+            "include_dataset_names" => "Boolean",
+            "page_cursor" => "String",
+            "page_limit" => "Integer",
+    },
+    "v2.CreateLLMObsExperiment" => {
+            "body" => "LLMObsExperimentRequest",
+    },
+    "v2.DeleteLLMObsExperiments" => {
+            "body" => "LLMObsDeleteExperimentsRequest",
+    },
+    "v2.UpdateLLMObsExperiment" => {
+            "experiment_id" => "String",
+            "body" => "LLMObsExperimentUpdateRequest",
+    },
+    "v2.ListLLMObsExperimentEventsV1" => {
+            "experiment_id" => "String",
+    },
+    "v2.CreateLLMObsExperimentEvents" => {
+            "experiment_id" => "String",
+            "body" => "LLMObsExperimentEventsRequest",
+    },
+    "v2.ListLLMObsIntegrationAccounts" => {
+            "integration" => "LLMObsIntegrationName",
+    },
+    "v2.CreateLLMObsIntegrationInference" => {
+            "integration" => "LLMObsIntegrationName",
+            "account_id" => "String",
+            "body" => "LLMObsIntegrationInferenceRequest",
+    },
+    "v2.ListLLMObsIntegrationModels" => {
+            "integration" => "LLMObsIntegrationName",
+            "account_id" => "String",
+    },
+    "v2.ListLLMObsProjects" => {
+            "filter_id" => "String",
+            "filter_name" => "String",
+            "page_cursor" => "String",
+            "page_limit" => "Integer",
+    },
+    "v2.CreateLLMObsProject" => {
+            "body" => "LLMObsProjectRequest",
+    },
+    "v2.DeleteLLMObsProjects" => {
+            "body" => "LLMObsDeleteProjectsRequest",
+    },
+    "v2.UpdateLLMObsProject" => {
+            "project_id" => "String",
+            "body" => "LLMObsProjectUpdateRequest",
+    },
+    "v2.ListLLMObsPrompts" => {
+            "filter_prompt_id" => "String",
+    },
+    "v2.CreateLLMObsPrompt" => {
+            "body" => "LLMObsCreatePromptRequest",
+    },
+    "v2.DeleteLLMObsPrompt" => {
+            "prompt_id" => "String",
+    },
+    "v2.GetLLMObsPrompt" => {
+            "prompt_id" => "String",
+            "label" => "String",
+    },
+    "v2.UpdateLLMObsPrompt" => {
+            "prompt_id" => "String",
+            "body" => "LLMObsUpdatePromptRequest",
+    },
+    "v2.ListLLMObsPromptVersions" => {
+            "prompt_id" => "String",
+    },
+    "v2.CreateLLMObsPromptVersion" => {
+            "prompt_id" => "String",
+            "body" => "LLMObsCreatePromptVersionRequest",
+    },
+    "v2.GetLLMObsPromptVersion" => {
+            "prompt_id" => "String",
+            "version" => "Integer",
+    },
+    "v2.UpdateLLMObsPromptVersion" => {
+            "prompt_id" => "String",
+            "version" => "Integer",
+            "body" => "LLMObsUpdatePromptVersionRequest",
+    },
+    "v2.ListLLMObsSpans" => {
+            "filter_from" => "String",
+            "filter_to" => "String",
+            "filter_query" => "String",
+            "filter_span_id" => "String",
+            "filter_trace_id" => "String",
+            "filter_span_kind" => "String",
+            "filter_span_name" => "String",
+            "filter_ml_app" => "String",
+            "page_limit" => "Integer",
+            "page_cursor" => "String",
+            "sort" => "String",
+            "include_attachments" => "Boolean",
+    },
+    "v2.SearchLLMObsSpans" => {
+            "body" => "LLMObsSearchSpansRequest",
+    },
+    "v2.ListLLMObsPatternsClusteredPoints" => {
+            "topic_id" => "String",
+            "page_size" => "Integer",
+            "page_token" => "String",
+    },
+    "v2.UpsertLLMObsPatternsConfig" => {
+            "body" => "LLMObsPatternsConfigUpsertRequest",
+    },
+    "v2.DeleteLLMObsPatternsConfig" => {
+            "config_id" => "String",
+    },
+    "v2.ListLLMObsPatternsRuns" => {
+            "config_id" => "String",
+    },
+    "v2.TriggerLLMObsPatterns" => {
+            "body" => "LLMObsPatternsTriggerRequest",
+    },
+    "v2.GetLLMObsPatternsRunStatus" => {
+            "config_id" => "String",
+    },
+    "v2.ListLLMObsPatternsTopics" => {
+            "config_id" => "String",
+            "run_id" => "String",
+    },
+    "v2.ListLLMObsPatternsTopicsWithClusteredPoints" => {
+            "config_id" => "String",
+            "run_id" => "String",
+            "include_metrics" => "Boolean",
+    },
+    "v2.ListLLMObsDatasets" => {
+            "project_id" => "String",
+            "filter_name" => "String",
+            "filter_id" => "String",
+            "page_cursor" => "String",
+            "page_limit" => "Integer",
+    },
+    "v2.CreateLLMObsDataset" => {
+            "project_id" => "String",
+            "body" => "LLMObsDatasetRequest",
+    },
+    "v2.DeleteLLMObsDatasets" => {
+            "project_id" => "String",
+            "body" => "LLMObsDeleteDatasetsRequest",
+    },
+    "v2.UpdateLLMObsDataset" => {
+            "project_id" => "String",
+            "dataset_id" => "String",
+            "body" => "LLMObsDatasetUpdateRequest",
+    },
+    "v2.BatchUpdateLLMObsDataset" => {
+            "project_id" => "String",
+            "dataset_id" => "String",
+            "body" => "LLMObsDatasetBatchUpdateRequest",
+    },
+    "v2.CloneLLMObsDataset" => {
+            "project_id" => "String",
+            "dataset_id" => "String",
+            "body" => "LLMObsDatasetCloneRequest",
+    },
+    "v2.GetLLMObsDatasetDraftState" => {
+            "project_id" => "String",
+            "dataset_id" => "String",
+    },
+    "v2.LockLLMObsDatasetDraftState" => {
+            "project_id" => "String",
+            "dataset_id" => "String",
+    },
+    "v2.UnlockLLMObsDatasetDraftState" => {
+            "project_id" => "String",
+            "dataset_id" => "String",
+    },
+    "v2.ExportLLMObsDataset" => {
+            "project_id" => "String",
+            "dataset_id" => "String",
+            "format" => "LLMObsDatasetExportFormat",
+            "version" => "Integer",
+    },
+    "v2.ListLLMObsDatasetRecords" => {
+            "project_id" => "String",
+            "dataset_id" => "String",
+            "filter_version" => "Integer",
+            "page_cursor" => "String",
+            "page_limit" => "Integer",
+    },
+    "v2.UpdateLLMObsDatasetRecords" => {
+            "project_id" => "String",
+            "dataset_id" => "String",
+            "body" => "LLMObsDatasetRecordsUpdateRequest",
+    },
+    "v2.CreateLLMObsDatasetRecords" => {
+            "project_id" => "String",
+            "dataset_id" => "String",
+            "body" => "LLMObsDatasetRecordsRequest",
+    },
+    "v2.DeleteLLMObsDatasetRecords" => {
+            "project_id" => "String",
+            "dataset_id" => "String",
+            "body" => "LLMObsDeleteDatasetRecordsRequest",
+    },
+    "v2.RestoreLLMObsDatasetVersion" => {
+            "project_id" => "String",
+            "dataset_id" => "String",
+            "body" => "LLMObsDatasetRestoreVersionRequest",
+    },
+    "v2.ListLLMObsDatasetVersions" => {
+            "project_id" => "String",
+            "dataset_id" => "String",
+    },
+    "v2.ListLLMObsExperimentEventsV2" => {
+            "experiment_id" => "String",
+    },
+    "v2.UploadLLMObsDatasetRecordsFile" => {
+            "project_id" => "String",
+            "dataset_id" => "String",
+            "deduplicate" => "Boolean",
+            "overwrite" => "Boolean",
+            "tags" => "Array<String>",
+            "include_user_data" => "Boolean",
+            "file" => "File",
+    },
+    "v2.ListLLMObsExperimentEvents" => {
+            "experiment_id" => "String",
+            "page_limit" => "Integer",
+            "page_cursor" => "String",
     },
     "v2.SubmitLog" => {
             "content_encoding" => "ContentEncoding",
