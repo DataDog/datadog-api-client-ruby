@@ -30,10 +30,10 @@ module DatadogAPIClient::V2
     # The unique identifier for this component. Used in other parts of the pipeline to reference this component (for example, as the `input` to downstream components).
     attr_reader :id
 
-    # Maximum duration, in seconds, that a connection can remain open before it is closed. When unset, connections can remain open indefinitely.
+    # Maximum duration, in seconds, that a connection can remain open before it is closed. When unset, connections can remain open indefinitely. With `tls.client_identity` set, it defaults to 300 seconds instead and must be between 30 and 86400 seconds.
     attr_reader :max_connection_duration_secs
 
-    # Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+    # Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verify_certificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
     attr_accessor :tls
 
     # The source type. Always `splunk_tcp`.
@@ -60,7 +60,7 @@ module DatadogAPIClient::V2
         :'address_key' => :'String',
         :'id' => :'String',
         :'max_connection_duration_secs' => :'Integer',
-        :'tls' => :'ObservabilityPipelineMtlsServerTls',
+        :'tls' => :'ObservabilityPipelineMtlsServerTlsWithClientIdentity',
         :'type' => :'ObservabilityPipelineSplunkTcpSourceType'
       }
     end
