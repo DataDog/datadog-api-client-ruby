@@ -46,6 +46,11 @@ module DatadogAPIClient::V2
     # A list of configured data sources for the pipeline.
     attr_reader :sources
 
+    # Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually.
+    # Preserve the exact value returned by the API when updating a pipeline. Omit it to remove the UI rendering hints.
+    # The decoded JSON object must not exceed 10,240 bytes. Invalid metadata is discarded without rejecting an otherwise valid pipeline.
+    attr_accessor :ui_metadata
+
     # Set to `true` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `false`.
     # The legacy syntax is deprecated and will eventually be removed.
     # Requires Observability Pipelines Worker 2.11 or later.
@@ -66,6 +71,7 @@ module DatadogAPIClient::V2
         :'processor_groups' => :'processor_groups',
         :'processors' => :'processors',
         :'sources' => :'sources',
+        :'ui_metadata' => :'ui_metadata',
         :'use_legacy_search_syntax' => :'use_legacy_search_syntax'
       }
     end
@@ -81,6 +87,7 @@ module DatadogAPIClient::V2
         :'processor_groups' => :'Array<ObservabilityPipelineConfigProcessorGroup>',
         :'processors' => :'Array<ObservabilityPipelineConfigProcessorGroup>',
         :'sources' => :'Array<ObservabilityPipelineConfigSourceItem>',
+        :'ui_metadata' => :'String',
         :'use_legacy_search_syntax' => :'Boolean'
       }
     end
@@ -137,6 +144,10 @@ module DatadogAPIClient::V2
         if (value = attributes[:'sources']).is_a?(Array)
           self.sources = value
         end
+      end
+
+      if attributes.key?(:'ui_metadata')
+        self.ui_metadata = attributes[:'ui_metadata']
       end
 
       if attributes.key?(:'use_legacy_search_syntax')
@@ -206,6 +217,7 @@ module DatadogAPIClient::V2
           processor_groups == o.processor_groups &&
           processors == o.processors &&
           sources == o.sources &&
+          ui_metadata == o.ui_metadata &&
           use_legacy_search_syntax == o.use_legacy_search_syntax &&
           additional_properties == o.additional_properties
     end
@@ -214,7 +226,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [anomaly_detection, destinations, end_to_end_acknowledgements, pipeline_type, processor_groups, processors, sources, use_legacy_search_syntax, additional_properties].hash
+      [anomaly_detection, destinations, end_to_end_acknowledgements, pipeline_type, processor_groups, processors, sources, ui_metadata, use_legacy_search_syntax, additional_properties].hash
     end
   end
 end
