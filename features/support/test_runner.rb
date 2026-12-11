@@ -139,7 +139,10 @@ module TestRunnerWorld
     if schema && schema['type'] == 'array'
       return "Array<#{test_runner_model(schema.fetch('items'))}>"
     end
-    return schema['ref'] if schema && schema['ref']
+    # Primitive aliases (e.g. a `type: string, format: uuid` schema) have a ref but no generated model.
+    if schema && schema['ref'] && Object.const_get(@api_namespace).const_defined?(schema['ref'], false)
+      return schema['ref']
+    end
 
     case schema && schema['type']
     when 'string'
