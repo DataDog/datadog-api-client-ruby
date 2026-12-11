@@ -30,7 +30,7 @@ module DatadogAPIClient::V2
     # Requested timeseries name.
     attr_reader :name
 
-    # Stored timeseries schema (`object-v2`).
+    # Timeseries schema.
     attr_reader :schema
 
     attr_accessor :additional_properties
