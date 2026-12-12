@@ -48,7 +48,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'attributes' => :'RUMRetentionQuotaConfigUpdateAttributes',
-        :'id' => :'String',
+        :'id' => :'UUID',
         :'type' => :'RUMRetentionQuotaConfigType'
       }
     end

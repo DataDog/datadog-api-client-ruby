@@ -6886,15 +6886,15 @@ ScenariosModelMappings = {
     },
     "v2.DeleteRUMQuotaConfig" => {
             "scope_type" => "RUMRetentionQuotaScopeType",
-            "scope_id" => "String",
+            "scope_id" => "UUID",
     },
     "v2.GetRUMQuotaConfig" => {
             "scope_type" => "RUMRetentionQuotaScopeType",
-            "scope_id" => "String",
+            "scope_id" => "UUID",
     },
     "v2.UpsertRUMQuotaConfig" => {
             "scope_type" => "RUMRetentionQuotaScopeType",
-            "scope_id" => "String",
+            "scope_id" => "UUID",
             "body" => "RUMRetentionQuotaConfigUpdateRequest",
     },
     "v2.ListTeamsOwnershipMappings" => {
