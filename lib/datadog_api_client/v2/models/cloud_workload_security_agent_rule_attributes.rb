@@ -30,9 +30,6 @@ module DatadogAPIClient::V2
     # The version constraint of the Datadog Agent the rule applies to
     attr_accessor :agent_version
 
-    # The blocking policies that the rule belongs to
-    attr_accessor :blocking
-
     # The category of the Agent rule
     attr_accessor :category
 
@@ -105,7 +102,6 @@ module DatadogAPIClient::V2
         :'actions' => :'actions',
         :'agent_constraint' => :'agentConstraint',
         :'agent_version' => :'agent_version',
-        :'blocking' => :'blocking',
         :'category' => :'category',
         :'creation_author_uu_id' => :'creationAuthorUuId',
         :'creation_date' => :'creationDate',
@@ -137,7 +133,6 @@ module DatadogAPIClient::V2
         :'actions' => :'Array<CloudWorkloadSecurityAgentRuleAction>',
         :'agent_constraint' => :'String',
         :'agent_version' => :'String',
-        :'blocking' => :'Array<String>',
         :'category' => :'String',
         :'creation_author_uu_id' => :'String',
         :'creation_date' => :'Integer',
@@ -200,12 +195,6 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'agent_version')
         self.agent_version = attributes[:'agent_version']
-      end
-
-      if attributes.key?(:'blocking')
-        if (value = attributes[:'blocking']).is_a?(Array)
-          self.blocking = value
-        end
       end
 
       if attributes.key?(:'category')
@@ -330,7 +319,6 @@ module DatadogAPIClient::V2
           actions == o.actions &&
           agent_constraint == o.agent_constraint &&
           agent_version == o.agent_version &&
-          blocking == o.blocking &&
           category == o.category &&
           creation_author_uu_id == o.creation_author_uu_id &&
           creation_date == o.creation_date &&
@@ -359,7 +347,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [actions, agent_constraint, agent_version, blocking, category, creation_author_uu_id, creation_date, creator, default_rule, description, disabled, enabled, every, expression, filters, group_id, monitoring, name, product_tags, silent, update_author_uu_id, update_date, updated_at, updater, version, additional_properties].hash
+      [actions, agent_constraint, agent_version, category, creation_author_uu_id, creation_date, creator, default_rule, description, disabled, enabled, every, expression, filters, group_id, monitoring, name, product_tags, silent, update_author_uu_id, update_date, updated_at, updater, version, additional_properties].hash
     end
   end
 end
