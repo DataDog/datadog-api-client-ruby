@@ -7253,6 +7253,30 @@ ScenariosModelMappings = {
     "v2.UpdateSecurityAgentOutreachPolicyRules" => {
             "body" => "SecurityAgentOutreachRulesUpdateRequest",
     },
+    "v2.ListSecurityAgentSituationalKnowledge" => {
+            "filter_query" => "String",
+            "filter_status" => "SecurityAgentSituationalKnowledgeStatus",
+            "filter_id" => "Array<String>",
+            "filter_author_uuid" => "Array<String>",
+            "filter_expires_before" => "Time",
+            "filter_expires_after" => "Time",
+            "sort" => "SecurityAgentSituationalKnowledgeSort",
+            "page_number" => "Integer",
+            "page_size" => "Integer",
+    },
+    "v2.CreateSecurityAgentSituationalKnowledge" => {
+            "body" => "SecurityAgentSituationalKnowledgeCreateRequest",
+    },
+    "v2.DeleteSecurityAgentSituationalKnowledge" => {
+            "knowledge_id" => "String",
+    },
+    "v2.GetSecurityAgentSituationalKnowledge" => {
+            "knowledge_id" => "String",
+    },
+    "v2.UpdateSecurityAgentSituationalKnowledge" => {
+            "knowledge_id" => "String",
+            "body" => "SecurityAgentSituationalKnowledgeUpdateRequest",
+    },
     "v2.ReorderScanningGroups" => {
             "body" => "SensitiveDataScannerConfigRequest",
     },
