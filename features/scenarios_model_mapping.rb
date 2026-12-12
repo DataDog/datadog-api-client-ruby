@@ -7253,6 +7253,24 @@ ScenariosModelMappings = {
     "v2.UpdateSecurityAgentOutreachPolicyRules" => {
             "body" => "SecurityAgentOutreachRulesUpdateRequest",
     },
+    "v2.ListSecurityAgentProceduralKnowledge" => {
+            "filter_status" => "SecurityAgentProceduralKnowledgeStatus",
+            "page_number" => "Integer",
+            "page_size" => "Integer",
+    },
+    "v2.CreateSecurityAgentProceduralKnowledge" => {
+            "body" => "SecurityAgentProceduralKnowledgeCreateRequest",
+    },
+    "v2.DeleteSecurityAgentProceduralKnowledge" => {
+            "knowledge_id" => "String",
+    },
+    "v2.GetSecurityAgentProceduralKnowledge" => {
+            "knowledge_id" => "String",
+    },
+    "v2.UpdateSecurityAgentProceduralKnowledge" => {
+            "knowledge_id" => "String",
+            "body" => "SecurityAgentProceduralKnowledgeUpdateRequest",
+    },
     "v2.ReorderScanningGroups" => {
             "body" => "SensitiveDataScannerConfigRequest",
     },
