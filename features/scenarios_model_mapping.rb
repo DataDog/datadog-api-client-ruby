@@ -4792,6 +4792,19 @@ ScenariosModelMappings = {
             "account_id" => "String",
             "body" => "NebiusCloudIntegrationAccountUpdateRequest",
     },
+    "v2.CreateOpenAIAuditLogsIntegrationAccount" => {
+            "body" => "OpenAIAuditLogsIntegrationAccountCreateRequest",
+    },
+    "v2.DeleteOpenAIAuditLogsIntegrationAccount" => {
+            "account_id" => "String",
+    },
+    "v2.GetOpenAIAuditLogsIntegrationAccount" => {
+            "account_id" => "String",
+    },
+    "v2.UpdateOpenAIAuditLogsIntegrationAccount" => {
+            "account_id" => "String",
+            "body" => "OpenAIAuditLogsIntegrationAccountUpdateRequest",
+    },
     "v2.CreateOpenAICodexIntegrationAccount" => {
             "body" => "OpenAICodexIntegrationAccountCreateRequest",
     },
