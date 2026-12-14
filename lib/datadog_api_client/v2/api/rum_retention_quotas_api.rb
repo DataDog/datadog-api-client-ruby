@@ -36,7 +36,7 @@ module DatadogAPIClient::V2
     # Delete the RUM retention quota configuration for a given scope.
     #
     # @param scope_type [RUMRetentionQuotaScopeType] The type of scope the retention quota configuration applies to. `application` is the only supported scope type.
-    # @param scope_id [String] The identifier of the scope the retention quota configuration applies to. For the `application` scope, this is the RUM application ID.
+    # @param scope_id [UUID] The identifier of the scope the retention quota configuration applies to. For the `application` scope, this is the RUM application ID.
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def delete_rum_quota_config_with_http_info(scope_type, scope_id, opts = {})
@@ -111,7 +111,7 @@ module DatadogAPIClient::V2
     # Get the RUM retention quota configuration for a given scope.
     #
     # @param scope_type [RUMRetentionQuotaScopeType] The type of scope the retention quota configuration applies to. `application` is the only supported scope type.
-    # @param scope_id [String] The identifier of the scope the retention quota configuration applies to. For the `application` scope, this is the RUM application ID.
+    # @param scope_id [UUID] The identifier of the scope the retention quota configuration applies to. For the `application` scope, this is the RUM application ID.
     # @param opts [Hash] the optional parameters
     # @return [Array<(RUMRetentionQuotaConfigResponse, Integer, Hash)>] RUMRetentionQuotaConfigResponse data, response status code and response headers
     def get_rum_quota_config_with_http_info(scope_type, scope_id, opts = {})
@@ -187,7 +187,7 @@ module DatadogAPIClient::V2
     # Returns the retention quota configuration object when the request is successful.
     #
     # @param scope_type [RUMRetentionQuotaScopeType] The type of scope the retention quota configuration applies to. `application` is the only supported scope type.
-    # @param scope_id [String] The identifier of the scope the retention quota configuration applies to. For the `application` scope, this is the RUM application ID.
+    # @param scope_id [UUID] The identifier of the scope the retention quota configuration applies to. For the `application` scope, this is the RUM application ID.
     # @param body [RUMRetentionQuotaConfigUpdateRequest] The definition of the RUM retention quota configuration to create or update.
     # @param opts [Hash] the optional parameters
     # @return [Array<(RUMRetentionQuotaConfigResponse, Integer, Hash)>] RUMRetentionQuotaConfigResponse data, response status code and response headers
