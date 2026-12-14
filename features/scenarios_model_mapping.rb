@@ -2250,6 +2250,9 @@ ScenariosModelMappings = {
             "page_number" => "Integer",
             "include" => "RemediationGroupInclude",
     },
+    "v2.GetRemediationGroup" => {
+            "remediation_group_id" => "String",
+    },
     "v2.ListAssetsSBOMs" => {
             "page_token" => "String",
             "page_number" => "Integer",
