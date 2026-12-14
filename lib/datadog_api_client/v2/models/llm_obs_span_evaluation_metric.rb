@@ -39,6 +39,9 @@ module DatadogAPIClient::V2
     # Version of the custom evaluator configuration that produced this result.
     attr_accessor :eval_version
 
+    # Whether a higher numeric score is better. Absent when the metric has no score direction.
+    attr_accessor :higher_is_better
+
     # Raw output from the LLM call used to determine the evaluation result.
     attr_accessor :llm_output
 
@@ -69,6 +72,7 @@ module DatadogAPIClient::V2
         :'eval_metric_type' => :'eval_metric_type',
         :'eval_scope' => :'eval_scope',
         :'eval_version' => :'eval_version',
+        :'higher_is_better' => :'higher_is_better',
         :'llm_output' => :'llm_output',
         :'metadata' => :'metadata',
         :'reasoning' => :'reasoning',
@@ -88,6 +92,7 @@ module DatadogAPIClient::V2
         :'eval_metric_type' => :'String',
         :'eval_scope' => :'String',
         :'eval_version' => :'String',
+        :'higher_is_better' => :'Boolean',
         :'llm_output' => :'String',
         :'metadata' => :'Hash<String, Object>',
         :'reasoning' => :'String',
@@ -137,6 +142,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'eval_version')
         self.eval_version = attributes[:'eval_version']
+      end
+
+      if attributes.key?(:'higher_is_better')
+        self.higher_is_better = attributes[:'higher_is_better']
       end
 
       if attributes.key?(:'llm_output')
@@ -198,6 +207,7 @@ module DatadogAPIClient::V2
           eval_metric_type == o.eval_metric_type &&
           eval_scope == o.eval_scope &&
           eval_version == o.eval_version &&
+          higher_is_better == o.higher_is_better &&
           llm_output == o.llm_output &&
           metadata == o.metadata &&
           reasoning == o.reasoning &&
@@ -211,7 +221,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [action, assessment, error, eval_metric_type, eval_scope, eval_version, llm_output, metadata, reasoning, status, tags, value, additional_properties].hash
+      [action, assessment, error, eval_metric_type, eval_scope, eval_version, higher_is_better, llm_output, metadata, reasoning, status, tags, value, additional_properties].hash
     end
   end
 end
