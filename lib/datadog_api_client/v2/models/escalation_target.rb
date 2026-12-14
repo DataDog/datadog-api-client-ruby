@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Represents an escalation target, which can be a team, user, schedule, or configured schedule target.
+  # Represents an escalation target, which can be a team, user, schedule, configured schedule target, or agent target. Agent targets are in preview and are subject to change. Contact [Datadog Support](https://docs.datadoghq.com/help/) for access.
   module EscalationTarget
     class << self
       include BaseOneOfModel
@@ -29,7 +29,8 @@ module DatadogAPIClient::V2
           :'TeamTarget',
           :'UserTarget',
           :'ScheduleTarget',
-          :'ConfiguredScheduleTarget'
+          :'ConfiguredScheduleTarget',
+          :'AgentTarget'
         ]
       end
       # Builds the object

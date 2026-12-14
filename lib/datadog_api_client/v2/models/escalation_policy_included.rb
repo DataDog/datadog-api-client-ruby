@@ -30,7 +30,8 @@ module DatadogAPIClient::V2
           :'EscalationPolicyUser',
           :'ScheduleData',
           :'ConfiguredSchedule',
-          :'TeamReference'
+          :'TeamReference',
+          :'EscalationPolicyAgent'
         ]
       end
       # Builds the object
