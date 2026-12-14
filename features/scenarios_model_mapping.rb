@@ -28,173 +28,6 @@ ScenariosModelMappings = {
     "v1.SubmitServiceCheck" => {
             "body" => "Array<ServiceCheck>",
     },
-    "v1.GetDailyCustomReports" => {
-            "page_size" => "Integer",
-            "page_number" => "Integer",
-            "sort_dir" => "UsageSortDirection",
-            "sort" => "UsageSort",
-    },
-    "v1.GetSpecifiedDailyCustomReports" => {
-            "report_id" => "String",
-    },
-    "v1.GetMonthlyCustomReports" => {
-            "page_size" => "Integer",
-            "page_number" => "Integer",
-            "sort_dir" => "UsageSortDirection",
-            "sort" => "UsageSort",
-    },
-    "v1.GetSpecifiedMonthlyCustomReports" => {
-            "report_id" => "String",
-    },
-    "v1.GetUsageAnalyzedLogs" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageAuditLogs" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageLambda" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageBillableSummary" => {
-            "month" => "Time",
-            "include_connected_accounts" => "Boolean",
-    },
-    "v1.GetUsageCIApp" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageCloudSecurityPostureManagement" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageCWS" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageDBM" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageFargate" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageHosts" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetHourlyUsageAttribution" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-            "usage_type" => "HourlyUsageAttributionUsageType",
-            "next_record_id" => "String",
-            "tag_breakdown_keys" => "String",
-            "include_descendants" => "Boolean",
-    },
-    "v1.GetIncidentManagement" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageIndexedSpans" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetIngestedSpans" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageInternetOfThings" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageLogs" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageLogsByRetention" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageLogsByIndex" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-            "index_name" => "Array<String>",
-    },
-    "v1.GetMonthlyUsageAttribution" => {
-            "start_month" => "Time",
-            "end_month" => "Time",
-            "fields" => "MonthlyUsageAttributionSupportedMetrics",
-            "sort_direction" => "UsageSortDirection",
-            "sort_name" => "MonthlyUsageAttributionSupportedMetrics",
-            "tag_breakdown_keys" => "String",
-            "next_record_id" => "String",
-            "include_descendants" => "Boolean",
-    },
-    "v1.GetUsageNetworkFlows" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageNetworkHosts" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageOnlineArchive" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageProfiling" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageRumUnits" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageRumSessions" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-            "type" => "String",
-    },
-    "v1.GetUsageSDS" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageSNMP" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageSummary" => {
-            "start_month" => "Time",
-            "end_month" => "Time",
-            "include_org_details" => "Boolean",
-            "include_connected_accounts" => "Boolean",
-    },
-    "v1.GetUsageSynthetics" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageSyntheticsAPI" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageSyntheticsBrowser" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageTimeseries" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
-    "v1.GetUsageTopAvgMetrics" => {
-            "month" => "Time",
-            "day" => "Time",
-            "names" => "Array<String>",
-            "limit" => "Integer",
-            "next_record_id" => "String",
-    },
     "v1.DeleteDashboards" => {
             "body" => "DashboardBulkDeleteRequest",
     },
@@ -826,6 +659,46 @@ ScenariosModelMappings = {
             "host_name" => "String",
             "source" => "String",
             "body" => "HostTags",
+    },
+    "v1.GetUsageBillableSummary" => {
+            "month" => "Time",
+            "include_connected_accounts" => "Boolean",
+    },
+    "v1.GetHourlyUsageAttribution" => {
+            "start_hr" => "Time",
+            "end_hr" => "Time",
+            "usage_type" => "HourlyUsageAttributionUsageType",
+            "next_record_id" => "String",
+            "tag_breakdown_keys" => "String",
+            "include_descendants" => "Boolean",
+    },
+    "v1.GetUsageLogsByIndex" => {
+            "start_hr" => "Time",
+            "end_hr" => "Time",
+            "index_name" => "Array<String>",
+    },
+    "v1.GetMonthlyUsageAttribution" => {
+            "start_month" => "Time",
+            "end_month" => "Time",
+            "fields" => "MonthlyUsageAttributionSupportedMetrics",
+            "sort_direction" => "UsageSortDirection",
+            "sort_name" => "MonthlyUsageAttributionSupportedMetrics",
+            "tag_breakdown_keys" => "String",
+            "next_record_id" => "String",
+            "include_descendants" => "Boolean",
+    },
+    "v1.GetUsageSummary" => {
+            "start_month" => "Time",
+            "end_month" => "Time",
+            "include_org_details" => "Boolean",
+            "include_connected_accounts" => "Boolean",
+    },
+    "v1.GetUsageTopAvgMetrics" => {
+            "month" => "Time",
+            "day" => "Time",
+            "names" => "Array<String>",
+            "limit" => "Integer",
+            "next_record_id" => "String",
     },
     "v1.CreateUser" => {
             "body" => "User",
@@ -3149,10 +3022,6 @@ ScenariosModelMappings = {
     "v2.DeleteRequestedTemporaryGrant" => {
             "request_id" => "UUID",
     },
-    "v2.GetUsageApplicationSecurityMonitoring" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
     "v2.GetBillingDimensionMapping" => {
             "filter_month" => "Time",
             "filter_view" => "String",
@@ -3187,10 +3056,6 @@ ScenariosModelMappings = {
             "page_limit" => "Integer",
             "page_next_record_id" => "String",
     },
-    "v2.GetUsageLambdaTracedInvocations" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
-    },
     "v2.GetUsageMonthlyResources" => {
             "filter_billing_dimension" => "String",
             "filter_month" => "String",
@@ -3198,10 +3063,6 @@ ScenariosModelMappings = {
             "filter_include_descendants" => "Boolean",
             "page_limit" => "Integer",
             "page_next_record_id" => "String",
-    },
-    "v2.GetUsageObservabilityPipelines" => {
-            "start_hr" => "Time",
-            "end_hr" => "Time",
     },
     "v2.GetProjectedCost" => {
             "view" => "String",
