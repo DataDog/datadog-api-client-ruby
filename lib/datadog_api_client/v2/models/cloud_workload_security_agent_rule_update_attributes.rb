@@ -27,9 +27,6 @@ module DatadogAPIClient::V2
     # Constrain the rule to specific versions of the Datadog Agent
     attr_accessor :agent_version
 
-    # The blocking policies that the rule belongs to
-    attr_accessor :blocking
-
     # The description of the Agent rule
     attr_accessor :description
 
@@ -62,7 +59,6 @@ module DatadogAPIClient::V2
       {
         :'actions' => :'actions',
         :'agent_version' => :'agent_version',
-        :'blocking' => :'blocking',
         :'description' => :'description',
         :'disabled' => :'disabled',
         :'enabled' => :'enabled',
@@ -80,7 +76,6 @@ module DatadogAPIClient::V2
       {
         :'actions' => :'Array<CloudWorkloadSecurityAgentRuleAction>',
         :'agent_version' => :'String',
-        :'blocking' => :'Array<String>',
         :'description' => :'String',
         :'disabled' => :'Array<String>',
         :'enabled' => :'Boolean',
@@ -126,12 +121,6 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'agent_version')
         self.agent_version = attributes[:'agent_version']
-      end
-
-      if attributes.key?(:'blocking')
-        if (value = attributes[:'blocking']).is_a?(Array)
-          self.blocking = value
-        end
       end
 
       if attributes.key?(:'description')
@@ -201,7 +190,6 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           actions == o.actions &&
           agent_version == o.agent_version &&
-          blocking == o.blocking &&
           description == o.description &&
           disabled == o.disabled &&
           enabled == o.enabled &&
@@ -217,7 +205,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [actions, agent_version, blocking, description, disabled, enabled, expression, monitoring, policy_id, product_tags, silent, additional_properties].hash
+      [actions, agent_version, description, disabled, enabled, expression, monitoring, policy_id, product_tags, silent, additional_properties].hash
     end
   end
 end
