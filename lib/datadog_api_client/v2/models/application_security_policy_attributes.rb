@@ -43,7 +43,7 @@ module DatadogAPIClient::V2
     # The scope of the WAF policy.
     attr_accessor :scope
 
-    # Version of the WAF ruleset maintained by Datadog used by this policy. 0 is the default value.
+    # Version of the WAF ruleset maintained by Datadog used by this policy. `0` means the latest release. Responses never return a negative version.
     attr_accessor :version
 
     attr_accessor :additional_properties
