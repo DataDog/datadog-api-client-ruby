@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The `OktaAPIToken` `domain`.
+  # [Locate the domain](https://developer.okta.com/docs/guides/find-your-domain/main/) associated with your Okta organization (e.g., `example.okta.com`)
   module OktaAPITokenDomain
     class << self
       include BaseOneOfModel
