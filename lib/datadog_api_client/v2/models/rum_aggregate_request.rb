@@ -29,7 +29,7 @@ module DatadogAPIClient::V2
     attr_accessor :filter
 
     # The rules for the group by.
-    attr_accessor :group_by
+    attr_reader :group_by
 
     # Global query options that are used during the query.
     # Note: Only supply timezone or time offset, not both. Otherwise, the query fails.
@@ -105,6 +105,24 @@ module DatadogAPIClient::V2
       if attributes.key?(:'page')
         self.page = attributes[:'page']
       end
+    end
+
+    # Check to see if the all the properties in the model are valid
+    # @return true if the model is valid
+    # @!visibility private
+    def valid?
+      return false if !@group_by.nil? && @group_by.length > 10
+      true
+    end
+
+    # Custom attribute writer method with validation
+    # @param group_by [Object] Object to be assigned
+    # @!visibility private
+    def group_by=(group_by)
+      if !group_by.nil? && group_by.length > 10
+        fail ArgumentError, 'invalid value for "group_by", number of items must be less than or equal to 10.'
+      end
+      @group_by = group_by
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
