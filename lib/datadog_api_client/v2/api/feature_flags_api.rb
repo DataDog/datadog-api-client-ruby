@@ -268,6 +268,76 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Archive a saved filter.
+    #
+    # @see #archive_saved_filter_with_http_info
+    def archive_saved_filter(saved_filter_id, opts = {})
+      archive_saved_filter_with_http_info(saved_filter_id, opts)
+      nil
+    end
+
+    # Archive a saved filter.
+    #
+    # Archives a saved filter. Archived saved filters are hidden from the default saved-filter list and cannot be newly referenced by feature flags.
+    # Feature flags that already reference the filter continue to evaluate it. Archived saved filters remain retrievable by ID.
+    #
+    # Archiving an already archived saved filter succeeds without changing its original archive timestamp.
+    # Saved filters that are deleted or belong to another organization return a not found error.
+    # No request body is required. A successful request returns no response body.
+    #
+    # @param saved_filter_id [UUID] The ID of the saved filter to archive.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def archive_saved_filter_with_http_info(saved_filter_id, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FeatureFlagsAPI.archive_saved_filter ...'
+      end
+      # verify the required parameter 'saved_filter_id' is set
+      if @api_client.config.client_side_validation && saved_filter_id.nil?
+        fail ArgumentError, "Missing the required parameter 'saved_filter_id' when calling FeatureFlagsAPI.archive_saved_filter"
+      end
+      # resource path
+      local_var_path = '/api/v2/feature-flags/saved-filters/{saved_filter_id}/archive'.sub('{saved_filter_id}', CGI.escape(saved_filter_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :archive_saved_filter,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FeatureFlagsAPI#archive_saved_filter\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create targeting rules for a flag env.
     #
     # @see #create_allocations_for_feature_flag_in_environment_with_http_info

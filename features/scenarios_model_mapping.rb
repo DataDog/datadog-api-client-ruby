@@ -3999,6 +3999,9 @@ ScenariosModelMappings = {
             "saved_filter_id" => "UUID",
             "body" => "PatchSavedFilterRequest",
     },
+    "v2.ArchiveSavedFilter" => {
+            "saved_filter_id" => "UUID",
+    },
     "v2.DeleteFlagSuggestion" => {
             "suggestion_id" => "UUID",
     },
