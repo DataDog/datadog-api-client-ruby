@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The content payload of a timeline cell, varying by cell type.
+  # The content payload of a timeline cell, varying by cell type. Cell types without a typed payload do not match any of these schemas, so strictly typed clients receive their `cell_content` unparsed.
   module TimelineCellContent
     class << self
       include BaseOneOfModel
@@ -26,7 +26,11 @@ module DatadogAPIClient::V2
       # List of class defined in oneOf (OpenAPI v3)
       def openapi_one_of
         [
-          :'TimelineCellContentComment'
+          :'TimelineCellContentComment',
+          :'TimelineCellContentCaseCreated',
+          :'TimelineCellContentLifecycle',
+          :'TimelineCellContentAttributeUpdate',
+          :'TimelineCellContentCustomAttributeUpdate'
         ]
       end
       # Builds the object
