@@ -893,6 +893,7 @@ module DatadogAPIClient::V2
     # Update a specific WAF custom Rule.
     # Returns the Custom Rule object when the request is successful.
     # If no custom rule has the given ID, the rule is created with that ID.
+    # Creating it this way with an unknown policy identifier returns a 404.
     # Making a `business_logic` rule blocking returns a 403.
     #
     # @param custom_rule_id [String] The ID of the custom rule.
@@ -966,6 +967,8 @@ module DatadogAPIClient::V2
     # Update a WAF exclusion filter.
     #
     # Update a specific WAF exclusion filter using its identifier.
+    # The request body replaces the whole exclusion filter: attributes left out are cleared, and the identifier
+    # in the path is used instead of `data.id`. The creation metadata is kept.
     # Returns the exclusion filter object when the request is successful.
     #
     # @param exclusion_filter_id [String] The identifier of the WAF exclusion filter.
