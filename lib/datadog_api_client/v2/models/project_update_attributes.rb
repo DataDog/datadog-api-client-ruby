@@ -24,6 +24,9 @@ module DatadogAPIClient::V2
     # Project columns configuration.
     attr_accessor :columns_config
 
+    # The project's default work item type ID. Must be the Standard work item type ID (`00000000-0000-0000-0000-000000000001`) or one of `enabled_custom_case_types`. Omitting it or sending an empty string leaves the value unchanged; send the Standard type ID to reset it.
+    attr_accessor :default_work_type_id
+
     # List of enabled custom work item type IDs.
     attr_accessor :enabled_custom_case_types
 
@@ -43,6 +46,7 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'columns_config' => :'columns_config',
+        :'default_work_type_id' => :'default_work_type_id',
         :'enabled_custom_case_types' => :'enabled_custom_case_types',
         :'name' => :'name',
         :'settings' => :'settings',
@@ -55,6 +59,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'columns_config' => :'ProjectColumnsConfig',
+        :'default_work_type_id' => :'String',
         :'enabled_custom_case_types' => :'Array<String>',
         :'name' => :'String',
         :'settings' => :'ProjectSettings',
@@ -82,6 +87,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'columns_config')
         self.columns_config = attributes[:'columns_config']
+      end
+
+      if attributes.key?(:'default_work_type_id')
+        self.default_work_type_id = attributes[:'default_work_type_id']
       end
 
       if attributes.key?(:'enabled_custom_case_types')
@@ -130,6 +139,7 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           columns_config == o.columns_config &&
+          default_work_type_id == o.default_work_type_id &&
           enabled_custom_case_types == o.enabled_custom_case_types &&
           name == o.name &&
           settings == o.settings &&
@@ -141,7 +151,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [columns_config, enabled_custom_case_types, name, settings, team_uuid, additional_properties].hash
+      [columns_config, default_work_type_id, enabled_custom_case_types, name, settings, team_uuid, additional_properties].hash
     end
   end
 end
