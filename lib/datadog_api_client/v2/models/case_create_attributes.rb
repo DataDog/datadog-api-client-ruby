@@ -21,6 +21,9 @@ module DatadogAPIClient::V2
   class CaseCreateAttributes
     include BaseGenericModel
 
+    # Key-value pairs of work item attributes. Each key maps to an array of string values, used for flexible metadata such as labels or tags.
+    attr_accessor :attributes
+
     # Work item custom attributes
     attr_accessor :custom_attributes
 
@@ -39,7 +42,7 @@ module DatadogAPIClient::V2
     # Title
     attr_reader :title
 
-    # Work item type UUID
+    # Work item type UUID. Use the project's `default_work_type_id` (from the project endpoints) when there is no preference.
     attr_reader :type_id
 
     attr_accessor :additional_properties
@@ -48,6 +51,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'attributes' => :'attributes',
         :'custom_attributes' => :'custom_attributes',
         :'description' => :'description',
         :'insights' => :'insights',
@@ -62,6 +66,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'attributes' => :'Hash<String, Array<String>>',
         :'custom_attributes' => :'Hash<String, CustomAttributeValue>',
         :'description' => :'String',
         :'insights' => :'Array<CaseInsight>',
@@ -89,6 +94,10 @@ module DatadogAPIClient::V2
           h[k.to_sym] = v
         end
       }
+
+      if attributes.key?(:'attributes')
+        self.attributes = attributes[:'attributes']
+      end
 
       if attributes.key?(:'custom_attributes')
         self.custom_attributes = attributes[:'custom_attributes']
@@ -187,6 +196,7 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          attributes == o.attributes &&
           custom_attributes == o.custom_attributes &&
           description == o.description &&
           insights == o.insights &&
@@ -201,7 +211,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [custom_attributes, description, insights, priority, status_name, title, type_id, additional_properties].hash
+      [attributes, custom_attributes, description, insights, priority, status_name, title, type_id, additional_properties].hash
     end
   end
 end

@@ -24,7 +24,7 @@ module DatadogAPIClient::V2
     # If true, value must be an array
     attr_reader :is_multi
 
-    # The data type of the custom attribute, which determines the allowed values and UI input control.
+    # The data type of the custom attribute, which determines the allowed values and UI input control. `USER` attributes accept a single user UUID (`is_multi: false`).
     attr_reader :type
 
     # The value of a custom attribute. The accepted format depends on the attribute's type and whether it accepts multiple values.

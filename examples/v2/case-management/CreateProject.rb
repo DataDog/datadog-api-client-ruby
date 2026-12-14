@@ -8,12 +8,13 @@ api_instance = DatadogAPIClient::V2::CaseManagementAPI.new
 
 body = DatadogAPIClient::V2::ProjectCreateRequest.new({
   data: DatadogAPIClient::V2::ProjectCreate.new({
-    attributes: DatadogAPIClient::V2::ProjectCreateAttributes.new({
-      enabled_custom_case_types: [],
-      key: "SEC",
-      name: "Security Investigation",
-    }),
     type: DatadogAPIClient::V2::ProjectResourceType::PROJECT,
+    attributes: DatadogAPIClient::V2::ProjectCreateAttributes.new({
+      name: "Security Investigation",
+      key: "SEC",
+      enabled_custom_case_types: [],
+      default_work_type_id: "00000000-0000-0000-0000-000000000001",
+    }),
   }),
 })
 p api_instance.create_project(body)

@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The type of Datadog resource linked to the work item as contextual evidence. Each type corresponds to a different Datadog product signal (for example, a security finding, a monitor alert, or an incident).
+  # The type of Datadog resource linked to the work item as contextual evidence. Each type corresponds to a different Datadog product signal (for example, a security finding, a monitor alert, or an incident). Use `DD_DEFAULT` for general Datadog resource links. `SCM_URL` and `RUM_RECOMMENDATION` are deprecated and retained for compatibility with existing work items.
   class CaseInsightType
     include BaseEnumModel
 
@@ -38,5 +38,9 @@ module DatadogAPIClient::V2
     SCM_URL = "SCM_URL".freeze
     PROFILING_DOWNSIZING_EXPERIMENT = "PROFILING_DOWNSIZING_EXPERIMENT".freeze
     EXTERNAL_URL = "EXTERNAL_URL".freeze
+    GOVERNANCE = "GOVERNANCE".freeze
+    DD_DEFAULT = "DD_DEFAULT".freeze
+    REMEDIATION_GROUP = "REMEDIATION_GROUP".freeze
+    RUM_RECOMMENDATION = "RUM_RECOMMENDATION".freeze
   end
 end
