@@ -17,24 +17,27 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # ServiceNow integration settings.
+  # ServiceNow integration settings. Use `template_id`; legacy sync fields are deprecated.
   class IntegrationServiceNow
     include BaseGenericModel
 
-    # Assignment group.
+    # Deprecated: Assignment group. Use `template_id` and integration templates instead.
     attr_accessor :assignment_group
 
-    # Auto-creation settings for ServiceNow incidents from work items.
+    # Deprecated: Auto-creation settings for ServiceNow incidents from work items. Use automation rules with `ROUTE_TO_INTEGRATION` instead.
     attr_accessor :auto_creation
 
-    # Whether ServiceNow integration is enabled.
+    # Deprecated: Whether ServiceNow integration is enabled. Use `template_id` and integration templates instead.
     attr_accessor :enabled
 
-    # ServiceNow instance name.
+    # Deprecated: ServiceNow instance name. Use `template_id` and integration templates instead.
     attr_accessor :instance_name
 
-    # Synchronization configuration for ServiceNow integration.
+    # Deprecated: Synchronization configuration for ServiceNow integration. Use `template_id` and integration templates instead.
     attr_accessor :sync_config
+
+    # Identifier of the ServiceNow integration template pinned to this project as its default destination. Set to an empty string on update to clear the pin.
+    attr_accessor :template_id
 
     attr_accessor :additional_properties
 
@@ -46,7 +49,8 @@ module DatadogAPIClient::V2
         :'auto_creation' => :'auto_creation',
         :'enabled' => :'enabled',
         :'instance_name' => :'instance_name',
-        :'sync_config' => :'sync_config'
+        :'sync_config' => :'sync_config',
+        :'template_id' => :'template_id'
       }
     end
 
@@ -58,7 +62,8 @@ module DatadogAPIClient::V2
         :'auto_creation' => :'IntegrationServiceNowAutoCreation',
         :'enabled' => :'Boolean',
         :'instance_name' => :'String',
-        :'sync_config' => :'IntegrationServiceNowSyncConfig'
+        :'sync_config' => :'IntegrationServiceNowSyncConfig',
+        :'template_id' => :'String'
       }
     end
 
@@ -99,6 +104,10 @@ module DatadogAPIClient::V2
       if attributes.key?(:'sync_config')
         self.sync_config = attributes[:'sync_config']
       end
+
+      if attributes.key?(:'template_id')
+        self.template_id = attributes[:'template_id']
+      end
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -132,6 +141,7 @@ module DatadogAPIClient::V2
           enabled == o.enabled &&
           instance_name == o.instance_name &&
           sync_config == o.sync_config &&
+          template_id == o.template_id &&
           additional_properties == o.additional_properties
     end
 
@@ -139,7 +149,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [assignment_group, auto_creation, enabled, instance_name, sync_config, additional_properties].hash
+      [assignment_group, auto_creation, enabled, instance_name, sync_config, template_id, additional_properties].hash
     end
   end
 end

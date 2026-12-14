@@ -17,7 +17,9 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Synchronization configuration for Jira integration.
+  # Deprecated: Synchronization configuration for Jira integration. Use `template_id` and integration templates instead.
+  #
+  # @deprecated This model is deprecated.
   class IntegrationJiraSync
     include BaseGenericModel
 
@@ -51,6 +53,7 @@ module DatadogAPIClient::V2
     # @param attributes [Hash] Model attributes in the form of hash
     # @!visibility private
     def initialize(attributes = {})
+      warn "[DEPRECATION] `IntegrationJiraSync` is deprecated."
       if (!attributes.is_a?(Hash))
         fail ArgumentError, "The input argument (attributes) must be a hash in `DatadogAPIClient::V2::IntegrationJiraSync` initialize method"
       end

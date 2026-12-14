@@ -17,7 +17,9 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Metadata for connecting a Work Management project to a Jira project.
+  # Deprecated: Metadata for connecting a Work Management project to a Jira project. Use `template_id` and integration templates instead.
+  #
+  # @deprecated This model is deprecated.
   class IntegrationJiraMetadata
     include BaseGenericModel
 
@@ -56,6 +58,7 @@ module DatadogAPIClient::V2
     # @param attributes [Hash] Model attributes in the form of hash
     # @!visibility private
     def initialize(attributes = {})
+      warn "[DEPRECATION] `IntegrationJiraMetadata` is deprecated."
       if (!attributes.is_a?(Hash))
         fail ArgumentError, "The input argument (attributes) must be a hash in `DatadogAPIClient::V2::IntegrationJiraMetadata` initialize method"
       end

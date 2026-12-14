@@ -30,7 +30,7 @@ module DatadogAPIClient::V2
     # Incident integration settings.
     attr_accessor :integration_incident
 
-    # Jira integration settings.
+    # Jira integration settings. Use `template_id` and `inbound_creation`; legacy sync fields are deprecated.
     attr_accessor :integration_jira
 
     # Monitor integration settings.
@@ -39,7 +39,7 @@ module DatadogAPIClient::V2
     # On-Call integration settings.
     attr_accessor :integration_on_call
 
-    # ServiceNow integration settings.
+    # ServiceNow integration settings. Use `template_id`; legacy sync fields are deprecated.
     attr_accessor :integration_service_now
 
     # Project notification settings.

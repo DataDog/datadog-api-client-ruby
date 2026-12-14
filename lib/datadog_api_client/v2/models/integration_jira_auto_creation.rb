@@ -17,7 +17,9 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Auto-creation settings for Jira issues from work items.
+  # Deprecated: Auto-creation settings for Jira issues from work items. Use automation rules with `ROUTE_TO_INTEGRATION` instead.
+  #
+  # @deprecated This model is deprecated.
   class IntegrationJiraAutoCreation
     include BaseGenericModel
 
@@ -46,6 +48,7 @@ module DatadogAPIClient::V2
     # @param attributes [Hash] Model attributes in the form of hash
     # @!visibility private
     def initialize(attributes = {})
+      warn "[DEPRECATION] `IntegrationJiraAutoCreation` is deprecated."
       if (!attributes.is_a?(Hash))
         fail ArgumentError, "The input argument (attributes) must be a hash in `DatadogAPIClient::V2::IntegrationJiraAutoCreation` initialize method"
       end

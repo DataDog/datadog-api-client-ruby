@@ -27,6 +27,9 @@ module DatadogAPIClient::V2
     # Name of the automation rule.
     attr_reader :name
 
+    # Optional Datadog search query that filters which work items trigger the rule.
+    attr_accessor :query
+
     # Whether the automation rule is active. Enabled rules trigger on matching work item events; disabled rules are inactive but preserve their configuration.
     attr_accessor :state
 
@@ -41,6 +44,7 @@ module DatadogAPIClient::V2
       {
         :'action' => :'action',
         :'name' => :'name',
+        :'query' => :'query',
         :'state' => :'state',
         :'trigger' => :'trigger'
       }
@@ -52,6 +56,7 @@ module DatadogAPIClient::V2
       {
         :'action' => :'AutomationRuleAction',
         :'name' => :'String',
+        :'query' => :'String',
         :'state' => :'CaseAutomationRuleState',
         :'trigger' => :'AutomationRuleTrigger'
       }
@@ -81,6 +86,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'name')
         self.name = attributes[:'name']
+      end
+
+      if attributes.key?(:'query')
+        self.query = attributes[:'query']
       end
 
       if attributes.key?(:'state')
@@ -160,6 +169,7 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           action == o.action &&
           name == o.name &&
+          query == o.query &&
           state == o.state &&
           trigger == o.trigger &&
           additional_properties == o.additional_properties
@@ -169,7 +179,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [action, name, state, trigger, additional_properties].hash
+      [action, name, query, state, trigger, additional_properties].hash
     end
   end
 end

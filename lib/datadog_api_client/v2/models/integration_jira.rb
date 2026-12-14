@@ -17,21 +17,27 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Jira integration settings.
+  # Jira integration settings. Use `template_id` and `inbound_creation`; legacy sync fields are deprecated.
   class IntegrationJira
     include BaseGenericModel
 
-    # Auto-creation settings for Jira issues from work items.
+    # Deprecated: Auto-creation settings for Jira issues from work items. Use automation rules with `ROUTE_TO_INTEGRATION` instead.
     attr_accessor :auto_creation
 
-    # Whether Jira integration is enabled.
+    # Deprecated: Whether Jira integration is enabled. Use `template_id` and integration templates instead.
     attr_accessor :enabled
 
-    # Metadata for connecting a Work Management project to a Jira project.
+    # Configuration for creating Datadog work items from incoming Jira issues using the project's pinned Jira integration template.
+    attr_accessor :inbound_creation
+
+    # Deprecated: Metadata for connecting a Work Management project to a Jira project. Use `template_id` and integration templates instead.
     attr_accessor :metadata
 
-    # Synchronization configuration for Jira integration.
+    # Deprecated: Synchronization configuration for Jira integration. Use `template_id` and integration templates instead.
     attr_accessor :sync
+
+    # Identifier of the Jira integration template pinned to this project as its default destination. Set to an empty string on update to clear the pin.
+    attr_accessor :template_id
 
     attr_accessor :additional_properties
 
@@ -41,8 +47,10 @@ module DatadogAPIClient::V2
       {
         :'auto_creation' => :'auto_creation',
         :'enabled' => :'enabled',
+        :'inbound_creation' => :'inbound_creation',
         :'metadata' => :'metadata',
-        :'sync' => :'sync'
+        :'sync' => :'sync',
+        :'template_id' => :'template_id'
       }
     end
 
@@ -52,8 +60,10 @@ module DatadogAPIClient::V2
       {
         :'auto_creation' => :'IntegrationJiraAutoCreation',
         :'enabled' => :'Boolean',
+        :'inbound_creation' => :'IntegrationJiraInboundCreation',
         :'metadata' => :'IntegrationJiraMetadata',
-        :'sync' => :'IntegrationJiraSync'
+        :'sync' => :'IntegrationJiraSync',
+        :'template_id' => :'String'
       }
     end
 
@@ -83,12 +93,20 @@ module DatadogAPIClient::V2
         self.enabled = attributes[:'enabled']
       end
 
+      if attributes.key?(:'inbound_creation')
+        self.inbound_creation = attributes[:'inbound_creation']
+      end
+
       if attributes.key?(:'metadata')
         self.metadata = attributes[:'metadata']
       end
 
       if attributes.key?(:'sync')
         self.sync = attributes[:'sync']
+      end
+
+      if attributes.key?(:'template_id')
+        self.template_id = attributes[:'template_id']
       end
     end
 
@@ -120,8 +138,10 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           auto_creation == o.auto_creation &&
           enabled == o.enabled &&
+          inbound_creation == o.inbound_creation &&
           metadata == o.metadata &&
           sync == o.sync &&
+          template_id == o.template_id &&
           additional_properties == o.additional_properties
     end
 
@@ -129,7 +149,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [auto_creation, enabled, metadata, sync, additional_properties].hash
+      [auto_creation, enabled, inbound_creation, metadata, sync, template_id, additional_properties].hash
     end
   end
 end
