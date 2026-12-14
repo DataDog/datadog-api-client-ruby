@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The data type of the custom attribute, which determines the allowed values and UI input control.
+  # The data type of the custom attribute, which determines the allowed values and UI input control. `USER` attributes accept a single user UUID (`is_multi: false`).
   class CustomAttributeType
     include BaseEnumModel
 
@@ -25,5 +25,6 @@ module DatadogAPIClient::V2
     TEXT = "TEXT".freeze
     NUMBER = "NUMBER".freeze
     SELECT = "SELECT".freeze
+    USER = "USER".freeze
   end
 end

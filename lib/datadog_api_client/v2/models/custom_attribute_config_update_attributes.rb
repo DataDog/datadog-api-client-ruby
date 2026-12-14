@@ -30,7 +30,7 @@ module DatadogAPIClient::V2
     # An external field identifier to auto-populate this attribute from (used for integrations with external systems).
     attr_accessor :map_from
 
-    # The data type of the custom attribute, which determines the allowed values and UI input control.
+    # The data type of the custom attribute, which determines the allowed values and UI input control. `USER` attributes accept a single user UUID (`is_multi: false`).
     attr_accessor :type
 
     # Type-specific configuration for the custom attribute. For SELECT-type attributes, this contains the list of allowed options.
