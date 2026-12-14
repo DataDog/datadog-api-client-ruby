@@ -6401,6 +6401,89 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Get a remediation group.
+    #
+    # @see #get_remediation_group_with_http_info
+    def get_remediation_group(remediation_group_id, opts = {})
+      data, _status_code, _headers = get_remediation_group_with_http_info(remediation_group_id, opts)
+      data
+    end
+
+    # Get a remediation group.
+    #
+    # Get a remediation group of your organization. A remediation group gathers the security findings that one
+    # change fixes, such as updating a package in a repository or upgrading an image.
+    #
+    # The group has the same attributes as in a search, with these differences:
+    #
+    # - The group's case is always added to `included`.
+    # - Its owner lists list up to 100 owners instead of 5.
+    # - When the group has no open findings left, its counts and its kind object cover its auto-closed findings.
+    # - When the group has no findings left, open or auto-closed, but has a case, it is returned with zero counts.
+    #   Its kind object has zero counts and no `target_version`.
+    # - When the group has neither findings nor a case, the request returns 404.
+    #
+    # This endpoint requires the `cases_read` permission and one of the permissions listed below.
+    #
+    # @param remediation_group_id [String] ID of the remediation group, the `id` that the search remediation groups endpoint returns in `data[].id`. Treat it as an opaque string.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(GetRemediationGroupResponse, Integer, Hash)>] GetRemediationGroupResponse data, response status code and response headers
+    def get_remediation_group_with_http_info(remediation_group_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_remediation_group".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_remediation_group")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_remediation_group"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.get_remediation_group ...'
+      end
+      # verify the required parameter 'remediation_group_id' is set
+      if @api_client.config.client_side_validation && remediation_group_id.nil?
+        fail ArgumentError, "Missing the required parameter 'remediation_group_id' when calling SecurityMonitoringAPI.get_remediation_group"
+      end
+      # resource path
+      local_var_path = '/api/v2/security/remediation_groups/{remediation_group_id}'.sub('{remediation_group_id}', CGI.escape(remediation_group_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetRemediationGroupResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_remediation_group,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#get_remediation_group\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List resource filters.
     #
     # @see #get_resource_evaluation_filters_with_http_info

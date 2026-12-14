@@ -4994,6 +4994,7 @@ module DatadogAPIClient
           "v2.get_multiple_rulesets_response_data_attributes_rulesets_items_rules_items_arguments_items" => "GetMultipleRulesetsResponseDataAttributesRulesetsItemsRulesItemsArgumentsItems",
           "v2.get_multiple_rulesets_response_data_attributes_rulesets_items_rules_items_tests_items" => "GetMultipleRulesetsResponseDataAttributesRulesetsItemsRulesItemsTestsItems",
           "v2.get_multiple_rulesets_response_data_type" => "GetMultipleRulesetsResponseDataType",
+          "v2.get_remediation_group_response" => "GetRemediationGroupResponse",
           "v2.get_resource_evaluation_filters_response" => "GetResourceEvaluationFiltersResponse",
           "v2.get_resource_evaluation_filters_response_data" => "GetResourceEvaluationFiltersResponseData",
           "v2.get_rule_version_history_data" => "GetRuleVersionHistoryData",
