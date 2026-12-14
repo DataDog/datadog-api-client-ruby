@@ -104,11 +104,17 @@ module DatadogAPIClient::V2
 
     # Aggregate RUM session timeseries.
     #
-    # Compute min, max, avg, and sum over the samples in an inclusive time window for one RUM application, session, and timeseries name. The count is the number of included timestamps. Empty columns have null aggregation values. Invalid stored events and batches with incompatible value columns are skipped. If no valid events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors` array.
+    # Compute min, max, avg, and sum over samples for the requested RUM Performance Timeseries signal from one
+    # RUM application and session within an inclusive time window.
+    #
+    # The count is the number of included timestamps. Empty columns have null aggregation values. Invalid stored
+    # events and batches with incompatible value columns are skipped. If no valid events match, the result is
+    # empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors`
+    # array.
     #
     # @param session_id [UUID] Identifier of the RUM session.
     # @param application_id [UUID] Identifier of the RUM application.
-    # @param timeseries_name [RUMTimeseriesName] Name of the `object-v2` timeseries to query.
+    # @param timeseries_name [RUMTimeseriesName] Performance signal to query.
     # @param from [Integer] Inclusive window start in Unix milliseconds.
     # @param to [Integer] Inclusive window end in Unix milliseconds. Must be greater than or equal to `from`.
     # @param aggregations [Array<RUMTimeseriesAggregation>] Comma-separated operations per value column. Surrounding spaces and empty entries are ignored.
@@ -1097,11 +1103,17 @@ module DatadogAPIClient::V2
 
     # Query RUM session timeseries.
     #
-    # Return `object-v2` samples in an inclusive time window for one RUM application, session, and timeseries name. The value columns are aligned with timestamps returned as decimal strings in Unix nanoseconds to preserve browser precision. Invalid stored events and batches with incompatible value columns are skipped. If no valid events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors` array.
+    # Return samples for the requested RUM Performance Timeseries signal from one RUM application and session
+    # within an inclusive time window.
+    #
+    # The value columns are aligned with timestamps returned as decimal strings in Unix nanoseconds to preserve
+    # browser precision. Invalid stored events and batches with incompatible value columns are skipped. If no valid
+    # events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy
+    # string errors in the `errors` array.
     #
     # @param session_id [UUID] Identifier of the RUM session.
     # @param application_id [UUID] Identifier of the RUM application.
-    # @param timeseries_name [RUMTimeseriesName] Name of the `object-v2` timeseries to query.
+    # @param timeseries_name [RUMTimeseriesName] Performance signal to query.
     # @param from [Integer] Inclusive window start in Unix milliseconds.
     # @param to [Integer] Inclusive window end in Unix milliseconds. Must be greater than or equal to `from`.
     # @param opts [Hash] the optional parameters
