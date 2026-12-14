@@ -24,6 +24,9 @@ module DatadogAPIClient::V2
     # Timestamp of when the work item was archived
     attr_accessor :archived_at
 
+    # Identifier of the agent assigned to the work item. Omitted when no agent is assigned.
+    attr_accessor :assigned_agent_id
+
     # Key-value pairs of work item attributes. Each key maps to an array of string values, used for flexible metadata such as labels or tags.
     attr_accessor :attributes
 
@@ -33,11 +36,20 @@ module DatadogAPIClient::V2
     # Timestamp of when the work item was created
     attr_accessor :created_at
 
+    # How the work item was created, for example `MANUAL` or `MCP_DATADOG`.
+    attr_accessor :creation_source
+
     # Work item custom attributes
     attr_accessor :custom_attributes
 
     # Description
     attr_accessor :description
+
+    # Due date of the work item in `YYYY-MM-DD` format. Omitted when no due date is set.
+    attr_accessor :due_date
+
+    # Identifier of the incident linked to the work item. Omitted when no incident is linked.
+    attr_accessor :incident_id
 
     # Insights attached to the work item.
     attr_accessor :insights
@@ -48,14 +60,29 @@ module DatadogAPIClient::V2
     # Key
     attr_accessor :key
 
+    # Linear issue attached to work item.
+    attr_accessor :linear_issue
+
+    # Merge status of the work item, for example `NOT_MERGED`.
+    attr_accessor :merge_status
+
     # Timestamp of when the work item was last modified
     attr_accessor :modified_at
 
     # Work item priority
     attr_accessor :priority
 
+    # Deprecated numeric identifier of the work item, as a string.
+    attr_accessor :public_id
+
+    # Reason a security work item was resolved. Only returned for security work items that have a resolution reason.
+    attr_accessor :security_resolved_reason
+
     # ServiceNow ticket attached to work item
     attr_accessor :service_now_ticket
+
+    # ServiceNow ticket attached to work item
+    attr_accessor :servicenow_ticket
 
     # Deprecated way of representing the work item status, which only supports OPEN, IN_PROGRESS, and CLOSED statuses. Use `status_name` instead.
     attr_accessor :status
@@ -82,17 +109,26 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'archived_at' => :'archived_at',
+        :'assigned_agent_id' => :'assigned_agent_id',
         :'attributes' => :'attributes',
         :'closed_at' => :'closed_at',
         :'created_at' => :'created_at',
+        :'creation_source' => :'creation_source',
         :'custom_attributes' => :'custom_attributes',
         :'description' => :'description',
+        :'due_date' => :'due_date',
+        :'incident_id' => :'incident_id',
         :'insights' => :'insights',
         :'jira_issue' => :'jira_issue',
         :'key' => :'key',
+        :'linear_issue' => :'linear_issue',
+        :'merge_status' => :'merge_status',
         :'modified_at' => :'modified_at',
         :'priority' => :'priority',
+        :'public_id' => :'public_id',
+        :'security_resolved_reason' => :'security_resolved_reason',
         :'service_now_ticket' => :'service_now_ticket',
+        :'servicenow_ticket' => :'servicenow_ticket',
         :'status' => :'status',
         :'status_group' => :'status_group',
         :'status_name' => :'status_name',
@@ -107,17 +143,26 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'archived_at' => :'Time',
+        :'assigned_agent_id' => :'String',
         :'attributes' => :'Hash<String, Array<String>>',
         :'closed_at' => :'Time',
         :'created_at' => :'Time',
+        :'creation_source' => :'String',
         :'custom_attributes' => :'Hash<String, CustomAttributeValue>',
         :'description' => :'String',
+        :'due_date' => :'String',
+        :'incident_id' => :'String',
         :'insights' => :'Array<CaseInsight>',
         :'jira_issue' => :'JiraIssue',
         :'key' => :'String',
+        :'linear_issue' => :'LinearIssue',
+        :'merge_status' => :'String',
         :'modified_at' => :'Time',
         :'priority' => :'CasePriority',
+        :'public_id' => :'String',
+        :'security_resolved_reason' => :'String',
         :'service_now_ticket' => :'ServiceNowTicket',
+        :'servicenow_ticket' => :'ServiceNowTicket',
         :'status' => :'CaseStatus',
         :'status_group' => :'CaseStatusGroup',
         :'status_name' => :'String',
@@ -134,8 +179,10 @@ module DatadogAPIClient::V2
         :'archived_at',
         :'closed_at',
         :'jira_issue',
+        :'linear_issue',
         :'modified_at',
         :'service_now_ticket',
+        :'servicenow_ticket',
       ])
     end
 
@@ -161,6 +208,10 @@ module DatadogAPIClient::V2
         self.archived_at = attributes[:'archived_at']
       end
 
+      if attributes.key?(:'assigned_agent_id')
+        self.assigned_agent_id = attributes[:'assigned_agent_id']
+      end
+
       if attributes.key?(:'attributes')
         self.attributes = attributes[:'attributes']
       end
@@ -173,12 +224,24 @@ module DatadogAPIClient::V2
         self.created_at = attributes[:'created_at']
       end
 
+      if attributes.key?(:'creation_source')
+        self.creation_source = attributes[:'creation_source']
+      end
+
       if attributes.key?(:'custom_attributes')
         self.custom_attributes = attributes[:'custom_attributes']
       end
 
       if attributes.key?(:'description')
         self.description = attributes[:'description']
+      end
+
+      if attributes.key?(:'due_date')
+        self.due_date = attributes[:'due_date']
+      end
+
+      if attributes.key?(:'incident_id')
+        self.incident_id = attributes[:'incident_id']
       end
 
       if attributes.key?(:'insights')
@@ -195,6 +258,14 @@ module DatadogAPIClient::V2
         self.key = attributes[:'key']
       end
 
+      if attributes.key?(:'linear_issue')
+        self.linear_issue = attributes[:'linear_issue']
+      end
+
+      if attributes.key?(:'merge_status')
+        self.merge_status = attributes[:'merge_status']
+      end
+
       if attributes.key?(:'modified_at')
         self.modified_at = attributes[:'modified_at']
       end
@@ -203,8 +274,20 @@ module DatadogAPIClient::V2
         self.priority = attributes[:'priority']
       end
 
+      if attributes.key?(:'public_id')
+        self.public_id = attributes[:'public_id']
+      end
+
+      if attributes.key?(:'security_resolved_reason')
+        self.security_resolved_reason = attributes[:'security_resolved_reason']
+      end
+
       if attributes.key?(:'service_now_ticket')
         self.service_now_ticket = attributes[:'service_now_ticket']
+      end
+
+      if attributes.key?(:'servicenow_ticket')
+        self.servicenow_ticket = attributes[:'servicenow_ticket']
       end
 
       if attributes.key?(:'status')
@@ -259,17 +342,26 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           archived_at == o.archived_at &&
+          assigned_agent_id == o.assigned_agent_id &&
           attributes == o.attributes &&
           closed_at == o.closed_at &&
           created_at == o.created_at &&
+          creation_source == o.creation_source &&
           custom_attributes == o.custom_attributes &&
           description == o.description &&
+          due_date == o.due_date &&
+          incident_id == o.incident_id &&
           insights == o.insights &&
           jira_issue == o.jira_issue &&
           key == o.key &&
+          linear_issue == o.linear_issue &&
+          merge_status == o.merge_status &&
           modified_at == o.modified_at &&
           priority == o.priority &&
+          public_id == o.public_id &&
+          security_resolved_reason == o.security_resolved_reason &&
           service_now_ticket == o.service_now_ticket &&
+          servicenow_ticket == o.servicenow_ticket &&
           status == o.status &&
           status_group == o.status_group &&
           status_name == o.status_name &&
@@ -283,7 +375,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [archived_at, attributes, closed_at, created_at, custom_attributes, description, insights, jira_issue, key, modified_at, priority, service_now_ticket, status, status_group, status_name, title, type, type_id, additional_properties].hash
+      [archived_at, assigned_agent_id, attributes, closed_at, created_at, creation_source, custom_attributes, description, due_date, incident_id, insights, jira_issue, key, linear_issue, merge_status, modified_at, priority, public_id, security_resolved_reason, service_now_ticket, servicenow_ticket, status, status_group, status_name, title, type, type_id, additional_properties].hash
     end
   end
 end
