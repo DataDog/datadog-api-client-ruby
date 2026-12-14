@@ -23,6 +23,94 @@ module DatadogAPIClient::V2
       @api_client = api_client
     end
 
+    # Get Entity Risk Contributors.
+    #
+    # @see #get_entity_risk_contributors_with_http_info
+    def get_entity_risk_contributors(entity_id, opts = {})
+      data, _status_code, _headers = get_entity_risk_contributors_with_http_info(entity_id, opts)
+      data
+    end
+
+    # Get Entity Risk Contributors.
+    #
+    # Get the contributors driving an entity's risk score over a fixed two-week window: the detection rules, misconfigurations, and identity risks behind the score, ranked across types by their score impact. The response also includes the per-type composition of the score and any entity-level score modifiers. Use this endpoint to find what drives an entity's risk score. For deeper investigation of the individual signals or findings, look up the returned `signal_ids` and finding identifiers with the Security Signals and Security Findings APIs.
+    #
+    # @param entity_id [String] The URL-encoded unique identifier for the entity.
+    # @param opts [Hash] the optional parameters
+    # @option opts [Integer] :limit Maximum number of top-ranked contributors to return, capped at 50. The top contributors are selected by score, then severity, then signal count.
+    # @option opts [EntityRiskContributorsSort] :sort Sort key for the returned contributors. Sorting changes only the order of the results, not which contributors are selected. Allowed values are `score_contribution.score_impact`, `last_seen_at`, and `severity`. Add a `-` prefix to sort in descending order. When two contributors have equal values for the sort key, they are ordered by the same ranking used to select the top contributors (score impact, then severity, then signal count); any remaining ties resolve deterministically in a stable order. Ties are not otherwise flagged in the response.
+    # @option opts [Array<EntityRiskContributorType>] :filter_type Restrict results to the given contributor types. Repeat the parameter or separate values with commas. Allowed values are `detection_rule`, `misconfiguration`, and `identity_risk`.
+    # @option opts [Array<SecurityEntityRiskScoreAttributesSeverity>] :filter_severity Restrict results to contributors with the given severities. Repeat the parameter or separate values with commas. Allowed values are `critical`, `high`, `medium`, `low`, and `info`.
+    # @option opts [Array<String>] :filter_log_source Restrict detection-rule contributors to those that evaluate the given log sources. Repeat the parameter or separate values with commas.
+    # @option opts [Boolean] :filter_contributing_only Return only contributors that add points to the risk score. Defaults to `true`. Set to `false` to also include rules that add zero points, which still contribute through the `rule_diversity` modifier.
+    # @return [Array<(EntityRiskContributorsResponse, Integer, Hash)>] EntityRiskContributorsResponse data, response status code and response headers
+    def get_entity_risk_contributors_with_http_info(entity_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_entity_risk_contributors".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_entity_risk_contributors")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_entity_risk_contributors"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: EntityRiskScoresAPI.get_entity_risk_contributors ...'
+      end
+      # verify the required parameter 'entity_id' is set
+      if @api_client.config.client_side_validation && entity_id.nil?
+        fail ArgumentError, "Missing the required parameter 'entity_id' when calling EntityRiskScoresAPI.get_entity_risk_contributors"
+      end
+      allowable_values = ['score_contribution.score_impact', '-score_contribution.score_impact', 'last_seen_at', '-last_seen_at', 'severity', '-severity']
+      if @api_client.config.client_side_validation && opts[:'sort'] && !allowable_values.include?(opts[:'sort'])
+        fail ArgumentError, "invalid value for \"sort\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/api/v2/security/siem/entity_risks/{entity_id}/contributors'.sub('{entity_id}', CGI.escape(entity_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
+      query_params[:'filter[type]'] = @api_client.build_collection_param(opts[:'filter_type'], :multi) if !opts[:'filter_type'].nil?
+      query_params[:'filter[severity]'] = @api_client.build_collection_param(opts[:'filter_severity'], :multi) if !opts[:'filter_severity'].nil?
+      query_params[:'filter[log_source]'] = @api_client.build_collection_param(opts[:'filter_log_source'], :multi) if !opts[:'filter_log_source'].nil?
+      query_params[:'filter[contributing_only]'] = opts[:'filter_contributing_only'] if !opts[:'filter_contributing_only'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'EntityRiskContributorsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_entity_risk_contributors,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+      new_options[:query_string_normalizer] = HTTParty::Request::NON_RAILS_QUERY_STRING_NORMALIZER
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: EntityRiskScoresAPI#get_entity_risk_contributors\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get Entity Risk Score.
     #
     # @see #get_entity_risk_score_with_http_info
