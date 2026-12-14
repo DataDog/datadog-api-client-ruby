@@ -7172,6 +7172,15 @@ ScenariosModelMappings = {
     "v2.GetEntityRiskScore" => {
             "entity_id" => "String",
     },
+    "v2.GetEntityRiskContributors" => {
+            "entity_id" => "String",
+            "limit" => "Integer",
+            "sort" => "EntityRiskContributorsSort",
+            "filter_type" => "Array<EntityRiskContributorType>",
+            "filter_severity" => "Array<SecurityEntityRiskScoreAttributesSeverity>",
+            "filter_log_source" => "Array<String>",
+            "filter_contributing_only" => "Boolean",
+    },
     "v2.ListSecurityIaCCustomRules" => {
             "page_size" => "Integer",
             "page_number" => "Integer",

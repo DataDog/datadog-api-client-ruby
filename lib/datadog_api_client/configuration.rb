@@ -822,6 +822,7 @@ module DatadogAPIClient
             "v2.query_aggregated_long_tasks": false,
             "v2.query_aggregated_waterfall": false,
             "v2.create_scorecard_outcomes_batch": false,
+            "v2.get_entity_risk_contributors": false,
             "v2.get_entity_risk_score": false,
             "v2.list_entity_risk_scores": false,
             "v2.create_security_ia_c_custom_rule": false,
