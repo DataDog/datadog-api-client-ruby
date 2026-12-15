@@ -7,12 +7,23 @@ DatadogAPIClient.configure do |config|
 end
 api_instance = DatadogAPIClient::V2::AIGatewayAPI.new
 
+# there is a valid "current_user" in the system
+CURRENT_USER_DATA_ID = ENV["CURRENT_USER_DATA_ID"]
+
 body = DatadogAPIClient::V2::AiGatewayBudgetCreateRequest.new({
   data: DatadogAPIClient::V2::AiGatewayBudgetCreateData.new({
     attributes: DatadogAPIClient::V2::AiGatewayBudgetCreateAttributes.new({
+      bindings: [
+        DatadogAPIClient::V2::AiGatewayBudgetInitialBinding.new({
+          principals: [
+            "user:string",
+          ],
+          relation: DatadogAPIClient::V2::AiGatewayBudgetInitialRelation::EDITOR,
+        }),
+      ],
       capacity_microcents: 100000000,
       enforcement: DatadogAPIClient::V2::AiGatewayBudgetEnforcement::BLOCK,
-      name: "Coding agents",
+      name: "Example-AI-Gateway",
       selector: [
         DatadogAPIClient::V2::AiGatewayBudgetSelectorEntry.new({
           dim: "user_id",
