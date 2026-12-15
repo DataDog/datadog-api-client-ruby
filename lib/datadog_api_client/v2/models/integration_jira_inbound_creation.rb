@@ -17,12 +17,15 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Sync property configuration.
-  class SyncProperty
+  # Configuration for creating Datadog work items from incoming Jira issues using the project's pinned Jira integration template.
+  class IntegrationJiraInboundCreation
     include BaseGenericModel
 
-    # The direction and type of synchronization for this property.
-    attr_accessor :sync_type
+    # Whether inbound Jira issue creation is enabled for this project.
+    attr_accessor :enabled
+
+    # Work item type identifier assigned to work items created from Jira issues.
+    attr_accessor :work_type_id
 
     attr_accessor :additional_properties
 
@@ -30,7 +33,8 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
-        :'sync_type' => :'sync_type'
+        :'enabled' => :'enabled',
+        :'work_type_id' => :'work_type_id'
       }
     end
 
@@ -38,7 +42,8 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'sync_type' => :'String'
+        :'enabled' => :'Boolean',
+        :'work_type_id' => :'String'
       }
     end
 
@@ -47,7 +52,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def initialize(attributes = {})
       if (!attributes.is_a?(Hash))
-        fail ArgumentError, "The input argument (attributes) must be a hash in `DatadogAPIClient::V2::SyncProperty` initialize method"
+        fail ArgumentError, "The input argument (attributes) must be a hash in `DatadogAPIClient::V2::IntegrationJiraInboundCreation` initialize method"
       end
 
       self.additional_properties = {}
@@ -60,8 +65,12 @@ module DatadogAPIClient::V2
         end
       }
 
-      if attributes.key?(:'sync_type')
-        self.sync_type = attributes[:'sync_type']
+      if attributes.key?(:'enabled')
+        self.enabled = attributes[:'enabled']
+      end
+
+      if attributes.key?(:'work_type_id')
+        self.work_type_id = attributes[:'work_type_id']
       end
     end
 
@@ -91,7 +100,8 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          sync_type == o.sync_type &&
+          enabled == o.enabled &&
+          work_type_id == o.work_type_id &&
           additional_properties == o.additional_properties
     end
 
@@ -99,7 +109,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [sync_type, additional_properties].hash
+      [enabled, work_type_id, additional_properties].hash
     end
   end
 end

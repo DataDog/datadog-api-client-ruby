@@ -17,11 +17,12 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The type of automated action to perform when the rule triggers. `EXECUTE_WORKFLOW` runs a Datadog workflow; `ASSIGN_AGENT` assigns an AI agent to the work item.
+  # The type of automated action to perform when the rule triggers. `EXECUTE_WORKFLOW` runs a Datadog workflow; `ASSIGN_AGENT` assigns an AI agent to the work item; `ROUTE_TO_INTEGRATION` routes the work item to a third-party ticket using an integration template.
   class AutomationRuleActionType
     include BaseEnumModel
 
     EXECUTE_WORKFLOW = "EXECUTE_WORKFLOW".freeze
     ASSIGN_AGENT = "ASSIGN_AGENT".freeze
+    ROUTE_TO_INTEGRATION = "ROUTE_TO_INTEGRATION".freeze
   end
 end
