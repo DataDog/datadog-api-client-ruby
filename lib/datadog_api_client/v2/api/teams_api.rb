@@ -1878,12 +1878,6 @@ module DatadogAPIClient::V2
     # @option opts [Integer] :page_size Requested number of members per page. Defaults to and maxes out at 100.
     # @return [Array<(TeamHierarchyMembersResponse, Integer, Hash)>] TeamHierarchyMembersResponse data, response status code and response headers
     def list_team_hierarchy_members_with_http_info(team_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_team_hierarchy_members".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_team_hierarchy_members")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_team_hierarchy_members"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: TeamsAPI.list_team_hierarchy_members ...'
