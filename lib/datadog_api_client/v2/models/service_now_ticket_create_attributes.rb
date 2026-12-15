@@ -17,15 +17,18 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # ServiceNow ticket creation attributes
+  # ServiceNow ticket creation attributes. Either set `template_id`, or set `instance_name`.
   class ServiceNowTicketCreateAttributes
     include BaseGenericModel
 
-    # ServiceNow assignment group
+    # ServiceNow assignment group. Ignored when `template_id` is set.
     attr_accessor :assignment_group
 
-    # ServiceNow instance name
-    attr_reader :instance_name
+    # ServiceNow instance name. Required unless `template_id` is set. Ignored when `template_id` is set.
+    attr_accessor :instance_name
+
+    # ID of the ServiceNow integration template to create the ticket from. The template supplies the instance, the assignment group, and the impact and urgency mapped from the case priority. It must be a ServiceNow template for cases, and the work item must be a case that doesn't already sync with another ticket.
+    attr_accessor :template_id
 
     attr_accessor :additional_properties
 
@@ -34,7 +37,8 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'assignment_group' => :'assignment_group',
-        :'instance_name' => :'instance_name'
+        :'instance_name' => :'instance_name',
+        :'template_id' => :'template_id'
       }
     end
 
@@ -43,7 +47,8 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'assignment_group' => :'String',
-        :'instance_name' => :'String'
+        :'instance_name' => :'String',
+        :'template_id' => :'UUID'
       }
     end
 
@@ -72,24 +77,10 @@ module DatadogAPIClient::V2
       if attributes.key?(:'instance_name')
         self.instance_name = attributes[:'instance_name']
       end
-    end
 
-    # Check to see if the all the properties in the model are valid
-    # @return true if the model is valid
-    # @!visibility private
-    def valid?
-      return false if @instance_name.nil?
-      true
-    end
-
-    # Custom attribute writer method with validation
-    # @param instance_name [Object] Object to be assigned
-    # @!visibility private
-    def instance_name=(instance_name)
-      if instance_name.nil?
-        fail ArgumentError, 'invalid value for "instance_name", instance_name cannot be nil.'
+      if attributes.key?(:'template_id')
+        self.template_id = attributes[:'template_id']
       end
-      @instance_name = instance_name
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -120,6 +111,7 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           assignment_group == o.assignment_group &&
           instance_name == o.instance_name &&
+          template_id == o.template_id &&
           additional_properties == o.additional_properties
     end
 
@@ -127,7 +119,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [assignment_group, instance_name, additional_properties].hash
+      [assignment_group, instance_name, template_id, additional_properties].hash
     end
   end
 end

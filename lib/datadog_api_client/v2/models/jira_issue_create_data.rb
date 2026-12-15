@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class JiraIssueCreateData
     include BaseGenericModel
 
-    # Jira issue creation attributes
+    # Jira issue creation attributes. Either set `template_id`, or set `jira_account_id`, `project_id`, and `issue_type_id`.
     attr_reader :attributes
 
     # Jira issue resource type

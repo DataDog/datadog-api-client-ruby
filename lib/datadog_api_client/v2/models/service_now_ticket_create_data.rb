@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class ServiceNowTicketCreateData
     include BaseGenericModel
 
-    # ServiceNow ticket creation attributes
+    # ServiceNow ticket creation attributes. Either set `template_id`, or set `instance_name`.
     attr_reader :attributes
 
     # ServiceNow ticket resource type
