@@ -6548,6 +6548,13 @@ ScenariosModelMappings = {
     "v2.CreateRUMApplication" => {
             "body" => "RUMApplicationCreateRequest",
     },
+    "v2.GetRUMGeoIPProcessing" => {
+            "app_id" => "UUID",
+    },
+    "v2.UpdateRUMGeoIPProcessing" => {
+            "app_id" => "UUID",
+            "body" => "RUMGeoIPProcessingUpdateRequest",
+    },
     "v2.DeleteRUMApplication" => {
             "id" => "UUID",
     },

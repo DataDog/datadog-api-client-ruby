@@ -610,6 +610,71 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Get GeoIP processing configuration.
+    #
+    # @see #get_rum_geo_ip_processing_with_http_info
+    def get_rum_geo_ip_processing(app_id, opts = {})
+      data, _status_code, _headers = get_rum_geo_ip_processing_with_http_info(app_id, opts)
+      data
+    end
+
+    # Get GeoIP processing configuration.
+    #
+    # Get the GeoIP processing configuration of a RUM application, which controls whether the client IP and the geolocation attributes derived from it are removed from collected events.
+    #
+    # @param app_id [UUID] RUM application ID.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(RUMGeoIPProcessingResponse, Integer, Hash)>] RUMGeoIPProcessingResponse data, response status code and response headers
+    def get_rum_geo_ip_processing_with_http_info(app_id, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: RUMAPI.get_rum_geo_ip_processing ...'
+      end
+      # verify the required parameter 'app_id' is set
+      if @api_client.config.client_side_validation && app_id.nil?
+        fail ArgumentError, "Missing the required parameter 'app_id' when calling RUMAPI.get_rum_geo_ip_processing"
+      end
+      # resource path
+      local_var_path = '/api/v2/rum/applications/{app_id}/geoip_processing'.sub('{app_id}', CGI.escape(app_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'RUMGeoIPProcessingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_rum_geo_ip_processing,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: RUMAPI#get_rum_geo_ip_processing\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get service repository information.
     #
     # @see #get_service_repository_info_with_http_info
@@ -1480,6 +1545,79 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Patch, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: RUMAPI#update_rum_application\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update GeoIP processing configuration.
+    #
+    # @see #update_rum_geo_ip_processing_with_http_info
+    def update_rum_geo_ip_processing(app_id, body, opts = {})
+      data, _status_code, _headers = update_rum_geo_ip_processing_with_http_info(app_id, body, opts)
+      data
+    end
+
+    # Update GeoIP processing configuration.
+    #
+    # Update the GeoIP processing configuration of a RUM application.
+    # This is a partial update: only the attributes present in the request are changed. `data.type` must be `rum_geoip_processing` and `data.id` must match the `app_id` path parameter, otherwise `409` is returned. `409` is also returned when the RUM pipelines of the organization change during the update: retry the request. The error `detail` tells the two cases apart.
+    #
+    # @param app_id [UUID] RUM application ID.
+    # @param body [RUMGeoIPProcessingUpdateRequest] The new GeoIP processing configuration.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(RUMGeoIPProcessingResponse, Integer, Hash)>] RUMGeoIPProcessingResponse data, response status code and response headers
+    def update_rum_geo_ip_processing_with_http_info(app_id, body, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: RUMAPI.update_rum_geo_ip_processing ...'
+      end
+      # verify the required parameter 'app_id' is set
+      if @api_client.config.client_side_validation && app_id.nil?
+        fail ArgumentError, "Missing the required parameter 'app_id' when calling RUMAPI.update_rum_geo_ip_processing"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling RUMAPI.update_rum_geo_ip_processing"
+      end
+      # resource path
+      local_var_path = '/api/v2/rum/applications/{app_id}/geoip_processing'.sub('{app_id}', CGI.escape(app_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'RUMGeoIPProcessingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_rum_geo_ip_processing,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Patch, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: RUMAPI#update_rum_geo_ip_processing\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
