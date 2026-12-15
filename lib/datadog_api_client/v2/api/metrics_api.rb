@@ -162,6 +162,80 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Create a tag aggregation rule.
+    #
+    # @see #create_tag_aggregation_rule_with_http_info
+    def create_tag_aggregation_rule(body, opts = {})
+      data, _status_code, _headers = create_tag_aggregation_rule_with_http_info(body, opts)
+      data
+    end
+
+    # Create a tag aggregation rule.
+    #
+    # Create one tag aggregation rule. Each metric's tags are copied from its tag configuration.
+    # Metrics without a tag configuration, and metrics that are not distributions or rates submitted through the Datadog Agent, are skipped and counted in the response. The request fails when every metric is skipped.
+    #
+    # @param body [MetricTagAggregationRuleCreateRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(MetricTagAggregationRuleMutationResponse, Integer, Hash)>] MetricTagAggregationRuleMutationResponse data, response status code and response headers
+    def create_tag_aggregation_rule_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.create_tag_aggregation_rule".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_tag_aggregation_rule")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_tag_aggregation_rule"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: MetricsAPI.create_tag_aggregation_rule ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling MetricsAPI.create_tag_aggregation_rule"
+      end
+      # resource path
+      local_var_path = '/api/v2/metrics/tag-aggregation-rules'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'MetricTagAggregationRuleMutationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :create_tag_aggregation_rule,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: MetricsAPI#create_tag_aggregation_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create a tag configuration.
     #
     # @see #create_tag_configuration_with_http_info
@@ -528,6 +602,77 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: MetricsAPI#delete_historical_metrics_configuration\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Delete a tag aggregation rule.
+    #
+    # @see #delete_tag_aggregation_rule_with_http_info
+    def delete_tag_aggregation_rule(id, opts = {})
+      delete_tag_aggregation_rule_with_http_info(id, opts)
+      nil
+    end
+
+    # Delete a tag aggregation rule.
+    #
+    # Delete one tag aggregation rule.
+    #
+    # @param id [String] Tag aggregation rule ID.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def delete_tag_aggregation_rule_with_http_info(id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.delete_tag_aggregation_rule".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_tag_aggregation_rule")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_tag_aggregation_rule"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: MetricsAPI.delete_tag_aggregation_rule ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling MetricsAPI.delete_tag_aggregation_rule"
+      end
+      # resource path
+      local_var_path = '/api/v2/metrics/tag-aggregation-rules/{id}'.sub('{id}', CGI.escape(id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :delete_tag_aggregation_rule,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: MetricsAPI#delete_tag_aggregation_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1037,6 +1182,95 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Get a tag aggregation rule.
+    #
+    # @see #get_tag_aggregation_rule_with_http_info
+    def get_tag_aggregation_rule(id, opts = {})
+      data, _status_code, _headers = get_tag_aggregation_rule_with_http_info(id, opts)
+      data
+    end
+
+    # Get a tag aggregation rule.
+    #
+    # Get one tag aggregation rule: a page of its metrics, with the rule in meta.
+    #
+    # @param id [String] Tag aggregation rule ID.
+    # @param opts [Hash] the optional parameters
+    # @option opts [Integer] :page_offset Offset of the first metric to return.
+    # @option opts [Integer] :page_limit Maximum number of metrics to return.
+    # @option opts [String] :filter_search Search on the metric name. Use `*` as a wildcard: - `foo*` matches names that start with `foo`. - `*foo` matches names that end with `foo`. - `foo` or `*foo*` matches names that contain `foo`.
+    # @return [Array<(MetricTagAggregationRuleResponse, Integer, Hash)>] MetricTagAggregationRuleResponse data, response status code and response headers
+    def get_tag_aggregation_rule_with_http_info(id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_tag_aggregation_rule".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_tag_aggregation_rule")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_tag_aggregation_rule"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: MetricsAPI.get_tag_aggregation_rule ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling MetricsAPI.get_tag_aggregation_rule"
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_offset'].nil? && opts[:'page_offset'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"page_offset"]" when calling MetricsAPI.get_tag_aggregation_rule, must be greater than or equal to 0.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_limit'].nil? && opts[:'page_limit'] > 50000
+        fail ArgumentError, 'invalid value for "opts[:"page_limit"]" when calling MetricsAPI.get_tag_aggregation_rule, must be smaller than or equal to 50000.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_limit'].nil? && opts[:'page_limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page_limit"]" when calling MetricsAPI.get_tag_aggregation_rule, must be greater than or equal to 1.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'filter_search'].nil? && opts[:'filter_search'].to_s.length > 200
+        fail ArgumentError, 'invalid value for "opts[:"filter_search"]" when calling MetricsAPI.get_tag_aggregation_rule, the character length must be smaller than or equal to 200.'
+      end
+      # resource path
+      local_var_path = '/api/v2/metrics/tag-aggregation-rules/{id}'.sub('{id}', CGI.escape(id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'page[offset]'] = opts[:'page_offset'] if !opts[:'page_offset'].nil?
+      query_params[:'page[limit]'] = opts[:'page_limit'] if !opts[:'page_limit'].nil?
+      query_params[:'filter[search]'] = opts[:'filter_search'] if !opts[:'filter_search'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'MetricTagAggregationRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_tag_aggregation_rule,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: MetricsAPI#get_tag_aggregation_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get a tag indexing rule.
     #
     # @see #get_tag_indexing_rule_with_http_info
@@ -1387,6 +1621,146 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: MetricsAPI#list_metric_metadata\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List metric tag aggregation estimates.
+    #
+    # @see #list_metric_tag_aggregation_estimates_with_http_info
+    def list_metric_tag_aggregation_estimates(filter_metric_name, opts = {})
+      data, _status_code, _headers = list_metric_tag_aggregation_estimates_with_http_info(filter_metric_name, opts)
+      data
+    end
+
+    # List metric tag aggregation estimates.
+    #
+    # Estimate the Ingested cardinality of metrics once Agent-side tag aggregation is applied, compared with their current Ingested cardinality.
+    # The Agent aggregates a metric down to its configured tags but always keeps `host`, so the estimate groups the metric by its configured tags and `host`.
+    # A metric that can't be estimated gets a non-`ok` status instead of failing the request.
+    #
+    # @param filter_metric_name [String] Comma-separated list of metric names to estimate, at most 10 distinct names.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(MetricTagAggregationEstimateListResponse, Integer, Hash)>] MetricTagAggregationEstimateListResponse data, response status code and response headers
+    def list_metric_tag_aggregation_estimates_with_http_info(filter_metric_name, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_metric_tag_aggregation_estimates".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_metric_tag_aggregation_estimates")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_metric_tag_aggregation_estimates"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: MetricsAPI.list_metric_tag_aggregation_estimates ...'
+      end
+      # verify the required parameter 'filter_metric_name' is set
+      if @api_client.config.client_side_validation && filter_metric_name.nil?
+        fail ArgumentError, "Missing the required parameter 'filter_metric_name' when calling MetricsAPI.list_metric_tag_aggregation_estimates"
+      end
+      # resource path
+      local_var_path = '/api/v2/metrics/tag-aggregation-estimates'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'filter[metric_name]'] = filter_metric_name
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'MetricTagAggregationEstimateListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_metric_tag_aggregation_estimates,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: MetricsAPI#list_metric_tag_aggregation_estimates\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List tag aggregation rules.
+    #
+    # @see #list_tag_aggregation_rules_with_http_info
+    def list_tag_aggregation_rules(opts = {})
+      data, _status_code, _headers = list_tag_aggregation_rules_with_http_info(opts)
+      data
+    end
+
+    # List tag aggregation rules.
+    #
+    # List tag aggregation rule summaries, newest updated first, then by rule name.
+    #
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(MetricTagAggregationRuleListResponse, Integer, Hash)>] MetricTagAggregationRuleListResponse data, response status code and response headers
+    def list_tag_aggregation_rules_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_tag_aggregation_rules".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_tag_aggregation_rules")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_tag_aggregation_rules"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: MetricsAPI.list_tag_aggregation_rules ...'
+      end
+      # resource path
+      local_var_path = '/api/v2/metrics/tag-aggregation-rules'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'MetricTagAggregationRuleListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_tag_aggregation_rules,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: MetricsAPI#list_tag_aggregation_rules\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -2424,6 +2798,86 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: MetricsAPI#update_derived_metric\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update a tag aggregation rule.
+    #
+    # @see #update_tag_aggregation_rule_with_http_info
+    def update_tag_aggregation_rule(id, body, opts = {})
+      data, _status_code, _headers = update_tag_aggregation_rule_with_http_info(id, body, opts)
+      data
+    end
+
+    # Update a tag aggregation rule.
+    #
+    # Rename a tag aggregation rule, or add or remove its metrics.
+    # Each added metric's tags are copied from its tag configuration. Metrics that can't be added are skipped
+    # and counted in the response, as on create.
+    #
+    # @param id [String] Tag aggregation rule ID.
+    # @param body [MetricTagAggregationRuleUpdateRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(MetricTagAggregationRuleMutationResponse, Integer, Hash)>] MetricTagAggregationRuleMutationResponse data, response status code and response headers
+    def update_tag_aggregation_rule_with_http_info(id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_tag_aggregation_rule".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_tag_aggregation_rule")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_tag_aggregation_rule"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: MetricsAPI.update_tag_aggregation_rule ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling MetricsAPI.update_tag_aggregation_rule"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling MetricsAPI.update_tag_aggregation_rule"
+      end
+      # resource path
+      local_var_path = '/api/v2/metrics/tag-aggregation-rules/{id}'.sub('{id}', CGI.escape(id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'MetricTagAggregationRuleMutationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_tag_aggregation_rule,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Patch, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: MetricsAPI#update_tag_aggregation_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
