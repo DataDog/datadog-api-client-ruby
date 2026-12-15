@@ -7234,6 +7234,7 @@ module DatadogAPIClient
           "v2.observability_pipeline_opentelemetry_destination" => "ObservabilityPipelineOpentelemetryDestination",
           "v2.observability_pipeline_opentelemetry_destination_type" => "ObservabilityPipelineOpentelemetryDestinationType",
           "v2.observability_pipeline_opentelemetry_source" => "ObservabilityPipelineOpentelemetrySource",
+          "v2.observability_pipeline_opentelemetry_source_http" => "ObservabilityPipelineOpentelemetrySourceHttp",
           "v2.observability_pipeline_opentelemetry_source_type" => "ObservabilityPipelineOpentelemetrySourceType",
           "v2.observability_pipeline_parse_grok_processor" => "ObservabilityPipelineParseGrokProcessor",
           "v2.observability_pipeline_parse_grok_processor_include_rule" => "ObservabilityPipelineParseGrokProcessorIncludeRule",

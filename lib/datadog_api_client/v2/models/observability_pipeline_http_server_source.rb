@@ -35,6 +35,15 @@ module DatadogAPIClient::V2
     # The decoding format used to interpret incoming logs.
     attr_reader :decoding
 
+    # Exact HTTP request header names whose values are copied onto each log event, as top-level fields
+    # named after the header. Names are matched case-insensitively. A field that already exists on the
+    # event is kept, and a header missing from the request sets its field to `null`.
+    #
+    # Header values become event data: they are sent to downstream destinations and appear in Live
+    # Capture samples. Credential headers, such as `Authorization` and the source's own token headers,
+    # are rejected.
+    attr_reader :headers
+
     # Unique ID for the HTTP server source.
     attr_reader :id
 
@@ -65,6 +74,7 @@ module DatadogAPIClient::V2
         :'auth_strategy' => :'auth_strategy',
         :'custom_key' => :'custom_key',
         :'decoding' => :'decoding',
+        :'headers' => :'headers',
         :'id' => :'id',
         :'password_key' => :'password_key',
         :'tls' => :'tls',
@@ -82,6 +92,7 @@ module DatadogAPIClient::V2
         :'auth_strategy' => :'ObservabilityPipelineHttpServerSourceAuthStrategy',
         :'custom_key' => :'String',
         :'decoding' => :'ObservabilityPipelineDecoding',
+        :'headers' => :'Array<String>',
         :'id' => :'String',
         :'password_key' => :'String',
         :'tls' => :'ObservabilityPipelineMtlsServerTls',
@@ -125,6 +136,12 @@ module DatadogAPIClient::V2
         self.decoding = attributes[:'decoding']
       end
 
+      if attributes.key?(:'headers')
+        if (value = attributes[:'headers']).is_a?(Array)
+          self.headers = value
+        end
+      end
+
       if attributes.key?(:'id')
         self.id = attributes[:'id']
       end
@@ -158,6 +175,7 @@ module DatadogAPIClient::V2
     def valid?
       return false if @auth_strategy.nil?
       return false if @decoding.nil?
+      return false if !@headers.nil? && @headers.length > 10
       return false if @id.nil?
       return false if @type.nil?
       return false if !@valid_tokens.nil? && @valid_tokens.length > 1000
@@ -183,6 +201,16 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "decoding", decoding cannot be nil.'
       end
       @decoding = decoding
+    end
+
+    # Custom attribute writer method with validation
+    # @param headers [Object] Object to be assigned
+    # @!visibility private
+    def headers=(headers)
+      if !headers.nil? && headers.length > 10
+        fail ArgumentError, 'invalid value for "headers", number of items must be less than or equal to 10.'
+      end
+      @headers = headers
     end
 
     # Custom attribute writer method with validation
@@ -248,6 +276,7 @@ module DatadogAPIClient::V2
           auth_strategy == o.auth_strategy &&
           custom_key == o.custom_key &&
           decoding == o.decoding &&
+          headers == o.headers &&
           id == o.id &&
           password_key == o.password_key &&
           tls == o.tls &&
@@ -261,7 +290,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [address_key, auth_strategy, custom_key, decoding, id, password_key, tls, type, username_key, valid_tokens, additional_properties].hash
+      [address_key, auth_strategy, custom_key, decoding, headers, id, password_key, tls, type, username_key, valid_tokens, additional_properties].hash
     end
   end
 end

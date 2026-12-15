@@ -26,6 +26,10 @@ module DatadogAPIClient::V2
     # Environment variable name containing the gRPC server address for receiving OTLP data. Must be a valid environment variable name (alphanumeric characters and underscores only).
     attr_accessor :grpc_address_key
 
+    # Settings for the HTTP listener of the `opentelemetry` source. Only supported in logs pipelines;
+    # does not apply to OTLP over gRPC. Requires Observability Pipelines Worker 2.27.0 or later.
+    attr_accessor :http
+
     # Environment variable name containing the HTTP server address for receiving OTLP data. Must be a valid environment variable name (alphanumeric characters and underscores only).
     attr_accessor :http_address_key
 
@@ -45,6 +49,7 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'grpc_address_key' => :'grpc_address_key',
+        :'http' => :'http',
         :'http_address_key' => :'http_address_key',
         :'id' => :'id',
         :'tls' => :'tls',
@@ -57,6 +62,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'grpc_address_key' => :'String',
+        :'http' => :'ObservabilityPipelineOpentelemetrySourceHttp',
         :'http_address_key' => :'String',
         :'id' => :'String',
         :'tls' => :'ObservabilityPipelineMtlsServerTls',
@@ -84,6 +90,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'grpc_address_key')
         self.grpc_address_key = attributes[:'grpc_address_key']
+      end
+
+      if attributes.key?(:'http')
+        self.http = attributes[:'http']
       end
 
       if attributes.key?(:'http_address_key')
@@ -159,6 +169,7 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           grpc_address_key == o.grpc_address_key &&
+          http == o.http &&
           http_address_key == o.http_address_key &&
           id == o.id &&
           tls == o.tls &&
@@ -170,7 +181,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [grpc_address_key, http_address_key, id, tls, type, additional_properties].hash
+      [grpc_address_key, http, http_address_key, id, tls, type, additional_properties].hash
     end
   end
 end
