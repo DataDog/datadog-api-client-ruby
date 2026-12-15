@@ -4563,6 +4563,19 @@ ScenariosModelMappings = {
             "account_id" => "String",
             "body" => "AnthropicUsageAndCostsIntegrationAccountUpdateRequest",
     },
+    "v2.CreateAzureOpenAIIntegrationAccount" => {
+            "body" => "AzureOpenAIIntegrationAccountCreateRequest",
+    },
+    "v2.DeleteAzureOpenAIIntegrationAccount" => {
+            "account_id" => "String",
+    },
+    "v2.GetAzureOpenAIIntegrationAccount" => {
+            "account_id" => "String",
+    },
+    "v2.UpdateAzureOpenAIIntegrationAccount" => {
+            "account_id" => "String",
+            "body" => "AzureOpenAIIntegrationAccountUpdateRequest",
+    },
     "v2.CreateChatGPTEnterpriseIntegrationAccount" => {
             "body" => "ChatGPTEnterpriseIntegrationAccountCreateRequest",
     },
