@@ -15,9 +15,13 @@ body = DatadogAPIClient::V2::CaseAggregateRequest.new({
         ],
         limit: 14,
       }),
-      query_filter: "service:case-api",
+      query_filter: "status:OPEN",
     }),
     type: DatadogAPIClient::V2::CaseAggregateResourceType::AGGREGATE,
   }),
 })
-p api_instance.aggregate_cases(body)
+opts = {
+  from: 1636625471000,
+  to: 1636629071000,
+}
+p api_instance.aggregate_cases(body, opts)

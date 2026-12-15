@@ -111,11 +111,19 @@ module DatadogAPIClient::V2
     #
     # @param body [CaseAggregateRequest] Work item aggregate request payload.
     # @param opts [Hash] the optional parameters
+    # @option opts [Integer] :from Start of the aggregation time range in Unix milliseconds. Both `from` and `to` must be positive integers with `to` at least 1 second (`1000` milliseconds) after `from`. Omitting either parameter returns a `400` error.
+    # @option opts [Integer] :to End of the aggregation time range in Unix milliseconds. Both `from` and `to` must be positive integers with `to` at least 1 second (`1000` milliseconds) after `from`. Omitting either parameter returns a `400` error.
     # @return [Array<(CaseAggregateResponse, Integer, Hash)>] CaseAggregateResponse data, response status code and response headers
     def aggregate_cases_with_http_info(body, opts = {})
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CaseManagementAPI.aggregate_cases ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'from'].nil? && opts[:'from'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"from"]" when calling CaseManagementAPI.aggregate_cases, must be greater than or equal to 1.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'to'].nil? && opts[:'to'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"to"]" when calling CaseManagementAPI.aggregate_cases, must be greater than or equal to 1.'
       end
       # verify the required parameter 'body' is set
       if @api_client.config.client_side_validation && body.nil?
@@ -126,6 +134,8 @@ module DatadogAPIClient::V2
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'from'] = opts[:'from'] if !opts[:'from'].nil?
+      query_params[:'to'] = opts[:'to'] if !opts[:'to'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
