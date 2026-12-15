@@ -34,10 +34,10 @@ module DatadogAPIClient::V2
     # Delete a restriction policy.
     #
     # Deletes the restriction policy associated with a specified resource.
-    # For AI Gateway provider and route policies, requires `ai_gateway_config_write` and standard restriction-policy authorization.
-    # Deleting a provider or route policy restores normal unrestricted defaults.
+    # For AI Gateway provider, route, capture override, and budget policies, requires `ai_gateway_config_write` and standard restriction-policy authorization.
+    # Deleting a provider, route, capture override, or budget policy restores normal unrestricted defaults.
     #
-    # @param resource_id [String] Identifier, formatted as `type:id`. Supported types: `ai-gateway-provider`, `ai-gateway-route`, `ai-gateway-capture-override`, `dashboard`, `integration-service`, `integration-webhook`, `notebook`, `powerpack`, `reference-table`, `security-rule`, `slo`, `synthetics-global-variable`, `synthetics-test`, `synthetics-private-location`, `monitor`, `workflow`, `app-builder-app`, `connection`, `connection-group`, `rum-application`, `cross-org-connection`, `spreadsheet`, `on-call-schedule`, `on-call-escalation-policy`, `on-call-team-routing-rules`, `logs-pipeline`, `case-management-project`, `monitor-notification-rule`, `status-page`, `feature-flag`, `feature-flag-environment`, `network-path-config`.
+    # @param resource_id [String] Identifier, formatted as `type:id`. Supported types: `ai-gateway-provider`, `ai-gateway-route`, `ai-gateway-capture-override`, `ai-gateway-budget`, `dashboard`, `integration-service`, `integration-webhook`, `notebook`, `powerpack`, `reference-table`, `security-rule`, `slo`, `synthetics-global-variable`, `synthetics-test`, `synthetics-private-location`, `monitor`, `workflow`, `app-builder-app`, `connection`, `connection-group`, `rum-application`, `cross-org-connection`, `spreadsheet`, `on-call-schedule`, `on-call-escalation-policy`, `on-call-team-routing-rules`, `logs-pipeline`, `case-management-project`, `monitor-notification-rule`, `status-page`, `feature-flag`, `feature-flag-environment`, `network-path-config`.
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def delete_restriction_policy_with_http_info(resource_id, opts = {})
@@ -101,9 +101,9 @@ module DatadogAPIClient::V2
     # Get a restriction policy.
     #
     # Retrieves the restriction policy associated with a specified resource.
-    # For AI Gateway provider and route policies, requires `ai_gateway_config_read`.
+    # For AI Gateway provider, route, capture override, and budget policies, requires `ai_gateway_config_read`.
     #
-    # @param resource_id [String] Identifier, formatted as `type:id`. Supported types: `ai-gateway-provider`, `ai-gateway-route`, `ai-gateway-capture-override`, `dashboard`, `integration-service`, `integration-webhook`, `notebook`, `powerpack`, `reference-table`, `security-rule`, `slo`, `synthetics-global-variable`, `synthetics-test`, `synthetics-private-location`, `monitor`, `workflow`, `app-builder-app`, `connection`, `connection-group`, `rum-application`, `cross-org-connection`, `spreadsheet`, `on-call-schedule`, `on-call-escalation-policy`, `on-call-team-routing-rules`, `logs-pipeline`, `case-management-project`, `monitor-notification-rule`, `status-page`, `feature-flag`, `feature-flag-environment`, `network-path-config`.
+    # @param resource_id [String] Identifier, formatted as `type:id`. Supported types: `ai-gateway-provider`, `ai-gateway-route`, `ai-gateway-capture-override`, `ai-gateway-budget`, `dashboard`, `integration-service`, `integration-webhook`, `notebook`, `powerpack`, `reference-table`, `security-rule`, `slo`, `synthetics-global-variable`, `synthetics-test`, `synthetics-private-location`, `monitor`, `workflow`, `app-builder-app`, `connection`, `connection-group`, `rum-application`, `cross-org-connection`, `spreadsheet`, `on-call-schedule`, `on-call-escalation-policy`, `on-call-team-routing-rules`, `logs-pipeline`, `case-management-project`, `monitor-notification-rule`, `status-page`, `feature-flag`, `feature-flag-environment`, `network-path-config`.
     # @param opts [Hash] the optional parameters
     # @return [Array<(RestrictionPolicyResponse, Integer, Hash)>] RestrictionPolicyResponse data, response status code and response headers
     def get_restriction_policy_with_http_info(resource_id, opts = {})
@@ -173,6 +173,7 @@ module DatadogAPIClient::V2
     # - AI Gateway Providers: `ai-gateway-provider`
     # - AI Gateway Routes: `ai-gateway-route`
     # - AI Gateway Capture Overrides: `ai-gateway-capture-override`
+    # - AI Gateway Budgets: `ai-gateway-budget`
     # - Dashboards: `dashboard`
     # - Integration Services: `integration-service`
     # - Integration Webhooks: `integration-webhook`
@@ -205,11 +206,13 @@ module DatadogAPIClient::V2
     #
     # AI Gateway provider policies control configuration and inherited model/catalog/pricing visibility. Route policies control route configuration and identifying nested references.
     # Capture override policies control who can view and edit override configuration. Hidden overrides remain effective for traffic.
-    # The editor relation includes View. Providers, routes, and capture overrides have no Run relation; restriction policies don't affect inference.
-    # Reading provider, route, or capture override policies requires `ai_gateway_config_read`. Updating or deleting them requires
+    # Budget policies control management visibility and mutations, including inherited current-period and instance actions.
+    # Hidden budgets still limit requests and contribute to complete organization spend. Archiving retains their restriction policies.
+    # The editor relation includes View. Providers, routes, capture overrides, and budgets have no Run relation; restriction policies don't affect inference.
+    # Reading provider, route, capture override, or budget policies requires `ai_gateway_config_read`. Updating or deleting them requires
     # `ai_gateway_config_write` and follows standard restriction-policy authorization, including
     # administrator recovery and self-lockout checks.
-    # Providers, routes, and capture overrides without a restriction policy retain the normal unrestricted defaults.
+    # Providers, routes, capture overrides, and budgets without a restriction policy retain the normal unrestricted defaults.
     #
     # #### Supported relations for resources
     # Resource Type               | Supported Relations
@@ -217,6 +220,7 @@ module DatadogAPIClient::V2
     # AI Gateway Providers        | `viewer`, `editor`
     # AI Gateway Routes           | `viewer`, `editor`
     # AI Gateway Capture Overrides | `viewer`, `editor`
+    # AI Gateway Budgets          | `viewer`, `editor`
     # Dashboards                  | `viewer`, `editor`
     # Integration Services        | `viewer`, `editor`
     # Integration Webhooks        | `viewer`, `editor`
@@ -247,7 +251,7 @@ module DatadogAPIClient::V2
     # Feature Flag Environments   | `viewer`, `contributor`, `editor`
     # Network Path Configs        | `viewer`, `editor`
     #
-    # @param resource_id [String] Identifier, formatted as `type:id`. Supported types: `ai-gateway-provider`, `ai-gateway-route`, `ai-gateway-capture-override`, `dashboard`, `integration-service`, `integration-webhook`, `notebook`, `powerpack`, `reference-table`, `security-rule`, `slo`, `synthetics-global-variable`, `synthetics-test`, `synthetics-private-location`, `monitor`, `workflow`, `app-builder-app`, `connection`, `connection-group`, `rum-application`, `cross-org-connection`, `spreadsheet`, `on-call-schedule`, `on-call-escalation-policy`, `on-call-team-routing-rules`, `logs-pipeline`, `case-management-project`, `monitor-notification-rule`, `status-page`, `feature-flag`, `feature-flag-environment`, `network-path-config`.
+    # @param resource_id [String] Identifier, formatted as `type:id`. Supported types: `ai-gateway-provider`, `ai-gateway-route`, `ai-gateway-capture-override`, `ai-gateway-budget`, `dashboard`, `integration-service`, `integration-webhook`, `notebook`, `powerpack`, `reference-table`, `security-rule`, `slo`, `synthetics-global-variable`, `synthetics-test`, `synthetics-private-location`, `monitor`, `workflow`, `app-builder-app`, `connection`, `connection-group`, `rum-application`, `cross-org-connection`, `spreadsheet`, `on-call-schedule`, `on-call-escalation-policy`, `on-call-team-routing-rules`, `logs-pipeline`, `case-management-project`, `monitor-notification-rule`, `status-page`, `feature-flag`, `feature-flag-environment`, `network-path-config`.
     # @param body [RestrictionPolicyUpdateRequest] Restriction policy payload
     # @param opts [Hash] the optional parameters
     # @option opts [Boolean] :allow_self_lockout Allows admins (users with the `user_access_manage` permission) to remove their own access from the resource if set to `true`. By default, this is set to `false`, preventing admins from locking themselves out.

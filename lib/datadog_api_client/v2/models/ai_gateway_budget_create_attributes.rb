@@ -21,6 +21,11 @@ module DatadogAPIClient::V2
   class AiGatewayBudgetCreateAttributes
     include BaseGenericModel
 
+    # Optional initial View/Edit grants, saved before the budget is created. A failed policy write creates
+    # no budget. Omit or send an empty list to use default access. The caller must retain Edit access.
+    # Each relation may appear only once.
+    attr_reader :bindings
+
     # Budget capacity in microcents.
     attr_reader :capacity_microcents
 
@@ -59,6 +64,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'bindings' => :'bindings',
         :'capacity_microcents' => :'capacity_microcents',
         :'enforcement' => :'enforcement',
         :'name' => :'name',
@@ -76,6 +82,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'bindings' => :'Array<AiGatewayBudgetInitialBinding>',
         :'capacity_microcents' => :'Integer',
         :'enforcement' => :'AiGatewayBudgetEnforcement',
         :'name' => :'String',
@@ -114,6 +121,12 @@ module DatadogAPIClient::V2
           h[k.to_sym] = v
         end
       }
+
+      if attributes.key?(:'bindings')
+        if (value = attributes[:'bindings']).is_a?(Array)
+          self.bindings = value
+        end
+      end
 
       if attributes.key?(:'capacity_microcents')
         self.capacity_microcents = attributes[:'capacity_microcents']
@@ -162,6 +175,7 @@ module DatadogAPIClient::V2
     # @return true if the model is valid
     # @!visibility private
     def valid?
+      return false if !@bindings.nil? && @bindings.length > 2
       return false if @capacity_microcents.nil?
       return false if @capacity_microcents < 1
       return false if @enforcement.nil?
@@ -171,6 +185,16 @@ module DatadogAPIClient::V2
       return false if !@warning_threshold.nil? && @warning_threshold <= 0
       return false if @window_policy.nil?
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param bindings [Object] Object to be assigned
+    # @!visibility private
+    def bindings=(bindings)
+      if !bindings.nil? && bindings.length > 2
+        fail ArgumentError, 'invalid value for "bindings", number of items must be less than or equal to 2.'
+      end
+      @bindings = bindings
     end
 
     # Custom attribute writer method with validation
@@ -258,6 +282,7 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          bindings == o.bindings &&
           capacity_microcents == o.capacity_microcents &&
           enforcement == o.enforcement &&
           name == o.name &&
@@ -275,7 +300,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [capacity_microcents, enforcement, name, selector, tags, team_id, track_existing, user_id, warning_threshold, window_policy, additional_properties].hash
+      [bindings, capacity_microcents, enforcement, name, selector, tags, team_id, track_existing, user_id, warning_threshold, window_policy, additional_properties].hash
     end
   end
 end

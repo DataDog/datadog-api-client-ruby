@@ -1321,6 +1321,8 @@ module DatadogAPIClient
           "v2.ai_gateway_budget_create_data" => "AiGatewayBudgetCreateData",
           "v2.ai_gateway_budget_create_request" => "AiGatewayBudgetCreateRequest",
           "v2.ai_gateway_budget_enforcement" => "AiGatewayBudgetEnforcement",
+          "v2.ai_gateway_budget_initial_binding" => "AiGatewayBudgetInitialBinding",
+          "v2.ai_gateway_budget_initial_relation" => "AiGatewayBudgetInitialRelation",
           "v2.ai_gateway_budget_instance_attributes" => "AiGatewayBudgetInstanceAttributes",
           "v2.ai_gateway_budget_instance_capacity_override_attributes" => "AiGatewayBudgetInstanceCapacityOverrideAttributes",
           "v2.ai_gateway_budget_instance_capacity_override_data" => "AiGatewayBudgetInstanceCapacityOverrideData",
