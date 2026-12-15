@@ -1514,6 +1514,8 @@ ScenariosModelMappings = {
             "body" => "CaseCreateRequest",
     },
     "v2.AggregateCases" => {
+            "from" => "Integer",
+            "to" => "Integer",
             "body" => "CaseAggregateRequest",
     },
     "v2.BulkUpdateCases" => {
