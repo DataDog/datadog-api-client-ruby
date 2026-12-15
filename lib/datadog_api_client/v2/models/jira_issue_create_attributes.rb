@@ -17,21 +17,24 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Jira issue creation attributes
+  # Jira issue creation attributes. Either set `template_id`, or set `jira_account_id`, `project_id`, and `issue_type_id`.
   class JiraIssueCreateAttributes
     include BaseGenericModel
 
-    # Additional Jira fields
+    # Additional Jira fields. When `template_id` is set, these fields override the fields the template fills in.
     attr_accessor :fields
 
-    # Jira issue type ID
-    attr_reader :issue_type_id
+    # Jira issue type ID. Required unless `template_id` is set. Ignored when `template_id` is set.
+    attr_accessor :issue_type_id
 
-    # Jira account ID
-    attr_reader :jira_account_id
+    # Jira account ID. Required unless `template_id` is set. Ignored when `template_id` is set.
+    attr_accessor :jira_account_id
 
-    # Jira project ID
-    attr_reader :project_id
+    # Jira project ID. Required unless `template_id` is set. Ignored when `template_id` is set.
+    attr_accessor :project_id
+
+    # ID of the Jira integration template to create the issue from. The template supplies the Jira account, project, issue type, and fields. It must be a Jira template for cases, and the work item must be a case that doesn't already sync with another ticket.
+    attr_accessor :template_id
 
     attr_accessor :additional_properties
 
@@ -42,7 +45,8 @@ module DatadogAPIClient::V2
         :'fields' => :'fields',
         :'issue_type_id' => :'issue_type_id',
         :'jira_account_id' => :'jira_account_id',
-        :'project_id' => :'project_id'
+        :'project_id' => :'project_id',
+        :'template_id' => :'template_id'
       }
     end
 
@@ -53,7 +57,8 @@ module DatadogAPIClient::V2
         :'fields' => :'Hash<String, Object>',
         :'issue_type_id' => :'String',
         :'jira_account_id' => :'String',
-        :'project_id' => :'String'
+        :'project_id' => :'String',
+        :'template_id' => :'UUID'
       }
     end
 
@@ -90,46 +95,10 @@ module DatadogAPIClient::V2
       if attributes.key?(:'project_id')
         self.project_id = attributes[:'project_id']
       end
-    end
 
-    # Check to see if the all the properties in the model are valid
-    # @return true if the model is valid
-    # @!visibility private
-    def valid?
-      return false if @issue_type_id.nil?
-      return false if @jira_account_id.nil?
-      return false if @project_id.nil?
-      true
-    end
-
-    # Custom attribute writer method with validation
-    # @param issue_type_id [Object] Object to be assigned
-    # @!visibility private
-    def issue_type_id=(issue_type_id)
-      if issue_type_id.nil?
-        fail ArgumentError, 'invalid value for "issue_type_id", issue_type_id cannot be nil.'
+      if attributes.key?(:'template_id')
+        self.template_id = attributes[:'template_id']
       end
-      @issue_type_id = issue_type_id
-    end
-
-    # Custom attribute writer method with validation
-    # @param jira_account_id [Object] Object to be assigned
-    # @!visibility private
-    def jira_account_id=(jira_account_id)
-      if jira_account_id.nil?
-        fail ArgumentError, 'invalid value for "jira_account_id", jira_account_id cannot be nil.'
-      end
-      @jira_account_id = jira_account_id
-    end
-
-    # Custom attribute writer method with validation
-    # @param project_id [Object] Object to be assigned
-    # @!visibility private
-    def project_id=(project_id)
-      if project_id.nil?
-        fail ArgumentError, 'invalid value for "project_id", project_id cannot be nil.'
-      end
-      @project_id = project_id
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -162,6 +131,7 @@ module DatadogAPIClient::V2
           issue_type_id == o.issue_type_id &&
           jira_account_id == o.jira_account_id &&
           project_id == o.project_id &&
+          template_id == o.template_id &&
           additional_properties == o.additional_properties
     end
 
@@ -169,7 +139,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [fields, issue_type_id, jira_account_id, project_id, additional_properties].hash
+      [fields, issue_type_id, jira_account_id, project_id, template_id, additional_properties].hash
     end
   end
 end

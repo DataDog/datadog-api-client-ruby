@@ -8,13 +8,13 @@ api_instance = DatadogAPIClient::V2::CaseManagementAPI.new
 
 body = DatadogAPIClient::V2::JiraIssueCreateRequest.new({
   data: DatadogAPIClient::V2::JiraIssueCreateData.new({
+    type: DatadogAPIClient::V2::JiraIssueResourceType::ISSUES,
     attributes: DatadogAPIClient::V2::JiraIssueCreateAttributes.new({
-      fields: {},
-      issue_type_id: "10001",
       jira_account_id: "1234",
       project_id: "5678",
+      issue_type_id: "10001",
+      fields: {},
     }),
-    type: DatadogAPIClient::V2::JiraIssueResourceType::ISSUES,
   }),
 })
 p api_instance.create_case_jira_issue("case_id", body)
