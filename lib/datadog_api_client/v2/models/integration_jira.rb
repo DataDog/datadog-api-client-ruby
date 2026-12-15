@@ -21,17 +21,11 @@ module DatadogAPIClient::V2
   class IntegrationJira
     include BaseGenericModel
 
-    # Auto-creation settings for Jira issues from work items.
-    attr_accessor :auto_creation
+    # Configuration for creating Datadog work items from incoming Jira issues using the project's pinned Jira integration template.
+    attr_accessor :inbound_creation
 
-    # Whether Jira integration is enabled.
-    attr_accessor :enabled
-
-    # Metadata for connecting a Work Management project to a Jira project.
-    attr_accessor :metadata
-
-    # Synchronization configuration for Jira integration.
-    attr_accessor :sync
+    # Identifier of the Jira integration template pinned to this project as its default destination. Set to an empty string on update to clear the pin.
+    attr_accessor :template_id
 
     attr_accessor :additional_properties
 
@@ -39,10 +33,8 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
-        :'auto_creation' => :'auto_creation',
-        :'enabled' => :'enabled',
-        :'metadata' => :'metadata',
-        :'sync' => :'sync'
+        :'inbound_creation' => :'inbound_creation',
+        :'template_id' => :'template_id'
       }
     end
 
@@ -50,10 +42,8 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'auto_creation' => :'IntegrationJiraAutoCreation',
-        :'enabled' => :'Boolean',
-        :'metadata' => :'IntegrationJiraMetadata',
-        :'sync' => :'IntegrationJiraSync'
+        :'inbound_creation' => :'IntegrationJiraInboundCreation',
+        :'template_id' => :'String'
       }
     end
 
@@ -75,20 +65,12 @@ module DatadogAPIClient::V2
         end
       }
 
-      if attributes.key?(:'auto_creation')
-        self.auto_creation = attributes[:'auto_creation']
+      if attributes.key?(:'inbound_creation')
+        self.inbound_creation = attributes[:'inbound_creation']
       end
 
-      if attributes.key?(:'enabled')
-        self.enabled = attributes[:'enabled']
-      end
-
-      if attributes.key?(:'metadata')
-        self.metadata = attributes[:'metadata']
-      end
-
-      if attributes.key?(:'sync')
-        self.sync = attributes[:'sync']
+      if attributes.key?(:'template_id')
+        self.template_id = attributes[:'template_id']
       end
     end
 
@@ -118,10 +100,8 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          auto_creation == o.auto_creation &&
-          enabled == o.enabled &&
-          metadata == o.metadata &&
-          sync == o.sync &&
+          inbound_creation == o.inbound_creation &&
+          template_id == o.template_id &&
           additional_properties == o.additional_properties
     end
 
@@ -129,7 +109,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [auto_creation, enabled, metadata, sync, additional_properties].hash
+      [inbound_creation, template_id, additional_properties].hash
     end
   end
 end

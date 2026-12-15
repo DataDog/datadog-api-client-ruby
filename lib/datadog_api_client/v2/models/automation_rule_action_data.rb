@@ -30,6 +30,12 @@ module DatadogAPIClient::V2
     # The handle of the Datadog workflow to execute. Required when the action type is `EXECUTE_WORKFLOW`.
     attr_accessor :handle
 
+    # Target third-party integration type for a `ROUTE_TO_INTEGRATION` action. Derived server-side from the referenced integration template.
+    attr_accessor :integration_type
+
+    # Identifier of the integration template to route matching work items to. Required when the action type is `ROUTE_TO_INTEGRATION`.
+    attr_accessor :template_id
+
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -38,7 +44,9 @@ module DatadogAPIClient::V2
       {
         :'agent_type' => :'agent_type',
         :'assigned_agent_id' => :'assigned_agent_id',
-        :'handle' => :'handle'
+        :'handle' => :'handle',
+        :'integration_type' => :'integration_type',
+        :'template_id' => :'template_id'
       }
     end
 
@@ -48,7 +56,9 @@ module DatadogAPIClient::V2
       {
         :'agent_type' => :'String',
         :'assigned_agent_id' => :'String',
-        :'handle' => :'String'
+        :'handle' => :'String',
+        :'integration_type' => :'AutomationRuleActionIntegrationType',
+        :'template_id' => :'UUID'
       }
     end
 
@@ -81,6 +91,14 @@ module DatadogAPIClient::V2
       if attributes.key?(:'handle')
         self.handle = attributes[:'handle']
       end
+
+      if attributes.key?(:'integration_type')
+        self.integration_type = attributes[:'integration_type']
+      end
+
+      if attributes.key?(:'template_id')
+        self.template_id = attributes[:'template_id']
+      end
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -112,6 +130,8 @@ module DatadogAPIClient::V2
           agent_type == o.agent_type &&
           assigned_agent_id == o.assigned_agent_id &&
           handle == o.handle &&
+          integration_type == o.integration_type &&
+          template_id == o.template_id &&
           additional_properties == o.additional_properties
     end
 
@@ -119,7 +139,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [agent_type, assigned_agent_id, handle, additional_properties].hash
+      [agent_type, assigned_agent_id, handle, integration_type, template_id, additional_properties].hash
     end
   end
 end

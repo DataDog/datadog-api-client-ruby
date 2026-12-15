@@ -21,20 +21,8 @@ module DatadogAPIClient::V2
   class IntegrationServiceNow
     include BaseGenericModel
 
-    # Assignment group.
-    attr_accessor :assignment_group
-
-    # Auto-creation settings for ServiceNow incidents from work items.
-    attr_accessor :auto_creation
-
-    # Whether ServiceNow integration is enabled.
-    attr_accessor :enabled
-
-    # ServiceNow instance name.
-    attr_accessor :instance_name
-
-    # Synchronization configuration for ServiceNow integration.
-    attr_accessor :sync_config
+    # Identifier of the ServiceNow integration template pinned to this project as its default destination. Set to an empty string on update to clear the pin.
+    attr_accessor :template_id
 
     attr_accessor :additional_properties
 
@@ -42,11 +30,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
-        :'assignment_group' => :'assignment_group',
-        :'auto_creation' => :'auto_creation',
-        :'enabled' => :'enabled',
-        :'instance_name' => :'instance_name',
-        :'sync_config' => :'sync_config'
+        :'template_id' => :'template_id'
       }
     end
 
@@ -54,11 +38,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'assignment_group' => :'String',
-        :'auto_creation' => :'IntegrationServiceNowAutoCreation',
-        :'enabled' => :'Boolean',
-        :'instance_name' => :'String',
-        :'sync_config' => :'IntegrationServiceNowSyncConfig'
+        :'template_id' => :'String'
       }
     end
 
@@ -80,24 +60,8 @@ module DatadogAPIClient::V2
         end
       }
 
-      if attributes.key?(:'assignment_group')
-        self.assignment_group = attributes[:'assignment_group']
-      end
-
-      if attributes.key?(:'auto_creation')
-        self.auto_creation = attributes[:'auto_creation']
-      end
-
-      if attributes.key?(:'enabled')
-        self.enabled = attributes[:'enabled']
-      end
-
-      if attributes.key?(:'instance_name')
-        self.instance_name = attributes[:'instance_name']
-      end
-
-      if attributes.key?(:'sync_config')
-        self.sync_config = attributes[:'sync_config']
+      if attributes.key?(:'template_id')
+        self.template_id = attributes[:'template_id']
       end
     end
 
@@ -127,11 +91,7 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          assignment_group == o.assignment_group &&
-          auto_creation == o.auto_creation &&
-          enabled == o.enabled &&
-          instance_name == o.instance_name &&
-          sync_config == o.sync_config &&
+          template_id == o.template_id &&
           additional_properties == o.additional_properties
     end
 
@@ -139,7 +99,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [assignment_group, auto_creation, enabled, instance_name, sync_config, additional_properties].hash
+      [template_id, additional_properties].hash
     end
   end
 end

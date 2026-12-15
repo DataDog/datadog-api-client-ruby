@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The work item event that activates the automation rule.
+  # The work item event that activates the automation rule. `CASE_UPDATED` is supported with `ROUTE_TO_INTEGRATION` rules.
   class AutomationRuleTriggerType
     include BaseEnumModel
 
@@ -27,5 +27,7 @@ module DatadogAPIClient::V2
     EVENT_CORRELATION_SIGNAL_CORRELATED = "EVENT_CORRELATION_SIGNAL_CORRELATED".freeze
     CASE_REVIEW_APPROVED = "CASE_REVIEW_APPROVED".freeze
     COMMENT_ADDED = "COMMENT_ADDED".freeze
+    CASE_MOVED_TO_PROJECT = "CASE_MOVED_TO_PROJECT".freeze
+    CASE_UPDATED = "CASE_UPDATED".freeze
   end
 end
