@@ -24,13 +24,13 @@ module DatadogAPIClient::V1
     # The monitor `CRITICAL` threshold.
     attr_accessor :critical
 
-    # Query evaluated as a dynamic `CRITICAL` threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds. This field is in preview.
+    # Query evaluated as a dynamic `CRITICAL` threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds.
     attr_accessor :critical_query
 
     # The monitor `CRITICAL` recovery threshold.
     attr_accessor :critical_recovery
 
-    # Query evaluated as a dynamic `CRITICAL` recovery threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds. This field is in preview.
+    # Query evaluated as a dynamic `CRITICAL` recovery threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds.
     attr_accessor :critical_recovery_query
 
     # The monitor `OK` threshold.
