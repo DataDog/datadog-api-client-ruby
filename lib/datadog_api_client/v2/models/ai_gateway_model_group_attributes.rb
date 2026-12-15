@@ -27,6 +27,14 @@ module DatadogAPIClient::V2
     # Time when the resource was created.
     attr_reader :created_at
 
+    # Whether `expires_at` has passed. An expired model group grants no access until its expiry is moved or
+    # removed; its members fall back to their other model groups or the default model group.
+    attr_accessor :expired
+
+    # Time when the model group stops granting access, for a time-limited trial. Null means the model group never
+    # expires. Always null for the default model group.
+    attr_accessor :expires_at
+
     # Maximum reasoning level permitted by a model group.
     attr_accessor :max_reasoning_level
 
@@ -73,6 +81,8 @@ module DatadogAPIClient::V2
       {
         :'allow_fast_mode' => :'allow_fast_mode',
         :'created_at' => :'created_at',
+        :'expired' => :'expired',
+        :'expires_at' => :'expires_at',
         :'max_reasoning_level' => :'max_reasoning_level',
         :'model_ids' => :'model_ids',
         :'models' => :'models',
@@ -94,6 +104,8 @@ module DatadogAPIClient::V2
       {
         :'allow_fast_mode' => :'Boolean',
         :'created_at' => :'Time',
+        :'expired' => :'Boolean',
+        :'expires_at' => :'Time',
         :'max_reasoning_level' => :'AiGatewayNullableMaxReasoningLevel',
         :'model_ids' => :'Array<Integer>',
         :'models' => :'Array<AiGatewayModelGroupModel>',
@@ -113,6 +125,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_nullable
       Set.new([
+        :'expires_at',
         :'max_reasoning_level',
       ])
     end
@@ -141,6 +154,14 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'created_at')
         self.created_at = attributes[:'created_at']
+      end
+
+      if attributes.key?(:'expired')
+        self.expired = attributes[:'expired']
+      end
+
+      if attributes.key?(:'expires_at')
+        self.expires_at = attributes[:'expires_at']
       end
 
       if attributes.key?(:'max_reasoning_level')
@@ -347,6 +368,8 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           allow_fast_mode == o.allow_fast_mode &&
           created_at == o.created_at &&
+          expired == o.expired &&
+          expires_at == o.expires_at &&
           max_reasoning_level == o.max_reasoning_level &&
           model_ids == o.model_ids &&
           models == o.models &&
@@ -366,7 +389,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [allow_fast_mode, created_at, max_reasoning_level, model_ids, models, models_restricted, name, provider_ids, providers, providers_restricted, revision, routing_rules, routing_rules_restricted, updated_at, additional_properties].hash
+      [allow_fast_mode, created_at, expired, expires_at, max_reasoning_level, model_ids, models, models_restricted, name, provider_ids, providers, providers_restricted, revision, routing_rules, routing_rules_restricted, updated_at, additional_properties].hash
     end
   end
 end
