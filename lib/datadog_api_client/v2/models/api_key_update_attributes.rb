@@ -25,7 +25,7 @@ module DatadogAPIClient::V2
     attr_accessor :category
 
     # Name of the API key.
-    attr_reader :name
+    attr_accessor :name
 
     # Whether the API key can enroll a Private Action Runner.
     attr_accessor :private_action_runner_enroll_enabled
@@ -90,24 +90,6 @@ module DatadogAPIClient::V2
       if attributes.key?(:'remote_config_read_enabled')
         self.remote_config_read_enabled = attributes[:'remote_config_read_enabled']
       end
-    end
-
-    # Check to see if the all the properties in the model are valid
-    # @return true if the model is valid
-    # @!visibility private
-    def valid?
-      return false if @name.nil?
-      true
-    end
-
-    # Custom attribute writer method with validation
-    # @param name [Object] Object to be assigned
-    # @!visibility private
-    def name=(name)
-      if name.nil?
-        fail ArgumentError, 'invalid value for "name", name cannot be nil.'
-      end
-      @name = name
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
