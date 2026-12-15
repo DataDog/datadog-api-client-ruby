@@ -21,6 +21,9 @@ module DatadogAPIClient::V1
   class MonitorFormulaAndFunctionDataJobsMonitorOptions
     include BaseGenericModel
 
+    # Deprecated compatibility option retained for existing configurations.
+    # Has no effect without organization-level enablement; contact Datadog Support before new use.
+    # Preserve existing values until a coordinated migration is available.
     # Alert separately for each failed run instead of on the count of trailing failures.
     # Only supported for `failed_runs` monitors with the `aastra` query dialect. It requires
     # a `> 0` threshold with no warning threshold, an evaluation window of at most two days,
