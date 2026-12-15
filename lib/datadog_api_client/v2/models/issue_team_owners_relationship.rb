@@ -21,7 +21,8 @@ module DatadogAPIClient::V2
   class IssueTeamOwnersRelationship
     include BaseGenericModel
 
-    # Array of teams that are owners of the issue.
+    # Array of teams that own the issue. The team that owns the issue's `service` is not listed; look it up in the
+    # Software Catalog.
     attr_reader :data
 
     attr_accessor :additional_properties

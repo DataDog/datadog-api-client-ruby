@@ -3440,6 +3440,14 @@ ScenariosModelMappings = {
             "issue_id" => "String",
             "body" => "IssueUpdateStateRequest",
     },
+    "v2.AddErrorTrackingIssueTeamOwner" => {
+            "issue_id" => "String",
+            "body" => "IssueAddTeamOwnerRequest",
+    },
+    "v2.RemoveErrorTrackingIssueTeamOwner" => {
+            "issue_id" => "String",
+            "team_id" => "String",
+    },
     "v2.GetEUDMDevices" => {
             "bssid" => "Array<String>",
             "page_limit" => "Integer",
