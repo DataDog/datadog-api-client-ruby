@@ -24,6 +24,9 @@ module DatadogAPIClient::V2
     # Team identifier.
     attr_reader :id
 
+    # Details of the team's ownership of the issue.
+    attr_accessor :meta
+
     # Type of the object.
     attr_reader :type
 
@@ -34,6 +37,7 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'id' => :'id',
+        :'meta' => :'meta',
         :'type' => :'type'
       }
     end
@@ -43,6 +47,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'id' => :'String',
+        :'meta' => :'IssueTeamReferenceMeta',
         :'type' => :'IssueTeamType'
       }
     end
@@ -67,6 +72,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'id')
         self.id = attributes[:'id']
+      end
+
+      if attributes.key?(:'meta')
+        self.meta = attributes[:'meta']
       end
 
       if attributes.key?(:'type')
@@ -130,6 +139,7 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           id == o.id &&
+          meta == o.meta &&
           type == o.type &&
           additional_properties == o.additional_properties
     end
@@ -138,7 +148,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [id, type, additional_properties].hash
+      [id, meta, type, additional_properties].hash
     end
   end
 end

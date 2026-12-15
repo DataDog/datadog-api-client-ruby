@@ -23,6 +23,85 @@ module DatadogAPIClient::V2
       @api_client = api_client
     end
 
+    # Add a team owner to an issue.
+    #
+    # @see #add_error_tracking_issue_team_owner_with_http_info
+    def add_error_tracking_issue_team_owner(issue_id, body, opts = {})
+      data, _status_code, _headers = add_error_tracking_issue_team_owner_with_http_info(issue_id, body, opts)
+      data
+    end
+
+    # Add a team owner to an issue.
+    #
+    # Add a team as an owner of an issue by `issue_id`, with the `manual` reason. Adding a team that already owns the
+    # issue keeps its current reason. The response includes the issue's team owners.
+    #
+    # @param issue_id [String] The identifier of the issue.
+    # @param body [IssueAddTeamOwnerRequest] Team to add as an owner of the issue.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(IssueResponse, Integer, Hash)>] IssueResponse data, response status code and response headers
+    def add_error_tracking_issue_team_owner_with_http_info(issue_id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.add_error_tracking_issue_team_owner".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.add_error_tracking_issue_team_owner")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.add_error_tracking_issue_team_owner"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ErrorTrackingAPI.add_error_tracking_issue_team_owner ...'
+      end
+      # verify the required parameter 'issue_id' is set
+      if @api_client.config.client_side_validation && issue_id.nil?
+        fail ArgumentError, "Missing the required parameter 'issue_id' when calling ErrorTrackingAPI.add_error_tracking_issue_team_owner"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling ErrorTrackingAPI.add_error_tracking_issue_team_owner"
+      end
+      # resource path
+      local_var_path = '/api/v2/error-tracking/issues/{issue_id}/team_owners'.sub('{issue_id}', CGI.escape(issue_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'IssueResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :add_error_tracking_issue_team_owner,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ErrorTrackingAPI#add_error_tracking_issue_team_owner\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Remove the assignee of an issue.
     #
     # @see #delete_issue_assignee_with_http_info
@@ -395,6 +474,83 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ErrorTrackingAPI#list_error_tracking_skip_reasons\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Remove a team owner from an issue.
+    #
+    # @see #remove_error_tracking_issue_team_owner_with_http_info
+    def remove_error_tracking_issue_team_owner(issue_id, team_id, opts = {})
+      remove_error_tracking_issue_team_owner_with_http_info(issue_id, team_id, opts)
+      nil
+    end
+
+    # Remove a team owner from an issue.
+    #
+    # Remove a team from the owners of an issue by `issue_id` and `team_id`, whatever its ownership reason. Automatic
+    # ownership does not add the team back. Removing a team that does not own the issue succeeds.
+    #
+    # @param issue_id [String] The identifier of the issue.
+    # @param team_id [String] ID of the team to remove from the issue's owners.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def remove_error_tracking_issue_team_owner_with_http_info(issue_id, team_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.remove_error_tracking_issue_team_owner".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.remove_error_tracking_issue_team_owner")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.remove_error_tracking_issue_team_owner"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ErrorTrackingAPI.remove_error_tracking_issue_team_owner ...'
+      end
+      # verify the required parameter 'issue_id' is set
+      if @api_client.config.client_side_validation && issue_id.nil?
+        fail ArgumentError, "Missing the required parameter 'issue_id' when calling ErrorTrackingAPI.remove_error_tracking_issue_team_owner"
+      end
+      # verify the required parameter 'team_id' is set
+      if @api_client.config.client_side_validation && team_id.nil?
+        fail ArgumentError, "Missing the required parameter 'team_id' when calling ErrorTrackingAPI.remove_error_tracking_issue_team_owner"
+      end
+      # resource path
+      local_var_path = '/api/v2/error-tracking/issues/{issue_id}/team_owners/{team_id}'.sub('{issue_id}', CGI.escape(issue_id.to_s).gsub('%2F', '/')).sub('{team_id}', CGI.escape(team_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :remove_error_tracking_issue_team_owner,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ErrorTrackingAPI#remove_error_tracking_issue_team_owner\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
