@@ -5599,6 +5599,25 @@ ScenariosModelMappings = {
     "v2.ListMetricMetadata" => {
             "filter_metric_name" => "String",
     },
+    "v2.ListMetricTagAggregationEstimates" => {
+            "filter_metric_name" => "String",
+    },
+    "v2.CreateTagAggregationRule" => {
+            "body" => "MetricTagAggregationRuleCreateRequest",
+    },
+    "v2.DeleteTagAggregationRule" => {
+            "id" => "String",
+    },
+    "v2.GetTagAggregationRule" => {
+            "id" => "String",
+            "page_offset" => "Integer",
+            "page_limit" => "Integer",
+            "filter_search" => "String",
+    },
+    "v2.UpdateTagAggregationRule" => {
+            "id" => "String",
+            "body" => "MetricTagAggregationRuleUpdateRequest",
+    },
     "v2.ListTagIndexingRules" => {
             "page_limit" => "Integer",
             "page_offset" => "Integer",
