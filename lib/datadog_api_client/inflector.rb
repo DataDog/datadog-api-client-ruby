@@ -3716,6 +3716,8 @@ module DatadogAPIClient
           "v2.deployment_gates_monitor_rule" => "DeploymentGatesMonitorRule",
           "v2.deployment_gates_monitor_rule_options" => "DeploymentGatesMonitorRuleOptions",
           "v2.deployment_gates_monitor_rule_type" => "DeploymentGatesMonitorRuleType",
+          "v2.deployment_gates_rule_recommendation" => "DeploymentGatesRuleRecommendation",
+          "v2.deployment_gates_rule_recommendation_action" => "DeploymentGatesRuleRecommendationAction",
           "v2.deployment_gates_rule_response" => "DeploymentGatesRuleResponse",
           "v2.deployment_metadata" => "DeploymentMetadata",
           "v2.deployment_relationship" => "DeploymentRelationship",

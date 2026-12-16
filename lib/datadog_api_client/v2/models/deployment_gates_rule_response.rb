@@ -33,6 +33,12 @@ module DatadogAPIClient::V2
     # The reason for the rule result, if applicable.
     attr_accessor :reason
 
+    # The follow-up action suggested for a failed Bits Deployment Analysis rule.
+    # Only set when a Bits Deployment Analysis rule fails, including in dry-run mode.
+    # Recommendations from dry-run rules or gates are informational; check both
+    # the rule-level and gate-level `dry_run` flags before acting on the action.
+    attr_accessor :recommendation
+
     # Summaries of the signals that Bits Deployment Analysis found relevant to the rule evaluation.
     attr_accessor :relevant_signals
 
@@ -52,6 +58,7 @@ module DatadogAPIClient::V2
         :'evidence' => :'evidence',
         :'name' => :'name',
         :'reason' => :'reason',
+        :'recommendation' => :'recommendation',
         :'relevant_signals' => :'relevant_signals',
         :'status' => :'status'
       }
@@ -65,6 +72,7 @@ module DatadogAPIClient::V2
         :'evidence' => :'Array<DeploymentGateRuleFailureEvidence>',
         :'name' => :'String',
         :'reason' => :'String',
+        :'recommendation' => :'DeploymentGatesRuleRecommendation',
         :'relevant_signals' => :'Array<String>',
         :'status' => :'DeploymentGatesEvaluationResultResponseAttributesGateStatus'
       }
@@ -104,6 +112,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'reason')
         self.reason = attributes[:'reason']
+      end
+
+      if attributes.key?(:'recommendation')
+        self.recommendation = attributes[:'recommendation']
       end
 
       if attributes.key?(:'relevant_signals')
@@ -147,6 +159,7 @@ module DatadogAPIClient::V2
           evidence == o.evidence &&
           name == o.name &&
           reason == o.reason &&
+          recommendation == o.recommendation &&
           relevant_signals == o.relevant_signals &&
           status == o.status &&
           additional_properties == o.additional_properties
@@ -156,7 +169,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [dry_run, evidence, name, reason, relevant_signals, status, additional_properties].hash
+      [dry_run, evidence, name, reason, recommendation, relevant_signals, status, additional_properties].hash
     end
   end
 end
