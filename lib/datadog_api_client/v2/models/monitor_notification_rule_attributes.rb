@@ -25,8 +25,13 @@ module DatadogAPIClient::V2
     # If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
     attr_accessor :bundle_config
 
-    # Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+    # Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamic_recipients`.
     attr_accessor :conditional_recipients
+
+    # Use dynamic recipients to route notifications to the owners of the team or service
+    # tagged on the monitor alert, instead of a fixed list of recipients.
+    # Cannot be used with `recipients` or `conditional_recipients`, or with an enabled `bundle_config`.
+    attr_accessor :dynamic_recipients
 
     # Specifies the matching criteria for monitor notifications.
     attr_accessor :filter
@@ -34,7 +39,7 @@ module DatadogAPIClient::V2
     # The name of the monitor notification rule.
     attr_reader :name
 
-    # A list of recipients to notify. Uses the same format as the monitor `message` field. Must not start with an '@'. Cannot be used with `conditional_recipients`.
+    # A list of recipients to notify. Uses the same format as the monitor `message` field. Must not start with an '@'. Cannot be used with `conditional_recipients` or `dynamic_recipients`.
     attr_reader :recipients
 
     # Additional options for the monitor notification rule.
@@ -46,6 +51,7 @@ module DatadogAPIClient::V2
       {
         :'bundle_config' => :'bundle_config',
         :'conditional_recipients' => :'conditional_recipients',
+        :'dynamic_recipients' => :'dynamic_recipients',
         :'filter' => :'filter',
         :'name' => :'name',
         :'recipients' => :'recipients',
@@ -59,6 +65,7 @@ module DatadogAPIClient::V2
       {
         :'bundle_config' => :'MonitorNotificationRuleBundleConfig',
         :'conditional_recipients' => :'MonitorNotificationRuleConditionalRecipients',
+        :'dynamic_recipients' => :'MonitorNotificationRuleDynamicRecipients',
         :'filter' => :'MonitorNotificationRuleFilter',
         :'name' => :'String',
         :'recipients' => :'Array<String>',
@@ -88,6 +95,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'conditional_recipients')
         self.conditional_recipients = attributes[:'conditional_recipients']
+      end
+
+      if attributes.key?(:'dynamic_recipients')
+        self.dynamic_recipients = attributes[:'dynamic_recipients']
       end
 
       if attributes.key?(:'filter')
@@ -158,6 +169,7 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           bundle_config == o.bundle_config &&
           conditional_recipients == o.conditional_recipients &&
+          dynamic_recipients == o.dynamic_recipients &&
           filter == o.filter &&
           name == o.name &&
           recipients == o.recipients &&
@@ -168,7 +180,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [bundle_config, conditional_recipients, filter, name, recipients, rule_options].hash
+      [bundle_config, conditional_recipients, dynamic_recipients, filter, name, recipients, rule_options].hash
     end
   end
 end
