@@ -52,6 +52,7 @@ module DatadogAPIClient::V2
           :'ObservabilityPipelineSumoLogicDestination',
           :'ObservabilityPipelineSyslogNgDestination',
           :'ObservabilityPipelineDatabricksZerobusDestination',
+          :'ObservabilityPipelineXsiamDestination',
           :'ObservabilityPipelineDatadogMetricsDestination',
           :'ObservabilityPipelinePrometheusRemoteWriteDestination',
           :'ObservabilityPipelineSplunkHecMetricsDestination',
