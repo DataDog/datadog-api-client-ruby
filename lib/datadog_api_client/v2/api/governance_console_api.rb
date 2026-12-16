@@ -23,6 +23,160 @@ module DatadogAPIClient::V2
       @api_client = api_client
     end
 
+    # Create a telemetry quota.
+    #
+    # @see #create_telemetry_quota_with_http_info
+    def create_telemetry_quota(body, opts = {})
+      data, _status_code, _headers = create_telemetry_quota_with_http_info(body, opts)
+      data
+    end
+
+    # Create a telemetry quota.
+    #
+    # Create a telemetry quota that caps how many events of one telemetry origin the
+    # organization ingests in each daily or monthly window. Once usage passes the configured
+    # thresholds, the quota can send notifications, sample events, or drop events.
+    #
+    # An organization can have one quota for each combination of origin and granularity; creating
+    # another returns `409 Conflict`. An organization can have at most 100 quotas.
+    #
+    # Requires the `telemetry_quota_write` permission. Creating a quota that samples or drops events
+    # (with `sampling_rate` and `sampling_threshold`, or `dropping_threshold`) also requires the
+    # `telemetry_quotas_enforce` permission.
+    #
+    # @param body [TelemetryQuotaCreateRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(TelemetryQuotaResponse, Integer, Hash)>] TelemetryQuotaResponse data, response status code and response headers
+    def create_telemetry_quota_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.create_telemetry_quota".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_telemetry_quota")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_telemetry_quota"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: GovernanceConsoleAPI.create_telemetry_quota ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling GovernanceConsoleAPI.create_telemetry_quota"
+      end
+      # resource path
+      local_var_path = '/api/v2/governance/telemetry_quotas'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'TelemetryQuotaResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :create_telemetry_quota,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: GovernanceConsoleAPI#create_telemetry_quota\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Delete a telemetry quota.
+    #
+    # @see #delete_telemetry_quota_with_http_info
+    def delete_telemetry_quota(quota_id, opts = {})
+      delete_telemetry_quota_with_http_info(quota_id, opts)
+      nil
+    end
+
+    # Delete a telemetry quota.
+    #
+    # Delete a telemetry quota. The quota stops being enforced. Requires the
+    # `telemetry_quota_write` permission.
+    #
+    # @param quota_id [UUID] The unique identifier (UUID) of the telemetry quota.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def delete_telemetry_quota_with_http_info(quota_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.delete_telemetry_quota".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_telemetry_quota")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_telemetry_quota"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: GovernanceConsoleAPI.delete_telemetry_quota ...'
+      end
+      # verify the required parameter 'quota_id' is set
+      if @api_client.config.client_side_validation && quota_id.nil?
+        fail ArgumentError, "Missing the required parameter 'quota_id' when calling GovernanceConsoleAPI.delete_telemetry_quota"
+      end
+      # resource path
+      local_var_path = '/api/v2/governance/telemetry_quotas/{quota_id}'.sub('{quota_id}', CGI.escape(quota_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :delete_telemetry_quota,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: GovernanceConsoleAPI#delete_telemetry_quota\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get the Governance Console configuration.
     #
     # @see #get_governance_config_with_http_info
@@ -374,6 +528,78 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Get a telemetry quota.
+    #
+    # @see #get_telemetry_quota_with_http_info
+    def get_telemetry_quota(quota_id, opts = {})
+      data, _status_code, _headers = get_telemetry_quota_with_http_info(quota_id, opts)
+      data
+    end
+
+    # Get a telemetry quota.
+    #
+    # Retrieve a single telemetry quota by its unique identifier, with its current enforcement
+    # status. Requires the `telemetry_quota_read` permission.
+    #
+    # @param quota_id [UUID] The unique identifier (UUID) of the telemetry quota.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(TelemetryQuotaResponse, Integer, Hash)>] TelemetryQuotaResponse data, response status code and response headers
+    def get_telemetry_quota_with_http_info(quota_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_telemetry_quota".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_telemetry_quota")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_telemetry_quota"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: GovernanceConsoleAPI.get_telemetry_quota ...'
+      end
+      # verify the required parameter 'quota_id' is set
+      if @api_client.config.client_side_validation && quota_id.nil?
+        fail ArgumentError, "Missing the required parameter 'quota_id' when calling GovernanceConsoleAPI.get_telemetry_quota"
+      end
+      # resource path
+      local_var_path = '/api/v2/governance/telemetry_quotas/{quota_id}'.sub('{quota_id}', CGI.escape(quota_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'TelemetryQuotaResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_telemetry_quota,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: GovernanceConsoleAPI#get_telemetry_quota\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List control detections.
     #
     # @see #list_governance_control_detections_with_http_info
@@ -591,6 +817,73 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: GovernanceConsoleAPI#list_governance_insights\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List telemetry quotas.
+    #
+    # @see #list_telemetry_quotas_with_http_info
+    def list_telemetry_quotas(opts = {})
+      data, _status_code, _headers = list_telemetry_quotas_with_http_info(opts)
+      data
+    end
+
+    # List telemetry quotas.
+    #
+    # Retrieve all telemetry quotas configured for the organization, with the current
+    # enforcement status of each quota. Requires the `telemetry_quota_read` permission.
+    #
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(TelemetryQuotasResponse, Integer, Hash)>] TelemetryQuotasResponse data, response status code and response headers
+    def list_telemetry_quotas_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_telemetry_quotas".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_telemetry_quotas")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_telemetry_quotas"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: GovernanceConsoleAPI.list_telemetry_quotas ...'
+      end
+      # resource path
+      local_var_path = '/api/v2/governance/telemetry_quotas'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'TelemetryQuotasResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_telemetry_quotas,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: GovernanceConsoleAPI#list_telemetry_quotas\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -980,6 +1273,92 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Patch, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: GovernanceConsoleAPI#update_governance_notification_settings\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update a telemetry quota.
+    #
+    # @see #update_telemetry_quota_with_http_info
+    def update_telemetry_quota(quota_id, body, opts = {})
+      data, _status_code, _headers = update_telemetry_quota_with_http_info(quota_id, body, opts)
+      data
+    end
+
+    # Update a telemetry quota.
+    #
+    # Update a telemetry quota. Only the attributes present in the request are changed. The
+    # `origin` and `granularity` of a quota can't be changed; requests that include them are
+    # rejected. Send `0` for both `sampling_rate` and `sampling_threshold` to turn off sampling, or
+    # `0` for `dropping_threshold` to turn off dropping. `notification_thresholds` replaces the
+    # whole list.
+    #
+    # Requires the `telemetry_quota_write` permission. Adding sampling or dropping to a quota, or
+    # re-enabling a quota that samples or drops events, also requires the `telemetry_quotas_enforce`
+    # permission.
+    #
+    # @param quota_id [UUID] The unique identifier (UUID) of the telemetry quota.
+    # @param body [TelemetryQuotaUpdateRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(TelemetryQuotaResponse, Integer, Hash)>] TelemetryQuotaResponse data, response status code and response headers
+    def update_telemetry_quota_with_http_info(quota_id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_telemetry_quota".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_telemetry_quota")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_telemetry_quota"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: GovernanceConsoleAPI.update_telemetry_quota ...'
+      end
+      # verify the required parameter 'quota_id' is set
+      if @api_client.config.client_side_validation && quota_id.nil?
+        fail ArgumentError, "Missing the required parameter 'quota_id' when calling GovernanceConsoleAPI.update_telemetry_quota"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling GovernanceConsoleAPI.update_telemetry_quota"
+      end
+      # resource path
+      local_var_path = '/api/v2/governance/telemetry_quotas/{quota_id}'.sub('{quota_id}', CGI.escape(quota_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'TelemetryQuotaResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_telemetry_quota,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Patch, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: GovernanceConsoleAPI#update_telemetry_quota\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
