@@ -22,7 +22,7 @@ module DatadogAPIClient::V2
   class MonitorNotificationRuleCondition
     include BaseGenericModel
 
-    # A list of recipients to notify. Uses the same format as the monitor `message` field. Must not start with an '@'. Cannot be used with `conditional_recipients`.
+    # A list of recipients to notify. Uses the same format as the monitor `message` field. Must not start with an '@'. Cannot be used with `conditional_recipients` or `dynamic_recipients`.
     attr_reader :recipients
 
     # Defines the condition under which the recipients are notified. Supported formats:
