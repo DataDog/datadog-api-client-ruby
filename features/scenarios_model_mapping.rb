@@ -4060,6 +4060,19 @@ ScenariosModelMappings = {
     "v2.UpdateGovernanceNotificationSettings" => {
             "body" => "GovernanceNotificationSettingsUpdateRequest",
     },
+    "v2.CreateTelemetryQuota" => {
+            "body" => "TelemetryQuotaCreateRequest",
+    },
+    "v2.DeleteTelemetryQuota" => {
+            "quota_id" => "UUID",
+    },
+    "v2.GetTelemetryQuota" => {
+            "quota_id" => "UUID",
+    },
+    "v2.UpdateTelemetryQuota" => {
+            "quota_id" => "UUID",
+            "body" => "TelemetryQuotaUpdateRequest",
+    },
     "v2.ListTagRules" => {
             "include_disabled" => "Boolean",
             "include_deleted" => "Boolean",
