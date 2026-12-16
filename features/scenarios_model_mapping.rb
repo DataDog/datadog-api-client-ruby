@@ -7263,6 +7263,24 @@ ScenariosModelMappings = {
             "knowledge_id" => "String",
             "body" => "SecurityAgentSituationalKnowledgeUpdateRequest",
     },
+    "v2.ListSecurityAgentSkills" => {
+            "filter_status" => "SecurityAgentSkillStatus",
+            "page_number" => "Integer",
+            "page_size" => "Integer",
+    },
+    "v2.CreateSecurityAgentSkill" => {
+            "body" => "SecurityAgentSkillCreateRequest",
+    },
+    "v2.DeleteSecurityAgentSkill" => {
+            "knowledge_id" => "String",
+    },
+    "v2.GetSecurityAgentSkill" => {
+            "knowledge_id" => "String",
+    },
+    "v2.UpdateSecurityAgentSkill" => {
+            "knowledge_id" => "String",
+            "body" => "SecurityAgentSkillUpdateRequest",
+    },
     "v2.ReorderScanningGroups" => {
             "body" => "SensitiveDataScannerConfigRequest",
     },
