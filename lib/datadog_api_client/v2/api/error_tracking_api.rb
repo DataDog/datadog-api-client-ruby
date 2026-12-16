@@ -266,7 +266,7 @@ module DatadogAPIClient::V2
     #
     # @param issue_id [String] The identifier of the issue.
     # @param opts [Hash] the optional parameters
-    # @option opts [Array<GetIssueIncludeQueryParameterItem>] :include Comma-separated list of relationship objects that should be included in the response. Possible values are `assignee`, `bits_investigation`, `case`, `lifecycle`, `pull_requests`, `samples`, `team_owners`, and `watches`. Values must not contain spaces. `case` and `assignee` return nothing, without an error, if the caller lacks the `cases_read` permission.
+    # @option opts [Array<GetIssueIncludeQueryParameterItem>] :include Comma-separated list of relationship objects that should be included in the response. Possible values are `assignee`, `bits_investigation`, `case`, `lifecycle`, `pull_requests`, `samples`, `team_owners`, and `watches`. Values must not contain spaces. `case` and `assignee` return nothing, without an error, if the caller lacks the `cases_read` permission. `case` doesn't include the case's comments: read them with the Case Management `ListCaseTimeline` endpoint, using the case ID.
     # @option opts [Array<IssueSampleBias>] :filter_samples_biases Comma-separated list of biases used to pick the samples returned with `include=samples`. Requires `include=samples`. Defaults to all biases.
     # @return [Array<(IssueResponse, Integer, Hash)>] IssueResponse data, response status code and response headers
     def get_issue_with_http_info(issue_id, opts = {})
