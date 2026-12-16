@@ -17,9 +17,12 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Represents the top-level data object for team routing rules, containing the ID, relationships, and resource type.
+  # Represents the top-level data object for team routing rules, containing the ID, attributes, relationships, and resource type.
   class TeamRoutingRulesData
     include BaseGenericModel
+
+    # Attributes for the team routing-rules entry-point rule.
+    attr_accessor :attributes
 
     # Specifies the unique identifier of this team routing rules record.
     attr_accessor :id
@@ -36,6 +39,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'attributes' => :'attributes',
         :'id' => :'id',
         :'relationships' => :'relationships',
         :'type' => :'type'
@@ -46,6 +50,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'attributes' => :'TeamRoutingRulesDataAttributes',
         :'id' => :'String',
         :'relationships' => :'TeamRoutingRulesDataRelationships',
         :'type' => :'TeamRoutingRulesDataType'
@@ -69,6 +74,10 @@ module DatadogAPIClient::V2
           h[k.to_sym] = v
         end
       }
+
+      if attributes.key?(:'attributes')
+        self.attributes = attributes[:'attributes']
+      end
 
       if attributes.key?(:'id')
         self.id = attributes[:'id']
@@ -127,6 +136,7 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          attributes == o.attributes &&
           id == o.id &&
           relationships == o.relationships &&
           type == o.type &&
@@ -137,7 +147,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [id, relationships, type, additional_properties].hash
+      [attributes, id, relationships, type, additional_properties].hash
     end
   end
 end

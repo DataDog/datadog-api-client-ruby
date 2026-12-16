@@ -30,6 +30,9 @@ module DatadogAPIClient::V2
     # Time restrictions during which the routing rule is active. Outside of these hours, the rule does not match and routing continues to subsequent rules. This is mutually exclusive with the action-level `support_hours` field.
     attr_accessor :time_restriction
 
+    # Transformations to apply when this routing rule matches. A rule can include up to five transformations.
+    attr_reader :transformations
+
     # Specifies the level of urgency for a routing rule (low, high, or dynamic).
     attr_accessor :urgency
 
@@ -42,6 +45,7 @@ module DatadogAPIClient::V2
         :'actions' => :'actions',
         :'query' => :'query',
         :'time_restriction' => :'time_restriction',
+        :'transformations' => :'transformations',
         :'urgency' => :'urgency'
       }
     end
@@ -53,6 +57,7 @@ module DatadogAPIClient::V2
         :'actions' => :'Array<RoutingRuleAction>',
         :'query' => :'String',
         :'time_restriction' => :'TimeRestrictions',
+        :'transformations' => :'Array<RoutingRuleTransformation>',
         :'urgency' => :'Urgency'
       }
     end
@@ -89,9 +94,33 @@ module DatadogAPIClient::V2
         self.time_restriction = attributes[:'time_restriction']
       end
 
+      if attributes.key?(:'transformations')
+        if (value = attributes[:'transformations']).is_a?(Array)
+          self.transformations = value
+        end
+      end
+
       if attributes.key?(:'urgency')
         self.urgency = attributes[:'urgency']
       end
+    end
+
+    # Check to see if the all the properties in the model are valid
+    # @return true if the model is valid
+    # @!visibility private
+    def valid?
+      return false if !@transformations.nil? && @transformations.length > 5
+      true
+    end
+
+    # Custom attribute writer method with validation
+    # @param transformations [Object] Object to be assigned
+    # @!visibility private
+    def transformations=(transformations)
+      if !transformations.nil? && transformations.length > 5
+        fail ArgumentError, 'invalid value for "transformations", number of items must be less than or equal to 5.'
+      end
+      @transformations = transformations
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -123,6 +152,7 @@ module DatadogAPIClient::V2
           actions == o.actions &&
           query == o.query &&
           time_restriction == o.time_restriction &&
+          transformations == o.transformations &&
           urgency == o.urgency &&
           additional_properties == o.additional_properties
     end
@@ -131,7 +161,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [actions, query, time_restriction, urgency, additional_properties].hash
+      [actions, query, time_restriction, transformations, urgency, additional_properties].hash
     end
   end
 end

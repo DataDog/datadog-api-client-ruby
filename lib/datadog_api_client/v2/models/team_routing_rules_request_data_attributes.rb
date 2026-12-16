@@ -24,13 +24,17 @@ module DatadogAPIClient::V2
     # A list of routing rule items that define how incoming Pages should be handled.
     attr_accessor :rules
 
+    # Transformations to apply to every Page routed to this team. These transformations are part of the entry-point rule, which runs before the configured routing rules, and are limited to five per rule.
+    attr_reader :transformations
+
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
     # @!visibility private
     def self.attribute_map
       {
-        :'rules' => :'rules'
+        :'rules' => :'rules',
+        :'transformations' => :'transformations'
       }
     end
 
@@ -38,7 +42,8 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'rules' => :'Array<TeamRoutingRulesRequestRule>'
+        :'rules' => :'Array<TeamRoutingRulesRequestRule>',
+        :'transformations' => :'Array<RoutingRuleTransformation>'
       }
     end
 
@@ -65,6 +70,30 @@ module DatadogAPIClient::V2
           self.rules = value
         end
       end
+
+      if attributes.key?(:'transformations')
+        if (value = attributes[:'transformations']).is_a?(Array)
+          self.transformations = value
+        end
+      end
+    end
+
+    # Check to see if the all the properties in the model are valid
+    # @return true if the model is valid
+    # @!visibility private
+    def valid?
+      return false if !@transformations.nil? && @transformations.length > 5
+      true
+    end
+
+    # Custom attribute writer method with validation
+    # @param transformations [Object] Object to be assigned
+    # @!visibility private
+    def transformations=(transformations)
+      if !transformations.nil? && transformations.length > 5
+        fail ArgumentError, 'invalid value for "transformations", number of items must be less than or equal to 5.'
+      end
+      @transformations = transformations
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -94,6 +123,7 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           rules == o.rules &&
+          transformations == o.transformations &&
           additional_properties == o.additional_properties
     end
 
@@ -101,7 +131,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [rules, additional_properties].hash
+      [rules, transformations, additional_properties].hash
     end
   end
 end

@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class TeamRoutingRules
     include BaseGenericModel
 
-    # Represents the top-level data object for team routing rules, containing the ID, relationships, and resource type.
+    # Represents the top-level data object for team routing rules, containing the ID, attributes, relationships, and resource type.
     attr_accessor :data
 
     # Provides related routing rules or other included resources.
