@@ -197,11 +197,16 @@ module DatadogAPIClient
       @http_proxypass = nil
       @logger = defined?(Rails) ? Rails.logger : Logger.new(STDOUT)
       @unstable_operations = {
+            "v2.create_fleet_config_policy_v2": false,
             "v2.create_fleet_schedule": false,
+            "v2.delete_fleet_config_policy_v2": false,
             "v2.delete_fleet_schedule": false,
+            "v2.get_fleet_config_policy_v2": false,
             "v2.list_fleet_agent_tracers": false,
+            "v2.list_fleet_config_policies_v2": false,
             "v2.list_fleet_tracers": false,
             "v2.trigger_fleet_schedule": false,
+            "v2.update_fleet_config_policy_v2": false,
             "v2.update_fleet_schedule": false,
             "v2.evaluate_ai_guard_request": false,
             "v2.create_annotation": false,
