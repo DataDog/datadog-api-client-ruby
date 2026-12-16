@@ -85,6 +85,10 @@ module DatadogAPIClient::V2
     # request over several days returns one row per recommendation per generation.
     attr_accessor :timestamp
 
+    # The Cloud Cost Management work item tracking the recommendation. Omitted when the recommendation
+    # has no work item. Use its `key` with the Case Management API to read or update the work item.
+    attr_accessor :work_item
+
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -106,7 +110,8 @@ module DatadogAPIClient::V2
         :'status' => :'status',
         :'tag' => :'tag',
         :'tags' => :'tags',
-        :'timestamp' => :'timestamp'
+        :'timestamp' => :'timestamp',
+        :'work_item' => :'work_item'
       }
     end
 
@@ -129,7 +134,8 @@ module DatadogAPIClient::V2
         :'status' => :'String',
         :'tag' => :'Hash<String, Array<String>>',
         :'tags' => :'Array<String>',
-        :'timestamp' => :'Time'
+        :'timestamp' => :'Time',
+        :'work_item' => :'CostRecommendationWorkItem'
       }
     end
 
@@ -218,6 +224,10 @@ module DatadogAPIClient::V2
       if attributes.key?(:'timestamp')
         self.timestamp = attributes[:'timestamp']
       end
+
+      if attributes.key?(:'work_item')
+        self.work_item = attributes[:'work_item']
+      end
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -262,6 +272,7 @@ module DatadogAPIClient::V2
           tag == o.tag &&
           tags == o.tags &&
           timestamp == o.timestamp &&
+          work_item == o.work_item &&
           additional_properties == o.additional_properties
     end
 
@@ -269,7 +280,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [cloud_provider, custom, daily_cost, dd_resource_key, effort, extra_fields, potential_daily_savings, recommendation_type, recommender_id, resource_id, resource_type, risk, status, tag, tags, timestamp, additional_properties].hash
+      [cloud_provider, custom, daily_cost, dd_resource_key, effort, extra_fields, potential_daily_savings, recommendation_type, recommender_id, resource_id, resource_type, risk, status, tag, tags, timestamp, work_item, additional_properties].hash
     end
   end
 end
