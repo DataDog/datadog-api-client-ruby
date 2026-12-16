@@ -11,6 +11,7 @@ body = DatadogAPIClient::V2::AiGatewayModelGroupUpdateRequest.new({
   data: DatadogAPIClient::V2::AiGatewayModelGroupUpdateData.new({
     attributes: DatadogAPIClient::V2::AiGatewayModelGroupUpdateAttributes.new({
       allow_fast_mode: true,
+      expires_at: nil,
       max_reasoning_level: DatadogAPIClient::V2::AiGatewayNullableMaxReasoningLevel::HIGH,
       model_ids: [
         101,

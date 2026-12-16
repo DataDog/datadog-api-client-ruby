@@ -27,6 +27,11 @@ module DatadogAPIClient::V2
     # Required when updating the default model group. Must match its current revision; a stale revision returns HTTP 409. Omit for named policies.
     attr_reader :expected_revision
 
+    # Time when the model group stops granting access. Stored in UTC at whole-second precision. Null removes the
+    # expiry. A time in the past expires the model group immediately. Omit to leave the expiry unchanged. The
+    # default model group cannot expire, so only null is accepted for it.
+    attr_accessor :expires_at
+
     # Maximum reasoning level permitted by a model group.
     attr_accessor :max_reasoning_level
 
@@ -50,6 +55,7 @@ module DatadogAPIClient::V2
       {
         :'allow_fast_mode' => :'allow_fast_mode',
         :'expected_revision' => :'expected_revision',
+        :'expires_at' => :'expires_at',
         :'max_reasoning_level' => :'max_reasoning_level',
         :'model_ids' => :'model_ids',
         :'name' => :'name',
@@ -64,6 +70,7 @@ module DatadogAPIClient::V2
       {
         :'allow_fast_mode' => :'Boolean',
         :'expected_revision' => :'Integer',
+        :'expires_at' => :'Time',
         :'max_reasoning_level' => :'AiGatewayNullableMaxReasoningLevel',
         :'model_ids' => :'Array<Integer>',
         :'name' => :'String',
@@ -76,6 +83,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_nullable
       Set.new([
+        :'expires_at',
         :'max_reasoning_level',
       ])
     end
@@ -104,6 +112,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'expected_revision')
         self.expected_revision = attributes[:'expected_revision']
+      end
+
+      if attributes.key?(:'expires_at')
+        self.expires_at = attributes[:'expires_at']
       end
 
       if attributes.key?(:'max_reasoning_level')
@@ -194,6 +206,7 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           allow_fast_mode == o.allow_fast_mode &&
           expected_revision == o.expected_revision &&
+          expires_at == o.expires_at &&
           max_reasoning_level == o.max_reasoning_level &&
           model_ids == o.model_ids &&
           name == o.name &&
@@ -206,7 +219,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [allow_fast_mode, expected_revision, max_reasoning_level, model_ids, name, provider_ids, routing_rule_slugs, additional_properties].hash
+      [allow_fast_mode, expected_revision, expires_at, max_reasoning_level, model_ids, name, provider_ids, routing_rule_slugs, additional_properties].hash
     end
   end
 end

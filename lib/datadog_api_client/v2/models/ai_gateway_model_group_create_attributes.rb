@@ -27,6 +27,10 @@ module DatadogAPIClient::V2
     # Optional initial model-group access bindings.
     attr_accessor :bindings
 
+    # Optional time when the model group stops granting access, for a time-limited trial. Must be in the
+    # future. Stored in UTC at whole-second precision. Omit for a model group that never expires.
+    attr_accessor :expires_at
+
     # Maximum reasoning level permitted by a model group.
     attr_accessor :max_reasoning_level
 
@@ -50,6 +54,7 @@ module DatadogAPIClient::V2
       {
         :'allow_fast_mode' => :'allow_fast_mode',
         :'bindings' => :'bindings',
+        :'expires_at' => :'expires_at',
         :'max_reasoning_level' => :'max_reasoning_level',
         :'model_ids' => :'model_ids',
         :'name' => :'name',
@@ -64,6 +69,7 @@ module DatadogAPIClient::V2
       {
         :'allow_fast_mode' => :'Boolean',
         :'bindings' => :'Array<AiGatewayModelGroupBinding>',
+        :'expires_at' => :'Time',
         :'max_reasoning_level' => :'AiGatewayMaxReasoningLevel',
         :'model_ids' => :'Array<Integer>',
         :'name' => :'String',
@@ -98,6 +104,10 @@ module DatadogAPIClient::V2
         if (value = attributes[:'bindings']).is_a?(Array)
           self.bindings = value
         end
+      end
+
+      if attributes.key?(:'expires_at')
+        self.expires_at = attributes[:'expires_at']
       end
 
       if attributes.key?(:'max_reasoning_level')
@@ -181,6 +191,7 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           allow_fast_mode == o.allow_fast_mode &&
           bindings == o.bindings &&
+          expires_at == o.expires_at &&
           max_reasoning_level == o.max_reasoning_level &&
           model_ids == o.model_ids &&
           name == o.name &&
@@ -193,7 +204,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [allow_fast_mode, bindings, max_reasoning_level, model_ids, name, provider_ids, routing_rule_slugs, additional_properties].hash
+      [allow_fast_mode, bindings, expires_at, max_reasoning_level, model_ids, name, provider_ids, routing_rule_slugs, additional_properties].hash
     end
   end
 end
