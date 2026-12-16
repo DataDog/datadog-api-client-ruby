@@ -24,5 +24,6 @@ module DatadogAPIClient::V2
     SPANS_SAMPLING_PROCESSOR = "spans-sampling-processor".freeze
     SPANS_ERRORS_SAMPLING_PROCESSOR = "spans-errors-sampling-processor".freeze
     SPANS_APPSEC_SAMPLING_PROCESSOR = "spans-appsec-sampling-processor".freeze
+    SPANS_AIGUARD_SAMPLING_PROCESSOR = "spans-aiguard-sampling-processor".freeze
   end
 end
