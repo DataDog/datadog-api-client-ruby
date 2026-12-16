@@ -4402,6 +4402,10 @@ ScenariosModelMappings = {
             "include" => "Array<IncidentImportRelatedObject>",
             "body" => "IncidentImportRequest",
     },
+    "v2.GetIncidentPostmortemByID" => {
+            "postmortem_id" => "String",
+            "include" => "Array<IncidentPostmortemRelatedObject>",
+    },
     "v2.SearchIncidents" => {
             "include" => "IncidentRelatedObject",
             "query" => "String",
@@ -4486,6 +4490,22 @@ ScenariosModelMappings = {
     "v2.LinkPageToIncident" => {
             "incident_id" => "String",
             "body" => "IncidentOnCallPageLinkRequest",
+    },
+    "v2.DeleteIncidentPostmortem" => {
+            "incident_id" => "String",
+    },
+    "v2.GetIncidentPostmortem" => {
+            "incident_id" => "String",
+            "include" => "Array<IncidentPostmortemRelatedObject>",
+    },
+    "v2.UpdateIncidentPostmortem" => {
+            "incident_id" => "String",
+            "include" => "Array<IncidentPostmortemRelatedObject>",
+            "body" => "IncidentPostmortemUpdateRequest",
+    },
+    "v2.CreateIncidentPostmortem" => {
+            "incident_id" => "String",
+            "body" => "IncidentPostmortemCreateRequest",
     },
     "v2.ListIncidentIntegrations" => {
             "incident_id" => "String",
