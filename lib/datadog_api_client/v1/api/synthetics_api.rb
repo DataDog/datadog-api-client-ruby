@@ -237,10 +237,13 @@ module DatadogAPIClient::V1
 
     # Create a browser test.
     #
-    # Create a Synthetic browser test. Set `status` to `paused` to create the
-    # test without enabling scheduled runs. If you omit `status`, it defaults
-    # to `live`. To verify a paused test, use the Trigger Synthetic tests endpoint
-    # before enabling scheduled runs.
+    # Create a Synthetic browser test and return its configuration. Each step's
+    # `type` determines which fields it accepts in `params`.
+    #
+    # Set `status` to `paused` to create the test without enabling scheduled
+    # runs. If you omit `status`, it defaults to `live`. To verify a paused
+    # test, pass the returned `public_id` to the Trigger Synthetic tests
+    # endpoint before enabling scheduled runs.
     #
     # @param body [SyntheticsBrowserTest] Details of the test to create.
     # @param opts [Hash] the optional parameters
