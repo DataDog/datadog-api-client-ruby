@@ -5932,6 +5932,36 @@ ScenariosModelMappings = {
             "pipeline_id" => "String",
             "body" => "ObservabilityPipeline",
     },
+    "v2.ListOnCallConfigurationPolicies" => {
+            "include" => "String",
+    },
+    "v2.CreateOnCallConfigurationPolicy" => {
+            "include" => "String",
+            "body" => "ConfigurationPolicyCreateRequest",
+    },
+    "v2.ValidateOnCallConfigurationPolicies" => {
+            "include" => "String",
+            "body" => "ConfigurationPolicyValidationRequest",
+    },
+    "v2.DeleteOnCallConfigurationPolicy" => {
+            "policy_id" => "String",
+    },
+    "v2.GetOnCallConfigurationPolicy" => {
+            "policy_id" => "String",
+            "include" => "String",
+    },
+    "v2.UpdateOnCallConfigurationPolicy" => {
+            "policy_id" => "String",
+            "include" => "String",
+            "body" => "ConfigurationPolicyUpdateRequest",
+    },
+    "v2.ListOnCallConfigurationPolicyViolations" => {
+            "policy_id" => "String",
+            "group_by" => "ConfigurationPolicyViolationGroupBy",
+            "filter_team_ids" => "String",
+            "page_size" => "Integer",
+            "page_number" => "Integer",
+    },
     "v2.ListOnCallEscalationPolicies" => {
             "page_size" => "Integer",
             "page_number" => "Integer",
@@ -6037,6 +6067,14 @@ ScenariosModelMappings = {
             "team_id" => "String",
             "include" => "String",
             "body" => "TeamRoutingRulesRequest",
+    },
+    "v2.ListOnCallUserConfigurationPolicies" => {
+            "user_id" => "String",
+            "include" => "String",
+    },
+    "v2.ListOnCallUserConfigurationPolicyViolations" => {
+            "user_id" => "String",
+            "include" => "String",
     },
     "v2.ListUserNotificationChannels" => {
             "user_id" => "String",
