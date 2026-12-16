@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # An item Metadata-only capture can add to LLM Observability spans. Each is structure or a number, never conversation text. `tool_usage` adds tool call and result counts; `tool_output_size` adds estimated tool output tokens, total and average; `tool_names` adds each tool call and result with its name, ID and type; `conversation_shape` adds every message with its role and no text; `input_size_by_role` adds estimated input tokens per role; `available_tools` adds the names of the tools the request offered; `generation_settings` adds numeric and enumerated settings such as temperature and the finish reason.
+  # An item Metadata-only capture can enable. Each span item is structure or a number, never conversation text. `tool_usage` adds tool call and result counts; `tool_output_size` adds estimated tool output tokens, total and average; `tool_names` adds each tool call and result with its name, ID and type; `conversation_shape` adds every message with its role and no text; `input_size_by_role` adds estimated input tokens per role; `available_tools` adds the names of the tools the request offered; `generation_settings` adds numeric and enumerated settings such as temperature and the finish reason. `turn_classification` writes transient coding-agent turn records for task classification and adds nothing to spans.
   class AiGatewayMetadataCaptureItem
     include BaseEnumModel
 
@@ -28,5 +28,6 @@ module DatadogAPIClient::V2
     INPUT_SIZE_BY_ROLE = "input_size_by_role".freeze
     AVAILABLE_TOOLS = "available_tools".freeze
     GENERATION_SETTINGS = "generation_settings".freeze
+    TURN_CLASSIFICATION = "turn_classification".freeze
   end
 end
