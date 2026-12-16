@@ -97,6 +97,83 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Create a configuration policy.
+    #
+    # @see #create_fleet_config_policy_v2_with_http_info
+    def create_fleet_config_policy_v2(body, opts = {})
+      data, _status_code, _headers = create_fleet_config_policy_v2_with_http_info(body, opts)
+      data
+    end
+
+    # Create a configuration policy.
+    #
+    # Create a reusable host query and set of configuration operations in the authenticated
+    # organization. The server assigns the policy ID and version `1`; supplying a non-empty
+    # `data.id` returns `400` and server-owned fields are ignored. Omitted optional fields use
+    # defaults (`active` status, empty description and query, empty packages and tags). Creating a
+    # policy does not deploy configuration to hosts.
+    #
+    # @param body [FleetConfigPolicyV2CreateRequest] Configuration policy payload to create.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(FleetConfigPolicyV2WriteResponse, Integer, Hash)>] FleetConfigPolicyV2WriteResponse data, response status code and response headers
+    def create_fleet_config_policy_v2_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.create_fleet_config_policy_v2".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_fleet_config_policy_v2")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_fleet_config_policy_v2"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FleetAutomationAPI.create_fleet_config_policy_v2 ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling FleetAutomationAPI.create_fleet_config_policy_v2"
+      end
+      # resource path
+      local_var_path = '/api/v2/fleet/config_policies'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'FleetConfigPolicyV2WriteResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :create_fleet_config_policy_v2,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FleetAutomationAPI#create_fleet_config_policy_v2\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create a configuration deployment.
     #
     # @see #create_fleet_deployment_configure_v2_with_http_info
@@ -340,6 +417,79 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Delete a configuration policy.
+    #
+    # @see #delete_fleet_config_policy_v2_with_http_info
+    def delete_fleet_config_policy_v2(id, opts = {})
+      delete_fleet_config_policy_v2_with_http_info(id, opts)
+      nil
+    end
+
+    # Delete a configuration policy.
+    #
+    # Delete a configuration policy in the authenticated organization. Historical deployment
+    # records and immutable secret snapshots are retained. Deleting a missing policy or one in
+    # another organization returns `404`.
+    #
+    # @param id [String] Configuration policy ID in the authenticated organization.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def delete_fleet_config_policy_v2_with_http_info(id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.delete_fleet_config_policy_v2".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_fleet_config_policy_v2")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_fleet_config_policy_v2"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FleetAutomationAPI.delete_fleet_config_policy_v2 ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling FleetAutomationAPI.delete_fleet_config_policy_v2"
+      end
+      # resource path
+      local_var_path = '/api/v2/fleet/config_policies/{id}'.sub('{id}', CGI.escape(id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :delete_fleet_config_policy_v2,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FleetAutomationAPI#delete_fleet_config_policy_v2\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Delete a schedule.
     #
     # @see #delete_fleet_schedule_with_http_info
@@ -489,6 +639,79 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: FleetAutomationAPI#get_fleet_agent_detail_v2\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get a configuration policy.
+    #
+    # @see #get_fleet_config_policy_v2_with_http_info
+    def get_fleet_config_policy_v2(id, opts = {})
+      data, _status_code, _headers = get_fleet_config_policy_v2_with_http_info(id, opts)
+      data
+    end
+
+    # Get a configuration policy.
+    #
+    # Retrieve a single configuration policy and its latest reconciliation summary in the
+    # authenticated organization. Missing IDs and IDs belonging to another organization return
+    # `404`. Secret values are returned as `SEC[uuid]` references, never plain text.
+    #
+    # @param id [String] Configuration policy ID in the authenticated organization.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(FleetConfigPolicyV2Response, Integer, Hash)>] FleetConfigPolicyV2Response data, response status code and response headers
+    def get_fleet_config_policy_v2_with_http_info(id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_fleet_config_policy_v2".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_fleet_config_policy_v2")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_fleet_config_policy_v2"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FleetAutomationAPI.get_fleet_config_policy_v2 ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling FleetAutomationAPI.get_fleet_config_policy_v2"
+      end
+      # resource path
+      local_var_path = '/api/v2/fleet/config_policies/{id}'.sub('{id}', CGI.escape(id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'FleetConfigPolicyV2Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_fleet_config_policy_v2,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FleetAutomationAPI#get_fleet_config_policy_v2\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -866,6 +1089,74 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # List configuration policies.
+    #
+    # @see #list_fleet_config_policies_v2_with_http_info
+    def list_fleet_config_policies_v2(opts = {})
+      data, _status_code, _headers = list_fleet_config_policies_v2_with_http_info(opts)
+      data
+    end
+
+    # List configuration policies.
+    #
+    # Retrieve all configuration policies in the authenticated organization, ordered by most
+    # recent update. This endpoint does not support pagination or filtering. Secret values are
+    # always returned as `SEC[uuid]` references, never plain text.
+    #
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(FleetConfigPoliciesV2Response, Integer, Hash)>] FleetConfigPoliciesV2Response data, response status code and response headers
+    def list_fleet_config_policies_v2_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_fleet_config_policies_v2".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_fleet_config_policies_v2")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_fleet_config_policies_v2"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FleetAutomationAPI.list_fleet_config_policies_v2 ...'
+      end
+      # resource path
+      local_var_path = '/api/v2/fleet/config_policies'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'FleetConfigPoliciesV2Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_fleet_config_policies_v2,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FleetAutomationAPI#list_fleet_config_policies_v2\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List all deployments.
     #
     # @see #list_fleet_deployments_v2_with_http_info
@@ -1177,6 +1468,91 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: FleetAutomationAPI#trigger_fleet_schedule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Replace a configuration policy.
+    #
+    # @see #update_fleet_config_policy_v2_with_http_info
+    def update_fleet_config_policy_v2(id, body, opts = {})
+      data, _status_code, _headers = update_fleet_config_policy_v2_with_http_info(id, body, opts)
+      data
+    end
+
+    # Replace a configuration policy.
+    #
+    # Replace all mutable fields of a configuration policy while preserving creation metadata and
+    # increasing the version. Omitted optional fields reset to their defaults (`active` status,
+    # empty description and query, empty packages and tags). Supply `version` for optimistic
+    # concurrency control (`409` on mismatch). Retaining the exact unchanged set of `SEC[uuid]`
+    # references reuses the existing secret revision; modifying managed secrets while retaining
+    # existing `SEC[uuid]` references requires organization-matching secret access and returns
+    # `403` without saving if denied. Replacing a
+    # policy does not deploy configuration to hosts.
+    #
+    # @param id [String] Configuration policy ID in the authenticated organization.
+    # @param body [FleetConfigPolicyV2UpdateRequest] Full replacement payload for the configuration policy.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(FleetConfigPolicyV2WriteResponse, Integer, Hash)>] FleetConfigPolicyV2WriteResponse data, response status code and response headers
+    def update_fleet_config_policy_v2_with_http_info(id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_fleet_config_policy_v2".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_fleet_config_policy_v2")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_fleet_config_policy_v2"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FleetAutomationAPI.update_fleet_config_policy_v2 ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling FleetAutomationAPI.update_fleet_config_policy_v2"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling FleetAutomationAPI.update_fleet_config_policy_v2"
+      end
+      # resource path
+      local_var_path = '/api/v2/fleet/config_policies/{id}'.sub('{id}', CGI.escape(id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'FleetConfigPolicyV2WriteResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_fleet_config_policy_v2,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FleetAutomationAPI#update_fleet_config_policy_v2\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

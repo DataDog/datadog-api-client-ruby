@@ -752,6 +752,19 @@ ScenariosModelMappings = {
             "agent_key" => "String",
             "include" => "String",
     },
+    "v2.CreateFleetConfigPolicyV2" => {
+            "body" => "FleetConfigPolicyV2CreateRequest",
+    },
+    "v2.DeleteFleetConfigPolicyV2" => {
+            "id" => "String",
+    },
+    "v2.GetFleetConfigPolicyV2" => {
+            "id" => "String",
+    },
+    "v2.UpdateFleetConfigPolicyV2" => {
+            "id" => "String",
+            "body" => "FleetConfigPolicyV2UpdateRequest",
+    },
     "v2.ListFleetDeploymentsV2" => {
             "page_size" => "Integer",
             "page_number" => "Integer",
