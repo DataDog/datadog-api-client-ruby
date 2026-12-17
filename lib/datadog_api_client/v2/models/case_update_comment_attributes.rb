@@ -21,7 +21,10 @@ module DatadogAPIClient::V2
   class CaseUpdateCommentAttributes
     include BaseGenericModel
 
-    # The updated comment message.
+    # UUIDs of attachments to link to the comment. The attachments must already be uploaded to the work item. Attachments already linked to the comment are preserved.
+    attr_accessor :attachment_ids
+
+    # The updated comment message. Supports Markdown formatting. The maximum length is 20,000 characters.
     attr_reader :comment
 
     attr_accessor :additional_properties
@@ -30,6 +33,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'attachment_ids' => :'attachment_ids',
         :'comment' => :'comment'
       }
     end
@@ -38,6 +42,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'attachment_ids' => :'Array<String>',
         :'comment' => :'String'
       }
     end
@@ -59,6 +64,12 @@ module DatadogAPIClient::V2
           h[k.to_sym] = v
         end
       }
+
+      if attributes.key?(:'attachment_ids')
+        if (value = attributes[:'attachment_ids']).is_a?(Array)
+          self.attachment_ids = value
+        end
+      end
 
       if attributes.key?(:'comment')
         self.comment = attributes[:'comment']
@@ -109,6 +120,7 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          attachment_ids == o.attachment_ids &&
           comment == o.comment &&
           additional_properties == o.additional_properties
     end
@@ -117,7 +129,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [comment, additional_properties].hash
+      [attachment_ids, comment, additional_properties].hash
     end
   end
 end

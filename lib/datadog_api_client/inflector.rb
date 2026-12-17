@@ -11018,6 +11018,7 @@ module DatadogAPIClient
           "v2.timeline_cell_content_attribute_update" => "TimelineCellContentAttributeUpdate",
           "v2.timeline_cell_content_case_created" => "TimelineCellContentCaseCreated",
           "v2.timeline_cell_content_comment" => "TimelineCellContentComment",
+          "v2.timeline_cell_content_comment_attachment" => "TimelineCellContentCommentAttachment",
           "v2.timeline_cell_content_custom_attribute_update" => "TimelineCellContentCustomAttributeUpdate",
           "v2.timeline_cell_content_lifecycle" => "TimelineCellContentLifecycle",
           "v2.timeline_cell_resource" => "TimelineCellResource",

@@ -21,8 +21,14 @@ module DatadogAPIClient::V2
   class TimelineCell
     include BaseGenericModel
 
+    # Optional client-specific metadata attached when the timeline cell was created.
+    attr_accessor :action_metadata
+
     # The author of the timeline cell. Currently only user authors are supported.
     attr_accessor :author
+
+    # Whether replies can be posted to this timeline cell using `parent_cell_id`.
+    attr_accessor :can_reply
 
     # The content payload of a timeline cell, varying by cell type. Cell types without a typed payload do not match any of these schemas, so strictly typed clients receive their `cell_content` unparsed.
     attr_accessor :cell_content
@@ -33,8 +39,17 @@ module DatadogAPIClient::V2
     # Timestamp of when the cell was deleted
     attr_accessor :deleted_at
 
+    # The UUID of the user who deleted the cell.
+    attr_accessor :deleted_by
+
     # Timestamp of when the cell was last modified
     attr_accessor :modified_at
+
+    # The UUID of the root timeline cell this cell replies to. Omitted for root cells.
+    attr_accessor :parent_cell_id
+
+    # The number of active direct replies to this root timeline cell. Always 0 for reply cells.
+    attr_reader :reply_count
 
     # The type of the timeline event. `COMMENT` cells carry a comment message, `CASE_CREATED` the work item's initial fields, `CASE_LIFECYCLE` a status change, `ATTRIBUTE_UPDATE` and `CUSTOM_ATTRIBUTE_UPDATED` a field change. The other types have no typed content, so strictly typed clients receive their `cell_content` unparsed.
     attr_accessor :type
@@ -45,11 +60,16 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'action_metadata' => :'action_metadata',
         :'author' => :'author',
+        :'can_reply' => :'can_reply',
         :'cell_content' => :'cell_content',
         :'created_at' => :'created_at',
         :'deleted_at' => :'deleted_at',
+        :'deleted_by' => :'deleted_by',
         :'modified_at' => :'modified_at',
+        :'parent_cell_id' => :'parent_cell_id',
+        :'reply_count' => :'reply_count',
         :'type' => :'type'
       }
     end
@@ -58,11 +78,16 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'action_metadata' => :'Hash<String, Object>',
         :'author' => :'TimelineCellAuthor',
+        :'can_reply' => :'Boolean',
         :'cell_content' => :'TimelineCellContent',
         :'created_at' => :'Time',
         :'deleted_at' => :'Time',
+        :'deleted_by' => :'String',
         :'modified_at' => :'Time',
+        :'parent_cell_id' => :'String',
+        :'reply_count' => :'Integer',
         :'type' => :'TimelineCellType'
       }
     end
@@ -85,8 +110,16 @@ module DatadogAPIClient::V2
         end
       }
 
+      if attributes.key?(:'action_metadata')
+        self.action_metadata = attributes[:'action_metadata']
+      end
+
       if attributes.key?(:'author')
         self.author = attributes[:'author']
+      end
+
+      if attributes.key?(:'can_reply')
+        self.can_reply = attributes[:'can_reply']
       end
 
       if attributes.key?(:'cell_content')
@@ -101,13 +134,43 @@ module DatadogAPIClient::V2
         self.deleted_at = attributes[:'deleted_at']
       end
 
+      if attributes.key?(:'deleted_by')
+        self.deleted_by = attributes[:'deleted_by']
+      end
+
       if attributes.key?(:'modified_at')
         self.modified_at = attributes[:'modified_at']
+      end
+
+      if attributes.key?(:'parent_cell_id')
+        self.parent_cell_id = attributes[:'parent_cell_id']
+      end
+
+      if attributes.key?(:'reply_count')
+        self.reply_count = attributes[:'reply_count']
       end
 
       if attributes.key?(:'type')
         self.type = attributes[:'type']
       end
+    end
+
+    # Check to see if the all the properties in the model are valid
+    # @return true if the model is valid
+    # @!visibility private
+    def valid?
+      return false if !@reply_count.nil? && @reply_count < 0
+      true
+    end
+
+    # Custom attribute writer method with validation
+    # @param reply_count [Object] Object to be assigned
+    # @!visibility private
+    def reply_count=(reply_count)
+      if !reply_count.nil? && reply_count < 0
+        fail ArgumentError, 'invalid value for "reply_count", must be greater than or equal to 0.'
+      end
+      @reply_count = reply_count
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -136,11 +199,16 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          action_metadata == o.action_metadata &&
           author == o.author &&
+          can_reply == o.can_reply &&
           cell_content == o.cell_content &&
           created_at == o.created_at &&
           deleted_at == o.deleted_at &&
+          deleted_by == o.deleted_by &&
           modified_at == o.modified_at &&
+          parent_cell_id == o.parent_cell_id &&
+          reply_count == o.reply_count &&
           type == o.type &&
           additional_properties == o.additional_properties
     end
@@ -149,7 +217,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [author, cell_content, created_at, deleted_at, modified_at, type, additional_properties].hash
+      [action_metadata, author, can_reply, cell_content, created_at, deleted_at, deleted_by, modified_at, parent_cell_id, reply_count, type, additional_properties].hash
     end
   end
 end

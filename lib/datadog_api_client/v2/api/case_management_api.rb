@@ -395,7 +395,7 @@ module DatadogAPIClient::V2
 
     # Comment case.
     #
-    # Add a comment to a work item.
+    # Add a comment to a work item. To reply to a thread, set `parent_cell_id`. You can also mention users with `mentioned_users_uuids`, link attachments already uploaded to the work item with `attachment_ids`, and store client metadata with `action_metadata`.
     #
     # @param case_id [String] Work item's UUID or key
     # @param body [CaseCommentRequest] Work item comment payload
@@ -1301,7 +1301,7 @@ module DatadogAPIClient::V2
     # Delete work item comment
     #
     # @param case_id [String] Work item's UUID or key
-    # @param cell_id [String] The UUID of the timeline cell (comment) to update.
+    # @param cell_id [String] The UUID of the timeline cell (comment).
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def delete_case_comment_with_http_info(case_id, cell_id, opts = {})
@@ -2646,13 +2646,14 @@ module DatadogAPIClient::V2
 
     # Get case timeline.
     #
-    # Returns the timeline of events for a work item, including comments, status changes, and other activity. Supports pagination and sort order.
+    # Returns the timeline of events for a work item, including comments, status changes, and other activity. Supports pagination, sort order, and listing direct replies to a root timeline cell with `parent_cell_id`.
     #
     # @param case_id [String] Work item's UUID or key
     # @param opts [Hash] the optional parameters
     # @option opts [Integer] :page_size Number of timeline cells to return per page.
     # @option opts [Integer] :page_number Zero-based page number for pagination.
     # @option opts [Boolean] :sort_ascending If `true`, returns timeline cells in chronological order (oldest first). Defaults to `false` (newest first).
+    # @option opts [String] :parent_cell_id UUID of a root timeline cell to list active direct replies for. When omitted, only root timeline cells are returned.
     # @return [Array<(TimelineResponse, Integer, Hash)>] TimelineResponse data, response status code and response headers
     def list_case_timeline_with_http_info(case_id, opts = {})
 
@@ -2671,6 +2672,7 @@ module DatadogAPIClient::V2
       query_params[:'page[size]'] = opts[:'page_size'] if !opts[:'page_size'].nil?
       query_params[:'page[number]'] = opts[:'page_number'] if !opts[:'page_number'].nil?
       query_params[:'sort[ascending]'] = opts[:'sort_ascending'] if !opts[:'sort_ascending'].nil?
+      query_params[:'parent_cell_id'] = opts[:'parent_cell_id'] if !opts[:'parent_cell_id'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -3702,10 +3704,10 @@ module DatadogAPIClient::V2
 
     # Update case comment.
     #
-    # Updates the text content of an existing comment on a work item timeline. The comment is identified by its cell ID.
+    # Updates the text content of an existing comment on a work item timeline. To link attachments already uploaded to the work item, set `attachment_ids`. The comment is identified by its cell ID.
     #
     # @param case_id [String] Work item's UUID or key
-    # @param cell_id [String] The UUID of the timeline cell (comment) to update.
+    # @param cell_id [String] The UUID of the timeline cell (comment).
     # @param body [CaseUpdateCommentRequest] Work item update comment payload.
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
