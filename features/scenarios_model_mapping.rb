@@ -2479,6 +2479,15 @@ ScenariosModelMappings = {
     "v2.BulkConvertExistingSecurityMonitoringRules" => {
             "body" => "SecurityMonitoringRuleConvertBulkPayload",
     },
+    "v2.ListSecurityMonitoringRuleHealth" => {
+            "status" => "SecurityMonitoringRuleHealthStatus",
+    },
+    "v2.BatchGetSecurityMonitoringRuleHealth" => {
+            "body" => "SecurityMonitoringRuleHealthBatchGetRequest",
+    },
+    "v2.BatchRecordSecurityMonitoringRuleHygieneActions" => {
+            "body" => "SecurityMonitoringRuleHygieneActionBatchRequest",
+    },
     "v2.StartSecurityMonitoringRuleProposal" => {
             "body" => "SecurityMonitoringRuleProposalStartRequest",
     },
@@ -2503,6 +2512,18 @@ ScenariosModelMappings = {
     },
     "v2.ConvertExistingSecurityMonitoringRule" => {
             "rule_id" => "String",
+    },
+    "v2.GetSecurityMonitoringRuleHealth" => {
+            "rule_id" => "String",
+            "include_log_counts" => "Boolean",
+            "include_field_gates" => "Boolean",
+    },
+    "v2.GetSecurityMonitoringRuleHygieneAction" => {
+            "rule_id" => "String",
+    },
+    "v2.RecordSecurityMonitoringRuleHygieneAction" => {
+            "rule_id" => "String",
+            "body" => "SecurityMonitoringRuleHygieneActionRequest",
     },
     "v2.RestoreSecurityMonitoringRule" => {
             "rule_id" => "String",
