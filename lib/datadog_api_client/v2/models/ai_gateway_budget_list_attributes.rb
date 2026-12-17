@@ -45,6 +45,9 @@ module DatadogAPIClient::V2
     # Datadog monitor ID provisioned for this budget. Null when monitor provisioning was skipped or failed.
     attr_accessor :monitor_id
 
+    # Tags added to the budget's Datadog monitor. Empty when there are none.
+    attr_reader :monitor_tags
+
     # Human-readable resource name.
     attr_reader :name
 
@@ -101,6 +104,7 @@ module DatadogAPIClient::V2
         :'enabled' => :'enabled',
         :'enforcement' => :'enforcement',
         :'monitor_id' => :'monitor_id',
+        :'monitor_tags' => :'monitor_tags',
         :'name' => :'name',
         :'reporting_summary' => :'reporting_summary',
         :'scope_restricted' => :'scope_restricted',
@@ -129,6 +133,7 @@ module DatadogAPIClient::V2
         :'enabled' => :'Boolean',
         :'enforcement' => :'AiGatewayBudgetEnforcement',
         :'monitor_id' => :'Integer',
+        :'monitor_tags' => :'Array<String>',
         :'name' => :'String',
         :'reporting_summary' => :'AiGatewayBudgetReportingSummary',
         :'scope_restricted' => :'Boolean',
@@ -205,6 +210,12 @@ module DatadogAPIClient::V2
         self.monitor_id = attributes[:'monitor_id']
       end
 
+      if attributes.key?(:'monitor_tags')
+        if (value = attributes[:'monitor_tags']).is_a?(Array)
+          self.monitor_tags = value
+        end
+      end
+
       if attributes.key?(:'name')
         self.name = attributes[:'name']
       end
@@ -271,6 +282,7 @@ module DatadogAPIClient::V2
       return false if @current_spend_microcents.nil?
       return false if @enabled.nil?
       return false if @enforcement.nil?
+      return false if !@monitor_tags.nil? && @monitor_tags.length > 20
       return false if @name.nil?
       return false if @scope_restricted.nil?
       return false if @tags.nil?
@@ -350,6 +362,16 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "enforcement", enforcement cannot be nil.'
       end
       @enforcement = enforcement
+    end
+
+    # Custom attribute writer method with validation
+    # @param monitor_tags [Object] Object to be assigned
+    # @!visibility private
+    def monitor_tags=(monitor_tags)
+      if !monitor_tags.nil? && monitor_tags.length > 20
+        fail ArgumentError, 'invalid value for "monitor_tags", number of items must be less than or equal to 20.'
+      end
+      @monitor_tags = monitor_tags
     end
 
     # Custom attribute writer method with validation
@@ -466,6 +488,7 @@ module DatadogAPIClient::V2
           enabled == o.enabled &&
           enforcement == o.enforcement &&
           monitor_id == o.monitor_id &&
+          monitor_tags == o.monitor_tags &&
           name == o.name &&
           reporting_summary == o.reporting_summary &&
           scope_restricted == o.scope_restricted &&
@@ -486,7 +509,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [capacity_microcents, created_at, created_by, current_period_capacity_microcents, current_spend_microcents, enabled, enforcement, monitor_id, name, reporting_summary, scope_restricted, scope_updated_at, selector, tags, team_id, updated_at, user_id, warning_threshold, window_end, window_policy, window_start, additional_properties].hash
+      [capacity_microcents, created_at, created_by, current_period_capacity_microcents, current_spend_microcents, enabled, enforcement, monitor_id, monitor_tags, name, reporting_summary, scope_restricted, scope_updated_at, selector, tags, team_id, updated_at, user_id, warning_threshold, window_end, window_policy, window_start, additional_properties].hash
     end
   end
 end
