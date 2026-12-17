@@ -24,9 +24,12 @@ module DatadogAPIClient::V2
     # Cloud provider of the resource, the same value as the `@cloud_provider` attribute.
     attr_accessor :cloud_provider
 
-    # The parts of the recommendation's attributes selected by the request's `@` `projection` paths,
-    # with the event's structure and JSON types: `custom.a.b` holds the attribute `@a.b`. Present only
-    # when the request has `projection` and a path matched.
+    # The parts of the recommendation's attributes selected by the request's `@` `projection` paths
+    # and the default paths, with the event's structure and JSON types: `custom.a.b` holds the attribute
+    # `@a.b`, so any value returned here can be used as a filter on `@a.b`. The default paths are always
+    # selected: `@code_location.file_path`, `@actions.recommender.id`, and each action's work item
+    # `@actions.ccm_work_item.id`, `@actions.ccm_work_item.key`, and `@actions.ccm_work_item.status`.
+    # Absent when nothing matched.
     attr_accessor :custom
 
     # Current daily cost of the resource, the same amount as the `@daily_cost` attribute. Multiply by 30
@@ -85,10 +88,6 @@ module DatadogAPIClient::V2
     # request over several days returns one row per recommendation per generation.
     attr_accessor :timestamp
 
-    # The Cloud Cost Management work item tracking the recommendation. Omitted when the recommendation
-    # has no work item. Use its `key` with the Case Management API to read or update the work item.
-    attr_accessor :work_item
-
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -110,8 +109,7 @@ module DatadogAPIClient::V2
         :'status' => :'status',
         :'tag' => :'tag',
         :'tags' => :'tags',
-        :'timestamp' => :'timestamp',
-        :'work_item' => :'work_item'
+        :'timestamp' => :'timestamp'
       }
     end
 
@@ -134,8 +132,7 @@ module DatadogAPIClient::V2
         :'status' => :'String',
         :'tag' => :'Hash<String, Array<String>>',
         :'tags' => :'Array<String>',
-        :'timestamp' => :'Time',
-        :'work_item' => :'CostRecommendationWorkItem'
+        :'timestamp' => :'Time'
       }
     end
 
@@ -224,10 +221,6 @@ module DatadogAPIClient::V2
       if attributes.key?(:'timestamp')
         self.timestamp = attributes[:'timestamp']
       end
-
-      if attributes.key?(:'work_item')
-        self.work_item = attributes[:'work_item']
-      end
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -272,7 +265,6 @@ module DatadogAPIClient::V2
           tag == o.tag &&
           tags == o.tags &&
           timestamp == o.timestamp &&
-          work_item == o.work_item &&
           additional_properties == o.additional_properties
     end
 
@@ -280,7 +272,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [cloud_provider, custom, daily_cost, dd_resource_key, effort, extra_fields, potential_daily_savings, recommendation_type, recommender_id, resource_id, resource_type, risk, status, tag, tags, timestamp, work_item, additional_properties].hash
+      [cloud_provider, custom, daily_cost, dd_resource_key, effort, extra_fields, potential_daily_savings, recommendation_type, recommender_id, resource_id, resource_type, risk, status, tag, tags, timestamp, additional_properties].hash
     end
   end
 end
