@@ -17,9 +17,9 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # A container image, base image, or package to upgrade, for a group of host and container vulnerabilities
-  # (`cloudvm.image_update`). The group gathers the open vulnerabilities of running production images that have
-  # a fix available, and groups them by `repository_id`, `grouping_location`, `remediation_kind`, and `action`.
+  # A container image, base image, or package to upgrade, for a group of host and container vulnerabilities. The
+  # group gathers the open vulnerabilities of running production images that have a fix available, and groups
+  # them by `repository_id`, `grouping_location`, `remediation_kind`, and `action`.
   class RemediationGroupImageUpdate
     include BaseGenericModel
 

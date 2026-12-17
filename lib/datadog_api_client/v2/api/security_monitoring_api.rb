@@ -6420,13 +6420,17 @@ module DatadogAPIClient::V2
     # Get a remediation group of your organization. A remediation group gathers the security findings that one
     # change fixes, such as updating a package in a repository or upgrading an image.
     #
+    # To identify the group, use the `id` that the
+    # [search remediation groups endpoint](https://docs.datadoghq.com/api/latest/security-monitoring/#search-remediation-groups)
+    # returns for it.
+    #
     # The group has the same attributes as in a search, with these differences:
     #
     # - The group's case is always added to `included`.
     # - Its owner lists list up to 100 owners instead of 5.
-    # - When the group has no open findings left, its counts and its kind object cover its auto-closed findings.
+    # - When the group has no open findings left, its counts and its details object cover its auto-closed findings.
     # - When the group has no findings left, open or auto-closed, but has a case, it is returned with zero counts.
-    #   Its kind object has zero counts and no `target_version`.
+    #   Its details object has zero counts and no `target_version`.
     # - When the group has neither findings nor a case, the request returns 404.
     #
     # This endpoint requires the `cases_read` permission and one of the permissions listed below.
@@ -12845,25 +12849,21 @@ module DatadogAPIClient::V2
     # Search the remediation groups of your organization. A remediation group gathers the open security findings
     # that one change fixes, such as updating a package in a repository or upgrading an image.
     #
-    # Each group comes from a grouping definition, which sets the finding type it covers and the remediation kind
-    # object the group returns:
-    #
-    # | Grouping definition    | Finding type                       | Remediation kind object |
-    # | ---------------------- | ---------------------------------- | ----------------------- |
-    # | `sca.package_update`   | `library_vulnerability`            | `package_update`        |
-    # | `cloudvm.image_update` | `host_and_container_vulnerability` | `image_update`          |
+    # Each group includes one remediation details object, which describes the change to make: `package_update` for
+    # library vulnerabilities (`library_vulnerability`), or `image_update` for host and container vulnerabilities
+    # (`host_and_container_vulnerability`).
     #
     # Groups are computed from the attributes of security findings, described in the
     # [security findings schema](https://docs.datadoghq.com/security/guide/findings-schema/). The description of
-    # each remediation kind object lists the findings its grouping definition reads and the attribute each field
-    # comes from.
+    # each remediation details object lists the findings that the group gathers and the attribute each field comes
+    # from.
     #
     # For a closed group with no open findings, the counts and query cover its auto-closed findings.
     #
     # In addition to one of the permissions listed below, this endpoint requires the `cases_read` permission.
     #
     # @param opts [Hash] the optional parameters
-    # @option opts [Array<RemediationGroupFindingType>] :filter_finding_type Returns only groups whose grouping definition covers this `@finding_type` value. To match more than one finding type, repeat the parameter.
+    # @option opts [Array<RemediationGroupFindingType>] :filter_finding_type Returns only groups of findings with this `@finding_type` value. To match more than one finding type, repeat the parameter.
     # @option opts [String] :filter_query Returns only groups with at least one open finding that matches the query. Use the security findings search syntax with attributes from the [security findings schema](https://docs.datadoghq.com/security/guide/findings-schema/), prefixed by `@`. For example, `@severity:(critical OR high)` returns groups with at least one critical or high finding. The group's counts still include every finding in the group. The query can be at most 2048 bytes after JSON encoding, and the parameter can appear only once.
     # @option opts [Array<RemediationGroupStatus>] :filter_status Returns only groups with this status. To match more than one status, repeat the parameter. Without it, groups of every status are returned. A closed group with neither open nor auto-closed findings is returned with zero counts, unless the request has `filter[query]`.
     # @option opts [Array<String>] :filter_assignee_id Returns only groups whose case is assigned to this user, given as a user UUID. `unassigned` returns the groups whose case has no assignee and the groups with no case. To match more than one assignee, repeat the parameter, with at most 50 distinct values.
