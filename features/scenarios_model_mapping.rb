@@ -1886,6 +1886,29 @@ ScenariosModelMappings = {
             "content_encoding" => "CILogContentEncoding",
             "body" => "Array<CILogItem>",
     },
+    "v2.ListCloudIntegrationAccounts" => {
+            "integration" => "String",
+    },
+    "v2.CreateCloudIntegrationAccount" => {
+            "integration" => "String",
+            "body" => "CloudIntegrationAccountCreateRequest",
+    },
+    "v2.DeleteCloudIntegrationAccount" => {
+            "integration" => "String",
+            "account_id" => "String",
+    },
+    "v2.GetCloudIntegrationAccount" => {
+            "integration" => "String",
+            "account_id" => "String",
+    },
+    "v2.UpdateCloudIntegrationAccount" => {
+            "integration" => "String",
+            "account_id" => "String",
+            "body" => "CloudIntegrationAccountUpdateRequest",
+    },
+    "v2.GetCloudIntegrationAccountSchema" => {
+            "integration" => "String",
+    },
     "v2.CreateCustomFramework" => {
             "body" => "CreateCustomFrameworkRequest",
     },
