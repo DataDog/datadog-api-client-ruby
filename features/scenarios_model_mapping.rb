@@ -5817,6 +5817,10 @@ ScenariosModelMappings = {
     "v2.GetModelLabRun" => {
             "run_id" => "Integer",
     },
+    "v2.UpdateModelLabRun" => {
+            "run_id" => "Integer",
+            "body" => "ModelLabRunUpdateRequest",
+    },
     "v2.ListModelLabRunArtifacts" => {
             "run_id" => "Integer",
             "path" => "String",

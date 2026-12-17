@@ -787,6 +787,7 @@ module DatadogAPIClient
             "v2.star_model_lab_project": false,
             "v2.unpin_model_lab_run": false,
             "v2.unstar_model_lab_project": false,
+            "v2.update_model_lab_run": false,
             "v2.create_monitor_user_template": false,
             "v2.delete_monitor_user_template": false,
             "v2.get_monitor_user_template": false,
