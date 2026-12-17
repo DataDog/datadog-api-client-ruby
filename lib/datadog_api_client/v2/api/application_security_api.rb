@@ -23,6 +23,81 @@ module DatadogAPIClient::V2
       @api_client = api_client
     end
 
+    # Create an API data scanner.
+    #
+    # @see #create_application_security_data_scanner_with_http_info
+    def create_application_security_data_scanner(body, opts = {})
+      data, _status_code, _headers = create_application_security_data_scanner_with_http_info(body, opts)
+      data
+    end
+
+    # Create an API data scanner.
+    #
+    # Create a custom sensitive data scanner for the API endpoints of the organization.
+    # The server generates the scanner ID. New scanners start enabled.
+    # The scanner needs a `name`, `tags` with `category` and `type`, and at least one of `key` or `value`.
+    #
+    # @param body [ApplicationSecurityDataScannerCreateRequest] The definition of the new custom API data scanner.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(ApplicationSecurityDataScannerResponse, Integer, Hash)>] ApplicationSecurityDataScannerResponse data, response status code and response headers
+    def create_application_security_data_scanner_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.create_application_security_data_scanner".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_application_security_data_scanner")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_application_security_data_scanner"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ApplicationSecurityAPI.create_application_security_data_scanner ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling ApplicationSecurityAPI.create_application_security_data_scanner"
+      end
+      # resource path
+      local_var_path = '/api/v2/security/application_security/data_scanners'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ApplicationSecurityDataScannerResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :create_application_security_data_scanner,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ApplicationSecurityAPI#create_application_security_data_scanner\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create a WAF custom rule.
     #
     # @see #create_application_security_waf_custom_rule_with_http_info
@@ -232,6 +307,80 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Delete an API data scanner.
+    #
+    # @see #delete_application_security_data_scanner_with_http_info
+    def delete_application_security_data_scanner(scanner_id, opts = {})
+      delete_application_security_data_scanner_with_http_info(scanner_id, opts)
+      nil
+    end
+
+    # Delete an API data scanner.
+    #
+    # Delete a custom API data scanner by its identifier.
+    # Datadog default scanners can't be deleted: the request returns `400`. Turn a default scanner off with
+    # `UpdateApplicationSecurityDataScanner` and `is_enabled` set to `false` instead.
+    # An unknown identifier returns `404`.
+    #
+    # @param scanner_id [String] The identifier of the API data scanner.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def delete_application_security_data_scanner_with_http_info(scanner_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.delete_application_security_data_scanner".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_application_security_data_scanner")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_application_security_data_scanner"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ApplicationSecurityAPI.delete_application_security_data_scanner ...'
+      end
+      # verify the required parameter 'scanner_id' is set
+      if @api_client.config.client_side_validation && scanner_id.nil?
+        fail ArgumentError, "Missing the required parameter 'scanner_id' when calling ApplicationSecurityAPI.delete_application_security_data_scanner"
+      end
+      # resource path
+      local_var_path = '/api/v2/security/application_security/data_scanners/{scanner_id}'.sub('{scanner_id}', CGI.escape(scanner_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :delete_application_security_data_scanner,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ApplicationSecurityAPI#delete_application_security_data_scanner\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Delete a WAF Custom Rule.
     #
     # @see #delete_application_security_waf_custom_rule_with_http_info
@@ -423,6 +572,78 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ApplicationSecurityAPI#delete_application_security_waf_policy\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get an API data scanner.
+    #
+    # @see #get_application_security_data_scanner_with_http_info
+    def get_application_security_data_scanner(scanner_id, opts = {})
+      data, _status_code, _headers = get_application_security_data_scanner_with_http_info(scanner_id, opts)
+      data
+    end
+
+    # Get an API data scanner.
+    #
+    # Get one API data scanner, default or custom, by its identifier.
+    # An unknown identifier returns `404`.
+    #
+    # @param scanner_id [String] The identifier of the API data scanner.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(ApplicationSecurityDataScannerResponse, Integer, Hash)>] ApplicationSecurityDataScannerResponse data, response status code and response headers
+    def get_application_security_data_scanner_with_http_info(scanner_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_application_security_data_scanner".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_application_security_data_scanner")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_application_security_data_scanner"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ApplicationSecurityAPI.get_application_security_data_scanner ...'
+      end
+      # verify the required parameter 'scanner_id' is set
+      if @api_client.config.client_side_validation && scanner_id.nil?
+        fail ArgumentError, "Missing the required parameter 'scanner_id' when calling ApplicationSecurityAPI.get_application_security_data_scanner"
+      end
+      # resource path
+      local_var_path = '/api/v2/security/application_security/data_scanners/{scanner_id}'.sub('{scanner_id}', CGI.escape(scanner_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ApplicationSecurityDataScannerResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_application_security_data_scanner,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ApplicationSecurityAPI#get_application_security_data_scanner\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -696,6 +917,76 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # List all API data scanners.
+    #
+    # @see #list_application_security_data_scanners_with_http_info
+    def list_application_security_data_scanners(opts = {})
+      data, _status_code, _headers = list_application_security_data_scanners_with_http_info(opts)
+      data
+    end
+
+    # List all API data scanners.
+    #
+    # List every sensitive data scanner applied to the API endpoints of the organization: the Datadog default
+    # scanners, with the organization's changes, then the organization's custom scanners.
+    #
+    # The list is complete. It is not paginated and accepts no pagination parameters: one response always holds
+    # every scanner of the organization.
+    #
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(ApplicationSecurityDataScannersResponse, Integer, Hash)>] ApplicationSecurityDataScannersResponse data, response status code and response headers
+    def list_application_security_data_scanners_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_application_security_data_scanners".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_application_security_data_scanners")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_application_security_data_scanners"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ApplicationSecurityAPI.list_application_security_data_scanners ...'
+      end
+      # resource path
+      local_var_path = '/api/v2/security/application_security/data_scanners'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ApplicationSecurityDataScannersResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_application_security_data_scanners,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ApplicationSecurityAPI#list_application_security_data_scanners\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List all WAF custom rules.
     #
     # @see #list_application_security_waf_custom_rules_with_http_info
@@ -876,6 +1167,92 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ApplicationSecurityAPI#list_application_security_waf_policies\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update an API data scanner.
+    #
+    # @see #update_application_security_data_scanner_with_http_info
+    def update_application_security_data_scanner(scanner_id, body, opts = {})
+      data, _status_code, _headers = update_application_security_data_scanner_with_http_info(scanner_id, body, opts)
+      data
+    end
+
+    # Update an API data scanner.
+    #
+    # Replace an API data scanner by its identifier.
+    #
+    # For a custom scanner, every attribute is replaced, so send the full scanner: `name`, `tags` with `category`
+    # and `type`, at least one of `key` or `value`, and `is_enabled`.
+    # For a Datadog default scanner, only `is_enabled` is applied: use it to turn the scanner on or off.
+    # The other attributes are ignored.
+    #
+    # `is_enabled` is always required, so a missing field never turns a scanner off.
+    # An unknown identifier returns `404`.
+    #
+    # @param scanner_id [String] The identifier of the API data scanner.
+    # @param body [ApplicationSecurityDataScannerUpdateRequest] The API data scanner attributes that replace the current ones.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(ApplicationSecurityDataScannerResponse, Integer, Hash)>] ApplicationSecurityDataScannerResponse data, response status code and response headers
+    def update_application_security_data_scanner_with_http_info(scanner_id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_application_security_data_scanner".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_application_security_data_scanner")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_application_security_data_scanner"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ApplicationSecurityAPI.update_application_security_data_scanner ...'
+      end
+      # verify the required parameter 'scanner_id' is set
+      if @api_client.config.client_side_validation && scanner_id.nil?
+        fail ArgumentError, "Missing the required parameter 'scanner_id' when calling ApplicationSecurityAPI.update_application_security_data_scanner"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling ApplicationSecurityAPI.update_application_security_data_scanner"
+      end
+      # resource path
+      local_var_path = '/api/v2/security/application_security/data_scanners/{scanner_id}'.sub('{scanner_id}', CGI.escape(scanner_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ApplicationSecurityDataScannerResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_application_security_data_scanner,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ApplicationSecurityAPI#update_application_security_data_scanner\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
