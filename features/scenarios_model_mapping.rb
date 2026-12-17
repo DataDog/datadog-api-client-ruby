@@ -6786,6 +6786,9 @@ ScenariosModelMappings = {
             "app_id" => "UUID",
             "body" => "RUMRetentionFiltersOrderRequest",
     },
+    "v2.ListRUMRetentionFilterSuggestions" => {
+            "app_id" => "UUID",
+    },
     "v2.ListRetentionFilters" => {
             "app_id" => "UUID",
     },
