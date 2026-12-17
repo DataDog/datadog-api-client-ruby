@@ -21,13 +21,18 @@ module DatadogAPIClient::V2
   class SecurityMonitoringSignalListRequestFilter
     include BaseGenericModel
 
-    # The minimum timestamp for requested security signals.
+    # The minimum timestamp for requested security signals, as an ISO 8601 timestamp.
+    # Over raw HTTP, a Unix timestamp in milliseconds or a relative time such as `now-1h`
+    # is also accepted. Defaults to 15 minutes ago.
     attr_accessor :from
 
-    # Search query for listing security signals.
+    # Search query for listing security signals, in the Signals Explorer search syntax.
+    # For example, `status:high @workflow.triage.state:open`, or `ai_guard_rule:true` for
+    # signals from AI Guard detection rules. Defaults to `*`.
     attr_accessor :query
 
-    # The maximum timestamp for requested security signals.
+    # The maximum timestamp for requested security signals, in the same format as
+    # `from`. Defaults to the current time.
     attr_accessor :to
 
     attr_accessor :additional_properties
