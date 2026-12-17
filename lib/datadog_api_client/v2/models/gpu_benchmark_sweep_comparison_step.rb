@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class GpuBenchmarkSweepComparisonStep
     include BaseGenericModel
 
-    # Whether two runs measure the same thing. `settings_changed`: a field of the run definition differs; across benchmarks, only the workload and the request body count.
+    # Whether two runs measure the same thing. `settings_changed`: a field of the run definition differs; across benchmarks, only the workload and the request body count. `source_changed`: the settings match, but only one of the runs was imported, so they were measured from different networks.
     attr_reader :comparability
 
     # The step's concurrency.

@@ -17,11 +17,12 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Whether two runs measure the same thing. `settings_changed`: a field of the run definition differs; across benchmarks, only the workload and the request body count.
+  # Whether two runs measure the same thing. `settings_changed`: a field of the run definition differs; across benchmarks, only the workload and the request body count. `source_changed`: the settings match, but only one of the runs was imported, so they were measured from different networks.
   class GpuBenchmarkComparability
     include BaseEnumModel
 
     COMPARABLE = "comparable".freeze
     SETTINGS_CHANGED = "settings_changed".freeze
+    SOURCE_CHANGED = "source_changed".freeze
   end
 end

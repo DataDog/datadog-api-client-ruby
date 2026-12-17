@@ -544,6 +544,7 @@ module DatadogAPIClient
             "v2.get_gpu_benchmark_dataset": false,
             "v2.get_gpu_benchmark_run": false,
             "v2.get_gpu_benchmark_sweep": false,
+            "v2.import_gpu_benchmark_run": false,
             "v2.list_gpu_benchmark_datasets": false,
             "v2.list_gpu_benchmark_runs": false,
             "v2.list_gpu_benchmarks": false,

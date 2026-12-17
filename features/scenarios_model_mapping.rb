@@ -4186,6 +4186,10 @@ ScenariosModelMappings = {
             "benchmark_id" => "UUID",
             "idempotency_key" => "String",
     },
+    "v2.ImportGPUBenchmarkRun" => {
+            "benchmark_id" => "UUID",
+            "file" => "File",
+    },
     "v2.ListGPUBenchmarkSweeps" => {
             "benchmark_id" => "UUID",
             "page_limit" => "Integer",
