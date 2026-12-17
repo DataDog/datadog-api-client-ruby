@@ -6525,6 +6525,19 @@ ScenariosModelMappings = {
             "policy_id" => "String",
             "body" => "ApplicationSecurityPolicyUpdateRequest",
     },
+    "v2.CreateApplicationSecurityDataScanner" => {
+            "body" => "ApplicationSecurityDataScannerCreateRequest",
+    },
+    "v2.DeleteApplicationSecurityDataScanner" => {
+            "scanner_id" => "String",
+    },
+    "v2.GetApplicationSecurityDataScanner" => {
+            "scanner_id" => "String",
+    },
+    "v2.UpdateApplicationSecurityDataScanner" => {
+            "scanner_id" => "String",
+            "body" => "ApplicationSecurityDataScannerUpdateRequest",
+    },
     "v2.GetAsmServiceByName" => {
             "service_filter" => "String",
     },
