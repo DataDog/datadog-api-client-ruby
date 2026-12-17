@@ -1205,6 +1205,92 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Import a GPU benchmark run.
+    #
+    # @see #import_gpu_benchmark_run_with_http_info
+    def import_gpu_benchmark_run(benchmark_id, opts = {})
+      data, _status_code, _headers = import_gpu_benchmark_run_with_http_info(benchmark_id, opts)
+      data
+    end
+
+    # Import a GPU benchmark run.
+    #
+    # Import a GPU inference benchmark that you ran yourself with NVIDIA AIPerf 0.13 or later.
+    # Send its summary file, `profile_export_aiperf.json`, as the multipart field `file`. It can be
+    # at most 16 MiB. The run is recorded as `completed` on the benchmark's current definition, with
+    # `source` set to `imported`. Its `created_at` and `finished_at` are the file's `start_time` and
+    # `end_time`. Imported runs have the summary's numbers only: no metrics during the run, request
+    # distributions or captured deployment configuration. When the run settings match, comparing an
+    # imported run with a run that was not imported reports `source_changed`, because they were
+    # measured from different networks.
+    #
+    # The file is refused if it is not an AIPerf summary, comes from a cancelled run, has no successful
+    # request, or ends in the future. An organization can import the same file only once: importing it
+    # again returns 409.
+    #
+    # @param benchmark_id [UUID] ID of the benchmark.
+    # @param opts [Hash] the optional parameters
+    # @option opts [File] :file The run's AIPerf summary file, `profile_export_aiperf.json`, from AIPerf 0.13 or later. Required.
+    # @return [Array<(GpuBenchmarkRunResponse, Integer, Hash)>] GpuBenchmarkRunResponse data, response status code and response headers
+    def import_gpu_benchmark_run_with_http_info(benchmark_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.import_gpu_benchmark_run".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.import_gpu_benchmark_run")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.import_gpu_benchmark_run"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: GPUBenchmarksAPI.import_gpu_benchmark_run ...'
+      end
+      # verify the required parameter 'benchmark_id' is set
+      if @api_client.config.client_side_validation && benchmark_id.nil?
+        fail ArgumentError, "Missing the required parameter 'benchmark_id' when calling GPUBenchmarksAPI.import_gpu_benchmark_run"
+      end
+      # resource path
+      local_var_path = '/api/v2/gpu/benchmarks/{benchmark_id}/runs/import'.sub('{benchmark_id}', CGI.escape(benchmark_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['multipart/form-data'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+      form_params['file'] = opts[:'file'] if !opts[:'file'].nil?
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GpuBenchmarkRunResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :import_gpu_benchmark_run,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: GPUBenchmarksAPI#import_gpu_benchmark_run\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List GPU benchmark datasets.
     #
     # @see #list_gpu_benchmark_datasets_with_http_info

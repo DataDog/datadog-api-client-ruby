@@ -62,6 +62,9 @@ module DatadogAPIClient::V2
     # declared GPUs as a whole, and `{}` clears them.
     attr_accessor :gpu
 
+    # When an imported run was imported. Its `created_at` and `finished_at` are when it ran.
+    attr_accessor :imported_at
+
     # Where runs execute. Part of the run definition.
     attr_reader :location
 
@@ -70,6 +73,9 @@ module DatadogAPIClient::V2
 
     # Why the run failed, was invalid or timed out.
     attr_accessor :reason
+
+    # Who ran the run: `datadog` from Datadog's infrastructure, `cluster` in your cluster through its Private Action Runner, or `imported`: run by you and imported from its AIPerf summary.
+    attr_accessor :source
 
     # Status of a run. `queued`, `applying`, `running` and `collecting` are in progress; `completed`, `cancelled`, `failed`, `invalid` and `timeout` are final.
     attr_reader :status
@@ -119,9 +125,11 @@ module DatadogAPIClient::V2
         :'endpoint' => :'endpoint',
         :'finished_at' => :'finished_at',
         :'gpu' => :'gpu',
+        :'imported_at' => :'imported_at',
         :'location' => :'location',
         :'max_duration_seconds' => :'max_duration_seconds',
         :'reason' => :'reason',
+        :'source' => :'source',
         :'status' => :'status',
         :'summary' => :'summary',
         :'sweep_id' => :'sweep_id',
@@ -148,9 +156,11 @@ module DatadogAPIClient::V2
         :'endpoint' => :'GpuBenchmarkEndpoint',
         :'finished_at' => :'Time',
         :'gpu' => :'GpuBenchmarkGpu',
+        :'imported_at' => :'Time',
         :'location' => :'GpuBenchmarkLocation',
         :'max_duration_seconds' => :'Integer',
         :'reason' => :'String',
+        :'source' => :'GpuBenchmarkRunSource',
         :'status' => :'GpuBenchmarkRunStatus',
         :'summary' => :'GpuBenchmarkRunSummary',
         :'sweep_id' => :'UUID',
@@ -224,6 +234,10 @@ module DatadogAPIClient::V2
         self.gpu = attributes[:'gpu']
       end
 
+      if attributes.key?(:'imported_at')
+        self.imported_at = attributes[:'imported_at']
+      end
+
       if attributes.key?(:'location')
         self.location = attributes[:'location']
       end
@@ -234,6 +248,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'reason')
         self.reason = attributes[:'reason']
+      end
+
+      if attributes.key?(:'source')
+        self.source = attributes[:'source']
       end
 
       if attributes.key?(:'status')
@@ -436,9 +454,11 @@ module DatadogAPIClient::V2
           endpoint == o.endpoint &&
           finished_at == o.finished_at &&
           gpu == o.gpu &&
+          imported_at == o.imported_at &&
           location == o.location &&
           max_duration_seconds == o.max_duration_seconds &&
           reason == o.reason &&
+          source == o.source &&
           status == o.status &&
           summary == o.summary &&
           sweep_id == o.sweep_id &&
@@ -454,7 +474,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [benchmark_id, cancel_requested_at, cost, created_at, created_by, definition_version, deployment, deployment_config, endpoint, finished_at, gpu, location, max_duration_seconds, reason, status, summary, sweep_id, tags, targets, updated_at, verdict, workload, additional_properties].hash
+      [benchmark_id, cancel_requested_at, cost, created_at, created_by, definition_version, deployment, deployment_config, endpoint, finished_at, gpu, imported_at, location, max_duration_seconds, reason, source, status, summary, sweep_id, tags, targets, updated_at, verdict, workload, additional_properties].hash
     end
   end
 end
