@@ -42,6 +42,10 @@ module DatadogAPIClient::V2
     # Summaries of the signals that Bits Deployment Analysis found relevant to the rule evaluation.
     attr_accessor :relevant_signals
 
+    # The causes of a failed Bits Deployment Analysis rule, as attributed by the evaluation.
+    # Only set when a Bits Deployment Analysis rule fails and names at least one cause.
+    attr_accessor :root_cause
+
     # The recorded result of a gate or rule evaluation.
     # - `in_progress`: The evaluation is still running.
     # - `pass`: All rules passed successfully.
@@ -60,6 +64,7 @@ module DatadogAPIClient::V2
         :'reason' => :'reason',
         :'recommendation' => :'recommendation',
         :'relevant_signals' => :'relevant_signals',
+        :'root_cause' => :'root_cause',
         :'status' => :'status'
       }
     end
@@ -74,6 +79,7 @@ module DatadogAPIClient::V2
         :'reason' => :'String',
         :'recommendation' => :'DeploymentGatesRuleRecommendation',
         :'relevant_signals' => :'Array<String>',
+        :'root_cause' => :'Array<DeploymentGatesRuleRootCause>',
         :'status' => :'DeploymentGatesEvaluationResultResponseAttributesGateStatus'
       }
     end
@@ -124,6 +130,12 @@ module DatadogAPIClient::V2
         end
       end
 
+      if attributes.key?(:'root_cause')
+        if (value = attributes[:'root_cause']).is_a?(Array)
+          self.root_cause = value
+        end
+      end
+
       if attributes.key?(:'status')
         self.status = attributes[:'status']
       end
@@ -161,6 +173,7 @@ module DatadogAPIClient::V2
           reason == o.reason &&
           recommendation == o.recommendation &&
           relevant_signals == o.relevant_signals &&
+          root_cause == o.root_cause &&
           status == o.status &&
           additional_properties == o.additional_properties
     end
@@ -169,7 +182,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [dry_run, evidence, name, reason, recommendation, relevant_signals, status, additional_properties].hash
+      [dry_run, evidence, name, reason, recommendation, relevant_signals, root_cause, status, additional_properties].hash
     end
   end
 end
