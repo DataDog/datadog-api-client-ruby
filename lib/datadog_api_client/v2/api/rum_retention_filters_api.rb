@@ -724,6 +724,75 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # List RUM retention filter suggestions.
+    #
+    # @see #list_rum_retention_filter_suggestions_with_http_info
+    def list_rum_retention_filter_suggestions(app_id, opts = {})
+      data, _status_code, _headers = list_rum_retention_filter_suggestions_with_http_info(app_id, opts)
+      data
+    end
+
+    # List RUM retention filter suggestions.
+    #
+    # List retention filter suggestions for a RUM application. The response includes static suggestions and,
+    # when available, suggestions based on the application's RUM data. If no app-specific suggestions are
+    # available, including for an unknown application ID, the response contains generic suggestions.
+    # When coverage information is available, the response identifies existing filters that cover the suggestions.
+    # The response can also suggest lowering the retention rate of an existing filter.
+    #
+    # @param app_id [UUID] RUM application ID.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(RUMRetentionFilterSuggestionsResponse, Integer, Hash)>] RUMRetentionFilterSuggestionsResponse data, response status code and response headers
+    def list_rum_retention_filter_suggestions_with_http_info(app_id, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: RUMRetentionFiltersAPI.list_rum_retention_filter_suggestions ...'
+      end
+      # verify the required parameter 'app_id' is set
+      if @api_client.config.client_side_validation && app_id.nil?
+        fail ArgumentError, "Missing the required parameter 'app_id' when calling RUMRetentionFiltersAPI.list_rum_retention_filter_suggestions"
+      end
+      # resource path
+      local_var_path = '/api/v2/rum/applications/{app_id}/retention_filter_suggestions'.sub('{app_id}', CGI.escape(app_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'RUMRetentionFilterSuggestionsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_rum_retention_filter_suggestions,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: RUMRetentionFiltersAPI#list_rum_retention_filter_suggestions\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Order RUM retention filters.
     #
     # @see #order_retention_filters_with_http_info
