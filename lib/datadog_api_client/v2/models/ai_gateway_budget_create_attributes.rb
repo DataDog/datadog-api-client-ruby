@@ -32,6 +32,9 @@ module DatadogAPIClient::V2
     # Action taken when spend exceeds the budget.
     attr_reader :enforcement
 
+    # Tags added to the Datadog monitor that alerts on this budget as `key:value` strings, for example to meet the organization's monitor tag policy. At most 20, lowercased and deduplicated. The keys `managed_by`, `rate_limit_id`, `budget_id`, `aigw_rl_revision` and `aigw_rl_msg` are reserved.
+    attr_reader :monitor_tags
+
     # Human-readable resource name.
     attr_reader :name
 
@@ -67,6 +70,7 @@ module DatadogAPIClient::V2
         :'bindings' => :'bindings',
         :'capacity_microcents' => :'capacity_microcents',
         :'enforcement' => :'enforcement',
+        :'monitor_tags' => :'monitor_tags',
         :'name' => :'name',
         :'selector' => :'selector',
         :'tags' => :'tags',
@@ -85,6 +89,7 @@ module DatadogAPIClient::V2
         :'bindings' => :'Array<AiGatewayBudgetInitialBinding>',
         :'capacity_microcents' => :'Integer',
         :'enforcement' => :'AiGatewayBudgetEnforcement',
+        :'monitor_tags' => :'Array<String>',
         :'name' => :'String',
         :'selector' => :'Array<AiGatewayBudgetSelectorEntry>',
         :'tags' => :'Hash<String, String>',
@@ -136,6 +141,12 @@ module DatadogAPIClient::V2
         self.enforcement = attributes[:'enforcement']
       end
 
+      if attributes.key?(:'monitor_tags')
+        if (value = attributes[:'monitor_tags']).is_a?(Array)
+          self.monitor_tags = value
+        end
+      end
+
       if attributes.key?(:'name')
         self.name = attributes[:'name']
       end
@@ -179,6 +190,7 @@ module DatadogAPIClient::V2
       return false if @capacity_microcents.nil?
       return false if @capacity_microcents < 1
       return false if @enforcement.nil?
+      return false if !@monitor_tags.nil? && @monitor_tags.length > 20
       return false if @name.nil?
       return false if @name.to_s.length < 1
       return false if !@warning_threshold.nil? && @warning_threshold > 1
@@ -218,6 +230,16 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "enforcement", enforcement cannot be nil.'
       end
       @enforcement = enforcement
+    end
+
+    # Custom attribute writer method with validation
+    # @param monitor_tags [Object] Object to be assigned
+    # @!visibility private
+    def monitor_tags=(monitor_tags)
+      if !monitor_tags.nil? && monitor_tags.length > 20
+        fail ArgumentError, 'invalid value for "monitor_tags", number of items must be less than or equal to 20.'
+      end
+      @monitor_tags = monitor_tags
     end
 
     # Custom attribute writer method with validation
@@ -285,6 +307,7 @@ module DatadogAPIClient::V2
           bindings == o.bindings &&
           capacity_microcents == o.capacity_microcents &&
           enforcement == o.enforcement &&
+          monitor_tags == o.monitor_tags &&
           name == o.name &&
           selector == o.selector &&
           tags == o.tags &&
@@ -300,7 +323,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [bindings, capacity_microcents, enforcement, name, selector, tags, team_id, track_existing, user_id, warning_threshold, window_policy, additional_properties].hash
+      [bindings, capacity_microcents, enforcement, monitor_tags, name, selector, tags, team_id, track_existing, user_id, warning_threshold, window_policy, additional_properties].hash
     end
   end
 end

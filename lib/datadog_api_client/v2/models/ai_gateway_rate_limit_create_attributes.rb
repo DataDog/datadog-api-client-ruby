@@ -30,6 +30,9 @@ module DatadogAPIClient::V2
     # Action taken when request rate exceeds the limit.
     attr_accessor :mode
 
+    # Tags added to the Datadog monitor that alerts on this rate limit as `key:value` strings, for example to meet the organization's monitor tag policy. At most 20, lowercased and deduplicated. The keys `managed_by`, `rate_limit_id`, `budget_id`, `aigw_rl_revision` and `aigw_rl_msg` are reserved.
+    attr_reader :monitor_tags
+
     # Rate limit name. Must not be empty.
     attr_reader :name
 
@@ -63,6 +66,7 @@ module DatadogAPIClient::V2
         :'cost_microcents_per_minute' => :'cost_microcents_per_minute',
         :'input_tokens_per_minute' => :'input_tokens_per_minute',
         :'mode' => :'mode',
+        :'monitor_tags' => :'monitor_tags',
         :'name' => :'name',
         :'output_tokens_per_minute' => :'output_tokens_per_minute',
         :'requests_per_minute' => :'requests_per_minute',
@@ -81,6 +85,7 @@ module DatadogAPIClient::V2
         :'cost_microcents_per_minute' => :'Integer',
         :'input_tokens_per_minute' => :'Integer',
         :'mode' => :'AiGatewayRateLimitMode',
+        :'monitor_tags' => :'Array<String>',
         :'name' => :'String',
         :'output_tokens_per_minute' => :'Integer',
         :'requests_per_minute' => :'Integer',
@@ -134,6 +139,12 @@ module DatadogAPIClient::V2
         self.mode = attributes[:'mode']
       end
 
+      if attributes.key?(:'monitor_tags')
+        if (value = attributes[:'monitor_tags']).is_a?(Array)
+          self.monitor_tags = value
+        end
+      end
+
       if attributes.key?(:'name')
         self.name = attributes[:'name']
       end
@@ -178,6 +189,7 @@ module DatadogAPIClient::V2
       return false if !@cost_microcents_per_minute.nil? && @cost_microcents_per_minute < 1
       return false if !@input_tokens_per_minute.nil? && @input_tokens_per_minute > 100000000000
       return false if !@input_tokens_per_minute.nil? && @input_tokens_per_minute < 1
+      return false if !@monitor_tags.nil? && @monitor_tags.length > 20
       return false if @name.nil?
       return false if !@output_tokens_per_minute.nil? && @output_tokens_per_minute > 100000000000
       return false if !@output_tokens_per_minute.nil? && @output_tokens_per_minute < 1
@@ -208,6 +220,16 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "input_tokens_per_minute", must be greater than or equal to 1.'
       end
       @input_tokens_per_minute = input_tokens_per_minute
+    end
+
+    # Custom attribute writer method with validation
+    # @param monitor_tags [Object] Object to be assigned
+    # @!visibility private
+    def monitor_tags=(monitor_tags)
+      if !monitor_tags.nil? && monitor_tags.length > 20
+        fail ArgumentError, 'invalid value for "monitor_tags", number of items must be less than or equal to 20.'
+      end
+      @monitor_tags = monitor_tags
     end
 
     # Custom attribute writer method with validation
@@ -285,6 +307,7 @@ module DatadogAPIClient::V2
           cost_microcents_per_minute == o.cost_microcents_per_minute &&
           input_tokens_per_minute == o.input_tokens_per_minute &&
           mode == o.mode &&
+          monitor_tags == o.monitor_tags &&
           name == o.name &&
           output_tokens_per_minute == o.output_tokens_per_minute &&
           requests_per_minute == o.requests_per_minute &&
@@ -300,7 +323,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [cost_microcents_per_minute, input_tokens_per_minute, mode, name, output_tokens_per_minute, requests_per_minute, selector, tags, team_id, user_id, window_limits, additional_properties].hash
+      [cost_microcents_per_minute, input_tokens_per_minute, mode, monitor_tags, name, output_tokens_per_minute, requests_per_minute, selector, tags, team_id, user_id, window_limits, additional_properties].hash
     end
   end
 end
