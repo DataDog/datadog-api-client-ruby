@@ -21,8 +21,20 @@ module DatadogAPIClient::V2
   class CaseCommentAttributes
     include BaseGenericModel
 
-    # The `CaseCommentAttributes` `message`.
+    # Client-specific key-value metadata to store on the created timeline cell.
+    attr_accessor :action_metadata
+
+    # UUIDs of attachments to link to the comment. The attachments must already be uploaded to the work item.
+    attr_accessor :attachment_ids
+
+    # The comment message. Supports Markdown formatting. The maximum length is 20,000 characters.
     attr_reader :comment
+
+    # UUIDs of users mentioned in the comment.
+    attr_accessor :mentioned_users_uuids
+
+    # The UUID of the root timeline cell to reply to. Omit to post a top-level comment. If the target cell's `can_reply` value is `false`, the request returns a `400` error.
+    attr_accessor :parent_cell_id
 
     attr_accessor :additional_properties
 
@@ -30,7 +42,11 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
-        :'comment' => :'comment'
+        :'action_metadata' => :'action_metadata',
+        :'attachment_ids' => :'attachment_ids',
+        :'comment' => :'comment',
+        :'mentioned_users_uuids' => :'mentioned_users_uuids',
+        :'parent_cell_id' => :'parent_cell_id'
       }
     end
 
@@ -38,7 +54,11 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'comment' => :'String'
+        :'action_metadata' => :'Hash<String, Object>',
+        :'attachment_ids' => :'Array<String>',
+        :'comment' => :'String',
+        :'mentioned_users_uuids' => :'Array<String>',
+        :'parent_cell_id' => :'String'
       }
     end
 
@@ -60,8 +80,28 @@ module DatadogAPIClient::V2
         end
       }
 
+      if attributes.key?(:'action_metadata')
+        self.action_metadata = attributes[:'action_metadata']
+      end
+
+      if attributes.key?(:'attachment_ids')
+        if (value = attributes[:'attachment_ids']).is_a?(Array)
+          self.attachment_ids = value
+        end
+      end
+
       if attributes.key?(:'comment')
         self.comment = attributes[:'comment']
+      end
+
+      if attributes.key?(:'mentioned_users_uuids')
+        if (value = attributes[:'mentioned_users_uuids']).is_a?(Array)
+          self.mentioned_users_uuids = value
+        end
+      end
+
+      if attributes.key?(:'parent_cell_id')
+        self.parent_cell_id = attributes[:'parent_cell_id']
       end
     end
 
@@ -109,7 +149,11 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          action_metadata == o.action_metadata &&
+          attachment_ids == o.attachment_ids &&
           comment == o.comment &&
+          mentioned_users_uuids == o.mentioned_users_uuids &&
+          parent_cell_id == o.parent_cell_id &&
           additional_properties == o.additional_properties
     end
 
@@ -117,7 +161,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [comment, additional_properties].hash
+      [action_metadata, attachment_ids, comment, mentioned_users_uuids, parent_cell_id, additional_properties].hash
     end
   end
 end

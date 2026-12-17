@@ -9,6 +9,9 @@ api_instance = DatadogAPIClient::V2::CaseManagementAPI.new
 body = DatadogAPIClient::V2::CaseUpdateCommentRequest.new({
   data: DatadogAPIClient::V2::CaseUpdateComment.new({
     attributes: DatadogAPIClient::V2::CaseUpdateCommentAttributes.new({
+      attachment_ids: [
+        "aeadc05e-98a8-11ec-ac2c-da7ad0900002",
+      ],
       comment: "Updated comment text",
     }),
     type: DatadogAPIClient::V2::CaseResourceType::CASE,

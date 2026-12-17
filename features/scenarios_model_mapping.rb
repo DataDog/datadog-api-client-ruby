@@ -1726,6 +1726,7 @@ ScenariosModelMappings = {
             "page_size" => "Integer",
             "page_number" => "Integer",
             "sort_ascending" => "Boolean",
+            "parent_cell_id" => "String",
     },
     "v2.UpdateCaseTitle" => {
             "case_id" => "String",

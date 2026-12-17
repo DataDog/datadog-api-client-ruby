@@ -21,6 +21,9 @@ module DatadogAPIClient::V2
   class TimelineCellContentComment
     include BaseGenericModel
 
+    # Attachments linked to the comment.
+    attr_accessor :attachments
+
     # The text content of the comment. Supports Markdown formatting.
     attr_reader :message
 
@@ -30,6 +33,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'attachments' => :'attachments',
         :'message' => :'message'
       }
     end
@@ -38,6 +42,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'attachments' => :'Array<TimelineCellContentCommentAttachment>',
         :'message' => :'String'
       }
     end
@@ -59,6 +64,12 @@ module DatadogAPIClient::V2
           h[k.to_sym] = v
         end
       }
+
+      if attributes.key?(:'attachments')
+        if (value = attributes[:'attachments']).is_a?(Array)
+          self.attachments = value
+        end
+      end
 
       if attributes.key?(:'message')
         self.message = attributes[:'message']
@@ -109,6 +120,7 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          attachments == o.attachments &&
           message == o.message &&
           additional_properties == o.additional_properties
     end
@@ -117,7 +129,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [message, additional_properties].hash
+      [attachments, message, additional_properties].hash
     end
   end
 end
