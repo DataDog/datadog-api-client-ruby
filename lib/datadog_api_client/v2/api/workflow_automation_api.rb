@@ -517,7 +517,8 @@ module DatadogAPIClient::V2
     # @option opts [Integer] :limit The maximum number of workflows to return per page.
     # @option opts [Integer] :page The page number to return, starting from 0.
     # @option opts [String] :sort The sort order for the returned workflows. Provide a comma-separated list of fields, each optionally prefixed with `-` for descending order. Supported fields are `name`, `createdAt`, `updatedAt`, `creatorName`, `ownerName`, and `lastExecutedAt`.
-    # @option opts [String] :filter_query A search query used to filter the returned workflows. The query performs a case-insensitive substring match against each workflow's name, creator name, and handle. If the query contains a colon (for example, `team:infra`), the query is treated as a `key:value` tag filter.
+    # @option opts [String] :filter_query A search query used to filter the returned workflows. The query performs a case-insensitive substring match against each workflow's name, creator name, and handle. If the query contains a colon (for example, `team:infra`), the query is treated as a `key:value` tag filter. To filter by owner, status, or other fields, or to combine conditions, use `filter[search]` instead.
+    # @option opts [String] :filter_search A search expression used to filter the returned workflows, using the same syntax as the Workflow Automation search bar. A term without a field, such as `deploy`, matches the workflow name, creator, owner, or handle (same as `text:deploy`). To filter on a field, name it, for example `owner:jane@example.com`, `name:deploy*`, `status:published`, `trigger:monitor`, `tag:env:prod`, `team:infra`, or `createdAt:>2025-01-01`. Adjacent terms are combined with `AND`. Combine terms with `AND`, `OR`, `NOT` (or `-`), and parentheses. `*` and `?` wildcards are supported for text fields. Supported fields are `id`, `name`, `text`, `owner`, `trigger`, `status`, `handle`, `createdAt`, `updatedAt`, `lastExecutedAt`, `hasDraft`, `tag`, `team`, and `service`. Unlike the other filters, workflows of every status are returned unless the expression filters on `status`. Cannot be combined with `filter[query]`, `filter[triggerIds]`, or `filter[includeUnpublished]`. An invalid expression returns a 400 error.
     # @option opts [Array<String>] :filter_trigger_ids Filters the returned workflows by one or more trigger types, such as `monitor`, `schedule`, or `githubWebhook`. To specify the multiple types, repeat this parameter.
     # @option opts [Boolean] :filter_include_unpublished Whether to include unpublished workflows in the response.
     # @option opts [Boolean] :filter_include_specs Whether to include the full spec of each workflow in the response. When `false` (the default), each workflow's `spec` is returned as `null`.
@@ -536,6 +537,7 @@ module DatadogAPIClient::V2
       query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
       query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
       query_params[:'filter[query]'] = opts[:'filter_query'] if !opts[:'filter_query'].nil?
+      query_params[:'filter[search]'] = opts[:'filter_search'] if !opts[:'filter_search'].nil?
       query_params[:'filter[triggerIds]'] = @api_client.build_collection_param(opts[:'filter_trigger_ids'], :multi) if !opts[:'filter_trigger_ids'].nil?
       query_params[:'filter[includeUnpublished]'] = opts[:'filter_include_unpublished'] if !opts[:'filter_include_unpublished'].nil?
       query_params[:'filter[includeSpecs]'] = opts[:'filter_include_specs'] if !opts[:'filter_include_specs'].nil?

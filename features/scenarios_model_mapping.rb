@@ -8184,6 +8184,7 @@ ScenariosModelMappings = {
             "page" => "Integer",
             "sort" => "String",
             "filter_query" => "String",
+            "filter_search" => "String",
             "filter_trigger_ids" => "Array<String>",
             "filter_include_unpublished" => "Boolean",
             "filter_include_specs" => "Boolean",
