@@ -33,7 +33,7 @@ module DatadogAPIClient::V2
 
     # Get IP Allowlist.
     #
-    # Returns the IP allowlist and its enabled or disabled state.
+    # Returns the IP allowlist and its current enabled or disabled state.
     #
     # @param opts [Hash] the optional parameters
     # @return [Array<(IPAllowlistResponse, Integer, Hash)>] IPAllowlistResponse data, response status code and response headers
