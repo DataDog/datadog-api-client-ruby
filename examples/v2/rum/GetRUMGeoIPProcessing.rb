@@ -5,4 +5,7 @@ DatadogAPIClient.configure do |config|
   config.access_token = ENV["DD_BEARER_TOKEN"]
 end
 api_instance = DatadogAPIClient::V2::RUMAPI.new
-p api_instance.get_rum_geo_ip_processing("9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d")
+
+# there is a valid "rum_application" in the system
+RUM_APPLICATION_DATA_ID = ENV["RUM_APPLICATION_DATA_ID"]
+p api_instance.get_rum_geo_ip_processing(RUM_APPLICATION_DATA_ID)
