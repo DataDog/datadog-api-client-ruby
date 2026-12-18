@@ -35,6 +35,9 @@ module DatadogAPIClient::V2
     #
     # Create a new Workload Protection policy with the given parameters.
     #
+    # The policy name must be unique: a name already used by another policy returns a `400` error.
+    # A `409` error means the policies were changed by another request at the same time; retry the request.
+    #
     # @param body [CloudWorkloadSecurityAgentPolicyCreateRequest] The definition of the new Agent policy
     # @param opts [Hash] the optional parameters
     # @return [Array<(CloudWorkloadSecurityAgentPolicyResponse, Integer, Hash)>] CloudWorkloadSecurityAgentPolicyResponse data, response status code and response headers
@@ -108,6 +111,16 @@ module DatadogAPIClient::V2
     #
     # If `policy_id` is not set, the rule is added to the `CWS_CUSTOM-canary` policy. This policy is created if it does not exist yet.
     # To add the rule to another policy, set `policy_id` to the ID of that policy, as returned by `ListCSMThreatsAgentPolicies`.
+    # An unknown `policy_id` returns a `404` error. Instead of `policy_id`, `monitoring` and `disabled` can list the
+    # policies
+    # where the rule is enabled or disabled; they cannot be combined with `policy_id`.
+    # Without `monitoring` or `disabled`, the rule is created disabled unless `enabled` is `true`, or `enabled` is
+    # not set and the rule has a `kill` or `network_filter` action that is not disabled.
+    # With them, the rule is enabled in the `monitoring` policies even when `enabled` is not set;
+    # set `enabled` to `false` to create the rule disabled in every listed policy.
+    #
+    # The rule name must be unique: a name already used by another rule returns a `400` error.
+    # A `409` error means the policies were changed by another request at the same time; retry the request.
     #
     # To add `kill` or `network_filter` actions, you need the `security_monitoring_cws_agent_rules_actions` permission.
     # Without it, a request that contains these actions returns a `403` error, even if the actions are disabled.
@@ -179,7 +192,8 @@ module DatadogAPIClient::V2
     #
     # Delete a specific Workload Protection policy.
     #
-    # Datadog-managed policies cannot be deleted. This action cannot be undone.
+    # Datadog-managed policies cannot be deleted: the request returns a `400` error. This action cannot be undone.
+    # While a deployment impacting the policy is ongoing, the request returns a `423` error.
     #
     # @param policy_id [String] The ID of the Agent policy
     # @param opts [Hash] the optional parameters
@@ -246,12 +260,13 @@ module DatadogAPIClient::V2
     #
     # Delete a specific Workload Protection agent rule.
     #
-    # The rule is removed from every policy that contains it. Datadog-managed rules cannot be deleted.
+    # The rule is removed from every policy that contains it. Datadog-managed rules cannot be deleted: the request
+    # returns a `400` error.
     # This action cannot be undone.
     #
     # @param agent_rule_id [String] The ID of the Agent rule
     # @param opts [Hash] the optional parameters
-    # @option opts [String] :policy_id The ID of the Agent policy
+    # @option opts [String] :policy_id Deprecated and ignored. The rule is deleted from every policy that contains it.
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def delete_csm_threats_agent_rule_with_http_info(agent_rule_id, opts = {})
 
@@ -314,11 +329,15 @@ module DatadogAPIClient::V2
 
     # Download the Workload Protection policy.
     #
-    # The download endpoint generates a Workload Protection policy file from your currently active
-    # Workload Protection agent rules, and downloads them as a `.policy` file. This file can then be deployed to
+    # The download endpoint generates Workload Protection policy files from your currently active
+    # Workload Protection agent rules, and downloads them as a ZIP archive of `.policy` files. These files can then be
+    # deployed to
     # your agents to update the policy running in your environment.
     #
+    # Set `policy_ids` to choose the policies to download.
+    #
     # @param opts [Hash] the optional parameters
+    # @option opts [Array<String>] :policy_ids The IDs of the policies to download. Repeat the parameter to download several policies. Without it, the `CWS_CUSTOM-canary` policy (or, if it does not exist, the legacy custom policy) and the Datadog-managed policies are downloaded. An unknown policy ID returns a `404` error.
     # @return [Array<(File, Integer, Hash)>] File data, response status code and response headers
     def download_csm_threats_policy_with_http_info(opts = {})
 
@@ -330,6 +349,7 @@ module DatadogAPIClient::V2
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'policy_ids'] = @api_client.build_collection_param(opts[:'policy_ids'], :multi) if !opts[:'policy_ids'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -358,6 +378,7 @@ module DatadogAPIClient::V2
         :return_type => return_type,
         :api_version => "V2"
       )
+      new_options[:query_string_normalizer] = HTTParty::Request::NON_RAILS_QUERY_STRING_NORMALIZER
 
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
@@ -510,7 +531,10 @@ module DatadogAPIClient::V2
     #
     # Get the list of Workload Protection policies.
     #
+    # Set `query` to only return the policies that match a search query.
+    #
     # @param opts [Hash] the optional parameters
+    # @option opts [String] :query A search query to filter the Agent policies: free text, `attribute:value` terms such as `enabled:true` (negated with `-`, several values with `attribute:(a OR b)`), or both. Supported attributes are `enabled`, `datadogManaged`, `policyId`, `name`, `creator`, `policyType`, and `automatedResponse`. An unknown attribute or an invalid value returns a `400` error.
     # @return [Array<(CloudWorkloadSecurityAgentPoliciesListResponse, Integer, Hash)>] CloudWorkloadSecurityAgentPoliciesListResponse data, response status code and response headers
     def list_csm_threats_agent_policies_with_http_info(opts = {})
 
@@ -522,6 +546,7 @@ module DatadogAPIClient::V2
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'query'] = opts[:'query'] if !opts[:'query'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -571,9 +596,12 @@ module DatadogAPIClient::V2
     # Get the list of Workload Protection agent rules.
     #
     # Set `policy_id` to only return the rules of one policy. Without it, the rules of all policies are returned.
+    # An unknown `policy_id` returns a `404` error.
+    # Set `query` to only return the rules that match a search query.
     #
     # @param opts [Hash] the optional parameters
     # @option opts [String] :policy_id The ID of the Agent policy
+    # @option opts [String] :query A search query to filter the Agent rules: free text, `attribute:value` terms such as `name:my_agent_rule` (negated with `-`, several values with `attribute:(a OR b)`), or both. Supported attributes are `agentRuleId`, `name`, `description`, `category`, `defaultRule`, `automatedResponse`, `agentPlatform`, `policyName`, `policyId`, `creator`, `tag`, `tactic`, and `technique`. An unknown attribute or an invalid value returns a `400` error.
     # @return [Array<(CloudWorkloadSecurityAgentRulesListResponse, Integer, Hash)>] CloudWorkloadSecurityAgentRulesListResponse data, response status code and response headers
     def list_csm_threats_agent_rules_with_http_info(opts = {})
 
@@ -586,6 +614,7 @@ module DatadogAPIClient::V2
       # query parameters
       query_params = opts[:query_params] || {}
       query_params[:'policy_id'] = opts[:'policy_id'] if !opts[:'policy_id'].nil?
+      query_params[:'query'] = opts[:'query'] if !opts[:'query'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -726,6 +755,13 @@ module DatadogAPIClient::V2
     # Update a specific Workload Protection policy.
     # Returns the policy object when the request is successful.
     #
+    # Datadog-managed policies cannot be updated: the request returns a `400` error.
+    # The policy name must be unique: a name already used by another policy returns a `400` error.
+    # Use `rules` to change the status of rules in the policy. Making a rule `blocking` without the
+    # `security_monitoring_cws_agent_rules_actions` permission returns a `403` error.
+    # While a deployment impacting the policy is ongoing, the request returns a `423` error.
+    # A `409` error means the policies were changed by another request at the same time; retry the request.
+    #
     # @param policy_id [String] The ID of the Agent policy
     # @param body [CloudWorkloadSecurityAgentPolicyUpdateRequest] New definition of the Agent policy
     # @param opts [Hash] the optional parameters
@@ -805,10 +841,16 @@ module DatadogAPIClient::V2
     # To add `kill` or `network_filter` actions, you need the `security_monitoring_cws_agent_rules_actions` permission.
     # Without it, a request that contains these actions returns a `403` error, even if the actions are disabled.
     #
+    # The request body `data.id` is required and must match the `agent_rule_id` path parameter, otherwise the request
+    # returns a `400` error.
+    # The `policy_id` attribute cannot be combined with `monitoring` or `disabled`.
+    # While a deployment impacting the rule's policies is ongoing, the request returns a `423` error.
+    # A `409` error means the policies were changed by another request at the same time; retry the request.
+    #
     # @param agent_rule_id [String] The ID of the Agent rule
     # @param body [CloudWorkloadSecurityAgentRuleUpdateRequest] New definition of the agent rule
     # @param opts [Hash] the optional parameters
-    # @option opts [String] :policy_id The ID of the Agent policy
+    # @option opts [String] :policy_id Deprecated and ignored. To choose the policies to update, set the `policy_id`, `monitoring`, or `disabled` attributes of the request body instead.
     # @return [Array<(CloudWorkloadSecurityAgentRuleResponse, Integer, Hash)>] CloudWorkloadSecurityAgentRuleResponse data, response status code and response headers
     def update_csm_threats_agent_rule_with_http_info(agent_rule_id, body, opts = {})
 

@@ -6656,6 +6656,7 @@ ScenariosModelMappings = {
     },
     "v2.ListCSMThreatsAgentRules" => {
             "policy_id" => "String",
+            "query" => "String",
     },
     "v2.CreateCSMThreatsAgentRule" => {
             "body" => "CloudWorkloadSecurityAgentRuleCreateRequest",
@@ -6673,8 +6674,14 @@ ScenariosModelMappings = {
             "policy_id" => "String",
             "body" => "CloudWorkloadSecurityAgentRuleUpdateRequest",
     },
+    "v2.ListCSMThreatsAgentPolicies" => {
+            "query" => "String",
+    },
     "v2.CreateCSMThreatsAgentPolicy" => {
             "body" => "CloudWorkloadSecurityAgentPolicyCreateRequest",
+    },
+    "v2.DownloadCSMThreatsPolicy" => {
+            "policy_ids" => "Array<String>",
     },
     "v2.DeleteCSMThreatsAgentPolicy" => {
             "policy_id" => "String",
