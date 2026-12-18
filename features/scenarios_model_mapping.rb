@@ -3648,6 +3648,54 @@ ScenariosModelMappings = {
     "v2.UnarchiveExposureSQLModel" => {
             "exposure_sql_model_id" => "UUID",
     },
+    "v2.ListHoldouts" => {
+            "page_offset" => "Integer",
+            "page_limit" => "Integer",
+            "search" => "String",
+            "status" => "Array<ExperimentsHoldoutFilterStatus>",
+            "uses_datadog_feature_flags" => "Boolean",
+            "type" => "Array<ExperimentsHoldoutFilterType>",
+            "subject_type_id" => "Array<UUID>",
+            "eligible_for_experiment_id" => "UUID",
+            "sort" => "String",
+    },
+    "v2.CreateHoldout" => {
+            "body" => "ExperimentsCreateHoldoutV2Request",
+    },
+    "v2.DeleteHoldout" => {
+            "holdout_id" => "UUID",
+    },
+    "v2.GetHoldout" => {
+            "holdout_id" => "UUID",
+            "include" => "ExperimentsHoldoutInclude",
+    },
+    "v2.UpdateHoldout" => {
+            "holdout_id" => "UUID",
+            "body" => "ExperimentsUpdateHoldoutV2Request",
+    },
+    "v2.GetHoldoutAnalysisPlan" => {
+            "holdout_id" => "UUID",
+    },
+    "v2.UpdateHoldoutAnalysisPlan" => {
+            "holdout_id" => "UUID",
+            "body" => "ExperimentsHoldoutAnalysisPlanV2Request",
+    },
+    "v2.ListHoldoutExperiments" => {
+            "holdout_id" => "UUID",
+            "page_offset" => "Integer",
+            "page_limit" => "Integer",
+    },
+    "v2.GetHoldoutResults" => {
+            "holdout_id" => "UUID",
+            "phase" => "ExperimentsHoldoutResultsPhase",
+    },
+    "v2.RefreshHoldoutResults" => {
+            "holdout_id" => "UUID",
+            "full_refresh" => "Boolean",
+    },
+    "v2.CancelHoldoutRun" => {
+            "holdout_id" => "UUID",
+    },
     "v2.ListMetricCollections" => {
             "include" => "Array<String>",
             "page_limit" => "Integer",
@@ -3798,6 +3846,18 @@ ScenariosModelMappings = {
     },
     "v2.ListExperimentHoldouts" => {
             "experiment_id" => "UUID",
+    },
+    "v2.AttachExperimentHoldout" => {
+            "experiment_id" => "UUID",
+            "body" => "ExperimentsAttachExperimentHoldoutV2Request",
+    },
+    "v2.UpdateExperimentHoldoutOrder" => {
+            "experiment_id" => "UUID",
+            "body" => "ExperimentsUpdateExperimentHoldoutOrderV2Request",
+    },
+    "v2.DetachExperimentHoldout" => {
+            "experiment_id" => "UUID",
+            "holdout_id" => "UUID",
     },
     "v2.ListExperimentMetricGroups" => {
             "experiment_id" => "UUID",

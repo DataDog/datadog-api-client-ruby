@@ -155,6 +155,78 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Attach a holdout to an experiment.
+    #
+    # @see #attach_experiment_holdout_with_http_info
+    def attach_experiment_holdout(experiment_id, body, opts = {})
+      attach_experiment_holdout_with_http_info(experiment_id, body, opts)
+      nil
+    end
+
+    # Attach a holdout to an experiment.
+    #
+    # Attach the eligible holdout identified by `data.id` to the experiment. Global coverage is computed, not explicitly attached.
+    #
+    # @param experiment_id [UUID] The UUID of the experiment.
+    # @param body [ExperimentsAttachExperimentHoldoutV2Request] Holdout resource identifier to attach.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def attach_experiment_holdout_with_http_info(experiment_id, body, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ExperimentsAPI.attach_experiment_holdout ...'
+      end
+      # verify the required parameter 'experiment_id' is set
+      if @api_client.config.client_side_validation && experiment_id.nil?
+        fail ArgumentError, "Missing the required parameter 'experiment_id' when calling ExperimentsAPI.attach_experiment_holdout"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling ExperimentsAPI.attach_experiment_holdout"
+      end
+      # resource path
+      local_var_path = '/api/v2/experiments/{experiment_id}/holdouts'.sub('{experiment_id}', CGI.escape(experiment_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :attach_experiment_holdout,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ExperimentsAPI#attach_experiment_holdout\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Cancel experiment.
     #
     # @see #cancel_experiment_with_http_info
@@ -229,6 +301,71 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ExperimentsAPI#cancel_experiment\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Cancel holdout run.
+    #
+    # @see #cancel_holdout_run_with_http_info
+    def cancel_holdout_run(holdout_id, opts = {})
+      cancel_holdout_run_with_http_info(holdout_id, opts)
+      nil
+    end
+
+    # Cancel holdout run.
+    #
+    # Cancel the latest analysis run for the holdout's current phase without changing traffic or membership. A temporary pipeline outage returns `503`. Read the current state before retrying: a later request can target a different run.
+    #
+    # @param holdout_id [UUID] The UUID of the holdout.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def cancel_holdout_run_with_http_info(holdout_id, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ExperimentsAPI.cancel_holdout_run ...'
+      end
+      # verify the required parameter 'holdout_id' is set
+      if @api_client.config.client_side_validation && holdout_id.nil?
+        fail ArgumentError, "Missing the required parameter 'holdout_id' when calling ExperimentsAPI.cancel_holdout_run"
+      end
+      # resource path
+      local_var_path = '/api/v2/experiments/holdouts/{holdout_id}/runs/cancel'.sub('{holdout_id}', CGI.escape(holdout_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :cancel_holdout_run,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ExperimentsAPI#cancel_holdout_run\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -717,6 +854,88 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ExperimentsAPI#create_exposure_sql_model\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Create a holdout.
+    #
+    # @see #create_holdout_with_http_info
+    def create_holdout(body, opts = {})
+      data, _status_code, _headers = create_holdout_with_http_info(body, opts)
+      data
+    end
+
+    # Create a holdout.
+    #
+    # Create a holdout. `uses_datadog_feature_flags` defaults to `true`: Datadog serves the holdout through a
+    # Datadog feature flag. Supply `holdout_type` (`GLOBAL` or `SELECTIVE`). The inclusion window cannot start in
+    # the past. Set `uses_datadog_feature_flags` to `false` when your flagging system serves traffic and Datadog
+    # only analyzes the exposures. Omit `holdout_type`; supply `key`, `exposure_sql_model_id`, and
+    # `status_quo_weight` (greater than 0 and less than 1). An external holdout can describe a historical window.
+    # Warehouse-backed analysis requires external analysis to be enabled for the organization.
+    #
+    # Supply `name`, `subject_type_id`, `traffic_allocation`, `experiment_inclusion_start`,
+    # `experiment_inclusion_end`, `analysis_start`, and `analysis_end`. Inclusion must end at or before analysis
+    # starts. Each window must have a positive duration. Use `covered_experiment_ids` to seed selective or
+    # external holdouts. Global coverage is computed.
+    #
+    # Use `decision_metrics` entries with `metric_id` and `is_primary`; exactly one metric must be primary.
+    # `split_by_properties` entries use `column_name`, optional `name`, and `column_type` when the column is unknown.
+    # Omit split properties or supply an empty list for warehouse-backed holdouts.
+    # Optional `analysis_plan` accepts the settings of the holdout analysis-plan resource. Creation is not idempotent.
+    #
+    # @param body [ExperimentsCreateHoldoutV2Request] Holdout creation payload.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(ExperimentsHoldoutV2DTO, Integer, Hash)>] ExperimentsHoldoutV2DTO data, response status code and response headers
+    def create_holdout_with_http_info(body, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ExperimentsAPI.create_holdout ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling ExperimentsAPI.create_holdout"
+      end
+      # resource path
+      local_var_path = '/api/v2/experiments/holdouts'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ExperimentsHoldoutV2DTO'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :create_holdout,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ExperimentsAPI#create_holdout\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1262,6 +1481,71 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Delete a holdout.
+    #
+    # @see #delete_holdout_with_http_info
+    def delete_holdout(holdout_id, opts = {})
+      delete_holdout_with_http_info(holdout_id, opts)
+      nil
+    end
+
+    # Delete a holdout.
+    #
+    # Delete the holdout and its analysis experiments, not the experiments it covered. Traffic and approval guards still apply.
+    #
+    # @param holdout_id [UUID] The UUID of the holdout.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def delete_holdout_with_http_info(holdout_id, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ExperimentsAPI.delete_holdout ...'
+      end
+      # verify the required parameter 'holdout_id' is set
+      if @api_client.config.client_side_validation && holdout_id.nil?
+        fail ArgumentError, "Missing the required parameter 'holdout_id' when calling ExperimentsAPI.delete_holdout"
+      end
+      # resource path
+      local_var_path = '/api/v2/experiments/holdouts/{holdout_id}'.sub('{holdout_id}', CGI.escape(holdout_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :delete_holdout,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ExperimentsAPI#delete_holdout\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Delete metric.
     #
     # @see #delete_metric_with_http_info
@@ -1453,6 +1737,76 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ExperimentsAPI#delete_subject_type\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Detach a holdout from an experiment.
+    #
+    # @see #detach_experiment_holdout_with_http_info
+    def detach_experiment_holdout(experiment_id, holdout_id, opts = {})
+      detach_experiment_holdout_with_http_info(experiment_id, holdout_id, opts)
+      nil
+    end
+
+    # Detach a holdout from an experiment.
+    #
+    # Remove the named membership, including a draft global opt-out. Does not delete the holdout.
+    #
+    # @param experiment_id [UUID] The UUID of the experiment.
+    # @param holdout_id [UUID] The UUID of the holdout.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def detach_experiment_holdout_with_http_info(experiment_id, holdout_id, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ExperimentsAPI.detach_experiment_holdout ...'
+      end
+      # verify the required parameter 'experiment_id' is set
+      if @api_client.config.client_side_validation && experiment_id.nil?
+        fail ArgumentError, "Missing the required parameter 'experiment_id' when calling ExperimentsAPI.detach_experiment_holdout"
+      end
+      # verify the required parameter 'holdout_id' is set
+      if @api_client.config.client_side_validation && holdout_id.nil?
+        fail ArgumentError, "Missing the required parameter 'holdout_id' when calling ExperimentsAPI.detach_experiment_holdout"
+      end
+      # resource path
+      local_var_path = '/api/v2/experiments/{experiment_id}/holdouts/{holdout_id}'.sub('{experiment_id}', CGI.escape(experiment_id.to_s).gsub('%2F', '/')).sub('{holdout_id}', CGI.escape(holdout_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :detach_experiment_holdout,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ExperimentsAPI#detach_experiment_holdout\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -2132,6 +2486,224 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ExperimentsAPI#get_exposure_sql_model\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get a holdout.
+    #
+    # @see #get_holdout_with_http_info
+    def get_holdout(holdout_id, opts = {})
+      data, _status_code, _headers = get_holdout_with_http_info(holdout_id, opts)
+      data
+    end
+
+    # Get a holdout.
+    #
+    # Read the holdout identity, whether Datadog feature flags serve it, coverage type, current state, and inclusion
+    # and analysis windows.
+    # To read or change analysis settings and results, use the holdout analysis plan and phase results endpoints.
+    # With `include=configuration`, send `data.attributes.configuration` unchanged as PATCH `data.attributes`.
+    # It contains `decision_metrics` (omitted when none exist), `additional_metric_groups`, and `split_by_properties`.
+    # It does not contain the analysis plan. For an external holdout only, the include also returns the create-only
+    # `data.attributes.status_quo_weight` outside `configuration`. Without the include, both attributes are omitted.
+    #
+    # @param holdout_id [UUID] The UUID of the holdout.
+    # @param opts [Hash] the optional parameters
+    # @option opts [ExperimentsHoldoutInclude] :include Include writable configuration. Requires view access to the primary analysis and its configured metrics.
+    # @return [Array<(ExperimentsHoldoutV2DTO, Integer, Hash)>] ExperimentsHoldoutV2DTO data, response status code and response headers
+    def get_holdout_with_http_info(holdout_id, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ExperimentsAPI.get_holdout ...'
+      end
+      # verify the required parameter 'holdout_id' is set
+      if @api_client.config.client_side_validation && holdout_id.nil?
+        fail ArgumentError, "Missing the required parameter 'holdout_id' when calling ExperimentsAPI.get_holdout"
+      end
+      allowable_values = ['configuration']
+      if @api_client.config.client_side_validation && opts[:'include'] && !allowable_values.include?(opts[:'include'])
+        fail ArgumentError, "invalid value for \"include\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/api/v2/experiments/holdouts/{holdout_id}'.sub('{holdout_id}', CGI.escape(holdout_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'include'] = opts[:'include'] if !opts[:'include'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ExperimentsHoldoutV2DTO'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_holdout,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ExperimentsAPI#get_holdout\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get holdout analysis plan.
+    #
+    # @see #get_holdout_analysis_plan_with_http_info
+    def get_holdout_analysis_plan(holdout_id, opts = {})
+      data, _status_code, _headers = get_holdout_analysis_plan_with_http_info(holdout_id, opts)
+      data
+    end
+
+    # Get holdout analysis plan.
+    #
+    # Read effective analysis settings, including inherited defaults, from the primary phase. The `analysis-plans` resource ID is the holdout ID. Send its attributes to PATCH on this route, not to the holdout record. Writing inherited values back makes them explicit.
+    #
+    # @param holdout_id [UUID] The UUID of the holdout.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(ExperimentsHoldoutAnalysisPlanV2Response, Integer, Hash)>] ExperimentsHoldoutAnalysisPlanV2Response data, response status code and response headers
+    def get_holdout_analysis_plan_with_http_info(holdout_id, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ExperimentsAPI.get_holdout_analysis_plan ...'
+      end
+      # verify the required parameter 'holdout_id' is set
+      if @api_client.config.client_side_validation && holdout_id.nil?
+        fail ArgumentError, "Missing the required parameter 'holdout_id' when calling ExperimentsAPI.get_holdout_analysis_plan"
+      end
+      # resource path
+      local_var_path = '/api/v2/experiments/holdouts/{holdout_id}/analysis-plan'.sub('{holdout_id}', CGI.escape(holdout_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ExperimentsHoldoutAnalysisPlanV2Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_holdout_analysis_plan,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ExperimentsAPI#get_holdout_analysis_plan\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get holdout results.
+    #
+    # @see #get_holdout_results_with_http_info
+    def get_holdout_results(holdout_id, phase, opts = {})
+      data, _status_code, _headers = get_holdout_results_with_http_info(holdout_id, phase, opts)
+      data
+    end
+
+    # Get holdout results.
+    #
+    # Return per-variant results from the latest successful run for the requested holdout phase, not necessarily the current phase. The metric result and freshness formats match experiments. Backing experiment IDs are omitted. The caller must be able to read the holdout, the selected phase, and the metrics in the results.
+    #
+    # @param holdout_id [UUID] The UUID of the holdout.
+    # @param phase [ExperimentsHoldoutResultsPhase] Holdout analysis phase (`preliminary` or `primary`). Specify exactly one value; there is no default.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(ExperimentsHoldoutVariantResultsV2DTOArray, Integer, Hash)>] ExperimentsHoldoutVariantResultsV2DTOArray data, response status code and response headers
+    def get_holdout_results_with_http_info(holdout_id, phase, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ExperimentsAPI.get_holdout_results ...'
+      end
+      # verify the required parameter 'holdout_id' is set
+      if @api_client.config.client_side_validation && holdout_id.nil?
+        fail ArgumentError, "Missing the required parameter 'holdout_id' when calling ExperimentsAPI.get_holdout_results"
+      end
+      # verify the required parameter 'phase' is set
+      if @api_client.config.client_side_validation && phase.nil?
+        fail ArgumentError, "Missing the required parameter 'phase' when calling ExperimentsAPI.get_holdout_results"
+      end
+      # verify enum value
+      allowable_values = ['preliminary', 'primary']
+      if @api_client.config.client_side_validation && !allowable_values.include?(phase)
+        fail ArgumentError, "invalid value for \"phase\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/api/v2/experiments/holdouts/{holdout_id}/results'.sub('{holdout_id}', CGI.escape(holdout_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'phase'] = phase
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ExperimentsHoldoutVariantResultsV2DTOArray'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_holdout_results,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ExperimentsAPI#get_holdout_results\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -2923,6 +3495,169 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ExperimentsAPI#list_exposure_sql_models\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List holdout experiments.
+    #
+    # @see #list_holdout_experiments_with_http_info
+    def list_holdout_experiments(holdout_id, opts = {})
+      data, _status_code, _headers = list_holdout_experiments_with_http_info(holdout_id, opts)
+      data
+    end
+
+    # List holdout experiments.
+    #
+    # List the IDs and names of visible covered experiments, without metric results. Access checks apply before pagination and totals. A known archived holdout or one with no visible coverage returns an empty page.
+    #
+    # @param holdout_id [UUID] The UUID of the holdout.
+    # @param opts [Hash] the optional parameters
+    # @option opts [Integer] :page_offset Number of visible rows to skip for pagination. Defaults to 0 when omitted.
+    # @option opts [Integer] :page_limit Maximum number of visible rows to return. Defaults to 25 when omitted, and values greater than 50 are capped at 50.
+    # @return [Array<(ExperimentsCoveredExperimentV2DTOArray, Integer, Hash)>] ExperimentsCoveredExperimentV2DTOArray data, response status code and response headers
+    def list_holdout_experiments_with_http_info(holdout_id, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ExperimentsAPI.list_holdout_experiments ...'
+      end
+      # verify the required parameter 'holdout_id' is set
+      if @api_client.config.client_side_validation && holdout_id.nil?
+        fail ArgumentError, "Missing the required parameter 'holdout_id' when calling ExperimentsAPI.list_holdout_experiments"
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_offset'].nil? && opts[:'page_offset'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"page_offset"]" when calling ExperimentsAPI.list_holdout_experiments, must be greater than or equal to 0.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_limit'].nil? && opts[:'page_limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page_limit"]" when calling ExperimentsAPI.list_holdout_experiments, must be greater than or equal to 1.'
+      end
+      # resource path
+      local_var_path = '/api/v2/experiments/holdouts/{holdout_id}/experiments'.sub('{holdout_id}', CGI.escape(holdout_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'page[offset]'] = opts[:'page_offset'] if !opts[:'page_offset'].nil?
+      query_params[:'page[limit]'] = opts[:'page_limit'] if !opts[:'page_limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ExperimentsCoveredExperimentV2DTOArray'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_holdout_experiments,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ExperimentsAPI#list_holdout_experiments\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List holdouts.
+    #
+    # @see #list_holdouts_with_http_info
+    def list_holdouts(opts = {})
+      data, _status_code, _headers = list_holdouts_with_http_info(opts)
+      data
+    end
+
+    # List holdouts.
+    #
+    # List non-archived holdouts that the caller can view. Access checks apply before pagination, so `meta.page.total` counts only visible matches. Pass filters as top-level query parameters, not as `filter[...]` parameters. Repeat a multi-value filter to match any of its values.
+    #
+    # @param opts [Hash] the optional parameters
+    # @option opts [Integer] :page_offset Number of visible rows to skip for pagination. Defaults to 0 when omitted.
+    # @option opts [Integer] :page_limit Maximum number of visible rows to return. Defaults to 25 when omitted, and values greater than 50 are capped at 50. The response includes `meta.page` (with `total`) and pagination links.
+    # @option opts [String] :search Match a substring of the holdout name, ignoring case.
+    # @option opts [Array<ExperimentsHoldoutFilterStatus>] :status Filter by holdout lifecycle status. Repeat this parameter to match any supplied status.
+    # @option opts [Boolean] :uses_datadog_feature_flags Filter by whether Datadog serves the holdout through its feature flags (`true` for Datadog-served holdouts, `false` for holdouts served by your own flagging system).
+    # @option opts [Array<ExperimentsHoldoutFilterType>] :type Filter managed holdouts by coverage type (`GLOBAL` or `SELECTIVE`). Repeat this parameter to match any supplied type.
+    # @option opts [Array<UUID>] :subject_type_id Filter by subject type UUID. Repeat this parameter to match any supplied subject type.
+    # @option opts [UUID] :eligible_for_experiment_id Return holdouts eligible for this experiment UUID. Requires view access to the experiment.
+    # @option opts [String] :sort Sort by one of `name`, `state`, `subject_type`, `timeframe`, `type`, or `traffic_allocation`. Prefix the field with `-` for descending order.
+    # @return [Array<(ExperimentsHoldoutV2DTOArray, Integer, Hash)>] ExperimentsHoldoutV2DTOArray data, response status code and response headers
+    def list_holdouts_with_http_info(opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ExperimentsAPI.list_holdouts ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_offset'].nil? && opts[:'page_offset'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"page_offset"]" when calling ExperimentsAPI.list_holdouts, must be greater than or equal to 0.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_limit'].nil? && opts[:'page_limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page_limit"]" when calling ExperimentsAPI.list_holdouts, must be greater than or equal to 1.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'search'].nil? && opts[:'search'].to_s.length > 1024
+        fail ArgumentError, 'invalid value for "opts[:"search"]" when calling ExperimentsAPI.list_holdouts, the character length must be smaller than or equal to 1024.'
+      end
+      # resource path
+      local_var_path = '/api/v2/experiments/holdouts'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'page[offset]'] = opts[:'page_offset'] if !opts[:'page_offset'].nil?
+      query_params[:'page[limit]'] = opts[:'page_limit'] if !opts[:'page_limit'].nil?
+      query_params[:'search'] = opts[:'search'] if !opts[:'search'].nil?
+      query_params[:'status'] = @api_client.build_collection_param(opts[:'status'], :multi) if !opts[:'status'].nil?
+      query_params[:'uses_datadog_feature_flags'] = opts[:'uses_datadog_feature_flags'] if !opts[:'uses_datadog_feature_flags'].nil?
+      query_params[:'type'] = @api_client.build_collection_param(opts[:'type'], :multi) if !opts[:'type'].nil?
+      query_params[:'subject_type_id'] = @api_client.build_collection_param(opts[:'subject_type_id'], :multi) if !opts[:'subject_type_id'].nil?
+      query_params[:'eligible_for_experiment_id'] = opts[:'eligible_for_experiment_id'] if !opts[:'eligible_for_experiment_id'].nil?
+      query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ExperimentsHoldoutV2DTOArray'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_holdouts,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+      new_options[:query_string_normalizer] = HTTParty::Request::NON_RAILS_QUERY_STRING_NORMALIZER
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ExperimentsAPI#list_holdouts\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -3900,6 +4635,73 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Refresh holdout results.
+    #
+    # @see #refresh_holdout_results_with_http_info
+    def refresh_holdout_results(holdout_id, opts = {})
+      data, _status_code, _headers = refresh_holdout_results_with_http_info(holdout_id, opts)
+      data
+    end
+
+    # Refresh holdout results.
+    #
+    # Queue an analysis run for the holdout's current phase. Requires holdout edit access. Acceptance (`202`) does not mean results are ready. A duplicate run or state conflict returns `409`. The organization concurrency limit returns `429`. A temporary pipeline outage or workflow timeout returns `503`. An unexpected failure returns `500`.
+    #
+    # @param holdout_id [UUID] The UUID of the holdout.
+    # @param opts [Hash] the optional parameters
+    # @option opts [Boolean] :full_refresh Set to `true` to request a full rebuild. Otherwise request an incremental refresh.
+    # @return [Array<(ExperimentsHoldoutResultsRefreshV2DTO, Integer, Hash)>] ExperimentsHoldoutResultsRefreshV2DTO data, response status code and response headers
+    def refresh_holdout_results_with_http_info(holdout_id, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ExperimentsAPI.refresh_holdout_results ...'
+      end
+      # verify the required parameter 'holdout_id' is set
+      if @api_client.config.client_side_validation && holdout_id.nil?
+        fail ArgumentError, "Missing the required parameter 'holdout_id' when calling ExperimentsAPI.refresh_holdout_results"
+      end
+      # resource path
+      local_var_path = '/api/v2/experiments/holdouts/{holdout_id}/results/refresh'.sub('{holdout_id}', CGI.escape(holdout_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'full_refresh'] = opts[:'full_refresh'] if !opts[:'full_refresh'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ExperimentsHoldoutResultsRefreshV2DTO'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :refresh_holdout_results,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ExperimentsAPI#refresh_holdout_results\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Replace experiment protocol.
     #
     # @see #replace_experiment_protocol_with_http_info
@@ -4468,6 +5270,78 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Update experiment holdout evaluation order.
+    #
+    # @see #update_experiment_holdout_order_with_http_info
+    def update_experiment_holdout_order(experiment_id, body, opts = {})
+      data, _status_code, _headers = update_experiment_holdout_order_with_http_info(experiment_id, body, opts)
+      data
+    end
+
+    # Update experiment holdout evaluation order.
+    #
+    # Set the holdout evaluation order on a draft experiment. Supply every active managed selective holdout once in `data.attributes.holdout_ids` on an `experiment-holdout-orders` resource without attaching or detaching holdouts. The caller needs view and edit access to the experiment and edit access to the affected holdouts. Returns visible memberships in their actual evaluation positions without renumbering after filtering.
+    #
+    # @param experiment_id [UUID] The UUID of the experiment.
+    # @param body [ExperimentsUpdateExperimentHoldoutOrderV2Request] Ordered list of managed selective holdout UUIDs.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(ExperimentsExperimentHoldoutV2DTOArray, Integer, Hash)>] ExperimentsExperimentHoldoutV2DTOArray data, response status code and response headers
+    def update_experiment_holdout_order_with_http_info(experiment_id, body, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ExperimentsAPI.update_experiment_holdout_order ...'
+      end
+      # verify the required parameter 'experiment_id' is set
+      if @api_client.config.client_side_validation && experiment_id.nil?
+        fail ArgumentError, "Missing the required parameter 'experiment_id' when calling ExperimentsAPI.update_experiment_holdout_order"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling ExperimentsAPI.update_experiment_holdout_order"
+      end
+      # resource path
+      local_var_path = '/api/v2/experiments/{experiment_id}/holdouts'.sub('{experiment_id}', CGI.escape(experiment_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ExperimentsExperimentHoldoutV2DTOArray'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_experiment_holdout_order,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ExperimentsAPI#update_experiment_holdout_order\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Update experiment metric group.
     #
     # @see #update_experiment_metric_group_with_http_info
@@ -4616,6 +5490,170 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ExperimentsAPI#update_exposure_sql_model\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update a holdout.
+    #
+    # @see #update_holdout_with_http_info
+    def update_holdout(holdout_id, body, opts = {})
+      data, _status_code, _headers = update_holdout_with_http_info(holdout_id, body, opts)
+      data
+    end
+
+    # Update a holdout.
+    #
+    # Change `name`, `decision_metrics`, `additional_metric_groups`, or `split_by_properties` atomically.
+    # Omitted values do not change. A supplied list replaces its contents. Metrics and split properties use the
+    # same entries as create. `data.id` must match `holdout_id`. Use the analysis-plan resource
+    # to change statistical settings.
+    #
+    # A successful `200` includes `meta.needs_pipeline_refresh`. If true, POST to `meta.refresh_endpoint`
+    # after the edits. PATCH does not start a run. A name-only change neither requests a run nor clears a refresh
+    # needed by an earlier edit. A server error can mean the change was saved. Use GET before you retry the write.
+    #
+    # @param holdout_id [UUID] The UUID of the holdout.
+    # @param body [ExperimentsUpdateHoldoutV2Request] Holdout update payload.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(ExperimentsHoldoutV2MutationResponse, Integer, Hash)>] ExperimentsHoldoutV2MutationResponse data, response status code and response headers
+    def update_holdout_with_http_info(holdout_id, body, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ExperimentsAPI.update_holdout ...'
+      end
+      # verify the required parameter 'holdout_id' is set
+      if @api_client.config.client_side_validation && holdout_id.nil?
+        fail ArgumentError, "Missing the required parameter 'holdout_id' when calling ExperimentsAPI.update_holdout"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling ExperimentsAPI.update_holdout"
+      end
+      # resource path
+      local_var_path = '/api/v2/experiments/holdouts/{holdout_id}'.sub('{holdout_id}', CGI.escape(holdout_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ExperimentsHoldoutV2MutationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_holdout,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Patch, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ExperimentsAPI#update_holdout\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update holdout analysis plan.
+    #
+    # @see #update_holdout_analysis_plan_with_http_info
+    def update_holdout_analysis_plan(holdout_id, body, opts = {})
+      data, _status_code, _headers = update_holdout_analysis_plan_with_http_info(holdout_id, body, opts)
+      data
+    end
+
+    # Update holdout analysis plan.
+    #
+    # Update both phases in one transaction. Send at least one setting as `data.attributes` of an `analysis-plans`
+    # resource. Omitted settings do not change. The same settings are accepted in `analysis_plan` on holdout creation:
+    #
+    # - `confidence_interval_method`: `Sequential`, `FixedSample`, `Bayesian`, or `SequentialFixedHybrid`.
+    # - `confidence_level`: greater than 0.5 and less than 1.
+    # - `is_cuped_enabled` and `is_multiple_testing_correction_enabled`: set to `true` or `false`.
+    # - `preferential_bonferroni_primary_metric_weight`: greater than 0 and less than 1.
+    # - `bayesian_prior`: an object with positive `standard_deviation`. Omit `degrees_of_freedom` or set it to null
+    #   for a normal prior; supply a value from 3 through 50 for a Student's t prior.
+    #
+    # Neither `futility_config` nor `count_distinct_strategy` is exposed by the holdout plan.
+    # On `200`, `meta.needs_pipeline_refresh` indicates whether this edit needs a pipeline run.
+    # If true, POST to `meta.refresh_endpoint` after the edits. The operation does not start the run.
+    # A server error can mean the change was saved. Use GET before you retry the write.
+    #
+    # @param holdout_id [UUID] The UUID of the holdout.
+    # @param body [ExperimentsHoldoutAnalysisPlanV2Request] Holdout analysis plan update payload.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(ExperimentsHoldoutAnalysisPlanV2MutationResponse, Integer, Hash)>] ExperimentsHoldoutAnalysisPlanV2MutationResponse data, response status code and response headers
+    def update_holdout_analysis_plan_with_http_info(holdout_id, body, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ExperimentsAPI.update_holdout_analysis_plan ...'
+      end
+      # verify the required parameter 'holdout_id' is set
+      if @api_client.config.client_side_validation && holdout_id.nil?
+        fail ArgumentError, "Missing the required parameter 'holdout_id' when calling ExperimentsAPI.update_holdout_analysis_plan"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling ExperimentsAPI.update_holdout_analysis_plan"
+      end
+      # resource path
+      local_var_path = '/api/v2/experiments/holdouts/{holdout_id}/analysis-plan'.sub('{holdout_id}', CGI.escape(holdout_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ExperimentsHoldoutAnalysisPlanV2MutationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_holdout_analysis_plan,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Patch, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ExperimentsAPI#update_holdout_analysis_plan\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
