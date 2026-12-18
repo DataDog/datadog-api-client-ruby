@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class DemInferredJourneyIgnoredData
     include BaseGenericModel
 
-    # Attributes of an ignored inferred journey.
+    # Attributes of an inferred journey that the current user dismissed. A dismissal applies only to the current user, not to the whole team.
     attr_reader :attributes
 
     # The unique identifier of the ignored inferred journey.

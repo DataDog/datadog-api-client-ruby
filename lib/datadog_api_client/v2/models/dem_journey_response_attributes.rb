@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Attributes returned in a DEM journey response.
+  # Attributes returned in a DEM journey response. The saved RUM boundaries, global filter, and nested variants are in `journey_rum`. `test_suite` contains the active Synthetic test suite associated with the journey. This field is omitted when no active suite is found or when the association can't be retrieved, so its absence doesn't confirm that the journey has no associated test suite.
   class DemJourneyResponseAttributes
     include BaseGenericModel
 
@@ -30,7 +30,7 @@ module DatadogAPIClient::V2
     # An optional human-readable description of the journey.
     attr_accessor :description
 
-    # The RUM definition for a DEM journey.
+    # The saved RUM definition for a journey. `rum_steps` contains the ordered start and stop boundaries of the parent journey. `variants` contains saved named subflows and their ordered intermediate steps. Each variant applies between the parent boundaries and uses the applicable parent, node, and variant filters.
     attr_reader :journey_rum
 
     # The name of the DEM journey.
@@ -39,20 +39,23 @@ module DatadogAPIClient::V2
     # The organization ID that owns this journey.
     attr_reader :org_id
 
+    # The current technical health of the journey, evaluated from its contributing signals. Technical health is separate from journey conversion and observed user outcomes. An unknown or no-data state doesn't indicate a specific cause.
+    attr_accessor :state
+
     # List of tags associated with a DEM resource.
     attr_reader :tags
 
     # A test suite associated with a DEM resource.
-    attr_reader :test_suite
+    attr_accessor :test_suite
 
-    # The timestamp when the journey was last updated.
+    # The timestamp when the journey was last updated. This field can be omitted or null.
     attr_accessor :updated_at
 
     # A Datadog user associated with a DEM operation.
-    attr_reader :updated_by
+    attr_accessor :updated_by
 
     # List of variants associated with a DEM journey.
-    attr_reader :variants
+    attr_accessor :variants
 
     attr_accessor :additional_properties
 
@@ -66,6 +69,7 @@ module DatadogAPIClient::V2
         :'journey_rum' => :'journey_rum',
         :'name' => :'name',
         :'org_id' => :'org_id',
+        :'state' => :'state',
         :'tags' => :'tags',
         :'test_suite' => :'test_suite',
         :'updated_at' => :'updated_at',
@@ -84,6 +88,7 @@ module DatadogAPIClient::V2
         :'journey_rum' => :'DemJourneyRum',
         :'name' => :'String',
         :'org_id' => :'Integer',
+        :'state' => :'DemJourneyState',
         :'tags' => :'Array<String>',
         :'test_suite' => :'DemTestSuiteNested',
         :'updated_at' => :'Time',
@@ -143,6 +148,10 @@ module DatadogAPIClient::V2
         self.org_id = attributes[:'org_id']
       end
 
+      if attributes.key?(:'state')
+        self.state = attributes[:'state']
+      end
+
       if attributes.key?(:'tags')
         if (value = attributes[:'tags']).is_a?(Array)
           self.tags = value
@@ -178,9 +187,6 @@ module DatadogAPIClient::V2
       return false if @name.nil?
       return false if @org_id.nil?
       return false if @tags.nil?
-      return false if @test_suite.nil?
-      return false if @updated_by.nil?
-      return false if @variants.nil?
       true
     end
 
@@ -244,36 +250,6 @@ module DatadogAPIClient::V2
       @tags = tags
     end
 
-    # Custom attribute writer method with validation
-    # @param test_suite [Object] Object to be assigned
-    # @!visibility private
-    def test_suite=(test_suite)
-      if test_suite.nil?
-        fail ArgumentError, 'invalid value for "test_suite", test_suite cannot be nil.'
-      end
-      @test_suite = test_suite
-    end
-
-    # Custom attribute writer method with validation
-    # @param updated_by [Object] Object to be assigned
-    # @!visibility private
-    def updated_by=(updated_by)
-      if updated_by.nil?
-        fail ArgumentError, 'invalid value for "updated_by", updated_by cannot be nil.'
-      end
-      @updated_by = updated_by
-    end
-
-    # Custom attribute writer method with validation
-    # @param variants [Object] Object to be assigned
-    # @!visibility private
-    def variants=(variants)
-      if variants.nil?
-        fail ArgumentError, 'invalid value for "variants", variants cannot be nil.'
-      end
-      @variants = variants
-    end
-
     # Returns the object in the form of hash, with additionalProperties support.
     # @return [Hash] Returns the object in the form of hash
     # @!visibility private
@@ -306,6 +282,7 @@ module DatadogAPIClient::V2
           journey_rum == o.journey_rum &&
           name == o.name &&
           org_id == o.org_id &&
+          state == o.state &&
           tags == o.tags &&
           test_suite == o.test_suite &&
           updated_at == o.updated_at &&
@@ -318,7 +295,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [created_at, created_by, description, journey_rum, name, org_id, tags, test_suite, updated_at, updated_by, variants, additional_properties].hash
+      [created_at, created_by, description, journey_rum, name, org_id, state, tags, test_suite, updated_at, updated_by, variants, additional_properties].hash
     end
   end
 end
