@@ -10,7 +10,7 @@ api_instance = DatadogAPIClient::V2::RUMInsightsAPI.new
 body = DatadogAPIClient::V2::AggregatedWaterfallRequest.new({
   data: DatadogAPIClient::V2::AggregatedWaterfallRequestData.new({
     attributes: DatadogAPIClient::V2::AggregatedWaterfallRequestAttributes.new({
-      application_id: "ccbc53b1-74f2-496b-bdd7-9a8fa7b7376b",
+      application_id: "15941ba1-e256-4701-9443-96c824b13e88",
       criteria: DatadogAPIClient::V2::AggregatedWaterfallPerformanceCriteria.new({
         max: 5.0,
         metric: DatadogAPIClient::V2::AggregatedWaterfallPerformanceCriteriaMetric::LARGEST_CONTENTFUL_PAINT,

@@ -5,7 +5,4 @@ DatadogAPIClient.configure do |config|
   config.access_token = ENV["DD_BEARER_TOKEN"]
 end
 api_instance = DatadogAPIClient::V2::RUMRetentionFiltersAPI.new
-
-# there is a valid "rum_application" in the system
-RUM_APPLICATION_DATA_ID = ENV["RUM_APPLICATION_DATA_ID"]
-p api_instance.list_exclusion_filters(RUM_APPLICATION_DATA_ID)
+p api_instance.list_exclusion_filters("15941ba1-e256-4701-9443-96c824b13e88")

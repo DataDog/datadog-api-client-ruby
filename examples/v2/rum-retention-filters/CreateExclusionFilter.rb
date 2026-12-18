@@ -17,4 +17,4 @@ body = DatadogAPIClient::V2::RUMExclusionFilterCreateRequest.new({
     }),
   }),
 })
-p api_instance.create_exclusion_filter("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690", body)
+p api_instance.create_exclusion_filter("15941ba1-e256-4701-9443-96c824b13e88", body)
