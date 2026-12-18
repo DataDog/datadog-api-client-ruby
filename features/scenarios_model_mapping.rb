@@ -2553,6 +2553,9 @@ ScenariosModelMappings = {
             "rule_id" => "String",
             "version" => "Integer",
     },
+    "v2.GetSecurityMonitoringScheduledRuleExecutions" => {
+            "rule_id" => "String",
+    },
     "v2.TestExistingSecurityMonitoringRule" => {
             "rule_id" => "String",
             "body" => "SecurityMonitoringRuleTestRequest",

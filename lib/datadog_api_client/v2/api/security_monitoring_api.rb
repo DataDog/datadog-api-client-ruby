@@ -8282,6 +8282,81 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Get a scheduled rule's execution history.
+    #
+    # @see #get_security_monitoring_scheduled_rule_executions_with_http_info
+    def get_security_monitoring_scheduled_rule_executions(rule_id, opts = {})
+      data, _status_code, _headers = get_security_monitoring_scheduled_rule_executions_with_http_info(rule_id, opts)
+      data
+    end
+
+    # Get a scheduled rule's execution history.
+    #
+    # Get execution counts and the most recent outcome for a scheduled rule on its current compatible version, even if the rule is disabled. The compatible version is the rule version at which its detection logic last changed.
+    #
+    # The counts cover a rolling window of 14 UTC dates: today and the previous 13 dates.
+    #
+    # The failure history includes up to 100 failures, newest first, including those from earlier compatible versions. Non-scheduled rules return `400` with error code `unsupported_rule_type`.
+    #
+    # @param rule_id [String] The ID of the scheduled rule.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityMonitoringScheduledRuleExecutionsResponse, Integer, Hash)>] SecurityMonitoringScheduledRuleExecutionsResponse data, response status code and response headers
+    def get_security_monitoring_scheduled_rule_executions_with_http_info(rule_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_security_monitoring_scheduled_rule_executions".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_security_monitoring_scheduled_rule_executions")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_security_monitoring_scheduled_rule_executions"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.get_security_monitoring_scheduled_rule_executions ...'
+      end
+      # verify the required parameter 'rule_id' is set
+      if @api_client.config.client_side_validation && rule_id.nil?
+        fail ArgumentError, "Missing the required parameter 'rule_id' when calling SecurityMonitoringAPI.get_security_monitoring_scheduled_rule_executions"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/rules/{rule_id}/scheduled_executions'.sub('{rule_id}', CGI.escape(rule_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityMonitoringScheduledRuleExecutionsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_security_monitoring_scheduled_rule_executions,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#get_security_monitoring_scheduled_rule_executions\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get a signal's details.
     #
     # @see #get_security_monitoring_signal_with_http_info
@@ -11330,6 +11405,72 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: SecurityMonitoringAPI#list_security_monitoring_datasets\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List failing scheduled rules.
+    #
+    # @see #list_security_monitoring_failed_scheduled_rules_with_http_info
+    def list_security_monitoring_failed_scheduled_rules(opts = {})
+      data, _status_code, _headers = list_security_monitoring_failed_scheduled_rules_with_http_info(opts)
+      data
+    end
+
+    # List failing scheduled rules.
+    #
+    # List enabled scheduled rules in your organization whose most recent execution failed. Results are sorted by most recent failure first.
+    #
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityMonitoringFailedScheduledRulesResponse, Integer, Hash)>] SecurityMonitoringFailedScheduledRulesResponse data, response status code and response headers
+    def list_security_monitoring_failed_scheduled_rules_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_security_monitoring_failed_scheduled_rules".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_security_monitoring_failed_scheduled_rules")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_security_monitoring_failed_scheduled_rules"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.list_security_monitoring_failed_scheduled_rules ...'
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/rules/scheduled_executions/failed'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityMonitoringFailedScheduledRulesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_security_monitoring_failed_scheduled_rules,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#list_security_monitoring_failed_scheduled_rules\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
