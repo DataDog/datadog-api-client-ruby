@@ -22,7 +22,7 @@ module DatadogAPIClient::V2
     include BaseEnumModel
 
     RULE_CONFIGURATION = "rule_configuration".freeze
-    QUERY_TOO_EXPENSIVE = "query_too_expensive".freeze
+    QUERY_RESULT_TOO_LARGE = "query_result_too_large".freeze
     INTERNAL_ERROR = "internal_error".freeze
   end
 end
