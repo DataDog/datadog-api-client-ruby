@@ -2978,7 +2978,6 @@ module DatadogAPIClient
           "v2.cost_recommendation_data_attributes_daily_cost" => "CostRecommendationDataAttributesDailyCost",
           "v2.cost_recommendation_data_attributes_potential_daily_savings" => "CostRecommendationDataAttributesPotentialDailySavings",
           "v2.cost_recommendation_data_type" => "CostRecommendationDataType",
-          "v2.cost_recommendation_extra_field" => "CostRecommendationExtraField",
           "v2.cost_recommendation_window" => "CostRecommendationWindow",
           "v2.cost_tag" => "CostTag",
           "v2.cost_tag_attributes" => "CostTagAttributes",
