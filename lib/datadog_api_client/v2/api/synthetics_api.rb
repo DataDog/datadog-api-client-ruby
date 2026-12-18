@@ -1374,7 +1374,7 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
-    # Get a presigned URL for downloading a test file.
+    # Get a download URL for an uploaded file.
     #
     # @see #get_test_file_download_url_with_http_info
     def get_test_file_download_url(public_id, body, opts = {})
@@ -1382,10 +1382,19 @@ module DatadogAPIClient::V2
       data
     end
 
-    # Get a presigned URL for downloading a test file.
+    # Get a download URL for an uploaded file.
     #
-    # Get a presigned URL to download a file attached to a Synthetic test.
-    # The returned URL is temporary and expires after a short period.
+    # Get a temporary presigned URL to download a file uploaded to a Synthetic test,
+    # such as a file sent in an API test request.
+    #
+    # Copy the file's existing `bucketKey` unchanged from the test configuration.
+    # For API request files, use `config.request.files[].bucketKey` from
+    # [Get an API test](https://docs.datadoghq.com/api/latest/synthetics/get-an-api-test/).
+    #
+    # This endpoint does not retrieve screenshots, DOM snapshots, or other files produced during a run.
+    # Do not pass keys from a run result's `bucket_keys`.
+    # To inspect a run's results, use
+    # [Get a test result](https://docs.datadoghq.com/api/latest/synthetics/get-a-test-result/).
     #
     # @param public_id [String] The public ID of the Synthetic test.
     # @param body [SyntheticsTestFileDownloadRequest] 
