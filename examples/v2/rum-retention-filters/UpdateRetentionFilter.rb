@@ -6,9 +6,12 @@ DatadogAPIClient.configure do |config|
 end
 api_instance = DatadogAPIClient::V2::RUMRetentionFiltersAPI.new
 
+# there is a valid "rum_retention_filter" in the system
+RUM_RETENTION_FILTER_DATA_ID = ENV["RUM_RETENTION_FILTER_DATA_ID"]
+
 body = DatadogAPIClient::V2::RUMRetentionFilterUpdateRequest.new({
   data: DatadogAPIClient::V2::RUMRetentionFilterUpdateData.new({
-    id: "4b95d361-f65d-4515-9824-c9aaeba5ac2a",
+    id: RUM_RETENTION_FILTER_DATA_ID,
     type: DatadogAPIClient::V2::RUMRetentionFilterType::RETENTION_FILTERS,
     attributes: DatadogAPIClient::V2::RUMRetentionFilterUpdateAttributes.new({
       name: "Test updating retention filter",
@@ -19,4 +22,4 @@ body = DatadogAPIClient::V2::RUMRetentionFilterUpdateRequest.new({
     }),
   }),
 })
-p api_instance.update_retention_filter("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690", "4b95d361-f65d-4515-9824-c9aaeba5ac2a", body)
+p api_instance.update_retention_filter("15941ba1-e256-4701-9443-96c824b13e88", RUM_RETENTION_FILTER_DATA_ID, body)

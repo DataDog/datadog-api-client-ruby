@@ -6,9 +6,6 @@ DatadogAPIClient.configure do |config|
 end
 api_instance = DatadogAPIClient::V2::RUMRetentionQuotasAPI.new
 
-# there is a valid "rum_application" in the system
-RUM_APPLICATION_DATA_ID = ENV["RUM_APPLICATION_DATA_ID"]
-
 body = DatadogAPIClient::V2::RUMRetentionQuotaConfigUpdateRequest.new({
   data: DatadogAPIClient::V2::RUMRetentionQuotaConfigUpdateData.new({
     attributes: DatadogAPIClient::V2::RUMRetentionQuotaConfigUpdateAttributes.new({
@@ -21,8 +18,8 @@ body = DatadogAPIClient::V2::RUMRetentionQuotaConfigUpdateRequest.new({
       }),
       mode: DatadogAPIClient::V2::RUMRetentionQuotaMode::CUSTOM,
     }),
-    id: RUM_APPLICATION_DATA_ID,
+    id: "15941ba1-e256-4701-9443-96c824b13e88",
     type: DatadogAPIClient::V2::RUMRetentionQuotaConfigType::RUM_QUOTA_CONFIG,
   }),
 })
-p api_instance.upsert_rum_quota_config(RUMRetentionQuotaScopeType::APPLICATION, RUM_APPLICATION_DATA_ID, body)
+p api_instance.upsert_rum_quota_config(RUMRetentionQuotaScopeType::APPLICATION, "15941ba1-e256-4701-9443-96c824b13e88", body)

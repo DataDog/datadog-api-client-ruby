@@ -6,20 +6,23 @@ DatadogAPIClient.configure do |config|
 end
 api_instance = DatadogAPIClient::V2::RUMRetentionFiltersAPI.new
 
+# there is a valid "rum_retention_filter" in the system
+RUM_RETENTION_FILTER_DATA_ID = ENV["RUM_RETENTION_FILTER_DATA_ID"]
+
 body = DatadogAPIClient::V2::RUMRetentionFiltersOrderRequest.new({
   data: [
     DatadogAPIClient::V2::RUMRetentionFiltersOrderData.new({
       type: DatadogAPIClient::V2::RUMRetentionFilterType::RETENTION_FILTERS,
-      id: "325631eb-94c9-49c0-93f9-ab7e4fd24529",
+      id: "default_sessions",
     }),
     DatadogAPIClient::V2::RUMRetentionFiltersOrderData.new({
       type: DatadogAPIClient::V2::RUMRetentionFilterType::RETENTION_FILTERS,
-      id: "42d89430-5b80-426e-a44b-ba3b417ece25",
+      id: RUM_RETENTION_FILTER_DATA_ID,
     }),
     DatadogAPIClient::V2::RUMRetentionFiltersOrderData.new({
       type: DatadogAPIClient::V2::RUMRetentionFilterType::RETENTION_FILTERS,
-      id: "bff0bc34-99e9-4c16-adce-f47e71948c23",
+      id: "default_errors",
     }),
   ],
 })
-p api_instance.order_retention_filters("1d4b9c34-7ac4-423a-91cf-9902d926e9b3", body)
+p api_instance.order_retention_filters("15941ba1-e256-4701-9443-96c824b13e88", body)

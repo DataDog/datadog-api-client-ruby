@@ -8,4 +8,4 @@ api_instance = DatadogAPIClient::V2::RUMRetentionFiltersAPI.new
 
 # there is a valid "rum_exclusion_filter" in the system
 RUM_EXCLUSION_FILTER_DATA_ID = ENV["RUM_EXCLUSION_FILTER_DATA_ID"]
-p api_instance.get_exclusion_filter("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690", RUM_EXCLUSION_FILTER_DATA_ID)
+p api_instance.get_exclusion_filter("15941ba1-e256-4701-9443-96c824b13e88", RUM_EXCLUSION_FILTER_DATA_ID)
