@@ -97,6 +97,86 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Create an access scope.
+    #
+    # @see #create_fleet_access_scope_v2_with_http_info
+    def create_fleet_access_scope_v2(body, opts = {})
+      data, _status_code, _headers = create_fleet_access_scope_v2_with_http_info(body, opts)
+      data
+    end
+
+    # Create an access scope.
+    #
+    # Create an access scope from a fleet query and the deployment types it governs.
+    # At least one of `features.upgrade` or `features.configure` must be `true`. An empty
+    # `query` matches every Agent. The server generates the scope ID.
+    #
+    # This endpoint does not give anyone access to the scope. To grant access to users,
+    # roles, or teams, use
+    # [Update a restriction policy](https://docs.datadoghq.com/api/latest/restriction-policies/#update-a-restriction-policy)
+    # on `fleet-scope:<id>`.
+    #
+    # @param body [FleetAccessScopeCreateRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(FleetAccessScopeResponse, Integer, Hash)>] FleetAccessScopeResponse data, response status code and response headers
+    def create_fleet_access_scope_v2_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.create_fleet_access_scope_v2".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_fleet_access_scope_v2")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_fleet_access_scope_v2"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FleetAutomationAPI.create_fleet_access_scope_v2 ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling FleetAutomationAPI.create_fleet_access_scope_v2"
+      end
+      # resource path
+      local_var_path = '/api/v2/fleet/access_scopes'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'FleetAccessScopeResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :create_fleet_access_scope_v2,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FleetAutomationAPI#create_fleet_access_scope_v2\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create a configuration policy.
     #
     # @see #create_fleet_config_policy_v2_with_http_info
@@ -417,6 +497,78 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Delete an access scope.
+    #
+    # @see #delete_fleet_access_scope_v2_with_http_info
+    def delete_fleet_access_scope_v2(id, opts = {})
+      delete_fleet_access_scope_v2_with_http_info(id, opts)
+      nil
+    end
+
+    # Delete an access scope.
+    #
+    # Delete an access scope. Its restriction policy on `fleet-scope:<id>`, which defines who
+    # has access to the scope, is deleted as well.
+    #
+    # @param id [UUID] The access scope ID.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def delete_fleet_access_scope_v2_with_http_info(id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.delete_fleet_access_scope_v2".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_fleet_access_scope_v2")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_fleet_access_scope_v2"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FleetAutomationAPI.delete_fleet_access_scope_v2 ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling FleetAutomationAPI.delete_fleet_access_scope_v2"
+      end
+      # resource path
+      local_var_path = '/api/v2/fleet/access_scopes/{id}'.sub('{id}', CGI.escape(id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :delete_fleet_access_scope_v2,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FleetAutomationAPI#delete_fleet_access_scope_v2\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Delete a configuration policy.
     #
     # @see #delete_fleet_config_policy_v2_with_http_info
@@ -565,6 +717,80 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: FleetAutomationAPI#delete_fleet_schedule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get an access scope.
+    #
+    # @see #get_fleet_access_scope_v2_with_http_info
+    def get_fleet_access_scope_v2(id, opts = {})
+      data, _status_code, _headers = get_fleet_access_scope_v2_with_http_info(id, opts)
+      data
+    end
+
+    # Get an access scope.
+    #
+    # Retrieve an access scope by its ID. The users, roles, and teams that have access to it
+    # are defined in its restriction policy. See
+    # [Get a restriction policy](https://docs.datadoghq.com/api/latest/restriction-policies/#get-a-restriction-policy)
+    # with `fleet-scope:<id>`.
+    #
+    # @param id [UUID] The access scope ID.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(FleetAccessScopeResponse, Integer, Hash)>] FleetAccessScopeResponse data, response status code and response headers
+    def get_fleet_access_scope_v2_with_http_info(id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_fleet_access_scope_v2".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_fleet_access_scope_v2")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_fleet_access_scope_v2"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FleetAutomationAPI.get_fleet_access_scope_v2 ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling FleetAutomationAPI.get_fleet_access_scope_v2"
+      end
+      # resource path
+      local_var_path = '/api/v2/fleet/access_scopes/{id}'.sub('{id}', CGI.escape(id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'FleetAccessScopeResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_fleet_access_scope_v2,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FleetAutomationAPI#get_fleet_access_scope_v2\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -845,6 +1071,93 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: FleetAutomationAPI#get_fleet_schedule_v2\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List access scopes.
+    #
+    # @see #list_fleet_access_scopes_v2_with_http_info
+    def list_fleet_access_scopes_v2(opts = {})
+      data, _status_code, _headers = list_fleet_access_scopes_v2_with_http_info(opts)
+      data
+    end
+
+    # List access scopes.
+    #
+    # Retrieve the access scopes of your organization. An access scope defines a group of
+    # Agents and collectors, matched by a fleet query, and the deployment types (upgrades,
+    # configurations) it governs.
+    #
+    # This API only defines the scope. The users, roles, and teams that have access to a scope
+    # are defined in its restriction policy, on the resource `fleet-scope:<id>`. See
+    # [Get a restriction policy](https://docs.datadoghq.com/api/latest/restriction-policies/#get-a-restriction-policy).
+    #
+    # Use `page_number` and `page_size` to paginate.
+    #
+    # @param opts [Hash] the optional parameters
+    # @option opts [Integer] :page_number Page index, starting at 0.
+    # @option opts [Integer] :page_size Number of access scopes per page.
+    # @return [Array<(FleetAccessScopesResponse, Integer, Hash)>] FleetAccessScopesResponse data, response status code and response headers
+    def list_fleet_access_scopes_v2_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_fleet_access_scopes_v2".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_fleet_access_scopes_v2")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_fleet_access_scopes_v2"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FleetAutomationAPI.list_fleet_access_scopes_v2 ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_number'].nil? && opts[:'page_number'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"page_number"]" when calling FleetAutomationAPI.list_fleet_access_scopes_v2, must be greater than or equal to 0.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_size'].nil? && opts[:'page_size'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"page_size"]" when calling FleetAutomationAPI.list_fleet_access_scopes_v2, must be smaller than or equal to 100.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_size'].nil? && opts[:'page_size'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page_size"]" when calling FleetAutomationAPI.list_fleet_access_scopes_v2, must be greater than or equal to 1.'
+      end
+      # resource path
+      local_var_path = '/api/v2/fleet/access_scopes'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'page_number'] = opts[:'page_number'] if !opts[:'page_number'].nil?
+      query_params[:'page_size'] = opts[:'page_size'] if !opts[:'page_size'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'FleetAccessScopesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_fleet_access_scopes_v2,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FleetAutomationAPI#list_fleet_access_scopes_v2\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1468,6 +1781,90 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: FleetAutomationAPI#trigger_fleet_schedule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update an access scope.
+    #
+    # @see #update_fleet_access_scope_v2_with_http_info
+    def update_fleet_access_scope_v2(id, body, opts = {})
+      data, _status_code, _headers = update_fleet_access_scope_v2_with_http_info(id, body, opts)
+      data
+    end
+
+    # Update an access scope.
+    #
+    # Partially update an access scope. Only the attributes you send change, including each
+    # boolean in `features`. The rest keep their current value. If you include `data.id`, it
+    # must match the ID in the path. The scope must keep at least one feature enabled.
+    #
+    # To change which users, roles, or teams have access to the scope, use
+    # [Update a restriction policy](https://docs.datadoghq.com/api/latest/restriction-policies/#update-a-restriction-policy)
+    # on `fleet-scope:<id>`.
+    #
+    # @param id [UUID] The access scope ID.
+    # @param body [FleetAccessScopeUpdateRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(FleetAccessScopeResponse, Integer, Hash)>] FleetAccessScopeResponse data, response status code and response headers
+    def update_fleet_access_scope_v2_with_http_info(id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_fleet_access_scope_v2".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_fleet_access_scope_v2")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_fleet_access_scope_v2"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FleetAutomationAPI.update_fleet_access_scope_v2 ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling FleetAutomationAPI.update_fleet_access_scope_v2"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling FleetAutomationAPI.update_fleet_access_scope_v2"
+      end
+      # resource path
+      local_var_path = '/api/v2/fleet/access_scopes/{id}'.sub('{id}', CGI.escape(id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'FleetAccessScopeResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_fleet_access_scope_v2,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Patch, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FleetAutomationAPI#update_fleet_access_scope_v2\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

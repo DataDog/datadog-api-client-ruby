@@ -740,6 +740,23 @@ ScenariosModelMappings = {
             "sort_descending" => "Boolean",
             "filter" => "String",
     },
+    "v2.ListFleetAccessScopesV2" => {
+            "page_number" => "Integer",
+            "page_size" => "Integer",
+    },
+    "v2.CreateFleetAccessScopeV2" => {
+            "body" => "FleetAccessScopeCreateRequest",
+    },
+    "v2.DeleteFleetAccessScopeV2" => {
+            "id" => "UUID",
+    },
+    "v2.GetFleetAccessScopeV2" => {
+            "id" => "UUID",
+    },
+    "v2.UpdateFleetAccessScopeV2" => {
+            "id" => "UUID",
+            "body" => "FleetAccessScopeUpdateRequest",
+    },
     "v2.ListFleetAgentsV2" => {
             "page_number" => "Integer",
             "page_size" => "Integer",
