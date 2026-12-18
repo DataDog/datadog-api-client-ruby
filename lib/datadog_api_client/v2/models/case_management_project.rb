@@ -17,11 +17,11 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Case management project.
+  # Work Management project.
   class CaseManagementProject
     include BaseGenericModel
 
-    # Data object representing a case management project.
+    # Data object representing a Work Management project.
     attr_reader :data
 
     attr_accessor :additional_properties
