@@ -20,6 +20,12 @@ body = DatadogAPIClient::V2::AttachLinearIssueRequest.new({
           }),
         ],
       }),
+      integration_template: DatadogAPIClient::V2::CaseManagementIntegrationTemplate.new({
+        data: DatadogAPIClient::V2::CaseManagementIntegrationTemplateData.new({
+          id: "3f2a1b0c-8d7e-4f6a-9b5c-2d1e0f9a8b7c",
+          type: DatadogAPIClient::V2::CaseManagementIntegrationTemplateDataType::INTEGRATION_TEMPLATES,
+        }),
+      }),
       project: DatadogAPIClient::V2::CaseManagementProject.new({
         data: DatadogAPIClient::V2::CaseManagementProjectData.new({
           id: "aeadc05e-98a8-11ec-ac2c-da7ad0900001",
