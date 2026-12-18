@@ -168,7 +168,7 @@ module DatadogAPIClient::V1
 
     # Search metrics.
     #
-    # **Note**: This endpoint is deprecated. Use `/api/v2/metrics` instead.
+    # **Note**: This endpoint is deprecated. Use `/api/v2/metrics` with `filter[metrics.id]` instead.
     #
     # Search for metrics from the last 24 hours in Datadog.
     #

@@ -1898,6 +1898,7 @@ module DatadogAPIClient::V2
     # For example: `GET /api/v2/metrics?filter[tags]=env:prod&window[seconds]=86400&page[size]=500`.
     #
     # @param opts [Hash] the optional parameters
+    # @option opts [String] :filter_metrics_id Only return metrics whose name matches this value. A value without `*` matches metric names that contain it, ignoring case (for example, `http.request` matches `app.HTTP.request.count`). A full metric name also matches longer names that contain it. `*` is a wildcard that can appear anywhere and more than once, and these patterns also ignore case: `*.request.count` matches names that end with `.request.count`, and `app.*.count` matches names that start with `app.` and end with `.count`. The exception is a value whose only `*` is at the end (for example, `http.request*`): it matches names that start with that text and is case-sensitive. Spaces are treated as `*`. Only one value is accepted; repeating the parameter returns `400 Bad Request`. Allowed characters are letters, digits, `_`, `.`, `*`, and spaces. Surrounding spaces are ignored, and an empty or spaces-only value is ignored. The value can be at most 200 characters (the longest metric name); a longer value returns `400 Bad Request`.
     # @option opts [Boolean] :filter_configured Only return custom metrics that have been configured (`true`) or not configured (`false`) with Metrics Without Limits.
     # @option opts [Boolean] :filter_is_configurable Only return metrics that are eligible (`true`) or ineligible (`false`) for configuration with Metrics Without Limits.
     # @option opts [String] :filter_tags_configured Only return metrics that have the given tag key(s) in their Metrics Without Limits configuration (included or excluded).
@@ -1907,7 +1908,6 @@ module DatadogAPIClient::V2
     # @option opts [Integer] :filter_queried_window_seconds The look-back window for `filter[queried]`, in seconds. You must also set `filter[queried]`, or the request returns a 400 error. The default value is 2,592,000 seconds (30 days), the maximum value is 15,552,000 seconds (180 days), and the minimum value is 0. With `0`, the window ends now, so `filter[queried]=true` returns almost no metrics and `filter[queried]=false` returns all metrics. For example: `filter[queried]=true&filter[queried][window][seconds]=604800`.
     # @option opts [String] :filter_tags Only return metrics that were submitted with tags matching this expression. You can use AND, OR, IN, and wildcards. For example: `filter[tags]=env IN (staging,test) AND service:web*`.
     # @option opts [Boolean] :filter_related_assets Only return metrics that are used in at least one dashboard, monitor, notebook, or SLO.
-    # @option opts [String] :filter_metrics_id Only return metrics whose name matches this value. A value without `*` matches metric names that contain it, ignoring case (for example, `http.request` matches `app.HTTP.request.count`). A full metric name also matches longer names that contain it. `*` is a wildcard that can appear anywhere and more than once, and these patterns also ignore case: `*.request.count` matches names that end with `.request.count`, and `app.*.count` matches names that start with `app.` and end with `.count`. The exception is a value whose only `*` is at the end (for example, `http.request*`): it matches names that start with that text and is case-sensitive. Spaces are treated as `*`. Only one value is accepted; repeating the parameter returns `400 Bad Request`. Allowed characters are letters, digits, `_`, `.`, `*`, and spaces. Surrounding spaces are ignored, and an empty or spaces-only value is ignored. The value can be at most 200 characters (the longest metric name); a longer value returns `400 Bad Request`.
     # @option opts [Boolean] :filter_historical_metrics Only return metrics that have historical metrics ingestion enabled (`true`) or not enabled (`false`).
     # @option opts [String] :include Include related resources in the response. Set to `metric_volumes` to include indexed and ingested volume counts for each metric.
     # @option opts [String] :sort Sort results by metric volume. Prefix a key with `-` for descending order. Supported keys: `metric_volumes.indexed_volume`, `metric_volumes.ingested_volume`, `metric_volumes.indexed_volume_delta`, `metric_volumes.ingested_volume_delta`. Requires a paginated request (`page[size]` or `page[cursor]`).
@@ -1920,6 +1920,13 @@ module DatadogAPIClient::V2
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: MetricsAPI.list_tag_configurations ...'
       end
+      if @api_client.config.client_side_validation && !opts[:'filter_metrics_id'].nil? && opts[:'filter_metrics_id'].to_s.length > 200
+        fail ArgumentError, 'invalid value for "opts[:"filter_metrics_id"]" when calling MetricsAPI.list_tag_configurations, the character length must be smaller than or equal to 200.'
+      end
+      pattern = Regexp.new("^[a-zA-Z0-9_.* ]*$")
+      if @api_client.config.client_side_validation && !opts[:'filter_metrics_id'].nil? && opts[:'filter_metrics_id'] !~ pattern
+        fail ArgumentError, "invalid value for 'opts[:\"filter_metrics_id\"]' when calling MetricsAPI.list_tag_configurations, must conform to the pattern #{pattern}."
+      end
       allowable_values = ['non_distribution', 'distribution', 'exponential_histogram', 'explicit_histogram']
       if @api_client.config.client_side_validation && opts[:'filter_metric_type'] && !allowable_values.include?(opts[:'filter_metric_type'])
         fail ArgumentError, "invalid value for \"filter_metric_type\", must be one of #{allowable_values}"
@@ -1929,13 +1936,6 @@ module DatadogAPIClient::V2
       end
       if @api_client.config.client_side_validation && !opts[:'filter_queried_window_seconds'].nil? && opts[:'filter_queried_window_seconds'] < 0
         fail ArgumentError, 'invalid value for "opts[:"filter_queried_window_seconds"]" when calling MetricsAPI.list_tag_configurations, must be greater than or equal to 0.'
-      end
-      if @api_client.config.client_side_validation && !opts[:'filter_metrics_id'].nil? && opts[:'filter_metrics_id'].to_s.length > 200
-        fail ArgumentError, 'invalid value for "opts[:"filter_metrics_id"]" when calling MetricsAPI.list_tag_configurations, the character length must be smaller than or equal to 200.'
-      end
-      pattern = Regexp.new("^[a-zA-Z0-9_.* ]*$")
-      if @api_client.config.client_side_validation && !opts[:'filter_metrics_id'].nil? && opts[:'filter_metrics_id'] !~ pattern
-        fail ArgumentError, "invalid value for 'opts[:\"filter_metrics_id\"]' when calling MetricsAPI.list_tag_configurations, must conform to the pattern #{pattern}."
       end
       if @api_client.config.client_side_validation && !opts[:'window_seconds'].nil? && opts[:'window_seconds'] > 5184000
         fail ArgumentError, 'invalid value for "opts[:"window_seconds"]" when calling MetricsAPI.list_tag_configurations, must be smaller than or equal to 5184000.'
@@ -1954,6 +1954,7 @@ module DatadogAPIClient::V2
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'filter[metrics.id]'] = opts[:'filter_metrics_id'] if !opts[:'filter_metrics_id'].nil?
       query_params[:'filter[configured]'] = opts[:'filter_configured'] if !opts[:'filter_configured'].nil?
       query_params[:'filter[is_configurable]'] = opts[:'filter_is_configurable'] if !opts[:'filter_is_configurable'].nil?
       query_params[:'filter[tags_configured]'] = opts[:'filter_tags_configured'] if !opts[:'filter_tags_configured'].nil?
@@ -1963,7 +1964,6 @@ module DatadogAPIClient::V2
       query_params[:'filter[queried][window][seconds]'] = opts[:'filter_queried_window_seconds'] if !opts[:'filter_queried_window_seconds'].nil?
       query_params[:'filter[tags]'] = opts[:'filter_tags'] if !opts[:'filter_tags'].nil?
       query_params[:'filter[related_assets]'] = opts[:'filter_related_assets'] if !opts[:'filter_related_assets'].nil?
-      query_params[:'filter[metrics.id]'] = opts[:'filter_metrics_id'] if !opts[:'filter_metrics_id'].nil?
       query_params[:'filter[historical_metrics]'] = opts[:'filter_historical_metrics'] if !opts[:'filter_historical_metrics'].nil?
       query_params[:'include'] = opts[:'include'] if !opts[:'include'].nil?
       query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
