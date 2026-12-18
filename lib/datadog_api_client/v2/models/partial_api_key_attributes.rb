@@ -82,6 +82,7 @@ module DatadogAPIClient::V2
     def self.openapi_nullable
       Set.new([
         :'date_last_used',
+        :'name',
       ])
     end
 
