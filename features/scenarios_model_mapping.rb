@@ -5316,6 +5316,22 @@ ScenariosModelMappings = {
             "queue_id" => "String",
             "body" => "LLMObsAnnotationQueueLabelSchemaUpdateRequest",
     },
+    "v2.ListLLMObsCustomPricingCatalog" => {
+            "provider_id" => "String",
+            "model_id" => "String",
+            "page_cursor" => "String",
+            "page_limit" => "Integer",
+    },
+    "v2.CreateLLMObsCustomPricingRule" => {
+            "body" => "LLMObsCustomPricingRuleCreateRequest",
+    },
+    "v2.DeleteLLMObsCustomPricingRule" => {
+            "rule_id" => "UUID",
+    },
+    "v2.UpdateLLMObsCustomPricingRule" => {
+            "rule_id" => "UUID",
+            "body" => "LLMObsCustomPricingRuleUpdateRequest",
+    },
     "v2.DeleteLLMObsCustomEvalConfig" => {
             "eval_name" => "String",
     },
