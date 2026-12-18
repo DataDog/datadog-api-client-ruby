@@ -42,7 +42,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'created_by' => :'RelationshipToUser',
+        :'created_by' => :'NullableRelationshipToUser',
         :'modified_by' => :'NullableRelationshipToUser'
       }
     end
@@ -51,6 +51,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_nullable
       Set.new([
+        :'created_by',
         :'modified_by',
       ])
     end
