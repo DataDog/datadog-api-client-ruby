@@ -21,6 +21,9 @@ module DatadogAPIClient::V2
   class DemUser
     include BaseGenericModel
 
+    # The UUID of the user.
+    attr_reader :uuid
+
     # The email address of the user.
     attr_reader :email
 
@@ -30,19 +33,16 @@ module DatadogAPIClient::V2
     # The display name of the user.
     attr_reader :name
 
-    # The UUID of the user.
-    attr_reader :uuid
-
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
     # @!visibility private
     def self.attribute_map
       {
+        :'uuid' => :'UUID',
         :'email' => :'email',
         :'handle' => :'handle',
-        :'name' => :'name',
-        :'uuid' => :'uuid'
+        :'name' => :'name'
       }
     end
 
@@ -50,10 +50,10 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'uuid' => :'String',
         :'email' => :'String',
         :'handle' => :'String',
-        :'name' => :'String',
-        :'uuid' => :'String'
+        :'name' => :'String'
       }
     end
 
@@ -75,6 +75,10 @@ module DatadogAPIClient::V2
         end
       }
 
+      if attributes.key?(:'uuid')
+        self.uuid = attributes[:'uuid']
+      end
+
       if attributes.key?(:'email')
         self.email = attributes[:'email']
       end
@@ -86,21 +90,27 @@ module DatadogAPIClient::V2
       if attributes.key?(:'name')
         self.name = attributes[:'name']
       end
-
-      if attributes.key?(:'uuid')
-        self.uuid = attributes[:'uuid']
-      end
     end
 
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     # @!visibility private
     def valid?
+      return false if @uuid.nil?
       return false if @email.nil?
       return false if @handle.nil?
       return false if @name.nil?
-      return false if @uuid.nil?
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param uuid [Object] Object to be assigned
+    # @!visibility private
+    def uuid=(uuid)
+      if uuid.nil?
+        fail ArgumentError, 'invalid value for "uuid", uuid cannot be nil.'
+      end
+      @uuid = uuid
     end
 
     # Custom attribute writer method with validation
@@ -133,16 +143,6 @@ module DatadogAPIClient::V2
       @name = name
     end
 
-    # Custom attribute writer method with validation
-    # @param uuid [Object] Object to be assigned
-    # @!visibility private
-    def uuid=(uuid)
-      if uuid.nil?
-        fail ArgumentError, 'invalid value for "uuid", uuid cannot be nil.'
-      end
-      @uuid = uuid
-    end
-
     # Returns the object in the form of hash, with additionalProperties support.
     # @return [Hash] Returns the object in the form of hash
     # @!visibility private
@@ -169,10 +169,10 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          uuid == o.uuid &&
           email == o.email &&
           handle == o.handle &&
           name == o.name &&
-          uuid == o.uuid &&
           additional_properties == o.additional_properties
     end
 
@@ -180,7 +180,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [email, handle, name, uuid, additional_properties].hash
+      [uuid, email, handle, name, additional_properties].hash
     end
   end
 end

@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class DemInferredJourneyCandidateData
     include BaseGenericModel
 
-    # Attributes of an inferred journey candidate.
+    # Attributes of an inferred journey candidate, including its proposed RUM predicates and nested variants, if available. A candidate isn't a saved journey.
     attr_reader :attributes
 
     # The unique identifier of the inferred journey.

@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Attributes of an inferred journey candidate.
+  # Attributes of an inferred journey candidate, including its proposed RUM predicates and nested variants, if available. A candidate isn't a saved journey.
   class DemInferredJourneyCandidateAttributes
     include BaseGenericModel
 
@@ -27,7 +27,7 @@ module DatadogAPIClient::V2
     # An optional description of the inferred journey.
     attr_accessor :description
 
-    # The RUM definition for a DEM journey.
+    # The saved RUM definition for a journey. `rum_steps` contains the ordered start and stop boundaries of the parent journey. `variants` contains saved named subflows and their ordered intermediate steps. Each variant applies between the parent boundaries and uses the applicable parent, node, and variant filters.
     attr_reader :journey_rum
 
     # The name of the inferred journey.
@@ -39,6 +39,9 @@ module DatadogAPIClient::V2
     # Ranking score of the inferred journey candidate.
     attr_accessor :rank
 
+    # The current technical health of the journey, evaluated from its contributing signals. Technical health is separate from journey conversion and observed user outcomes. An unknown or no-data state doesn't indicate a specific cause.
+    attr_accessor :state
+
     # List of tags associated with a DEM resource.
     attr_reader :tags
 
@@ -46,7 +49,7 @@ module DatadogAPIClient::V2
     attr_accessor :test_suite
 
     # List of variants associated with a DEM journey.
-    attr_reader :variants
+    attr_accessor :variants
 
     # Attribute mapping from ruby-style variable name to JSON key.
     # @!visibility private
@@ -58,6 +61,7 @@ module DatadogAPIClient::V2
         :'name' => :'name',
         :'org_id' => :'org_id',
         :'rank' => :'rank',
+        :'state' => :'state',
         :'tags' => :'tags',
         :'test_suite' => :'test_suite',
         :'variants' => :'variants'
@@ -74,6 +78,7 @@ module DatadogAPIClient::V2
         :'name' => :'String',
         :'org_id' => :'Integer',
         :'rank' => :'Integer',
+        :'state' => :'DemJourneyState',
         :'tags' => :'Array<String>',
         :'test_suite' => :'DemTestSuiteNested',
         :'variants' => :'Array<DemVariant>'
@@ -129,6 +134,10 @@ module DatadogAPIClient::V2
         self.rank = attributes[:'rank']
       end
 
+      if attributes.key?(:'state')
+        self.state = attributes[:'state']
+      end
+
       if attributes.key?(:'tags')
         if (value = attributes[:'tags']).is_a?(Array)
           self.tags = value
@@ -155,7 +164,6 @@ module DatadogAPIClient::V2
       return false if @name.nil?
       return false if @org_id.nil?
       return false if @tags.nil?
-      return false if @variants.nil?
       true
     end
 
@@ -209,16 +217,6 @@ module DatadogAPIClient::V2
       @tags = tags
     end
 
-    # Custom attribute writer method with validation
-    # @param variants [Object] Object to be assigned
-    # @!visibility private
-    def variants=(variants)
-      if variants.nil?
-        fail ArgumentError, 'invalid value for "variants", variants cannot be nil.'
-      end
-      @variants = variants
-    end
-
     # Checks equality by comparing each attribute.
     # @param o [Object] Object to be compared
     # @!visibility private
@@ -231,6 +229,7 @@ module DatadogAPIClient::V2
           name == o.name &&
           org_id == o.org_id &&
           rank == o.rank &&
+          state == o.state &&
           tags == o.tags &&
           test_suite == o.test_suite &&
           variants == o.variants
@@ -240,7 +239,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [created_at, description, journey_rum, name, org_id, rank, tags, test_suite, variants].hash
+      [created_at, description, journey_rum, name, org_id, rank, state, tags, test_suite, variants].hash
     end
   end
 end

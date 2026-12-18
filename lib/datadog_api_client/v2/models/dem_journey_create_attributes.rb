@@ -24,7 +24,7 @@ module DatadogAPIClient::V2
     # An optional human-readable description of the journey.
     attr_accessor :description
 
-    # The RUM definition for a DEM journey.
+    # The saved RUM definition for a journey. `rum_steps` contains the ordered start and stop boundaries of the parent journey. `variants` contains saved named subflows and their ordered intermediate steps. Each variant applies between the parent boundaries and uses the applicable parent, node, and variant filters.
     attr_reader :journey_rum
 
     # The name of the DEM journey.

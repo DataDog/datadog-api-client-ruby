@@ -33,7 +33,7 @@ module DatadogAPIClient::V2
 
     # Batch get DEM journeys by test suite IDs.
     #
-    # Return DEM journeys associated with multiple given test suite IDs.
+    # Get the saved DEM journeys associated with the specified Synthetic test suite IDs. To find the journeys associated with a test, pass the IDs of the test suites that contain it. An association doesn't indicate exclusive coverage, a failed test run, or real user impact.
     #
     # @param body [DemBatchGetJourneysRequest] 
     # @param opts [Hash] the optional parameters
@@ -506,7 +506,7 @@ module DatadogAPIClient::V2
 
     # Get a DEM journey.
     #
-    # Retrieve a single DEM journey by its ID.
+    # Get a saved DEM journey and its technical health, evaluated from composite SLOs. The response includes `journey_rum`, which contains the global filter, the ordered start and stop boundaries, and the saved variants. Each variant adds intermediate steps between the boundaries. The response also includes `test_suite`, if available. `state.signals` lists the contributing SLOs. For each signal, `signal_ref` is the SLO ID and `signal_type` is either `test_suite_slo` or `operation_slo`. An unhealthy operation SLO indicates a problem relative to that operation's configured objective. To investigate, review the SLO definition and its telemetry. Technical health doesn't measure journey conversion or observed user impact. A `No Data` status doesn't indicate a specific cause, missing RUM or test data, or zero users.
     #
     # @param journey_id [String] The unique identifier of the DEM journey.
     # @param opts [Hash] the optional parameters
@@ -571,12 +571,15 @@ module DatadogAPIClient::V2
 
     # Get recommended tests for a DEM journey.
     #
-    # Retrieve AI-recommended synthetic tests for a DEM journey. Returns an empty list when no recommendation is available.
+    # This endpoint is deprecated and doesn't return new test recommendations. To find the tests configured for a journey, read the journey's `test_suite` and its members. To find coverage by existing tests, use the Synthetics coverage API.
+    #
+    # @deprecated This API is deprecated.
     #
     # @param journey_id [String] The unique identifier of the journey.
     # @param opts [Hash] the optional parameters
     # @return [Array<(DemRecommendedTestsResponse, Integer, Hash)>] DemRecommendedTestsResponse data, response status code and response headers
     def get_journey_recommended_tests_with_http_info(journey_id, opts = {})
+      warn "[DEPRECATION] `GetJourneyRecommendedTests` is deprecated."
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DEMAPI.get_journey_recommended_tests ...'
@@ -701,10 +704,10 @@ module DatadogAPIClient::V2
 
     # Search inferred DEM journeys.
     #
-    # Search for inferred DEM journeys by status. Returns candidates (status=candidate, the default) or ignored journeys (status=ignored). Supports optional fuzzy name filtering and app ID filtering.
+    # Search inferred DEM journeys by status, with optional fuzzy name and application filtering. `status=candidate` (default) returns proposed journeys, and `status=ignored` returns suggestions that the current user dismissed. Candidates can include RUM predicates and variants, but they aren't saved journeys. A dismissal applies only to the current user, not to the whole team. The rank of a result doesn't reflect business impact or a display threshold.
     #
     # @param opts [Hash] the optional parameters
-    # @option opts [DemInferredJourneyStatus] :status Filter by inferred journey status. Use `candidate` (default) to retrieve journeys suggested for promotion, or `ignored` to retrieve journeys that have been dismissed.
+    # @option opts [DemInferredJourneyStatus] :status Filter by inferred journey status. Use `candidate` (default) to retrieve proposed journeys, or `ignored` to retrieve suggestions dismissed by the current user.
     # @option opts [String] :q Fuzzy search query to filter inferred journeys by name.
     # @option opts [String] :app_id Filter inferred journeys by application ID.
     # @return [Array<(DemSearchInferredJourneysResponse, Integer, Hash)>] DemSearchInferredJourneysResponse data, response status code and response headers
@@ -771,12 +774,12 @@ module DatadogAPIClient::V2
 
     # Search DEM journeys.
     #
-    # Search for DEM journeys with optional filtering by query, creator, team, and app.
+    # Search saved DEM journeys with optional filtering by query, creator, team, and application. Results are paginated, so retrieve all pages to get the complete list. Each journey includes its saved RUM boundaries, global filter, and nested variants in `journey_rum`. The returned `state` and `signals` summarize technical health based on Synthetic test suite SLOs and RUM operation SLOs. Technical health is separate from journey conversion and user counts. A `No Data` status doesn't mean there are zero users or that RUM or test data is missing. To get detailed signal information, use the get journey endpoint.
     #
     # @param opts [Hash] the optional parameters
     # @option opts [String] :query A search query string to filter journeys by name.
     # @option opts [Integer] :page_offset The offset for pagination.
-    # @option opts [Integer] :page_limit The maximum number of results to return.
+    # @option opts [Integer] :page_limit The maximum number of results to return, from 1 to 100. Defaults to 50. Values outside this range use the default.
     # @option opts [String] :creator Filter journeys by creator handle.
     # @option opts [String] :team Filter journeys by team tag.
     # @option opts [String] :app_id Filter journeys by application ID.
