@@ -5697,6 +5697,7 @@ ScenariosModelMappings = {
             "body" => "RelationshipToRole",
     },
     "v2.ListTagConfigurations" => {
+            "filter_metrics_id" => "String",
             "filter_configured" => "Boolean",
             "filter_is_configurable" => "Boolean",
             "filter_tags_configured" => "String",
@@ -5706,7 +5707,6 @@ ScenariosModelMappings = {
             "filter_queried_window_seconds" => "Integer",
             "filter_tags" => "String",
             "filter_related_assets" => "Boolean",
-            "filter_metrics_id" => "String",
             "filter_historical_metrics" => "Boolean",
             "include" => "String",
             "sort" => "String",
