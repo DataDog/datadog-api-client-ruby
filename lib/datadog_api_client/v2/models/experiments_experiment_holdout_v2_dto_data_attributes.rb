@@ -30,7 +30,7 @@ module DatadogAPIClient::V2
     # Key of the holdout.
     attr_accessor :key
 
-    # Whether Datadog serves the holdout. Datadog serves MANAGED holdouts. EXTERNAL holdouts record what your own feature flagging system holds back, and Datadog does not serve them.
+    # Deprecated: use `uses_datadog_feature_flags` instead. Whether Datadog serves the holdout. Datadog serves MANAGED holdouts. EXTERNAL holdouts record what your own feature flagging system holds back, and Datadog does not serve them.
     attr_accessor :kind
 
     # Display name of the holdout.
@@ -41,6 +41,9 @@ module DatadogAPIClient::V2
 
     # Share of subjects the holdout holds back, from 0 to 1.
     attr_accessor :traffic_allocation
+
+    # Whether Datadog serves this holdout through its feature flags. When false, your flagging system serves the holdout and Datadog analyzes its exposures.
+    attr_accessor :uses_datadog_feature_flags
 
     attr_accessor :additional_properties
 
@@ -54,7 +57,8 @@ module DatadogAPIClient::V2
         :'kind' => :'kind',
         :'name' => :'name',
         :'state' => :'state',
-        :'traffic_allocation' => :'traffic_allocation'
+        :'traffic_allocation' => :'traffic_allocation',
+        :'uses_datadog_feature_flags' => :'uses_datadog_feature_flags'
       }
     end
 
@@ -68,7 +72,8 @@ module DatadogAPIClient::V2
         :'kind' => :'ExperimentsExperimentHoldoutV2DTODataAttributesKind',
         :'name' => :'String',
         :'state' => :'ExperimentsExperimentHoldoutV2DTODataAttributesState',
-        :'traffic_allocation' => :'Float'
+        :'traffic_allocation' => :'Float',
+        :'uses_datadog_feature_flags' => :'Boolean'
       }
     end
 
@@ -126,6 +131,10 @@ module DatadogAPIClient::V2
       if attributes.key?(:'traffic_allocation')
         self.traffic_allocation = attributes[:'traffic_allocation']
       end
+
+      if attributes.key?(:'uses_datadog_feature_flags')
+        self.uses_datadog_feature_flags = attributes[:'uses_datadog_feature_flags']
+      end
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -161,6 +170,7 @@ module DatadogAPIClient::V2
           name == o.name &&
           state == o.state &&
           traffic_allocation == o.traffic_allocation &&
+          uses_datadog_feature_flags == o.uses_datadog_feature_flags &&
           additional_properties == o.additional_properties
     end
 
@@ -168,7 +178,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [evaluation_order, holdout_type, key, kind, name, state, traffic_allocation, additional_properties].hash
+      [evaluation_order, holdout_type, key, kind, name, state, traffic_allocation, uses_datadog_feature_flags, additional_properties].hash
     end
   end
 end
