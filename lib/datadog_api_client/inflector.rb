@@ -2714,6 +2714,8 @@ module DatadogAPIClient
           "v2.cloud_workload_security_agent_policy_create_request" => "CloudWorkloadSecurityAgentPolicyCreateRequest",
           "v2.cloud_workload_security_agent_policy_data" => "CloudWorkloadSecurityAgentPolicyData",
           "v2.cloud_workload_security_agent_policy_response" => "CloudWorkloadSecurityAgentPolicyResponse",
+          "v2.cloud_workload_security_agent_policy_rule_status" => "CloudWorkloadSecurityAgentPolicyRuleStatus",
+          "v2.cloud_workload_security_agent_policy_rule_status_update" => "CloudWorkloadSecurityAgentPolicyRuleStatusUpdate",
           "v2.cloud_workload_security_agent_policy_type" => "CloudWorkloadSecurityAgentPolicyType",
           "v2.cloud_workload_security_agent_policy_update_attributes" => "CloudWorkloadSecurityAgentPolicyUpdateAttributes",
           "v2.cloud_workload_security_agent_policy_update_data" => "CloudWorkloadSecurityAgentPolicyUpdateData",
