@@ -251,6 +251,230 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Get the accounts affected by an issue.
+    #
+    # @see #get_error_tracking_issue_impacted_accounts_with_http_info
+    def get_error_tracking_issue_impacted_accounts(issue_id, filter_from, filter_to, opts = {})
+      data, _status_code, _headers = get_error_tracking_issue_impacted_accounts_with_http_info(issue_id, filter_from, filter_to, opts)
+      data
+    end
+
+    # Get the accounts affected by an issue.
+    #
+    # Get the accounts affected by an issue over a time window, most errors first, and the impact on the requested
+    # Product Analytics account segments.
+    # Returns 400 for a missing or invalid time window, or an invalid filter or `page[size]`. Returns 403 if the
+    # caller lacks the `error_tracking_read` or `rum_apps_read` permission, or does not have access to the issue's
+    # data. Returns 404 if the issue doesn't exist.
+    #
+    # @param issue_id [String] The identifier of the issue.
+    # @param filter_from [Integer] Start of the time window, inclusive, in milliseconds since the Unix epoch. The window is evaluated in whole seconds: `filter[from]` is rounded down to the second. Must be in an earlier second than `filter[to]`, otherwise the request returns 400.
+    # @param filter_to [Integer] End of the time window, exclusive, in milliseconds since the Unix epoch. The window is evaluated in whole seconds: `filter[to]` is rounded down to the second. To include the issue's latest error, use its `last_seen` plus 1000.
+    # @param opts [Hash] the optional parameters
+    # @option opts [String] :filter_query Error search query that narrows the issue's errors. Only matching errors are counted. Parentheses must be balanced.
+    # @option opts [Array<String>] :filter_segment_ids Comma-separated list of Product Analytics segment IDs to count the impact on. Up to 10 segments in total with `filter[segment_names]`. Segments that aren't enabled in the organization for the requested entity are ignored.
+    # @option opts [Array<String>] :filter_segment_names Comma-separated list of Product Analytics segment names to count the impact on, case-insensitive. Up to 10 segments in total with `filter[segment_ids]`.
+    # @option opts [Boolean] :filter_segment_only Whether to list only the entries that belong to at least one requested segment. Without requested segments, no entries are listed.
+    # @option opts [Integer] :page_size Maximum number of most affected entries to list. Entries of the requested segments can be listed in addition: see `accounts` and `users` in the response.
+    # @return [Array<(IssueImpactedAccountsResponse, Integer, Hash)>] IssueImpactedAccountsResponse data, response status code and response headers
+    def get_error_tracking_issue_impacted_accounts_with_http_info(issue_id, filter_from, filter_to, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_error_tracking_issue_impacted_accounts".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_error_tracking_issue_impacted_accounts")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_error_tracking_issue_impacted_accounts"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ErrorTrackingAPI.get_error_tracking_issue_impacted_accounts ...'
+      end
+      # verify the required parameter 'issue_id' is set
+      if @api_client.config.client_side_validation && issue_id.nil?
+        fail ArgumentError, "Missing the required parameter 'issue_id' when calling ErrorTrackingAPI.get_error_tracking_issue_impacted_accounts"
+      end
+      # verify the required parameter 'filter_from' is set
+      if @api_client.config.client_side_validation && filter_from.nil?
+        fail ArgumentError, "Missing the required parameter 'filter_from' when calling ErrorTrackingAPI.get_error_tracking_issue_impacted_accounts"
+      end
+      # verify the required parameter 'filter_to' is set
+      if @api_client.config.client_side_validation && filter_to.nil?
+        fail ArgumentError, "Missing the required parameter 'filter_to' when calling ErrorTrackingAPI.get_error_tracking_issue_impacted_accounts"
+      end
+      if @api_client.config.client_side_validation && !opts[:'filter_query'].nil? && opts[:'filter_query'].to_s.length > 4096
+        fail ArgumentError, 'invalid value for "opts[:"filter_query"]" when calling ErrorTrackingAPI.get_error_tracking_issue_impacted_accounts, the character length must be smaller than or equal to 4096.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'filter_segment_ids'].nil? && opts[:'filter_segment_ids'].length > 10
+        fail ArgumentError, 'invalid value for "opts[:"filter_segment_ids"]" when calling ErrorTrackingAPI.get_error_tracking_issue_impacted_accounts, number of items must be less than or equal to 10.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'filter_segment_names'].nil? && opts[:'filter_segment_names'].length > 10
+        fail ArgumentError, 'invalid value for "opts[:"filter_segment_names"]" when calling ErrorTrackingAPI.get_error_tracking_issue_impacted_accounts, number of items must be less than or equal to 10.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_size'].nil? && opts[:'page_size'] > 10000
+        fail ArgumentError, 'invalid value for "opts[:"page_size"]" when calling ErrorTrackingAPI.get_error_tracking_issue_impacted_accounts, must be smaller than or equal to 10000.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_size'].nil? && opts[:'page_size'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page_size"]" when calling ErrorTrackingAPI.get_error_tracking_issue_impacted_accounts, must be greater than or equal to 1.'
+      end
+      # resource path
+      local_var_path = '/api/v2/error-tracking/issues/{issue_id}/impact/accounts'.sub('{issue_id}', CGI.escape(issue_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'filter[from]'] = filter_from
+      query_params[:'filter[to]'] = filter_to
+      query_params[:'filter[query]'] = opts[:'filter_query'] if !opts[:'filter_query'].nil?
+      query_params[:'filter[segment_ids]'] = @api_client.build_collection_param(opts[:'filter_segment_ids'], :csv) if !opts[:'filter_segment_ids'].nil?
+      query_params[:'filter[segment_names]'] = @api_client.build_collection_param(opts[:'filter_segment_names'], :csv) if !opts[:'filter_segment_names'].nil?
+      query_params[:'filter[segment_only]'] = opts[:'filter_segment_only'] if !opts[:'filter_segment_only'].nil?
+      query_params[:'page[size]'] = opts[:'page_size'] if !opts[:'page_size'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'IssueImpactedAccountsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_error_tracking_issue_impacted_accounts,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ErrorTrackingAPI#get_error_tracking_issue_impacted_accounts\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get the users affected by an issue.
+    #
+    # @see #get_error_tracking_issue_impacted_users_with_http_info
+    def get_error_tracking_issue_impacted_users(issue_id, filter_from, filter_to, opts = {})
+      data, _status_code, _headers = get_error_tracking_issue_impacted_users_with_http_info(issue_id, filter_from, filter_to, opts)
+      data
+    end
+
+    # Get the users affected by an issue.
+    #
+    # Get the users affected by an issue over a time window, most errors first, and the impact on the requested
+    # Product Analytics user segments.
+    # Returns 400 for a missing or invalid time window, or an invalid filter or `page[size]`. Returns 403 if the
+    # caller lacks the `error_tracking_read` or `rum_apps_read` permission, or does not have access to the issue's
+    # data. Returns 404 if the issue doesn't exist.
+    #
+    # @param issue_id [String] The identifier of the issue.
+    # @param filter_from [Integer] Start of the time window, inclusive, in milliseconds since the Unix epoch. The window is evaluated in whole seconds: `filter[from]` is rounded down to the second. Must be in an earlier second than `filter[to]`, otherwise the request returns 400.
+    # @param filter_to [Integer] End of the time window, exclusive, in milliseconds since the Unix epoch. The window is evaluated in whole seconds: `filter[to]` is rounded down to the second. To include the issue's latest error, use its `last_seen` plus 1000.
+    # @param opts [Hash] the optional parameters
+    # @option opts [String] :filter_query Error search query that narrows the issue's errors. Only matching errors are counted. Parentheses must be balanced.
+    # @option opts [Array<String>] :filter_segment_ids Comma-separated list of Product Analytics segment IDs to count the impact on. Up to 10 segments in total with `filter[segment_names]`. Segments that aren't enabled in the organization for the requested entity are ignored.
+    # @option opts [Array<String>] :filter_segment_names Comma-separated list of Product Analytics segment names to count the impact on, case-insensitive. Up to 10 segments in total with `filter[segment_ids]`.
+    # @option opts [Boolean] :filter_segment_only Whether to list only the entries that belong to at least one requested segment. Without requested segments, no entries are listed.
+    # @option opts [Integer] :page_size Maximum number of most affected entries to list. Entries of the requested segments can be listed in addition: see `accounts` and `users` in the response.
+    # @return [Array<(IssueImpactedUsersResponse, Integer, Hash)>] IssueImpactedUsersResponse data, response status code and response headers
+    def get_error_tracking_issue_impacted_users_with_http_info(issue_id, filter_from, filter_to, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_error_tracking_issue_impacted_users".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_error_tracking_issue_impacted_users")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_error_tracking_issue_impacted_users"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ErrorTrackingAPI.get_error_tracking_issue_impacted_users ...'
+      end
+      # verify the required parameter 'issue_id' is set
+      if @api_client.config.client_side_validation && issue_id.nil?
+        fail ArgumentError, "Missing the required parameter 'issue_id' when calling ErrorTrackingAPI.get_error_tracking_issue_impacted_users"
+      end
+      # verify the required parameter 'filter_from' is set
+      if @api_client.config.client_side_validation && filter_from.nil?
+        fail ArgumentError, "Missing the required parameter 'filter_from' when calling ErrorTrackingAPI.get_error_tracking_issue_impacted_users"
+      end
+      # verify the required parameter 'filter_to' is set
+      if @api_client.config.client_side_validation && filter_to.nil?
+        fail ArgumentError, "Missing the required parameter 'filter_to' when calling ErrorTrackingAPI.get_error_tracking_issue_impacted_users"
+      end
+      if @api_client.config.client_side_validation && !opts[:'filter_query'].nil? && opts[:'filter_query'].to_s.length > 4096
+        fail ArgumentError, 'invalid value for "opts[:"filter_query"]" when calling ErrorTrackingAPI.get_error_tracking_issue_impacted_users, the character length must be smaller than or equal to 4096.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'filter_segment_ids'].nil? && opts[:'filter_segment_ids'].length > 10
+        fail ArgumentError, 'invalid value for "opts[:"filter_segment_ids"]" when calling ErrorTrackingAPI.get_error_tracking_issue_impacted_users, number of items must be less than or equal to 10.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'filter_segment_names'].nil? && opts[:'filter_segment_names'].length > 10
+        fail ArgumentError, 'invalid value for "opts[:"filter_segment_names"]" when calling ErrorTrackingAPI.get_error_tracking_issue_impacted_users, number of items must be less than or equal to 10.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_size'].nil? && opts[:'page_size'] > 10000
+        fail ArgumentError, 'invalid value for "opts[:"page_size"]" when calling ErrorTrackingAPI.get_error_tracking_issue_impacted_users, must be smaller than or equal to 10000.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_size'].nil? && opts[:'page_size'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page_size"]" when calling ErrorTrackingAPI.get_error_tracking_issue_impacted_users, must be greater than or equal to 1.'
+      end
+      # resource path
+      local_var_path = '/api/v2/error-tracking/issues/{issue_id}/impact/users'.sub('{issue_id}', CGI.escape(issue_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'filter[from]'] = filter_from
+      query_params[:'filter[to]'] = filter_to
+      query_params[:'filter[query]'] = opts[:'filter_query'] if !opts[:'filter_query'].nil?
+      query_params[:'filter[segment_ids]'] = @api_client.build_collection_param(opts[:'filter_segment_ids'], :csv) if !opts[:'filter_segment_ids'].nil?
+      query_params[:'filter[segment_names]'] = @api_client.build_collection_param(opts[:'filter_segment_names'], :csv) if !opts[:'filter_segment_names'].nil?
+      query_params[:'filter[segment_only]'] = opts[:'filter_segment_only'] if !opts[:'filter_segment_only'].nil?
+      query_params[:'page[size]'] = opts[:'page_size'] if !opts[:'page_size'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'IssueImpactedUsersResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_error_tracking_issue_impacted_users,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ErrorTrackingAPI#get_error_tracking_issue_impacted_users\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get the details of an error tracking issue.
     #
     # @see #get_issue_with_http_info
