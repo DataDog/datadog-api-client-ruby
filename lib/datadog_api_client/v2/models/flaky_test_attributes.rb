@@ -58,6 +58,10 @@ module DatadogAPIClient::V2
     # A score from 0 to 1 indicating the impact of this flaky test, based on factors such as how often it fails and how many pipelines it affects.
     attr_reader :impact_score
 
+    # Whether the test is suspected flaky: it has flaked, but its flakiness has not been confirmed yet.
+    # Only returned for organizations with suspected flaky detection enabled.
+    attr_accessor :is_suspected_flaky
+
     # The branch name where the test exhibited flakiness for the last time.
     attr_accessor :last_flaked_branch
 
@@ -113,6 +117,7 @@ module DatadogAPIClient::V2
         :'history' => :'history',
         :'impact_level' => :'impact_level',
         :'impact_score' => :'impact_score',
+        :'is_suspected_flaky' => :'is_suspected_flaky',
         :'last_flaked_branch' => :'last_flaked_branch',
         :'last_flaked_sha' => :'last_flaked_sha',
         :'last_flaked_ts' => :'last_flaked_ts',
@@ -141,6 +146,7 @@ module DatadogAPIClient::V2
         :'history' => :'Array<FlakyTestHistory>',
         :'impact_level' => :'FlakyTestImpactLevel',
         :'impact_score' => :'Float',
+        :'is_suspected_flaky' => :'Boolean',
         :'last_flaked_branch' => :'String',
         :'last_flaked_sha' => :'String',
         :'last_flaked_ts' => :'Integer',
@@ -230,6 +236,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'impact_score')
         self.impact_score = attributes[:'impact_score']
+      end
+
+      if attributes.key?(:'is_suspected_flaky')
+        self.is_suspected_flaky = attributes[:'is_suspected_flaky']
       end
 
       if attributes.key?(:'last_flaked_branch')
@@ -334,6 +344,7 @@ module DatadogAPIClient::V2
           history == o.history &&
           impact_level == o.impact_level &&
           impact_score == o.impact_score &&
+          is_suspected_flaky == o.is_suspected_flaky &&
           last_flaked_branch == o.last_flaked_branch &&
           last_flaked_sha == o.last_flaked_sha &&
           last_flaked_ts == o.last_flaked_ts &&
@@ -351,7 +362,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [attempt_to_fix_id, codeowners, envs, first_flaked_branch, first_flaked_sha, first_flaked_ts, flaky_category, flaky_state, history, impact_level, impact_score, last_flaked_branch, last_flaked_sha, last_flaked_ts, _module, name, pipeline_stats, services, suite, test_run_metadata, test_stats, additional_properties].hash
+      [attempt_to_fix_id, codeowners, envs, first_flaked_branch, first_flaked_sha, first_flaked_ts, flaky_category, flaky_state, history, impact_level, impact_score, is_suspected_flaky, last_flaked_branch, last_flaked_sha, last_flaked_ts, _module, name, pipeline_stats, services, suite, test_run_metadata, test_stats, additional_properties].hash
     end
   end
 end
