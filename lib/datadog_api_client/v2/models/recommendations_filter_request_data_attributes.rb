@@ -21,14 +21,6 @@ module DatadogAPIClient::V2
   class RecommendationsFilterRequestDataAttributes
     include BaseGenericModel
 
-    # Additional fields to return from the recommendation event's custom attributes, selected
-    # by dotted paths such as `tags.env` or wildcard patterns such as `*target*`.
-    # Arrays are traversed without indexes. Matched objects and arrays are returned whole.
-    # A maximum of 256 selectors can be requested. Selectors that match nothing return no field.
-    # Deprecated: use `projection`, which keeps the structure of the selected fields.
-    # A request can't have both `extra_fields` and `projection`.
-    attr_reader :extra_fields
-
     # Filter expression applied to the recommendations. When supplied, this attribute overrides
     # `data.id`, including when empty. When omitted, `data.id` is used. If the resulting filter
     # is empty, it defaults to `*`. Scope, view, and pagination still apply.
@@ -53,8 +45,7 @@ module DatadogAPIClient::V2
     # A `*` matches any characters within one path segment or tag key, for example `@actions.*_state`.
     # Selected parts keep the event's structure and JSON types: arrays stay arrays, with only the
     # selected fields in each element, and a path that ends on an object returns the whole object.
-    # The other attributes are still returned. A maximum of 256 paths can be requested. A request
-    # can't have both `projection` and `extra_fields`.
+    # The other attributes are still returned. A maximum of 256 paths can be requested.
     #
     # The default paths `@code_location.file_path`, `@actions.recommender.id`,
     # `@actions.ccm_work_item.id`, `@actions.ccm_work_item.key`, and `@actions.ccm_work_item.status`
@@ -88,7 +79,6 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
-        :'extra_fields' => :'extra_fields',
         :'filter' => :'filter',
         :'from' => :'from',
         :'projection' => :'projection',
@@ -103,7 +93,6 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'extra_fields' => :'Array<String>',
         :'filter' => :'String',
         :'from' => :'String',
         :'projection' => :'Array<String>',
@@ -131,12 +120,6 @@ module DatadogAPIClient::V2
           h[k.to_sym] = v
         end
       }
-
-      if attributes.key?(:'extra_fields')
-        if (value = attributes[:'extra_fields']).is_a?(Array)
-          self.extra_fields = value
-        end
-      end
 
       if attributes.key?(:'filter')
         self.filter = attributes[:'filter']
@@ -175,19 +158,8 @@ module DatadogAPIClient::V2
     # @return true if the model is valid
     # @!visibility private
     def valid?
-      return false if !@extra_fields.nil? && @extra_fields.length > 256
       return false if !@projection.nil? && @projection.length > 256
       true
-    end
-
-    # Custom attribute writer method with validation
-    # @param extra_fields [Object] Object to be assigned
-    # @!visibility private
-    def extra_fields=(extra_fields)
-      if !extra_fields.nil? && extra_fields.length > 256
-        fail ArgumentError, 'invalid value for "extra_fields", number of items must be less than or equal to 256.'
-      end
-      @extra_fields = extra_fields
     end
 
     # Custom attribute writer method with validation
@@ -226,7 +198,6 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          extra_fields == o.extra_fields &&
           filter == o.filter &&
           from == o.from &&
           projection == o.projection &&
@@ -241,7 +212,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [extra_fields, filter, from, projection, scope, sort, to, view, additional_properties].hash
+      [filter, from, projection, scope, sort, to, view, additional_properties].hash
     end
   end
 end

@@ -43,10 +43,6 @@ module DatadogAPIClient::V2
     # attribute. Sort by `@effort_ordinal` to order by effort.
     attr_accessor :effort
 
-    # Selected recommendation fields. Omitted when no requested fields match.
-    # Deprecated: use `projection` and the `custom` attribute instead.
-    attr_accessor :extra_fields
-
     # Estimated daily savings if the recommendation is applied, the same amount as the
     # `@potential_daily_savings` attribute. Multiply by 30 for a monthly amount or by 365 for a yearly
     # amount. For the amount in the currency of the cloud bill, add
@@ -99,7 +95,6 @@ module DatadogAPIClient::V2
         :'daily_cost' => :'daily_cost',
         :'dd_resource_key' => :'dd_resource_key',
         :'effort' => :'effort',
-        :'extra_fields' => :'extra_fields',
         :'potential_daily_savings' => :'potential_daily_savings',
         :'recommendation_type' => :'recommendation_type',
         :'recommender_id' => :'recommender_id',
@@ -122,7 +117,6 @@ module DatadogAPIClient::V2
         :'daily_cost' => :'CostRecommendationDataAttributesDailyCost',
         :'dd_resource_key' => :'String',
         :'effort' => :'String',
-        :'extra_fields' => :'Array<CostRecommendationExtraField>',
         :'potential_daily_savings' => :'CostRecommendationDataAttributesPotentialDailySavings',
         :'recommendation_type' => :'String',
         :'recommender_id' => :'String',
@@ -172,12 +166,6 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'effort')
         self.effort = attributes[:'effort']
-      end
-
-      if attributes.key?(:'extra_fields')
-        if (value = attributes[:'extra_fields']).is_a?(Array)
-          self.extra_fields = value
-        end
       end
 
       if attributes.key?(:'potential_daily_savings')
@@ -254,7 +242,6 @@ module DatadogAPIClient::V2
           daily_cost == o.daily_cost &&
           dd_resource_key == o.dd_resource_key &&
           effort == o.effort &&
-          extra_fields == o.extra_fields &&
           potential_daily_savings == o.potential_daily_savings &&
           recommendation_type == o.recommendation_type &&
           recommender_id == o.recommender_id &&
@@ -272,7 +259,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [cloud_provider, custom, daily_cost, dd_resource_key, effort, extra_fields, potential_daily_savings, recommendation_type, recommender_id, resource_id, resource_type, risk, status, tag, tags, timestamp, additional_properties].hash
+      [cloud_provider, custom, daily_cost, dd_resource_key, effort, potential_daily_savings, recommendation_type, recommender_id, resource_id, resource_type, risk, status, tag, tags, timestamp, additional_properties].hash
     end
   end
 end
