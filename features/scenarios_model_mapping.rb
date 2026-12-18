@@ -4234,6 +4234,7 @@ ScenariosModelMappings = {
     "v2.ImportGPUBenchmarkRun" => {
             "benchmark_id" => "UUID",
             "file" => "File",
+            "utc_offset" => "String",
     },
     "v2.ListGPUBenchmarkSweeps" => {
             "benchmark_id" => "UUID",
