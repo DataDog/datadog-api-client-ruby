@@ -6629,9 +6629,6 @@ ScenariosModelMappings = {
     "v2.SearchCSMThreatsAgentEvents" => {
             "body" => "CSMThreatsAgentEventsSearchRequest",
     },
-    "v2.GetCloudWorkloadSecurityAgentRule" => {
-            "agent_rule_id" => "String",
-    },
     "v2.GetRUMSdkConfig" => {
             "config_id" => "String",
     },
