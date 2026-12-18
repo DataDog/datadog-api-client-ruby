@@ -44,5 +44,6 @@ module DatadogAPIClient::V1
     NETWORK_PATH_ALERT = "network-path alert".freeze
     DATA_JOBS_ALERT = "data-jobs alert".freeze
     LLM_OBSERVABILITY_ALERT = "llm-observability alert".freeze
+    APM_METRIC_ALERT = "apm-metric alert".freeze
   end
 end
