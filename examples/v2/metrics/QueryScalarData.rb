@@ -23,7 +23,14 @@ body = DatadogAPIClient::V2::ScalarFormulaQueryRequest.new({
         DatadogAPIClient::V2::MetricsScalarQuery.new({
           aggregator: DatadogAPIClient::V2::MetricsAggregator::AVG,
           data_source: DatadogAPIClient::V2::MetricsDataSource::METRICS,
+          name: "a",
           query: "avg:system.cpu.user{*} by {env}",
+        }),
+        DatadogAPIClient::V2::MetricsScalarQuery.new({
+          aggregator: DatadogAPIClient::V2::MetricsAggregator::AVG,
+          data_source: DatadogAPIClient::V2::MetricsDataSource::METRICS,
+          name: "b",
+          query: "avg:system.cpu.system{*} by {env}",
         }),
       ],
       to: 1568923200000,
