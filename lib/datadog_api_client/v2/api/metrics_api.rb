@@ -606,6 +606,86 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Disable percentile aggregations.
+    #
+    # @see #delete_metric_percentile_aggregations_with_http_info
+    def delete_metric_percentile_aggregations(metric_name, opts = {})
+      delete_metric_percentile_aggregations_with_http_info(metric_name, opts)
+      nil
+    end
+
+    # Disable percentile aggregations.
+    #
+    # Disable percentile aggregations for one metric without deleting the metric or its tag
+    # configuration. Existing tag keys, allow-list or deny-list mode, and tag indexing rule
+    # ownership are preserved. A tag configuration is not required or created.
+    #
+    # Returns `204 No Content` with an empty response body when disabling succeeds, when
+    # percentiles are already disabled, when the metric or its distribution aggregation
+    # configuration is missing or deleted, or when the metric is no longer a distribution metric.
+    # Unlike PUT with `enabled: false`, DELETE treats a non-distribution metric as a successful
+    # no-op. Derived and other ineligible distribution metrics are still rejected with `400 Bad Request`;
+    # other failures are not treated as successful cleanup.
+    #
+    # Subsequent GET requests are eventually consistent and can temporarily contain the previous setting.
+    # Errors use an `errors` array of strings.
+    # Requires either the `metric_percentiles_write` or `metric_tags_write` permission.
+    # Grant `metric_percentiles_write` alone for least-privilege percentile management
+    # without metric tag write access.
+    #
+    # @param metric_name [String] The name of the metric.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def delete_metric_percentile_aggregations_with_http_info(metric_name, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: MetricsAPI.delete_metric_percentile_aggregations ...'
+      end
+      # verify the required parameter 'metric_name' is set
+      if @api_client.config.client_side_validation && metric_name.nil?
+        fail ArgumentError, "Missing the required parameter 'metric_name' when calling MetricsAPI.delete_metric_percentile_aggregations"
+      end
+      # resource path
+      local_var_path = '/api/v2/metrics/{metric_name}/percentile-aggregations'.sub('{metric_name}', CGI.escape(metric_name.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth]
+
+      new_options = opts.merge(
+        :operation => :delete_metric_percentile_aggregations,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: MetricsAPI#delete_metric_percentile_aggregations\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Delete a tag aggregation rule.
     #
     # @see #delete_tag_aggregation_rule_with_http_info
@@ -1113,6 +1193,81 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: MetricsAPI#get_historical_metrics_configuration\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get percentile aggregations.
+    #
+    # @see #get_metric_percentile_aggregations_with_http_info
+    def get_metric_percentile_aggregations(metric_name, opts = {})
+      data, _status_code, _headers = get_metric_percentile_aggregations_with_http_info(metric_name, opts)
+      data
+    end
+
+    # Get percentile aggregations.
+    #
+    # Get the percentile aggregation setting for one distribution metric.
+    # A tag configuration is not required. A distribution metric with disabled percentile
+    # aggregations returns `200 OK` with `enabled: false`, not `404 Not Found`.
+    #
+    # Returns `404 Not Found` if the metric or its distribution aggregation configuration is
+    # missing or deleted, or if the metric is no longer a distribution metric.
+    # Reads are eventually consistent: after a PUT or DELETE, this response can temporarily
+    # contain the previous setting.
+    #
+    # Errors use an `errors` array of strings.
+    # Requires the `metrics_read` permission.
+    #
+    # @param metric_name [String] The name of the metric.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(MetricPercentileAggregationResponse, Integer, Hash)>] MetricPercentileAggregationResponse data, response status code and response headers
+    def get_metric_percentile_aggregations_with_http_info(metric_name, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: MetricsAPI.get_metric_percentile_aggregations ...'
+      end
+      # verify the required parameter 'metric_name' is set
+      if @api_client.config.client_side_validation && metric_name.nil?
+        fail ArgumentError, "Missing the required parameter 'metric_name' when calling MetricsAPI.get_metric_percentile_aggregations"
+      end
+      # resource path
+      local_var_path = '/api/v2/metrics/{metric_name}/percentile-aggregations'.sub('{metric_name}', CGI.escape(metric_name.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'MetricPercentileAggregationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth]
+
+      new_options = opts.merge(
+        :operation => :get_metric_percentile_aggregations,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: MetricsAPI#get_metric_percentile_aggregations\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -2798,6 +2953,94 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: MetricsAPI#update_derived_metric\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update percentile aggregations.
+    #
+    # @see #update_metric_percentile_aggregations_with_http_info
+    def update_metric_percentile_aggregations(metric_name, body, opts = {})
+      data, _status_code, _headers = update_metric_percentile_aggregations_with_http_info(metric_name, body, opts)
+      data
+    end
+
+    # Update percentile aggregations.
+    #
+    # Enable or disable percentile aggregations for one existing distribution metric.
+    # Set the required `enabled` attribute to `true` to enable them or `false` to disable them.
+    # A tag configuration is not required or created. Existing tag keys, allow-list or deny-list
+    # mode, and tag indexing rule ownership are preserved.
+    #
+    # Standard and integration distribution metrics are supported. Non-distribution metrics,
+    # derived metrics, and other metrics ineligible for percentile configuration are rejected
+    # with `400 Bad Request`.
+    # A missing metric or distribution aggregation configuration returns `404 Not Found`.
+    # These checks also apply when `enabled` is `false`; use DELETE for idempotent cleanup.
+    #
+    # A successful response contains the committed setting. Subsequent GET requests are
+    # eventually consistent and can temporarily contain the previous setting.
+    # Errors use an `errors` array of strings.
+    # Requires either the `metric_percentiles_write` or `metric_tags_write` permission.
+    # Grant `metric_percentiles_write` alone for least-privilege percentile management
+    # without metric tag write access.
+    #
+    # @param metric_name [String] The name of the metric.
+    # @param body [MetricPercentileAggregationRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(MetricPercentileAggregationResponse, Integer, Hash)>] MetricPercentileAggregationResponse data, response status code and response headers
+    def update_metric_percentile_aggregations_with_http_info(metric_name, body, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: MetricsAPI.update_metric_percentile_aggregations ...'
+      end
+      # verify the required parameter 'metric_name' is set
+      if @api_client.config.client_side_validation && metric_name.nil?
+        fail ArgumentError, "Missing the required parameter 'metric_name' when calling MetricsAPI.update_metric_percentile_aggregations"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling MetricsAPI.update_metric_percentile_aggregations"
+      end
+      # resource path
+      local_var_path = '/api/v2/metrics/{metric_name}/percentile-aggregations'.sub('{metric_name}', CGI.escape(metric_name.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'MetricPercentileAggregationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth]
+
+      new_options = opts.merge(
+        :operation => :update_metric_percentile_aggregations,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: MetricsAPI#update_metric_percentile_aggregations\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
