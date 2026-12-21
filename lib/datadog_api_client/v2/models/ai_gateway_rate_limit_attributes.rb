@@ -21,6 +21,12 @@ module DatadogAPIClient::V2
   class AiGatewayRateLimitAttributes
     include BaseGenericModel
 
+    # Whether the caller can explore matching traffic without exposing protected provider or model references.
+    attr_accessor :can_query_matching_traffic
+
+    # Whether the caller can query usage time series for this rate limit's rolling window, including values split by dimension.
+    attr_accessor :can_query_window_usage
+
     # Maximum priced spend per rolling minute, in microcents of 1e-8 USD each, shared by all matching traffic, or per counter for a template rate limit. Null when this rule does not limit cost.
     attr_reader :cost_microcents_per_minute
 
@@ -90,6 +96,8 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'can_query_matching_traffic' => :'can_query_matching_traffic',
+        :'can_query_window_usage' => :'can_query_window_usage',
         :'cost_microcents_per_minute' => :'cost_microcents_per_minute',
         :'created_at' => :'created_at',
         :'created_by' => :'created_by',
@@ -118,6 +126,8 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'can_query_matching_traffic' => :'Boolean',
+        :'can_query_window_usage' => :'Boolean',
         :'cost_microcents_per_minute' => :'Integer',
         :'created_at' => :'Time',
         :'created_by' => :'String',
@@ -174,6 +184,14 @@ module DatadogAPIClient::V2
           h[k.to_sym] = v
         end
       }
+
+      if attributes.key?(:'can_query_matching_traffic')
+        self.can_query_matching_traffic = attributes[:'can_query_matching_traffic']
+      end
+
+      if attributes.key?(:'can_query_window_usage')
+        self.can_query_window_usage = attributes[:'can_query_window_usage']
+      end
 
       if attributes.key?(:'cost_microcents_per_minute')
         self.cost_microcents_per_minute = attributes[:'cost_microcents_per_minute']
@@ -498,6 +516,8 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          can_query_matching_traffic == o.can_query_matching_traffic &&
+          can_query_window_usage == o.can_query_window_usage &&
           cost_microcents_per_minute == o.cost_microcents_per_minute &&
           created_at == o.created_at &&
           created_by == o.created_by &&
@@ -526,7 +546,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [cost_microcents_per_minute, created_at, created_by, enabled, input_tokens_per_minute, is_template, mode, monitor_id, name, output_tokens_per_minute, requests_per_minute, revision, scope_restricted, selector, tags, team_id, template_split_dims, updated_at, updated_by, user_id, window_limits, additional_properties].hash
+      [can_query_matching_traffic, can_query_window_usage, cost_microcents_per_minute, created_at, created_by, enabled, input_tokens_per_minute, is_template, mode, monitor_id, name, output_tokens_per_minute, requests_per_minute, revision, scope_restricted, selector, tags, team_id, template_split_dims, updated_at, updated_by, user_id, window_limits, additional_properties].hash
     end
   end
 end
