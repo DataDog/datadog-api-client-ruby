@@ -40,12 +40,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(AggregatedLongTasksResponse, Integer, Hash)>] AggregatedLongTasksResponse data, response status code and response headers
     def query_aggregated_long_tasks_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.query_aggregated_long_tasks".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.query_aggregated_long_tasks")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.query_aggregated_long_tasks"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: RUMInsightsAPI.query_aggregated_long_tasks ...'
@@ -114,12 +108,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(AggregatedWaterfallResponse, Integer, Hash)>] AggregatedWaterfallResponse data, response status code and response headers
     def query_aggregated_waterfall_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.query_aggregated_waterfall".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.query_aggregated_waterfall")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.query_aggregated_waterfall"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: RUMInsightsAPI.query_aggregated_waterfall ...'

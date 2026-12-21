@@ -873,8 +873,6 @@ module DatadogAPIClient
             "v2.create_rum_config": false,
             "v2.get_rum_config": false,
             "v2.update_rum_config": false,
-            "v2.query_aggregated_long_tasks": false,
-            "v2.query_aggregated_waterfall": false,
             "v2.create_scorecard_outcomes_batch": false,
             "v2.get_entity_risk_contributors": false,
             "v2.get_entity_risk_score": false,

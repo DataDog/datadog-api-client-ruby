@@ -40,7 +40,7 @@ module DatadogAPIClient::V2
     # End of the analyzed time range as a Unix timestamp in seconds.
     attr_reader :to
 
-    # Overall cache hit rate across all sampled views, as a ratio between 0 and 1.
+    # Overall cache hit rate percentage (0 to 100) across all sampled views. Returns 0 when no request reported cache status.
     attr_reader :total_cache_hit_rate_pct
 
     # Number of view instances included in the analysis.
