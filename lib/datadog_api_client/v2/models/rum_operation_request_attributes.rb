@@ -42,6 +42,10 @@ module DatadogAPIClient::V2
     # The unique name of the RUM operation. Must not contain spaces.
     attr_reader :name
 
+    # When true, the operation's configuration is kept but no operation steps are produced.
+    # On update, omitting this field keeps the current value.
+    attr_accessor :paused
+
     # A list of tags associated with the RUM operation.
     attr_reader :tags
 
@@ -58,6 +62,7 @@ module DatadogAPIClient::V2
         :'feature_ids' => :'feature_ids',
         :'journey_rum' => :'journey_rum',
         :'name' => :'name',
+        :'paused' => :'paused',
         :'tags' => :'tags'
       }
     end
@@ -73,6 +78,7 @@ module DatadogAPIClient::V2
         :'feature_ids' => :'Array<String>',
         :'journey_rum' => :'RUMOperationJourneyRUM',
         :'name' => :'String',
+        :'paused' => :'Boolean',
         :'tags' => :'Array<String>'
       }
     end
@@ -132,6 +138,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'name')
         self.name = attributes[:'name']
+      end
+
+      if attributes.key?(:'paused')
+        self.paused = attributes[:'paused']
       end
 
       if attributes.key?(:'tags')
@@ -214,6 +224,7 @@ module DatadogAPIClient::V2
           feature_ids == o.feature_ids &&
           journey_rum == o.journey_rum &&
           name == o.name &&
+          paused == o.paused &&
           tags == o.tags &&
           additional_properties == o.additional_properties
     end
@@ -222,7 +233,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [application_id, category, description, display_name, feature_ids, journey_rum, name, tags, additional_properties].hash
+      [application_id, category, description, display_name, feature_ids, journey_rum, name, paused, tags, additional_properties].hash
     end
   end
 end
