@@ -126,12 +126,6 @@ module DatadogAPIClient::V2
     # @option opts [String] :filter_entity Only investigations whose signal has all of these entities. Write each entity as `attribute:value`, matching the values returned by the count endpoint with `field=entity`. Comma-separated values; an investigation must have every one of them.
     # @return [Array<(SecurityAgentInvestigationCountsResponse, Integer, Hash)>] SecurityAgentInvestigationCountsResponse data, response status code and response headers
     def count_security_agent_investigations_with_http_info(field, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.count_security_agent_investigations".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.count_security_agent_investigations")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.count_security_agent_investigations"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.count_security_agent_investigations ...'
@@ -227,12 +221,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(SecurityAgentInvestigationResponse, Integer, Hash)>] SecurityAgentInvestigationResponse data, response status code and response headers
     def create_security_agent_investigation_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.create_security_agent_investigation".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_security_agent_investigation")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_security_agent_investigation"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.create_security_agent_investigation ...'
@@ -660,12 +648,6 @@ module DatadogAPIClient::V2
     # @option opts [Array<SecurityAgentInvestigationField>] :fields_investigations Attributes to return, comma-separated. Defaults to every attribute except `verdict_reasoning`, `step_details`, `process_lineage`, and `context_knowledge`, which are only returned when requested.
     # @return [Array<(SecurityAgentInvestigationResponse, Integer, Hash)>] SecurityAgentInvestigationResponse data, response status code and response headers
     def get_security_agent_investigation_with_http_info(investigation_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.get_security_agent_investigation".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_security_agent_investigation")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_security_agent_investigation"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.get_security_agent_investigation ...'
@@ -960,12 +942,6 @@ module DatadogAPIClient::V2
     # @option opts [Integer] :page_size Number of investigations per page.
     # @return [Array<(SecurityAgentInvestigationsListResponse, Integer, Hash)>] SecurityAgentInvestigationsListResponse data, response status code and response headers
     def list_security_agent_investigations_with_http_info(opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_security_agent_investigations".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_security_agent_investigations")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_security_agent_investigations"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.list_security_agent_investigations ...'
