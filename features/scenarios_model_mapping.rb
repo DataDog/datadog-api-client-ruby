@@ -4370,6 +4370,9 @@ ScenariosModelMappings = {
             "include" => "String",
             "body" => "IncidentHandleRequest",
     },
+    "v2.DeleteGlobalIncidentHandle" => {
+            "incident_handle_id" => "UUID",
+    },
     "v2.UpdateGlobalIncidentSettings" => {
             "body" => "GlobalIncidentSettingsRequest",
     },
