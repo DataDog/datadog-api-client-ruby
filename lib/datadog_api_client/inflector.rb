@@ -1490,6 +1490,7 @@ module DatadogAPIClient
           "v2.ai_gateway_model_update_request" => "AiGatewayModelUpdateRequest",
           "v2.ai_gateway_model_zdr" => "AiGatewayModelZdr",
           "v2.ai_gateway_model_zdr_coverage" => "AiGatewayModelZdrCoverage",
+          "v2.ai_gateway_monitor_status" => "AiGatewayMonitorStatus",
           "v2.ai_gateway_nullable_max_reasoning_level" => "AiGatewayNullableMaxReasoningLevel",
           "v2.ai_gateway_nullable_routing_rule_tier_ordering" => "AiGatewayNullableRoutingRuleTierOrdering",
           "v2.ai_gateway_policy_attributes" => "AiGatewayPolicyAttributes",

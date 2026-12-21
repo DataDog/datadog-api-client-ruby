@@ -45,6 +45,18 @@ module DatadogAPIClient::V2
     # Datadog monitor that alerts on this rule. Null until one is provisioned.
     attr_accessor :monitor_id
 
+    # Result of the last attempt to sync the Datadog monitor with this rule. `rejected` means Datadog refused the change, for example because of the organization's monitor tag policy, so the monitor doesn't reflect the latest saved rule. Saving the rule again retries the sync. Absent until the first attempt is recorded.
+    attr_accessor :monitor_status
+
+    # When the last attempt to sync the Datadog monitor finished. Absent until the first attempt is recorded.
+    attr_accessor :monitor_status_checked_at
+
+    # Why Datadog rejected the monitor change. Set only when `monitor_status` is `rejected`.
+    attr_accessor :monitor_status_reason
+
+    # Tags added to the rate limit's Datadog monitor. Empty when there are none.
+    attr_reader :monitor_tags
+
     # Rate limit name.
     attr_reader :name
 
@@ -98,6 +110,10 @@ module DatadogAPIClient::V2
         :'is_template' => :'is_template',
         :'mode' => :'mode',
         :'monitor_id' => :'monitor_id',
+        :'monitor_status' => :'monitor_status',
+        :'monitor_status_checked_at' => :'monitor_status_checked_at',
+        :'monitor_status_reason' => :'monitor_status_reason',
+        :'monitor_tags' => :'monitor_tags',
         :'name' => :'name',
         :'output_tokens_per_minute' => :'output_tokens_per_minute',
         :'requests_per_minute' => :'requests_per_minute',
@@ -126,6 +142,10 @@ module DatadogAPIClient::V2
         :'is_template' => :'Boolean',
         :'mode' => :'AiGatewayRateLimitMode',
         :'monitor_id' => :'Integer',
+        :'monitor_status' => :'AiGatewayMonitorStatus',
+        :'monitor_status_checked_at' => :'Time',
+        :'monitor_status_reason' => :'String',
+        :'monitor_tags' => :'Array<String>',
         :'name' => :'String',
         :'output_tokens_per_minute' => :'Integer',
         :'requests_per_minute' => :'Integer',
@@ -207,6 +227,24 @@ module DatadogAPIClient::V2
         self.monitor_id = attributes[:'monitor_id']
       end
 
+      if attributes.key?(:'monitor_status')
+        self.monitor_status = attributes[:'monitor_status']
+      end
+
+      if attributes.key?(:'monitor_status_checked_at')
+        self.monitor_status_checked_at = attributes[:'monitor_status_checked_at']
+      end
+
+      if attributes.key?(:'monitor_status_reason')
+        self.monitor_status_reason = attributes[:'monitor_status_reason']
+      end
+
+      if attributes.key?(:'monitor_tags')
+        if (value = attributes[:'monitor_tags']).is_a?(Array)
+          self.monitor_tags = value
+        end
+      end
+
       if attributes.key?(:'name')
         self.name = attributes[:'name']
       end
@@ -278,6 +316,7 @@ module DatadogAPIClient::V2
       return false if !@input_tokens_per_minute.nil? && @input_tokens_per_minute < 1
       return false if @is_template.nil?
       return false if @mode.nil?
+      return false if !@monitor_tags.nil? && @monitor_tags.length > 20
       return false if @name.nil?
       return false if !@output_tokens_per_minute.nil? && @output_tokens_per_minute > 100000000000
       return false if !@output_tokens_per_minute.nil? && @output_tokens_per_minute < 1
@@ -364,6 +403,16 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "mode", mode cannot be nil.'
       end
       @mode = mode
+    end
+
+    # Custom attribute writer method with validation
+    # @param monitor_tags [Object] Object to be assigned
+    # @!visibility private
+    def monitor_tags=(monitor_tags)
+      if !monitor_tags.nil? && monitor_tags.length > 20
+        fail ArgumentError, 'invalid value for "monitor_tags", number of items must be less than or equal to 20.'
+      end
+      @monitor_tags = monitor_tags
     end
 
     # Custom attribute writer method with validation
@@ -506,6 +555,10 @@ module DatadogAPIClient::V2
           is_template == o.is_template &&
           mode == o.mode &&
           monitor_id == o.monitor_id &&
+          monitor_status == o.monitor_status &&
+          monitor_status_checked_at == o.monitor_status_checked_at &&
+          monitor_status_reason == o.monitor_status_reason &&
+          monitor_tags == o.monitor_tags &&
           name == o.name &&
           output_tokens_per_minute == o.output_tokens_per_minute &&
           requests_per_minute == o.requests_per_minute &&
@@ -526,7 +579,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [cost_microcents_per_minute, created_at, created_by, enabled, input_tokens_per_minute, is_template, mode, monitor_id, name, output_tokens_per_minute, requests_per_minute, revision, scope_restricted, selector, tags, team_id, template_split_dims, updated_at, updated_by, user_id, window_limits, additional_properties].hash
+      [cost_microcents_per_minute, created_at, created_by, enabled, input_tokens_per_minute, is_template, mode, monitor_id, monitor_status, monitor_status_checked_at, monitor_status_reason, monitor_tags, name, output_tokens_per_minute, requests_per_minute, revision, scope_restricted, selector, tags, team_id, template_split_dims, updated_at, updated_by, user_id, window_limits, additional_properties].hash
     end
   end
 end
