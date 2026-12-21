@@ -24,7 +24,7 @@ module DatadogAPIClient::V2
     # Share of requests within the targets, from 0 to 1. Only set when the run has targets.
     attr_accessor :good_request_fraction
 
-    # Percentiles of a latency, in milliseconds.
+    # Percentiles, mean and standard deviation of a latency over the successful requests, in milliseconds.
     attr_reader :itl_ms
 
     # Output tokens per second, across all requests.
@@ -40,10 +40,13 @@ module DatadogAPIClient::V2
     # rate.
     attr_accessor :sessions
 
+    # Number of requests that succeeded, the samples behind the latency means and standard deviations.
+    attr_accessor :successful_request_count
+
     # Input and output tokens per second, across all requests.
     attr_reader :total_token_throughput
 
-    # Percentiles of a latency, in milliseconds.
+    # Percentiles, mean and standard deviation of a latency over the successful requests, in milliseconds.
     attr_reader :ttft_ms
 
     attr_accessor :additional_properties
@@ -57,6 +60,7 @@ module DatadogAPIClient::V2
         :'output_token_throughput' => :'output_token_throughput',
         :'request_throughput' => :'request_throughput',
         :'sessions' => :'sessions',
+        :'successful_request_count' => :'successful_request_count',
         :'total_token_throughput' => :'total_token_throughput',
         :'ttft_ms' => :'ttft_ms'
       }
@@ -71,6 +75,7 @@ module DatadogAPIClient::V2
         :'output_token_throughput' => :'Float',
         :'request_throughput' => :'Float',
         :'sessions' => :'GpuBenchmarkSessionSummary',
+        :'successful_request_count' => :'Integer',
         :'total_token_throughput' => :'Float',
         :'ttft_ms' => :'GpuBenchmarkLatencyStats'
       }
@@ -112,6 +117,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'sessions')
         self.sessions = attributes[:'sessions']
+      end
+
+      if attributes.key?(:'successful_request_count')
+        self.successful_request_count = attributes[:'successful_request_count']
       end
 
       if attributes.key?(:'total_token_throughput')
@@ -216,6 +225,7 @@ module DatadogAPIClient::V2
           output_token_throughput == o.output_token_throughput &&
           request_throughput == o.request_throughput &&
           sessions == o.sessions &&
+          successful_request_count == o.successful_request_count &&
           total_token_throughput == o.total_token_throughput &&
           ttft_ms == o.ttft_ms &&
           additional_properties == o.additional_properties
@@ -225,7 +235,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [good_request_fraction, itl_ms, output_token_throughput, request_throughput, sessions, total_token_throughput, ttft_ms, additional_properties].hash
+      [good_request_fraction, itl_ms, output_token_throughput, request_throughput, sessions, successful_request_count, total_token_throughput, ttft_ms, additional_properties].hash
     end
   end
 end

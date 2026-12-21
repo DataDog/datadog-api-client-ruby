@@ -17,11 +17,15 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Where the price comes from. `benchmark` is the benchmark's `gpu.hour_price_usd`; `list_price` is an on-demand cloud list price for the GPU model.
+  # Where the price comes from. `benchmark` is the benchmark's `gpu.hour_price_usd`;
+  # `cloud_cost_management` is Cloud Cost Management's on-demand catalog price of each GPU's
+  # instance; `list_price` is an on-demand cloud list price for the GPU model, used for at
+  # least one GPU.
   class GpuBenchmarkCostSource
     include BaseEnumModel
 
     BENCHMARK = "benchmark".freeze
+    CLOUD_COST_MANAGEMENT = "cloud_cost_management".freeze
     LIST_PRICE = "list_price".freeze
   end
 end

@@ -20,15 +20,19 @@ module DatadogAPIClient::V2
   # Estimated cost of the GPUs serving the run, at the run's load: every GPU of the
   # deployment as the run started (or else the benchmark's declared GPUs) counts for the
   # whole time, and input tokens, CPU, networking, storage and idle time are left out. Set
-  # only when every GPU has a price: the benchmark's `gpu.hour_price_usd`, or a list price.
-  # Computed when the run is read, so list price updates apply to past runs.
+  # only when every GPU has a price: the benchmark's `gpu.hour_price_usd`, a Cloud Cost
+  # Management catalog price, or a list price. Computed when the run is read, so price updates
+  # apply to past runs.
   class GpuBenchmarkCost
     include BaseGenericModel
 
     # The priced GPUs, by role.
     attr_reader :gpus
 
-    # Where the price comes from. `benchmark` is the benchmark's `gpu.hour_price_usd`; `list_price` is an on-demand cloud list price for the GPU model.
+    # Where the price comes from. `benchmark` is the benchmark's `gpu.hour_price_usd`;
+    # `cloud_cost_management` is Cloud Cost Management's on-demand catalog price of each GPU's
+    # instance; `list_price` is an on-demand cloud list price for the GPU model, used for at
+    # least one GPU.
     attr_reader :source
 
     # Price of all the deployment's GPUs for an hour, in US dollars.
