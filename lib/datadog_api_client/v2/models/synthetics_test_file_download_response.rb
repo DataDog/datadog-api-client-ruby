@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Response containing a presigned URL for downloading a test file.
+  # Response containing a presigned URL for downloading a file uploaded to a Synthetic test.
   class SyntheticsTestFileDownloadResponse
     include BaseGenericModel
 

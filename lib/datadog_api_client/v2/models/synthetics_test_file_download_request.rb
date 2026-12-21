@@ -17,11 +17,13 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Request body for getting a presigned download URL for a test file.
+  # Request body for getting a presigned download URL for a file uploaded to a Synthetic test.
   class SyntheticsTestFileDownloadRequest
     include BaseGenericModel
 
-    # The bucket key referencing the file to download.
+    # The existing bucket key of a file uploaded to a Synthetic test. Copy it unchanged from the test configuration.
+    # The key must belong to the test identified by `public_id`. Filenames and browser-run screenshot keys
+    # are not valid.
     attr_reader :bucket_key
 
     attr_accessor :additional_properties
