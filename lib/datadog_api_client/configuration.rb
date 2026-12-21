@@ -208,7 +208,6 @@ module DatadogAPIClient
             "v2.trigger_fleet_schedule": false,
             "v2.update_fleet_config_policy_v2": false,
             "v2.update_fleet_schedule": false,
-            "v2.evaluate_ai_guard_request": false,
             "v2.create_annotation": false,
             "v2.delete_annotation": false,
             "v2.get_page_annotations": false,
