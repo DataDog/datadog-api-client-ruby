@@ -17,9 +17,12 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Percentiles of a latency, in milliseconds.
+  # Percentiles, mean and standard deviation of a latency over the successful requests, in milliseconds.
   class GpuBenchmarkLatencyStats
     include BaseGenericModel
+
+    # Mean.
+    attr_accessor :mean
 
     # Median.
     attr_accessor :p50
@@ -30,15 +33,20 @@ module DatadogAPIClient::V2
     # 99th percentile.
     attr_accessor :p99
 
+    # Standard deviation.
+    attr_accessor :std
+
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
     # @!visibility private
     def self.attribute_map
       {
+        :'mean' => :'mean',
         :'p50' => :'p50',
         :'p90' => :'p90',
-        :'p99' => :'p99'
+        :'p99' => :'p99',
+        :'std' => :'std'
       }
     end
 
@@ -46,9 +54,11 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'mean' => :'Float',
         :'p50' => :'Float',
         :'p90' => :'Float',
-        :'p99' => :'Float'
+        :'p99' => :'Float',
+        :'std' => :'Float'
       }
     end
 
@@ -70,6 +80,10 @@ module DatadogAPIClient::V2
         end
       }
 
+      if attributes.key?(:'mean')
+        self.mean = attributes[:'mean']
+      end
+
       if attributes.key?(:'p50')
         self.p50 = attributes[:'p50']
       end
@@ -80,6 +94,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'p99')
         self.p99 = attributes[:'p99']
+      end
+
+      if attributes.key?(:'std')
+        self.std = attributes[:'std']
       end
     end
 
@@ -109,9 +127,11 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          mean == o.mean &&
           p50 == o.p50 &&
           p90 == o.p90 &&
           p99 == o.p99 &&
+          std == o.std &&
           additional_properties == o.additional_properties
     end
 
@@ -119,7 +139,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [p50, p90, p99, additional_properties].hash
+      [mean, p50, p90, p99, std, additional_properties].hash
     end
   end
 end

@@ -24,8 +24,14 @@ module DatadogAPIClient::V2
     # Number of GPUs.
     attr_reader :count
 
+    # Cloud instance type that Cloud Cost Management's catalog priced. Unset for other prices.
+    attr_accessor :instance_type
+
     # GPU model. Unset when nothing names it.
     attr_accessor :model
+
+    # Cloud region that Cloud Cost Management's catalog priced the instance in. Unset for other prices.
+    attr_accessor :region
 
     # Role of the workers. Unset for the GPUs the benchmark declares.
     attr_accessor :role
@@ -40,7 +46,9 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'count' => :'count',
+        :'instance_type' => :'instance_type',
         :'model' => :'model',
+        :'region' => :'region',
         :'role' => :'role',
         :'usd_per_gpu_hour' => :'usd_per_gpu_hour'
       }
@@ -51,7 +59,9 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'count' => :'Integer',
+        :'instance_type' => :'String',
         :'model' => :'String',
+        :'region' => :'String',
         :'role' => :'String',
         :'usd_per_gpu_hour' => :'Float'
       }
@@ -79,8 +89,16 @@ module DatadogAPIClient::V2
         self.count = attributes[:'count']
       end
 
+      if attributes.key?(:'instance_type')
+        self.instance_type = attributes[:'instance_type']
+      end
+
       if attributes.key?(:'model')
         self.model = attributes[:'model']
+      end
+
+      if attributes.key?(:'region')
+        self.region = attributes[:'region']
       end
 
       if attributes.key?(:'role')
@@ -148,7 +166,9 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           count == o.count &&
+          instance_type == o.instance_type &&
           model == o.model &&
+          region == o.region &&
           role == o.role &&
           usd_per_gpu_hour == o.usd_per_gpu_hour &&
           additional_properties == o.additional_properties
@@ -158,7 +178,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [count, model, role, usd_per_gpu_hour, additional_properties].hash
+      [count, instance_type, model, region, role, usd_per_gpu_hour, additional_properties].hash
     end
   end
 end
