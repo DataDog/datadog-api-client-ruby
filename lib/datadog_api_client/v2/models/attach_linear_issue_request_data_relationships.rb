@@ -24,8 +24,11 @@ module DatadogAPIClient::V2
     # A list of security findings.
     attr_reader :findings
 
-    # Case management project.
-    attr_reader :project
+    # Work Management integration template.
+    attr_accessor :integration_template
+
+    # Work Management project.
+    attr_accessor :project
 
     attr_accessor :additional_properties
 
@@ -34,6 +37,7 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'findings' => :'findings',
+        :'integration_template' => :'integration_template',
         :'project' => :'project'
       }
     end
@@ -43,6 +47,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'findings' => :'Findings',
+        :'integration_template' => :'CaseManagementIntegrationTemplate',
         :'project' => :'CaseManagementProject'
       }
     end
@@ -69,6 +74,10 @@ module DatadogAPIClient::V2
         self.findings = attributes[:'findings']
       end
 
+      if attributes.key?(:'integration_template')
+        self.integration_template = attributes[:'integration_template']
+      end
+
       if attributes.key?(:'project')
         self.project = attributes[:'project']
       end
@@ -79,7 +88,6 @@ module DatadogAPIClient::V2
     # @!visibility private
     def valid?
       return false if @findings.nil?
-      return false if @project.nil?
       true
     end
 
@@ -91,16 +99,6 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "findings", findings cannot be nil.'
       end
       @findings = findings
-    end
-
-    # Custom attribute writer method with validation
-    # @param project [Object] Object to be assigned
-    # @!visibility private
-    def project=(project)
-      if project.nil?
-        fail ArgumentError, 'invalid value for "project", project cannot be nil.'
-      end
-      @project = project
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -130,6 +128,7 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           findings == o.findings &&
+          integration_template == o.integration_template &&
           project == o.project &&
           additional_properties == o.additional_properties
     end
@@ -138,7 +137,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [findings, project, additional_properties].hash
+      [findings, integration_template, project, additional_properties].hash
     end
   end
 end

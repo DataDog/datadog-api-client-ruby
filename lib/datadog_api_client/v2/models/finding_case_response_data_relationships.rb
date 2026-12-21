@@ -27,7 +27,7 @@ module DatadogAPIClient::V2
     # Relationship to user.
     attr_accessor :modified_by
 
-    # Case management project.
+    # Work Management project.
     attr_accessor :project
 
     attr_accessor :additional_properties

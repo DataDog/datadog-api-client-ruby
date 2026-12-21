@@ -81,6 +81,9 @@ module DatadogAPIClient::V2
     # Type of the case. For security cases, this is always "SECURITY".
     attr_accessor :type
 
+    # Unique identifier of the Work Management work item type.
+    attr_accessor :type_id
+
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -106,7 +109,8 @@ module DatadogAPIClient::V2
         :'status_group' => :'status_group',
         :'status_name' => :'status_name',
         :'title' => :'title',
-        :'type' => :'type'
+        :'type' => :'type',
+        :'type_id' => :'type_id'
       }
     end
 
@@ -133,7 +137,8 @@ module DatadogAPIClient::V2
         :'status_group' => :'String',
         :'status_name' => :'String',
         :'title' => :'String',
-        :'type' => :'String'
+        :'type' => :'String',
+        :'type_id' => :'UUID'
       }
     end
 
@@ -236,6 +241,10 @@ module DatadogAPIClient::V2
       if attributes.key?(:'type')
         self.type = attributes[:'type']
       end
+
+      if attributes.key?(:'type_id')
+        self.type_id = attributes[:'type_id']
+      end
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -284,6 +293,7 @@ module DatadogAPIClient::V2
           status_name == o.status_name &&
           title == o.title &&
           type == o.type &&
+          type_id == o.type_id &&
           additional_properties == o.additional_properties
     end
 
@@ -291,7 +301,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [archived_at, assigned_to, attributes, closed_at, created_at, creation_source, description, due_date, insights, jira_issue, key, linear_issue, modified_at, priority, servicenow_ticket, status, status_group, status_name, title, type, additional_properties].hash
+      [archived_at, assigned_to, attributes, closed_at, created_at, creation_source, description, due_date, insights, jira_issue, key, linear_issue, modified_at, priority, servicenow_ticket, status, status_group, status_name, title, type, type_id, additional_properties].hash
     end
   end
 end

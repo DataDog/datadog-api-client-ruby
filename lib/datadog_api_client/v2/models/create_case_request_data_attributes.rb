@@ -27,11 +27,17 @@ module DatadogAPIClient::V2
     # Description of the case. If not provided, the description will be automatically generated.
     attr_accessor :description
 
+    # Due date of the case, in `YYYY-MM-DD` format. If not provided, the earliest due date of the findings is used, and the case has no due date when none of the findings has one.
+    attr_reader :due_date
+
     # Work item priority
     attr_accessor :priority
 
     # Title of the case. If not provided, the title will be automatically generated.
     attr_accessor :title
+
+    # Unique identifier of the Work Management work item type. If not provided, the work item type is Security case type (`00000000-0000-0000-0000-000000000003`).
+    attr_accessor :type_id
 
     attr_accessor :additional_properties
 
@@ -41,8 +47,10 @@ module DatadogAPIClient::V2
       {
         :'assignee_id' => :'assignee_id',
         :'description' => :'description',
+        :'due_date' => :'due_date',
         :'priority' => :'priority',
-        :'title' => :'title'
+        :'title' => :'title',
+        :'type_id' => :'type_id'
       }
     end
 
@@ -52,8 +60,10 @@ module DatadogAPIClient::V2
       {
         :'assignee_id' => :'String',
         :'description' => :'String',
+        :'due_date' => :'String',
         :'priority' => :'CasePriority',
-        :'title' => :'String'
+        :'title' => :'String',
+        :'type_id' => :'UUID'
       }
     end
 
@@ -83,6 +93,10 @@ module DatadogAPIClient::V2
         self.description = attributes[:'description']
       end
 
+      if attributes.key?(:'due_date')
+        self.due_date = attributes[:'due_date']
+      end
+
       if attributes.key?(:'priority')
         self.priority = attributes[:'priority']
       end
@@ -90,6 +104,30 @@ module DatadogAPIClient::V2
       if attributes.key?(:'title')
         self.title = attributes[:'title']
       end
+
+      if attributes.key?(:'type_id')
+        self.type_id = attributes[:'type_id']
+      end
+    end
+
+    # Check to see if the all the properties in the model are valid
+    # @return true if the model is valid
+    # @!visibility private
+    def valid?
+      pattern = Regexp.new(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)
+      return false if !@due_date.nil? && @due_date !~ pattern
+      true
+    end
+
+    # Custom attribute writer method with validation
+    # @param due_date [Object] Object to be assigned
+    # @!visibility private
+    def due_date=(due_date)
+      pattern = Regexp.new(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)
+      if !due_date.nil? && due_date !~ pattern
+        fail ArgumentError, "invalid value for \"due_date\", must conform to the pattern #{pattern}."
+      end
+      @due_date = due_date
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -120,8 +158,10 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           assignee_id == o.assignee_id &&
           description == o.description &&
+          due_date == o.due_date &&
           priority == o.priority &&
           title == o.title &&
+          type_id == o.type_id &&
           additional_properties == o.additional_properties
     end
 
@@ -129,7 +169,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [assignee_id, description, priority, title, additional_properties].hash
+      [assignee_id, description, due_date, priority, title, type_id, additional_properties].hash
     end
   end
 end
