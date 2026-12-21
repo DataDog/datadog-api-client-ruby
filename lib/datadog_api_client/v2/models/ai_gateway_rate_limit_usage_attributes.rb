@@ -21,6 +21,9 @@ module DatadogAPIClient::V2
   class AiGatewayRateLimitUsageAttributes
     include BaseGenericModel
 
+    # Whether the caller can preview matching traffic for a new rate limit. Present only on the `total` entry when the caller has this access.
+    attr_accessor :can_preview_matching_traffic
+
     # Priced spend, in microcents, counted in the rolling one-minute window. Only rules with a cost limit count spend, so the value is 0 for other rules and for the untracked and total entries.
     attr_accessor :cost_microcents
 
@@ -45,6 +48,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'can_preview_matching_traffic' => :'can_preview_matching_traffic',
         :'cost_microcents' => :'cost_microcents',
         :'input_tokens' => :'input_tokens',
         :'limited_requests' => :'limited_requests',
@@ -58,6 +62,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'can_preview_matching_traffic' => :'Boolean',
         :'cost_microcents' => :'Integer',
         :'input_tokens' => :'Integer',
         :'limited_requests' => :'Integer',
@@ -84,6 +89,10 @@ module DatadogAPIClient::V2
           h[k.to_sym] = v
         end
       }
+
+      if attributes.key?(:'can_preview_matching_traffic')
+        self.can_preview_matching_traffic = attributes[:'can_preview_matching_traffic']
+      end
 
       if attributes.key?(:'cost_microcents')
         self.cost_microcents = attributes[:'cost_microcents']
@@ -198,6 +207,7 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          can_preview_matching_traffic == o.can_preview_matching_traffic &&
           cost_microcents == o.cost_microcents &&
           input_tokens == o.input_tokens &&
           limited_requests == o.limited_requests &&
@@ -211,7 +221,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [cost_microcents, input_tokens, limited_requests, output_tokens, requests, would_limit_requests, additional_properties].hash
+      [can_preview_matching_traffic, cost_microcents, input_tokens, limited_requests, output_tokens, requests, would_limit_requests, additional_properties].hash
     end
   end
 end
