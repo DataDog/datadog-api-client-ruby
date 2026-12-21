@@ -23,6 +23,12 @@ module DatadogAPIClient::V2
   class AzureStorageDestination
     include BaseGenericModel
 
+    # Archive Search settings for this Azure Blob Storage destination.
+    # The object and its fields are optional and accept null.
+    # The API matches field names case-insensitively and can return the names as submitted.
+    # Use the documented spelling with generated clients.
+    attr_accessor :archive_search
+
     # Optional prefix for blobs written to the container.
     attr_accessor :blob_prefix
 
@@ -54,6 +60,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'archive_search' => :'archive_search',
         :'blob_prefix' => :'blob_prefix',
         :'buffer' => :'buffer',
         :'compression' => :'compression',
@@ -69,6 +76,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'archive_search' => :'AzureStorageDestinationArchiveSearch',
         :'blob_prefix' => :'String',
         :'buffer' => :'ObservabilityPipelineBufferOptions',
         :'compression' => :'ObservabilityPipelineAzureStorageDestinationCompression',
@@ -78,6 +86,14 @@ module DatadogAPIClient::V2
         :'inputs' => :'Array<String>',
         :'type' => :'AzureStorageDestinationType'
       }
+    end
+
+    # List of attributes with nullable: true
+    # @!visibility private
+    def self.openapi_nullable
+      Set.new([
+        :'archive_search',
+      ])
     end
 
     # Initializes the object
@@ -97,6 +113,10 @@ module DatadogAPIClient::V2
           h[k.to_sym] = v
         end
       }
+
+      if attributes.key?(:'archive_search')
+        self.archive_search = attributes[:'archive_search']
+      end
 
       if attributes.key?(:'blob_prefix')
         self.blob_prefix = attributes[:'blob_prefix']
@@ -210,6 +230,7 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          archive_search == o.archive_search &&
           blob_prefix == o.blob_prefix &&
           buffer == o.buffer &&
           compression == o.compression &&
@@ -225,7 +246,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [blob_prefix, buffer, compression, connection_string_key, container_name, id, inputs, type, additional_properties].hash
+      [archive_search, blob_prefix, buffer, compression, connection_string_key, container_name, id, inputs, type, additional_properties].hash
     end
   end
 end

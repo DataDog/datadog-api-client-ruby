@@ -27,6 +27,12 @@ module DatadogAPIClient::V2
     # Access control list setting for objects written to the bucket.
     attr_accessor :acl
 
+    # Archive Search settings for this Google Cloud Storage destination.
+    # The object and its fields are optional and accept null.
+    # The API matches field names case-insensitively and can return the names as submitted.
+    # Use the documented spelling with generated clients.
+    attr_accessor :archive_search
+
     # Google Cloud credentials used to authenticate with Google Cloud Storage.
     attr_accessor :auth
 
@@ -65,6 +71,7 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'acl' => :'acl',
+        :'archive_search' => :'archive_search',
         :'auth' => :'auth',
         :'bucket' => :'bucket',
         :'buffer' => :'buffer',
@@ -83,6 +90,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'acl' => :'ObservabilityPipelineGoogleCloudStorageDestinationAcl',
+        :'archive_search' => :'ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch',
         :'auth' => :'ObservabilityPipelineGcpAuth',
         :'bucket' => :'String',
         :'buffer' => :'ObservabilityPipelineBufferOptions',
@@ -94,6 +102,14 @@ module DatadogAPIClient::V2
         :'storage_class' => :'ObservabilityPipelineGoogleCloudStorageDestinationStorageClass',
         :'type' => :'ObservabilityPipelineGoogleCloudStorageDestinationType'
       }
+    end
+
+    # List of attributes with nullable: true
+    # @!visibility private
+    def self.openapi_nullable
+      Set.new([
+        :'archive_search',
+      ])
     end
 
     # Initializes the object
@@ -116,6 +132,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'acl')
         self.acl = attributes[:'acl']
+      end
+
+      if attributes.key?(:'archive_search')
+        self.archive_search = attributes[:'archive_search']
       end
 
       if attributes.key?(:'auth')
@@ -252,6 +272,7 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           acl == o.acl &&
+          archive_search == o.archive_search &&
           auth == o.auth &&
           bucket == o.bucket &&
           buffer == o.buffer &&
@@ -269,7 +290,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [acl, auth, bucket, buffer, compression, id, inputs, key_prefix, metadata, storage_class, type, additional_properties].hash
+      [acl, archive_search, auth, bucket, buffer, compression, id, inputs, key_prefix, metadata, storage_class, type, additional_properties].hash
     end
   end
 end

@@ -23,6 +23,12 @@ module DatadogAPIClient::V2
   class ObservabilityPipelineAmazonS3Destination
     include BaseGenericModel
 
+    # Archive Search settings for this Amazon S3 destination.
+    # The object and its fields are optional and accept null.
+    # The API matches field names case-insensitively and can return the names as submitted.
+    # Use the documented spelling with generated clients.
+    attr_accessor :archive_search
+
     # AWS authentication credentials used for accessing AWS services such as S3.
     # If omitted, the system’s default credentials are used (for example, the IAM role and environment variables).
     attr_accessor :auth
@@ -71,6 +77,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'archive_search' => :'archive_search',
         :'auth' => :'auth',
         :'bucket' => :'bucket',
         :'buffer' => :'buffer',
@@ -91,6 +98,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'archive_search' => :'ObservabilityPipelineAmazonS3DestinationArchiveSearch',
         :'auth' => :'ObservabilityPipelineAwsAuth',
         :'bucket' => :'String',
         :'buffer' => :'ObservabilityPipelineBufferOptions',
@@ -105,6 +113,14 @@ module DatadogAPIClient::V2
         :'tls' => :'ObservabilityPipelineTls',
         :'type' => :'ObservabilityPipelineAmazonS3DestinationType'
       }
+    end
+
+    # List of attributes with nullable: true
+    # @!visibility private
+    def self.openapi_nullable
+      Set.new([
+        :'archive_search',
+      ])
     end
 
     # Initializes the object
@@ -124,6 +140,10 @@ module DatadogAPIClient::V2
           h[k.to_sym] = v
         end
       }
+
+      if attributes.key?(:'archive_search')
+        self.archive_search = attributes[:'archive_search']
+      end
 
       if attributes.key?(:'auth')
         self.auth = attributes[:'auth']
@@ -279,6 +299,7 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          archive_search == o.archive_search &&
           auth == o.auth &&
           bucket == o.bucket &&
           buffer == o.buffer &&
@@ -299,7 +320,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [auth, bucket, buffer, compression, id, inputs, key_prefix, region, server_side_encryption, ssekms_key_id, storage_class, tls, type, additional_properties].hash
+      [archive_search, auth, bucket, buffer, compression, id, inputs, key_prefix, region, server_side_encryption, ssekms_key_id, storage_class, tls, type, additional_properties].hash
     end
   end
 end
