@@ -31,6 +31,7 @@ module DatadogAPIClient::V2
           :'ObservabilityPipelineAmazonDataFirehoseSource',
           :'ObservabilityPipelineAmazonS3Source',
           :'ObservabilityPipelineCrowdStrikeFdrSource',
+          :'ObservabilityPipelineDatabaseSource',
           :'ObservabilityPipelineFluentBitSource',
           :'ObservabilityPipelineFluentdSource',
           :'ObservabilityPipelineGooglePubSubSource',
