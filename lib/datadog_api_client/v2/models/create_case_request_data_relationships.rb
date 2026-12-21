@@ -24,8 +24,8 @@ module DatadogAPIClient::V2
     # A list of security findings.
     attr_reader :findings
 
-    # Case management project.
-    attr_reader :project
+    # Work Management project.
+    attr_accessor :project
 
     attr_accessor :additional_properties
 
@@ -79,7 +79,6 @@ module DatadogAPIClient::V2
     # @!visibility private
     def valid?
       return false if @findings.nil?
-      return false if @project.nil?
       true
     end
 
@@ -91,16 +90,6 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "findings", findings cannot be nil.'
       end
       @findings = findings
-    end
-
-    # Custom attribute writer method with validation
-    # @param project [Object] Object to be assigned
-    # @!visibility private
-    def project=(project)
-      if project.nil?
-        fail ArgumentError, 'invalid value for "project", project cannot be nil.'
-      end
-      @project = project
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
