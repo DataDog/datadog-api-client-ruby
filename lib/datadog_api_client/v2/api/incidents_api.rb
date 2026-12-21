@@ -1775,8 +1775,8 @@ module DatadogAPIClient::V2
     # Delete global incident handle.
     #
     # @see #delete_global_incident_handle_with_http_info
-    def delete_global_incident_handle(opts = {})
-      delete_global_incident_handle_with_http_info(opts)
+    def delete_global_incident_handle(incident_handle_id, opts = {})
+      delete_global_incident_handle_with_http_info(incident_handle_id, opts)
       nil
     end
 
@@ -1784,9 +1784,10 @@ module DatadogAPIClient::V2
     #
     # Delete a global incident handle.
     #
+    # @param incident_handle_id [UUID] The ID of the incident handle.
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
-    def delete_global_incident_handle_with_http_info(opts = {})
+    def delete_global_incident_handle_with_http_info(incident_handle_id, opts = {})
       unstable_enabled = @api_client.config.unstable_operations["v2.delete_global_incident_handle".to_sym]
       if unstable_enabled
         @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_global_incident_handle")
@@ -1797,8 +1798,12 @@ module DatadogAPIClient::V2
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: IncidentsAPI.delete_global_incident_handle ...'
       end
+      # verify the required parameter 'incident_handle_id' is set
+      if @api_client.config.client_side_validation && incident_handle_id.nil?
+        fail ArgumentError, "Missing the required parameter 'incident_handle_id' when calling IncidentsAPI.delete_global_incident_handle"
+      end
       # resource path
-      local_var_path = '/api/v2/incidents/config/global/incident-handles'
+      local_var_path = '/api/v2/incidents/config/global/incident-handles/{incident_handle_id}'.sub('{incident_handle_id}', CGI.escape(incident_handle_id.to_s).gsub('%2F', '/'))
 
       # query parameters
       query_params = opts[:query_params] || {}
