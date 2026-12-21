@@ -76,6 +76,9 @@ module DatadogAPIClient::V2
     # Human-readable name of the resolved identity, when the row represents a group of entities collapsed under a single identity.
     attr_accessor :resolved_entity_name
 
+    # Identifiers of the cloud resources tied to the entity, collected from its security signals and from its misconfiguration and identity-risk findings. Omitted when the entity has no linked resources.
+    attr_accessor :resource_i_ds
+
     # Current risk score for the entity.
     attr_reader :risk_score
 
@@ -117,6 +120,7 @@ module DatadogAPIClient::V2
         :'last_detected' => :'lastDetected',
         :'resolved_entity_id' => :'resolvedEntityID',
         :'resolved_entity_name' => :'resolvedEntityName',
+        :'resource_i_ds' => :'resourceIDs',
         :'risk_score' => :'riskScore',
         :'risk_score_evolution' => :'riskScoreEvolution',
         :'severity' => :'severity',
@@ -147,6 +151,7 @@ module DatadogAPIClient::V2
         :'last_detected' => :'Integer',
         :'resolved_entity_id' => :'String',
         :'resolved_entity_name' => :'String',
+        :'resource_i_ds' => :'Array<String>',
         :'risk_score' => :'Float',
         :'risk_score_evolution' => :'Float',
         :'severity' => :'SecurityEntityRiskScoreAttributesSeverity',
@@ -250,6 +255,12 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'resolved_entity_name')
         self.resolved_entity_name = attributes[:'resolved_entity_name']
+      end
+
+      if attributes.key?(:'resource_i_ds')
+        if (value = attributes[:'resource_i_ds']).is_a?(Array)
+          self.resource_i_ds = value
+        end
       end
 
       if attributes.key?(:'risk_score')
@@ -463,6 +474,7 @@ module DatadogAPIClient::V2
           last_detected == o.last_detected &&
           resolved_entity_id == o.resolved_entity_id &&
           resolved_entity_name == o.resolved_entity_name &&
+          resource_i_ds == o.resource_i_ds &&
           risk_score == o.risk_score &&
           risk_score_evolution == o.risk_score_evolution &&
           severity == o.severity &&
@@ -476,7 +488,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [account_ids, base_risk_score, child_entity_count, config_risks, entity_metadata, entity_name, entity_providers, entity_roles, entity_sub_types, entity_type, entity_types, first_detected, identity_attributes, last_activity_title, last_detected, resolved_entity_id, resolved_entity_name, risk_score, risk_score_evolution, severity, signals_detected, top_contributor_names, top_contributor_scores, additional_properties].hash
+      [account_ids, base_risk_score, child_entity_count, config_risks, entity_metadata, entity_name, entity_providers, entity_roles, entity_sub_types, entity_type, entity_types, first_detected, identity_attributes, last_activity_title, last_detected, resolved_entity_id, resolved_entity_name, resource_i_ds, risk_score, risk_score_evolution, severity, signals_detected, top_contributor_names, top_contributor_scores, additional_properties].hash
     end
   end
 end
