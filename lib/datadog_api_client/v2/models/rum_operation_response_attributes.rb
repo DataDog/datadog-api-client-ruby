@@ -51,6 +51,9 @@ module DatadogAPIClient::V2
     # The ID of the organization the RUM operation belongs to.
     attr_accessor :org_id
 
+    # When true, the operation's configuration is kept but no operation steps are produced.
+    attr_accessor :paused
+
     # A list of tags associated with the RUM operation.
     attr_accessor :tags
 
@@ -76,6 +79,7 @@ module DatadogAPIClient::V2
         :'journey_rum' => :'journey_rum',
         :'name' => :'name',
         :'org_id' => :'org_id',
+        :'paused' => :'paused',
         :'tags' => :'tags',
         :'updated_at' => :'updated_at',
         :'updated_by' => :'updated_by'
@@ -96,6 +100,7 @@ module DatadogAPIClient::V2
         :'journey_rum' => :'RUMOperationJourneyRUM',
         :'name' => :'String',
         :'org_id' => :'Integer',
+        :'paused' => :'Boolean',
         :'tags' => :'Array<String>',
         :'updated_at' => :'Time',
         :'updated_by' => :'RUMOperationUser'
@@ -175,6 +180,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'org_id')
         self.org_id = attributes[:'org_id']
+      end
+
+      if attributes.key?(:'paused')
+        self.paused = attributes[:'paused']
       end
 
       if attributes.key?(:'tags')
@@ -257,6 +266,7 @@ module DatadogAPIClient::V2
           journey_rum == o.journey_rum &&
           name == o.name &&
           org_id == o.org_id &&
+          paused == o.paused &&
           tags == o.tags &&
           updated_at == o.updated_at &&
           updated_by == o.updated_by &&
@@ -267,7 +277,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [application_id, category, created_at, created_by, description, display_name, feature_ids, journey_rum, name, org_id, tags, updated_at, updated_by, additional_properties].hash
+      [application_id, category, created_at, created_by, description, display_name, feature_ids, journey_rum, name, org_id, paused, tags, updated_at, updated_by, additional_properties].hash
     end
   end
 end
