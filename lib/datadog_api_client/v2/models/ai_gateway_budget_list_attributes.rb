@@ -45,6 +45,18 @@ module DatadogAPIClient::V2
     # Datadog monitor ID provisioned for this budget. Null when monitor provisioning was skipped or failed.
     attr_accessor :monitor_id
 
+    # Result of the last attempt to sync the Datadog monitor with this rule. `rejected` means Datadog refused the change, for example because of the organization's monitor tag policy, so the monitor doesn't reflect the latest saved rule. Saving the rule again retries the sync. Absent until the first attempt is recorded.
+    attr_accessor :monitor_status
+
+    # When the last attempt to sync the Datadog monitor finished. Absent until the first attempt is recorded.
+    attr_accessor :monitor_status_checked_at
+
+    # Why Datadog rejected the monitor change. Set only when `monitor_status` is `rejected`.
+    attr_accessor :monitor_status_reason
+
+    # Tags added to the budget's Datadog monitor. Empty when there are none.
+    attr_reader :monitor_tags
+
     # Human-readable resource name.
     attr_reader :name
 
@@ -101,6 +113,10 @@ module DatadogAPIClient::V2
         :'enabled' => :'enabled',
         :'enforcement' => :'enforcement',
         :'monitor_id' => :'monitor_id',
+        :'monitor_status' => :'monitor_status',
+        :'monitor_status_checked_at' => :'monitor_status_checked_at',
+        :'monitor_status_reason' => :'monitor_status_reason',
+        :'monitor_tags' => :'monitor_tags',
         :'name' => :'name',
         :'reporting_summary' => :'reporting_summary',
         :'scope_restricted' => :'scope_restricted',
@@ -129,6 +145,10 @@ module DatadogAPIClient::V2
         :'enabled' => :'Boolean',
         :'enforcement' => :'AiGatewayBudgetEnforcement',
         :'monitor_id' => :'Integer',
+        :'monitor_status' => :'AiGatewayMonitorStatus',
+        :'monitor_status_checked_at' => :'Time',
+        :'monitor_status_reason' => :'String',
+        :'monitor_tags' => :'Array<String>',
         :'name' => :'String',
         :'reporting_summary' => :'AiGatewayBudgetReportingSummary',
         :'scope_restricted' => :'Boolean',
@@ -205,6 +225,24 @@ module DatadogAPIClient::V2
         self.monitor_id = attributes[:'monitor_id']
       end
 
+      if attributes.key?(:'monitor_status')
+        self.monitor_status = attributes[:'monitor_status']
+      end
+
+      if attributes.key?(:'monitor_status_checked_at')
+        self.monitor_status_checked_at = attributes[:'monitor_status_checked_at']
+      end
+
+      if attributes.key?(:'monitor_status_reason')
+        self.monitor_status_reason = attributes[:'monitor_status_reason']
+      end
+
+      if attributes.key?(:'monitor_tags')
+        if (value = attributes[:'monitor_tags']).is_a?(Array)
+          self.monitor_tags = value
+        end
+      end
+
       if attributes.key?(:'name')
         self.name = attributes[:'name']
       end
@@ -271,6 +309,7 @@ module DatadogAPIClient::V2
       return false if @current_spend_microcents.nil?
       return false if @enabled.nil?
       return false if @enforcement.nil?
+      return false if !@monitor_tags.nil? && @monitor_tags.length > 20
       return false if @name.nil?
       return false if @scope_restricted.nil?
       return false if @tags.nil?
@@ -350,6 +389,16 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "enforcement", enforcement cannot be nil.'
       end
       @enforcement = enforcement
+    end
+
+    # Custom attribute writer method with validation
+    # @param monitor_tags [Object] Object to be assigned
+    # @!visibility private
+    def monitor_tags=(monitor_tags)
+      if !monitor_tags.nil? && monitor_tags.length > 20
+        fail ArgumentError, 'invalid value for "monitor_tags", number of items must be less than or equal to 20.'
+      end
+      @monitor_tags = monitor_tags
     end
 
     # Custom attribute writer method with validation
@@ -466,6 +515,10 @@ module DatadogAPIClient::V2
           enabled == o.enabled &&
           enforcement == o.enforcement &&
           monitor_id == o.monitor_id &&
+          monitor_status == o.monitor_status &&
+          monitor_status_checked_at == o.monitor_status_checked_at &&
+          monitor_status_reason == o.monitor_status_reason &&
+          monitor_tags == o.monitor_tags &&
           name == o.name &&
           reporting_summary == o.reporting_summary &&
           scope_restricted == o.scope_restricted &&
@@ -486,7 +539,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [capacity_microcents, created_at, created_by, current_period_capacity_microcents, current_spend_microcents, enabled, enforcement, monitor_id, name, reporting_summary, scope_restricted, scope_updated_at, selector, tags, team_id, updated_at, user_id, warning_threshold, window_end, window_policy, window_start, additional_properties].hash
+      [capacity_microcents, created_at, created_by, current_period_capacity_microcents, current_spend_microcents, enabled, enforcement, monitor_id, monitor_status, monitor_status_checked_at, monitor_status_reason, monitor_tags, name, reporting_summary, scope_restricted, scope_updated_at, selector, tags, team_id, updated_at, user_id, warning_threshold, window_end, window_policy, window_start, additional_properties].hash
     end
   end
 end

@@ -40,6 +40,9 @@ module DatadogAPIClient::V2
     # The check detects only scope changes whose timestamps differ at millisecond precision.
     attr_reader :expected_scope_updated_at
 
+    # Replaces the tags added to the budget's Datadog monitor and updates the monitor. An empty array removes them. Null or omitted keeps them. The rules on create apply. Returns 400 when Monitor Gateway rejects the monitor with the new tags.
+    attr_reader :monitor_tags
+
     # Human-readable resource name.
     attr_reader :name
 
@@ -91,6 +94,7 @@ module DatadogAPIClient::V2
         :'enabled' => :'enabled',
         :'enforcement' => :'enforcement',
         :'expected_scope_updated_at' => :'expected_scope_updated_at',
+        :'monitor_tags' => :'monitor_tags',
         :'name' => :'name',
         :'reason' => :'reason',
         :'selector' => :'selector',
@@ -111,6 +115,7 @@ module DatadogAPIClient::V2
         :'enabled' => :'Boolean',
         :'enforcement' => :'AiGatewayBudgetEnforcement',
         :'expected_scope_updated_at' => :'String',
+        :'monitor_tags' => :'Array<String>',
         :'name' => :'String',
         :'reason' => :'String',
         :'selector' => :'Array<AiGatewayBudgetSelectorEntry>',
@@ -120,6 +125,14 @@ module DatadogAPIClient::V2
         :'user_id' => :'String',
         :'warning_threshold' => :'Float'
       }
+    end
+
+    # List of attributes with nullable: true
+    # @!visibility private
+    def self.openapi_nullable
+      Set.new([
+        :'monitor_tags',
+      ])
     end
 
     # Initializes the object
@@ -158,6 +171,12 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'expected_scope_updated_at')
         self.expected_scope_updated_at = attributes[:'expected_scope_updated_at']
+      end
+
+      if attributes.key?(:'monitor_tags')
+        if (value = attributes[:'monitor_tags']).is_a?(Array)
+          self.monitor_tags = value
+        end
       end
 
       if attributes.key?(:'name')
@@ -203,6 +222,7 @@ module DatadogAPIClient::V2
       return false if !@expected_scope_updated_at.nil? && @expected_scope_updated_at.to_s.length > 64
       pattern = Regexp.new(/^(\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(\.\d+)?([Zz]|[+-]\d{2}:\d{2}))?$/)
       return false if !@expected_scope_updated_at.nil? && @expected_scope_updated_at !~ pattern
+      return false if !@monitor_tags.nil? && @monitor_tags.length > 20
       return false if !@name.nil? && @name.to_s.length < 1
       return false if !@reason.nil? && @reason.to_s.length > 1024
       return false if !@selector.nil? && @selector.length < 1
@@ -239,6 +259,16 @@ module DatadogAPIClient::V2
         fail ArgumentError, "invalid value for \"expected_scope_updated_at\", must conform to the pattern #{pattern}."
       end
       @expected_scope_updated_at = expected_scope_updated_at
+    end
+
+    # Custom attribute writer method with validation
+    # @param monitor_tags [Object] Object to be assigned
+    # @!visibility private
+    def monitor_tags=(monitor_tags)
+      if !monitor_tags.nil? && monitor_tags.length > 20
+        fail ArgumentError, 'invalid value for "monitor_tags", number of items must be less than or equal to 20.'
+      end
+      @monitor_tags = monitor_tags
     end
 
     # Custom attribute writer method with validation
@@ -343,6 +373,7 @@ module DatadogAPIClient::V2
           enabled == o.enabled &&
           enforcement == o.enforcement &&
           expected_scope_updated_at == o.expected_scope_updated_at &&
+          monitor_tags == o.monitor_tags &&
           name == o.name &&
           reason == o.reason &&
           selector == o.selector &&
@@ -358,7 +389,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [apply_to_current_period, capacity_microcents, enabled, enforcement, expected_scope_updated_at, name, reason, selector, tags, team_id, track_existing, user_id, warning_threshold, additional_properties].hash
+      [apply_to_current_period, capacity_microcents, enabled, enforcement, expected_scope_updated_at, monitor_tags, name, reason, selector, tags, team_id, track_existing, user_id, warning_threshold, additional_properties].hash
     end
   end
 end

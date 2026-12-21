@@ -13,6 +13,10 @@ body = DatadogAPIClient::V2::AiGatewayRateLimitUpdateRequest.new({
       cost_microcents_per_minute: nil,
       input_tokens_per_minute: nil,
       mode: DatadogAPIClient::V2::AiGatewayRateLimitMode::ALERT,
+      monitor_tags: [
+        "team:ml-platform",
+        "env:prod",
+      ],
       output_tokens_per_minute: nil,
       requests_per_minute: nil,
       tags: nil,
