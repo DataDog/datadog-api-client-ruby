@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The kind of affected resource. The meaning of `resource_id` depends on this: hostname for `host`, DaemonSet UID for `deployment` (node Agent), cluster UUID for `cluster`, hostname of the host running the Cluster Agent for `cluster_agent`, or OpenTelemetry collector ID for `otel`.
+  # The kind of affected resource. The meaning of `resource_id` depends on this: hostname for `host`, DaemonSet UID for `deployment` (node Agent), cluster UUID for `cluster`, hostname of the host running the Cluster Agent for `cluster_agent`, cluster UUID for `ccr` (a Cluster Checks Runner issue reported by the Datadog Operator), cluster UUID for `operator` (an issue on the Datadog Operator itself), or OpenTelemetry collector ID for `otel`.
   class AgentHealthIssueResourceKind
     include BaseEnumModel
 
@@ -25,6 +25,8 @@ module DatadogAPIClient::V2
     DEPLOYMENT = "deployment".freeze
     CLUSTER = "cluster".freeze
     CLUSTER_AGENT = "cluster_agent".freeze
+    CCR = "ccr".freeze
+    OPERATOR = "operator".freeze
     OTEL = "otel".freeze
   end
 end
