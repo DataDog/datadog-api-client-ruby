@@ -106,6 +106,173 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Confirm deletion of an AI Gateway provider.
+    #
+    # @see #confirm_ai_gateway_provider_deletion_with_http_info
+    def confirm_ai_gateway_provider_deletion(id, version, opts = {})
+      confirm_ai_gateway_provider_deletion_with_http_info(id, version, opts)
+      nil
+    end
+
+    # Confirm deletion of an AI Gateway provider.
+    #
+    # Recheck access and delete the selected resource only if the visible impact matches the reviewed version. If HTTP 409 returns `deletion_review_changed`, fetch the latest preview, show the changes and ask for confirmation again. Other conflicts may require changing the configuration. If HTTP 500 includes `meta.configuration_deleted=true`, the deletion succeeded but sharing-rule cleanup failed. Refresh the configuration without retrying deletion.
+    #
+    # @param id [Integer] Provider ID.
+    # @param version [String] Opaque review version returned by the preview operation. An unrecognized version returns HTTP 409.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def confirm_ai_gateway_provider_deletion_with_http_info(id, version, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.confirm_ai_gateway_provider_deletion".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.confirm_ai_gateway_provider_deletion")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.confirm_ai_gateway_provider_deletion"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AIGatewayAPI.confirm_ai_gateway_provider_deletion ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling AIGatewayAPI.confirm_ai_gateway_provider_deletion"
+      end
+      if @api_client.config.client_side_validation && id < 1
+        fail ArgumentError, 'invalid value for "id" when calling AIGatewayAPI.confirm_ai_gateway_provider_deletion, must be greater than or equal to 1.'
+      end
+      # verify the required parameter 'version' is set
+      if @api_client.config.client_side_validation && version.nil?
+        fail ArgumentError, "Missing the required parameter 'version' when calling AIGatewayAPI.confirm_ai_gateway_provider_deletion"
+      end
+      if @api_client.config.client_side_validation && version.to_s.length < 1
+        fail ArgumentError, 'invalid value for "version" when calling AIGatewayAPI.confirm_ai_gateway_provider_deletion, the character length must be great than or equal to 1.'
+      end
+      # resource path
+      local_var_path = '/api/v2/providers/{id}/deletion'.sub('{id}', CGI.escape(id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'version'] = version
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :confirm_ai_gateway_provider_deletion,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AIGatewayAPI#confirm_ai_gateway_provider_deletion\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Confirm deletion of an AI Gateway routing rule.
+    #
+    # @see #confirm_ai_gateway_routing_rule_deletion_with_http_info
+    def confirm_ai_gateway_routing_rule_deletion(slug, version, opts = {})
+      confirm_ai_gateway_routing_rule_deletion_with_http_info(slug, version, opts)
+      nil
+    end
+
+    # Confirm deletion of an AI Gateway routing rule.
+    #
+    # Recheck access and delete the selected resource only if the visible impact matches the reviewed version. If HTTP 409 returns `deletion_review_changed`, fetch the latest preview, show the changes and ask for confirmation again. Other conflicts may require changing the configuration. If HTTP 500 includes `meta.configuration_deleted=true`, the deletion succeeded but sharing-rule cleanup failed. Refresh the configuration without retrying deletion.
+    #
+    # @param slug [String] Organization-unique routing rule slug.
+    # @param version [String] Opaque review version returned by the preview operation. An unrecognized version returns HTTP 409.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def confirm_ai_gateway_routing_rule_deletion_with_http_info(slug, version, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.confirm_ai_gateway_routing_rule_deletion".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.confirm_ai_gateway_routing_rule_deletion")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.confirm_ai_gateway_routing_rule_deletion"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AIGatewayAPI.confirm_ai_gateway_routing_rule_deletion ...'
+      end
+      # verify the required parameter 'slug' is set
+      if @api_client.config.client_side_validation && slug.nil?
+        fail ArgumentError, "Missing the required parameter 'slug' when calling AIGatewayAPI.confirm_ai_gateway_routing_rule_deletion"
+      end
+      if @api_client.config.client_side_validation && slug.to_s.length > 128
+        fail ArgumentError, 'invalid value for "slug" when calling AIGatewayAPI.confirm_ai_gateway_routing_rule_deletion, the character length must be smaller than or equal to 128.'
+      end
+      # verify the required parameter 'version' is set
+      if @api_client.config.client_side_validation && version.nil?
+        fail ArgumentError, "Missing the required parameter 'version' when calling AIGatewayAPI.confirm_ai_gateway_routing_rule_deletion"
+      end
+      if @api_client.config.client_side_validation && version.to_s.length < 1
+        fail ArgumentError, 'invalid value for "version" when calling AIGatewayAPI.confirm_ai_gateway_routing_rule_deletion, the character length must be great than or equal to 1.'
+      end
+      # resource path
+      local_var_path = '/api/v2/routing-rules/deletion'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'slug'] = slug
+      query_params[:'version'] = version
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :confirm_ai_gateway_routing_rule_deletion,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AIGatewayAPI#confirm_ai_gateway_routing_rule_deletion\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create an AI Gateway budget.
     #
     # @see #create_ai_gateway_budget_with_http_info
@@ -1284,7 +1451,7 @@ module DatadogAPIClient::V2
 
     # Delete an AI Gateway provider.
     #
-    # Requires `ai_gateway_config_write` and provider View/Edit. Models and pricing inherit provider access. Every affected route and policy membership requires the corresponding Edit permission; force=true never bypasses authorization. Providers used by routing rules return provider_in_use with HTTP 409. Each JSON:API error item's `meta` contains blocked, restricted_dependencies, policies, rules_to_delete, and rules_to_update. Visible policy entries contain id, name, and editable; visible route entries contain id, slug, and editable. Hidden dependencies are omitted from every collection and reported only by restricted_dependencies. A blocked response changes no configuration; an authorized editor must first remove the blocking references. Retry with force=true to confirm an authorized cascade that removes provider targets and deletes rules left without targets. Surviving tiers keep their ordering and weights. A deletion that would rewrite a surviving tier with an unknown ordering_issue fails with HTTP 409 and code routing_rule_unknown_ordering until that rule is replaced or deleted.
+    # Requires configuration write permission and View and Edit on the selected resource. Use force=true only when you can view and edit every affected resource. If a 409 response has `meta.blocked=true`, use the reviewed deletion operation to confirm the changes. The server removes lost selections, deletes routes without destinations, and preserves policies. A Smart route that loses its decision provider pauses for repair. Use the deletion review endpoints to confirm a specific set of visible changes. If a 500 response has `meta.configuration_deleted=true`, refresh the configuration without retrying deletion.
     #
     # @param id [Integer] Provider ID.
     # @param opts [Hash] the optional parameters
@@ -1431,7 +1598,7 @@ module DatadogAPIClient::V2
 
     # Delete an AI Gateway routing rule.
     #
-    # Delete a route with `ai_gateway_config_write` and route View/Edit. Every affected route and policy membership requires the corresponding Edit permission. The force=true parameter confirms impact and never bypasses authorization. A denied or unavailable check changes no configuration. Visible dependencies include editable; hidden dependencies are omitted and reported only by restricted_dependencies. A blocked response means an authorized editor must first remove blocking references. Each JSON:API error item's `meta` contains blocked, restricted_dependencies, policies, rules_to_delete, and rules_to_update. Visible policy entries contain id, name, and editable. Route deletion entries contain rule, reason, and editable; update entries contain rule, removed_tiers, and editable. Each rule contains route_id, slug, tiers, created_at, and updated_at with hidden nested selections redacted. The removed_tiers array identifies original tier numbers removed entirely by the cascade. Already-authorized in-flight operations may finish. Referenced rules require force=true. Surviving tiers keep their ordering and weights. A deletion that would rewrite a surviving tier with an unknown ordering_issue fails with HTTP 409 and code routing_rule_unknown_ordering until that rule is replaced or deleted. Restriction cleanup occurs only after confirmed deletion. Cleanup failure returns 500 with configuration_deleted=true and permissions_cleanup_failed=true; refresh instead of assuming the route still exists.
+    # Requires configuration write permission and View and Edit on the selected resource. Use force=true only when you can view and edit every affected resource. If a 409 response has `meta.blocked=true`, use the reviewed deletion operation to confirm the changes. The server removes lost selections, deletes routes without destinations, and preserves policies. A Smart route that loses its decision provider pauses for repair. Use the deletion review endpoints to confirm a specific set of visible changes. If a 500 response has `meta.configuration_deleted=true`, refresh the configuration without retrying deletion.
     #
     # @param slug [String] Organization-unique routing rule slug.
     # @param opts [Hash] the optional parameters
@@ -3585,6 +3752,155 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AIGatewayAPI#override_ai_gateway_budget_instance_capacity\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Preview deletion of an AI Gateway provider.
+    #
+    # @see #preview_ai_gateway_provider_deletion_with_http_info
+    def preview_ai_gateway_provider_deletion(id, opts = {})
+      data, _status_code, _headers = preview_ai_gateway_provider_deletion_with_http_info(id, opts)
+      data
+    end
+
+    # Preview deletion of an AI Gateway provider.
+    #
+    # Read the complete visible impact and its review version. This operation makes no changes.
+    #
+    # @param id [Integer] Provider ID.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(AiGatewayDeletionReviewResponse, Integer, Hash)>] AiGatewayDeletionReviewResponse data, response status code and response headers
+    def preview_ai_gateway_provider_deletion_with_http_info(id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.preview_ai_gateway_provider_deletion".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.preview_ai_gateway_provider_deletion")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.preview_ai_gateway_provider_deletion"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AIGatewayAPI.preview_ai_gateway_provider_deletion ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling AIGatewayAPI.preview_ai_gateway_provider_deletion"
+      end
+      if @api_client.config.client_side_validation && id < 1
+        fail ArgumentError, 'invalid value for "id" when calling AIGatewayAPI.preview_ai_gateway_provider_deletion, must be greater than or equal to 1.'
+      end
+      # resource path
+      local_var_path = '/api/v2/providers/{id}/deletion'.sub('{id}', CGI.escape(id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AiGatewayDeletionReviewResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :preview_ai_gateway_provider_deletion,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AIGatewayAPI#preview_ai_gateway_provider_deletion\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Preview deletion of an AI Gateway routing rule.
+    #
+    # @see #preview_ai_gateway_routing_rule_deletion_with_http_info
+    def preview_ai_gateway_routing_rule_deletion(slug, opts = {})
+      data, _status_code, _headers = preview_ai_gateway_routing_rule_deletion_with_http_info(slug, opts)
+      data
+    end
+
+    # Preview deletion of an AI Gateway routing rule.
+    #
+    # Read the complete visible impact and its review version. This operation makes no changes.
+    #
+    # @param slug [String] Organization-unique routing rule slug.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(AiGatewayDeletionReviewResponse, Integer, Hash)>] AiGatewayDeletionReviewResponse data, response status code and response headers
+    def preview_ai_gateway_routing_rule_deletion_with_http_info(slug, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.preview_ai_gateway_routing_rule_deletion".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.preview_ai_gateway_routing_rule_deletion")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.preview_ai_gateway_routing_rule_deletion"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AIGatewayAPI.preview_ai_gateway_routing_rule_deletion ...'
+      end
+      # verify the required parameter 'slug' is set
+      if @api_client.config.client_side_validation && slug.nil?
+        fail ArgumentError, "Missing the required parameter 'slug' when calling AIGatewayAPI.preview_ai_gateway_routing_rule_deletion"
+      end
+      if @api_client.config.client_side_validation && slug.to_s.length > 128
+        fail ArgumentError, 'invalid value for "slug" when calling AIGatewayAPI.preview_ai_gateway_routing_rule_deletion, the character length must be smaller than or equal to 128.'
+      end
+      # resource path
+      local_var_path = '/api/v2/routing-rules/deletion'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'slug'] = slug
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AiGatewayDeletionReviewResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :preview_ai_gateway_routing_rule_deletion,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AIGatewayAPI#preview_ai_gateway_routing_rule_deletion\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
