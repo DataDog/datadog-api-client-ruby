@@ -5997,6 +5997,79 @@ ScenariosModelMappings = {
             "content_encoding" => "MetricContentEncoding",
             "body" => "MetricPayload",
     },
+    "v2.ListAgentFilteringEntries" => {
+            "page_offset" => "Integer",
+            "page_limit" => "Integer",
+            "filter_search" => "String",
+            "filter_type" => "MetricAgentFilteringEntryType",
+            "sort" => "MetricFilteringEntrySort",
+    },
+    "v2.ListAgentFilteringRules" => {
+            "sort" => "MetricFilteringRuleSort",
+            "page_offset" => "Integer",
+            "page_limit" => "Integer",
+    },
+    "v2.CreateAgentFilteringRule" => {
+            "body" => "MetricAgentFilteringRuleCreateRequest",
+    },
+    "v2.DeleteAgentFilteringRule" => {
+            "id" => "String",
+    },
+    "v2.GetAgentFilteringRule" => {
+            "id" => "String",
+            "page_offset" => "Integer",
+            "page_limit" => "Integer",
+            "filter_search" => "String",
+            "filter_type" => "MetricAgentFilteringEntryType",
+            "sort" => "MetricFilteringEntrySort",
+    },
+    "v2.UpdateAgentFilteringRule" => {
+            "id" => "String",
+            "body" => "MetricAgentFilteringRuleUpdateRequest",
+    },
+    "v2.UpdateAgentFilteringRuleEntries" => {
+            "id" => "String",
+            "body" => "MetricAgentFilteringRuleReplaceRequest",
+    },
+    "v2.ListFilteringRules" => {
+            "sort" => "MetricFilteringRuleSort",
+            "page_offset" => "Integer",
+            "page_limit" => "Integer",
+    },
+    "v2.ListServerFilteringEntries" => {
+            "page_offset" => "Integer",
+            "page_limit" => "Integer",
+            "filter_search" => "String",
+            "filter_type" => "MetricServerFilteringEntryType",
+            "sort" => "MetricFilteringEntrySort",
+    },
+    "v2.ListServerFilteringRules" => {
+            "sort" => "MetricFilteringRuleSort",
+            "page_offset" => "Integer",
+            "page_limit" => "Integer",
+    },
+    "v2.CreateServerFilteringRule" => {
+            "body" => "MetricServerFilteringRuleCreateRequest",
+    },
+    "v2.DeleteServerFilteringRule" => {
+            "id" => "String",
+    },
+    "v2.GetServerFilteringRule" => {
+            "id" => "String",
+            "page_offset" => "Integer",
+            "page_limit" => "Integer",
+            "filter_search" => "String",
+            "filter_type" => "MetricServerFilteringEntryType",
+            "sort" => "MetricFilteringEntrySort",
+    },
+    "v2.UpdateServerFilteringRule" => {
+            "id" => "String",
+            "body" => "MetricServerFilteringRuleUpdateRequest",
+    },
+    "v2.UpdateServerFilteringRuleEntries" => {
+            "id" => "String",
+            "body" => "MetricServerFilteringRuleReplaceRequest",
+    },
     "v2.GetModelLabArtifactContent" => {
             "project_id" => "String",
             "artifact_path" => "String",
