@@ -2593,6 +2593,42 @@ ScenariosModelMappings = {
     "v2.DeleteSampleLogGenerationSubscription" => {
             "content_pack_id" => "String",
     },
+    "v2.ListSignalGroupingStrategies" => {
+            "page_number" => "Integer",
+            "page_size" => "Integer",
+            "filter_name" => "String",
+            "filter_strategy_type" => "SignalGroupingStrategyType",
+            "filter_query" => "String",
+            "filter_id" => "String",
+            "filter_updated_at_from" => "Time",
+            "filter_updated_at_to" => "Time",
+            "sort" => "SignalGroupingStrategySort",
+    },
+    "v2.CreateSignalGroupingStrategy" => {
+            "body" => "SignalGroupingStrategyCreateRequest",
+    },
+    "v2.DeleteSignalGroupingStrategy" => {
+            "strategy_id" => "String",
+            "version" => "Integer",
+    },
+    "v2.GetSignalGroupingStrategy" => {
+            "strategy_id" => "String",
+    },
+    "v2.UpdateSignalGroupingStrategy" => {
+            "strategy_id" => "String",
+            "body" => "SignalGroupingStrategyUpdateRequest",
+    },
+    "v2.DeleteSignalGroupingStrategyConfiguration" => {
+            "strategy_id" => "String",
+            "version" => "Integer",
+    },
+    "v2.GetSignalGroupingStrategyConfiguration" => {
+            "strategy_id" => "String",
+    },
+    "v2.UpdateSignalGroupingStrategyConfiguration" => {
+            "strategy_id" => "String",
+            "body" => "SignalGroupingStrategyConfigurationUpdateRequest",
+    },
     "v2.ListSecurityMonitoringSignals" => {
             "filter_query" => "String",
             "filter_from" => "Time",

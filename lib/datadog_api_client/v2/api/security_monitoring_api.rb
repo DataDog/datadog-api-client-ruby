@@ -3227,6 +3227,79 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Create a user-defined signal grouping strategy.
+    #
+    # @see #create_signal_grouping_strategy_with_http_info
+    def create_signal_grouping_strategy(body, opts = {})
+      data, _status_code, _headers = create_signal_grouping_strategy_with_http_info(body, opts)
+      data
+    end
+
+    # Create a user-defined signal grouping strategy.
+    #
+    # Create a user-defined signal grouping strategy. An organization can have up to 50 user-defined strategies. Returns a 400 `strategy_limit_reached` error above this limit, and a 403 `feature_not_enabled` error when user-defined strategies are not enabled for the organization. The API generates the strategy ID, and sending `data.id` returns a 403 error.
+    #
+    # @param body [SignalGroupingStrategyCreateRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SignalGroupingStrategyResponse, Integer, Hash)>] SignalGroupingStrategyResponse data, response status code and response headers
+    def create_signal_grouping_strategy_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.create_signal_grouping_strategy".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_signal_grouping_strategy")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_signal_grouping_strategy"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.create_signal_grouping_strategy ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling SecurityMonitoringAPI.create_signal_grouping_strategy"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/signal_grouping/strategies'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SignalGroupingStrategyResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :create_signal_grouping_strategy,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#create_signal_grouping_strategy\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create a new signal-based notification rule.
     #
     # @see #create_signal_notification_rule_with_http_info
@@ -4869,6 +4942,172 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: SecurityMonitoringAPI#delete_security_monitoring_suppression\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Delete a user-defined signal grouping strategy.
+    #
+    # @see #delete_signal_grouping_strategy_with_http_info
+    def delete_signal_grouping_strategy(strategy_id, version, opts = {})
+      delete_signal_grouping_strategy_with_http_info(strategy_id, version, opts)
+      nil
+    end
+
+    # Delete a user-defined signal grouping strategy.
+    #
+    # Delete a user-defined signal grouping strategy. Returns a 400 `operation_not_supported` error for a system-defined strategy.
+    #
+    # @param strategy_id [String] The identifier of the signal grouping strategy.
+    # @param version [Integer] The current stored strategy version.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def delete_signal_grouping_strategy_with_http_info(strategy_id, version, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.delete_signal_grouping_strategy".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_signal_grouping_strategy")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_signal_grouping_strategy"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.delete_signal_grouping_strategy ...'
+      end
+      # verify the required parameter 'strategy_id' is set
+      if @api_client.config.client_side_validation && strategy_id.nil?
+        fail ArgumentError, "Missing the required parameter 'strategy_id' when calling SecurityMonitoringAPI.delete_signal_grouping_strategy"
+      end
+      # verify the required parameter 'version' is set
+      if @api_client.config.client_side_validation && version.nil?
+        fail ArgumentError, "Missing the required parameter 'version' when calling SecurityMonitoringAPI.delete_signal_grouping_strategy"
+      end
+      if @api_client.config.client_side_validation && version > 2147483647
+        fail ArgumentError, 'invalid value for "version" when calling SecurityMonitoringAPI.delete_signal_grouping_strategy, must be smaller than or equal to 2147483647.'
+      end
+      if @api_client.config.client_side_validation && version < 1
+        fail ArgumentError, 'invalid value for "version" when calling SecurityMonitoringAPI.delete_signal_grouping_strategy, must be greater than or equal to 1.'
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}'.sub('{strategy_id}', CGI.escape(strategy_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'version'] = version
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :delete_signal_grouping_strategy,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#delete_signal_grouping_strategy\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Reset a signal grouping strategy configuration.
+    #
+    # @see #delete_signal_grouping_strategy_configuration_with_http_info
+    def delete_signal_grouping_strategy_configuration(strategy_id, version, opts = {})
+      delete_signal_grouping_strategy_configuration_with_http_info(strategy_id, version, opts)
+      nil
+    end
+
+    # Reset a signal grouping strategy configuration.
+    #
+    # Delete the stored configuration of a signal grouping strategy, so it uses the default values again. Returns a 204 response when no configuration is stored. Only system-defined strategies have a configuration. For a user-defined strategy, set `spec.related.lookback` on the strategy instead.
+    #
+    # @param strategy_id [String] The identifier of the signal grouping strategy.
+    # @param version [Integer] The current stored configuration version.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def delete_signal_grouping_strategy_configuration_with_http_info(strategy_id, version, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.delete_signal_grouping_strategy_configuration".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_signal_grouping_strategy_configuration")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_signal_grouping_strategy_configuration"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.delete_signal_grouping_strategy_configuration ...'
+      end
+      # verify the required parameter 'strategy_id' is set
+      if @api_client.config.client_side_validation && strategy_id.nil?
+        fail ArgumentError, "Missing the required parameter 'strategy_id' when calling SecurityMonitoringAPI.delete_signal_grouping_strategy_configuration"
+      end
+      # verify the required parameter 'version' is set
+      if @api_client.config.client_side_validation && version.nil?
+        fail ArgumentError, "Missing the required parameter 'version' when calling SecurityMonitoringAPI.delete_signal_grouping_strategy_configuration"
+      end
+      if @api_client.config.client_side_validation && version > 2147483647
+        fail ArgumentError, 'invalid value for "version" when calling SecurityMonitoringAPI.delete_signal_grouping_strategy_configuration, must be smaller than or equal to 2147483647.'
+      end
+      if @api_client.config.client_side_validation && version < 1
+        fail ArgumentError, 'invalid value for "version" when calling SecurityMonitoringAPI.delete_signal_grouping_strategy_configuration, must be greater than or equal to 1.'
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration'.sub('{strategy_id}', CGI.escape(strategy_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'version'] = version
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :delete_signal_grouping_strategy_configuration,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#delete_signal_grouping_strategy_configuration\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -8404,6 +8643,148 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Get a signal grouping strategy.
+    #
+    # @see #get_signal_grouping_strategy_with_http_info
+    def get_signal_grouping_strategy(strategy_id, opts = {})
+      data, _status_code, _headers = get_signal_grouping_strategy_with_http_info(strategy_id, opts)
+      data
+    end
+
+    # Get a signal grouping strategy.
+    #
+    # Get a signal grouping strategy by its ID. Works for both system and user-defined strategies.
+    #
+    # @param strategy_id [String] The identifier of the signal grouping strategy.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SignalGroupingStrategyResponse, Integer, Hash)>] SignalGroupingStrategyResponse data, response status code and response headers
+    def get_signal_grouping_strategy_with_http_info(strategy_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_signal_grouping_strategy".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_signal_grouping_strategy")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_signal_grouping_strategy"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.get_signal_grouping_strategy ...'
+      end
+      # verify the required parameter 'strategy_id' is set
+      if @api_client.config.client_side_validation && strategy_id.nil?
+        fail ArgumentError, "Missing the required parameter 'strategy_id' when calling SecurityMonitoringAPI.get_signal_grouping_strategy"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}'.sub('{strategy_id}', CGI.escape(strategy_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SignalGroupingStrategyResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_signal_grouping_strategy,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#get_signal_grouping_strategy\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get a signal grouping strategy configuration.
+    #
+    # @see #get_signal_grouping_strategy_configuration_with_http_info
+    def get_signal_grouping_strategy_configuration(strategy_id, opts = {})
+      data, _status_code, _headers = get_signal_grouping_strategy_configuration_with_http_info(strategy_id, opts)
+      data
+    end
+
+    # Get a signal grouping strategy configuration.
+    #
+    # Get the configuration of a signal grouping strategy. When no configuration is stored, returns the default values with `default` set to `true` and no `version`. Only system-defined strategies have a configuration. For a user-defined strategy, set `spec.related.lookback` on the strategy instead.
+    #
+    # @param strategy_id [String] The identifier of the signal grouping strategy.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SignalGroupingStrategyConfigurationResponse, Integer, Hash)>] SignalGroupingStrategyConfigurationResponse data, response status code and response headers
+    def get_signal_grouping_strategy_configuration_with_http_info(strategy_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_signal_grouping_strategy_configuration".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_signal_grouping_strategy_configuration")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_signal_grouping_strategy_configuration"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.get_signal_grouping_strategy_configuration ...'
+      end
+      # verify the required parameter 'strategy_id' is set
+      if @api_client.config.client_side_validation && strategy_id.nil?
+        fail ArgumentError, "Missing the required parameter 'strategy_id' when calling SecurityMonitoringAPI.get_signal_grouping_strategy_configuration"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration'.sub('{strategy_id}', CGI.escape(strategy_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SignalGroupingStrategyConfigurationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_signal_grouping_strategy_configuration,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#get_signal_grouping_strategy_configuration\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get details of a signal-based notification rule.
     #
     # @see #get_signal_notification_rule_with_http_info
@@ -11694,6 +12075,110 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: SecurityMonitoringAPI#list_security_monitoring_suppressions\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List signal grouping strategies.
+    #
+    # @see #list_signal_grouping_strategies_with_http_info
+    def list_signal_grouping_strategies(opts = {})
+      data, _status_code, _headers = list_signal_grouping_strategies_with_http_info(opts)
+      data
+    end
+
+    # List signal grouping strategies.
+    #
+    # List the signal grouping strategies of the organization, both system and user-defined. Results are paginated and can be filtered and sorted.
+    #
+    # @param opts [Hash] the optional parameters
+    # @option opts [Integer] :page_number Zero-indexed page to return. Defaults to 0.
+    # @option opts [Integer] :page_size Strategies per page. Defaults to 25 and cannot exceed 100.
+    # @option opts [String] :filter_name Case-insensitive substring to match against the strategy name.
+    # @option opts [SignalGroupingStrategyType] :filter_strategy_type Return only strategies of this type.
+    # @option opts [String] :filter_query Case-insensitive substring to match against the strategy name or description.
+    # @option opts [String] :filter_id Comma-separated strategy identifiers, up to 100. Sending more than 100 identifiers returns a 400 `invalid_field` error.
+    # @option opts [Time] :filter_updated_at_from Return only strategies updated at or after this time, in RFC 3339 format.
+    # @option opts [Time] :filter_updated_at_to Return only strategies updated at or before this time, in RFC 3339 format. This time must not be earlier than `filter[updated_at][from]`.
+    # @option opts [SignalGroupingStrategySort] :sort Field and direction used to sort strategies. A leading hyphen sorts in descending order.
+    # @return [Array<(SignalGroupingStrategyListResponse, Integer, Hash)>] SignalGroupingStrategyListResponse data, response status code and response headers
+    def list_signal_grouping_strategies_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_signal_grouping_strategies".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_signal_grouping_strategies")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_signal_grouping_strategies"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.list_signal_grouping_strategies ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_number'].nil? && opts[:'page_number'] > 2147483647
+        fail ArgumentError, 'invalid value for "opts[:"page_number"]" when calling SecurityMonitoringAPI.list_signal_grouping_strategies, must be smaller than or equal to 2147483647.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_number'].nil? && opts[:'page_number'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"page_number"]" when calling SecurityMonitoringAPI.list_signal_grouping_strategies, must be greater than or equal to 0.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_size'].nil? && opts[:'page_size'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"page_size"]" when calling SecurityMonitoringAPI.list_signal_grouping_strategies, must be smaller than or equal to 100.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_size'].nil? && opts[:'page_size'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page_size"]" when calling SecurityMonitoringAPI.list_signal_grouping_strategies, must be greater than or equal to 1.'
+      end
+      allowable_values = ['system_defined', 'user_defined']
+      if @api_client.config.client_side_validation && opts[:'filter_strategy_type'] && !allowable_values.include?(opts[:'filter_strategy_type'])
+        fail ArgumentError, "invalid value for \"filter_strategy_type\", must be one of #{allowable_values}"
+      end
+      allowable_values = ['name', '-name', 'updated_at', '-updated_at', 'created_at', '-created_at', 'strategy_type', '-strategy_type', 'lookback', '-lookback']
+      if @api_client.config.client_side_validation && opts[:'sort'] && !allowable_values.include?(opts[:'sort'])
+        fail ArgumentError, "invalid value for \"sort\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/signal_grouping/strategies'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'page[number]'] = opts[:'page_number'] if !opts[:'page_number'].nil?
+      query_params[:'page[size]'] = opts[:'page_size'] if !opts[:'page_size'].nil?
+      query_params[:'filter[name]'] = opts[:'filter_name'] if !opts[:'filter_name'].nil?
+      query_params[:'filter[strategy_type]'] = opts[:'filter_strategy_type'] if !opts[:'filter_strategy_type'].nil?
+      query_params[:'filter[query]'] = opts[:'filter_query'] if !opts[:'filter_query'].nil?
+      query_params[:'filter[id]'] = opts[:'filter_id'] if !opts[:'filter_id'].nil?
+      query_params[:'filter[updated_at][from]'] = opts[:'filter_updated_at_from'] if !opts[:'filter_updated_at_from'].nil?
+      query_params[:'filter[updated_at][to]'] = opts[:'filter_updated_at_to'] if !opts[:'filter_updated_at_to'].nil?
+      query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SignalGroupingStrategyListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_signal_grouping_strategies,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#list_signal_grouping_strategies\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -15358,6 +15843,162 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Patch, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: SecurityMonitoringAPI#update_security_monitoring_suppression\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update a user-defined signal grouping strategy.
+    #
+    # @see #update_signal_grouping_strategy_with_http_info
+    def update_signal_grouping_strategy(strategy_id, body, opts = {})
+      data, _status_code, _headers = update_signal_grouping_strategy_with_http_info(strategy_id, body, opts)
+      data
+    end
+
+    # Update a user-defined signal grouping strategy.
+    #
+    # Update a user-defined signal grouping strategy. Returns a 409 `version_conflict` error when `version` is not the stored version, a 400 `operation_not_supported` error for a system-defined strategy, and a 403 `feature_not_enabled` error when user-defined strategies are not enabled for the organization.
+    #
+    # @param strategy_id [String] The identifier of the signal grouping strategy.
+    # @param body [SignalGroupingStrategyUpdateRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SignalGroupingStrategyResponse, Integer, Hash)>] SignalGroupingStrategyResponse data, response status code and response headers
+    def update_signal_grouping_strategy_with_http_info(strategy_id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_signal_grouping_strategy".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_signal_grouping_strategy")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_signal_grouping_strategy"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.update_signal_grouping_strategy ...'
+      end
+      # verify the required parameter 'strategy_id' is set
+      if @api_client.config.client_side_validation && strategy_id.nil?
+        fail ArgumentError, "Missing the required parameter 'strategy_id' when calling SecurityMonitoringAPI.update_signal_grouping_strategy"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling SecurityMonitoringAPI.update_signal_grouping_strategy"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}'.sub('{strategy_id}', CGI.escape(strategy_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SignalGroupingStrategyResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_signal_grouping_strategy,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Patch, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#update_signal_grouping_strategy\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update a signal grouping strategy configuration.
+    #
+    # @see #update_signal_grouping_strategy_configuration_with_http_info
+    def update_signal_grouping_strategy_configuration(strategy_id, body, opts = {})
+      data, _status_code, _headers = update_signal_grouping_strategy_configuration_with_http_info(strategy_id, body, opts)
+      data
+    end
+
+    # Update a signal grouping strategy configuration.
+    #
+    # Create or update the configuration of a signal grouping strategy. `values` must match the `configuration_schema` of the strategy. Only system-defined strategies have a configuration. For a user-defined strategy, set `spec.related.lookback` on the strategy instead.
+    #
+    # @param strategy_id [String] The identifier of the signal grouping strategy.
+    # @param body [SignalGroupingStrategyConfigurationUpdateRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SignalGroupingStrategyConfigurationResponse, Integer, Hash)>] SignalGroupingStrategyConfigurationResponse data, response status code and response headers
+    def update_signal_grouping_strategy_configuration_with_http_info(strategy_id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_signal_grouping_strategy_configuration".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_signal_grouping_strategy_configuration")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_signal_grouping_strategy_configuration"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.update_signal_grouping_strategy_configuration ...'
+      end
+      # verify the required parameter 'strategy_id' is set
+      if @api_client.config.client_side_validation && strategy_id.nil?
+        fail ArgumentError, "Missing the required parameter 'strategy_id' when calling SecurityMonitoringAPI.update_signal_grouping_strategy_configuration"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling SecurityMonitoringAPI.update_signal_grouping_strategy_configuration"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration'.sub('{strategy_id}', CGI.escape(strategy_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SignalGroupingStrategyConfigurationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_signal_grouping_strategy_configuration,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#update_signal_grouping_strategy_configuration\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
