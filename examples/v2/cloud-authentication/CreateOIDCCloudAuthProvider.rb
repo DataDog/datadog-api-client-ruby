@@ -12,8 +12,9 @@ body = DatadogAPIClient::V2::OIDCCloudAuthProviderCreateRequest.new({
     type: DatadogAPIClient::V2::OIDCCloudAuthProviderType::CUSTOM_OIDC_PROVIDER_CONFIG,
     attributes: DatadogAPIClient::V2::OIDCCloudAuthProviderCreateAttributes.new({
       provider_name: "oidc-de20b7e944abfac3",
-      issuer_url: "https://oidc-de20b7e944abfac3.example.com",
-      discovery_type: DatadogAPIClient::V2::OIDCCloudAuthDiscoveryType::OIDC_DISCOVERY,
+      issuer_url: "https://example.com/oidc-de20b7e944abfac3",
+      discovery_type: DatadogAPIClient::V2::OIDCCloudAuthDiscoveryType::DIRECT_JWKS,
+      jwks_url: "https://www.googleapis.com/oauth2/v3/certs",
       audiences: [
         "sdk-test",
       ],
