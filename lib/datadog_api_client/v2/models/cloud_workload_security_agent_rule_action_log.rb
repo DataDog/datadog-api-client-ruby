@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The log action applied when the rule is triggered.
+  # The log action applied when the rule is triggered. Read-only: responses can contain it, but create and update requests do not support it.
   class CloudWorkloadSecurityAgentRuleActionLog
     include BaseGenericModel
 

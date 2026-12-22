@@ -36,7 +36,7 @@ module DatadogAPIClient::V2
     # Kill system call applied on the container matching the rule
     attr_accessor :kill
 
-    # The log action applied when the rule is triggered.
+    # The log action applied when the rule is triggered. Read-only: responses can contain it, but create and update requests do not support it.
     attr_accessor :log
 
     # The metadata action applied on the scope matching the rule
