@@ -8138,6 +8138,18 @@ ScenariosModelMappings = {
     "v2.CreateTeamConnections" => {
             "body" => "TeamConnectionCreateRequest",
     },
+    "v2.ListTeamRemappings" => {
+            "filter_team_id" => "UUID",
+            "filter_status" => "TeamRemappingStatusFilter",
+            "page_limit" => "Integer",
+            "page_offset" => "Integer",
+    },
+    "v2.GetTeamRemapping" => {
+            "remapping_id" => "UUID",
+    },
+    "v2.EndTeamRemapping" => {
+            "remapping_id" => "UUID",
+    },
     "v2.GetTeamSync" => {
             "filter_source" => "TeamSyncAttributesSource",
     },

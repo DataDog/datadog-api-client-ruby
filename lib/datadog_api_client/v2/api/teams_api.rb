@@ -865,6 +865,89 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # End a team remapping.
+    #
+    # @see #end_team_remapping_with_http_info
+    def end_team_remapping(remapping_id, opts = {})
+      data, _status_code, _headers = end_team_remapping_with_http_info(remapping_id, opts)
+      data
+    end
+
+    # End a team remapping.
+    #
+    # End an active team handle remapping early, transitioning its status to `ended` with
+    # `ended_via` set to `manual`.
+    #
+    # This operation is idempotent: calling it on a remapping that has already ended (whether
+    # via `expired`, `reverted`, `dest_deleted`, or `manual`) returns status 200 with the
+    # existing ended remapping unchanged. Returns status 404 if the remapping does not exist
+    # or is in an internal `pending` state.
+    #
+    # In addition to `teams_read` at the route level, the caller must have edit permission on
+    # the destination team; otherwise the request returns status 403.
+    #
+    # The `created_via` and `ended_via` attributes are open-ended strings; new values may be
+    # introduced over time and clients must accept unknown values.
+    #
+    # @param remapping_id [UUID] UUID of the team remapping to end.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(TeamRemappingEndResponse, Integer, Hash)>] TeamRemappingEndResponse data, response status code and response headers
+    def end_team_remapping_with_http_info(remapping_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.end_team_remapping".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.end_team_remapping")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.end_team_remapping"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TeamsAPI.end_team_remapping ...'
+      end
+      # verify the required parameter 'remapping_id' is set
+      if @api_client.config.client_side_validation && remapping_id.nil?
+        fail ArgumentError, "Missing the required parameter 'remapping_id' when calling TeamsAPI.end_team_remapping"
+      end
+      # resource path
+      local_var_path = '/api/v2/team/remappings/{remapping_id}/end'.sub('{remapping_id}', CGI.escape(remapping_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'TeamRemappingEndResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :end_team_remapping,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TeamsAPI#end_team_remapping\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get a team.
     #
     # @see #get_team_with_http_info
@@ -1423,6 +1506,85 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Get a team remapping.
+    #
+    # @see #get_team_remapping_with_http_info
+    def get_team_remapping(remapping_id, opts = {})
+      data, _status_code, _headers = get_team_remapping_with_http_info(remapping_id, opts)
+      data
+    end
+
+    # Get a team remapping.
+    #
+    # Get a single team handle remapping by UUID.
+    #
+    # Returns both `active` and `ended` remappings. Internal `pending` remappings are never
+    # exposed and return status 404.
+    #
+    # Remappings can end automatically (`expired`), when the destination team reverts to the
+    # source handle (`reverted`), when the destination team is deleted (`dest_deleted`), or
+    # when ended early (`manual`). The `created_via` and `ended_via` attributes are open-ended
+    # strings; clients must accept unknown values.
+    #
+    # @param remapping_id [UUID] UUID of the team remapping.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(TeamRemappingResponse, Integer, Hash)>] TeamRemappingResponse data, response status code and response headers
+    def get_team_remapping_with_http_info(remapping_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_team_remapping".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_team_remapping")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_team_remapping"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TeamsAPI.get_team_remapping ...'
+      end
+      # verify the required parameter 'remapping_id' is set
+      if @api_client.config.client_side_validation && remapping_id.nil?
+        fail ArgumentError, "Missing the required parameter 'remapping_id' when calling TeamsAPI.get_team_remapping"
+      end
+      # resource path
+      local_var_path = '/api/v2/team/remappings/{remapping_id}'.sub('{remapping_id}', CGI.escape(remapping_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'TeamRemappingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_team_remapping,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TeamsAPI#get_team_remapping\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get team sync configurations.
     #
     # @see #get_team_sync_with_http_info
@@ -1957,6 +2119,138 @@ module DatadogAPIClient::V2
               break
             end
             @api_client.set_attribute_from_path(api_version, opts, "page_number", Integer, @api_client.get_attribute_from_path(opts, "page_number", 0) + 1)
+        end
+    end
+
+    # List team remappings.
+    #
+    # @see #list_team_remappings_with_http_info
+    def list_team_remappings(opts = {})
+      data, _status_code, _headers = list_team_remappings_with_http_info(opts)
+      data
+    end
+
+    # List team remappings.
+    #
+    # List team handle remappings in the organization.
+    #
+    # Use `filter[status]` to return `active` (default), `ended`, or `all` remappings.
+    # Internal `pending` remappings are never exposed; specifying `filter[status]=pending`,
+    # an unknown value, an empty value, or repeated `filter[status]` parameters returns status 400.
+    # Use `filter[team_id]` to filter by destination team UUID (`dest_team_id`).
+    #
+    # Remappings can end in several ways (recorded in `ended_via`):
+    # - `expired`: Ended automatically when `expires_at` was reached.
+    # - `reverted`: The destination team changed its handle back to `source_team_handle`.
+    # - `dest_deleted`: The destination team was deleted.
+    # - `manual`: Ended early via `POST /api/v2/team/remappings/{remapping_id}/end`.
+    #
+    # The `created_via` and `ended_via` attributes are open-ended strings; new values may be
+    # introduced over time and clients must accept unknown values.
+    #
+    # Use `page[limit]` and `page[offset]` for offset-limit pagination. Passing `page[number]`
+    # or `page[size]` (even alongside valid `page[limit]` or `page[offset]` parameters) returns
+    # status 400. The total count of matching remappings is returned in `meta.page.total`.
+    #
+    # @param opts [Hash] the optional parameters
+    # @option opts [UUID] :filter_team_id Filter remappings by destination team UUID (`dest_team_id`). Must be a canonical 36-character UUID and specified at most once.
+    # @option opts [TeamRemappingStatusFilter] :filter_status Filter remappings by status (`active`, `ended`, or `all`). Defaults to `active`. Must be specified at most once.
+    # @option opts [Integer] :page_limit Maximum number of team remappings to return per page. Defaults to 100 and maxes out at 100; values less than 1 or greater than 100 fall back to the default of 100.
+    # @option opts [Integer] :page_offset Zero-based offset of the first team remapping to return. Negative values become 0. Defaults to 0.
+    # @return [Array<(TeamRemappingsResponse, Integer, Hash)>] TeamRemappingsResponse data, response status code and response headers
+    def list_team_remappings_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_team_remappings".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_team_remappings")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_team_remappings"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TeamsAPI.list_team_remappings ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'filter_team_id'].nil? && opts[:'filter_team_id'].to_s.length > 36
+        fail ArgumentError, 'invalid value for "opts[:"filter_team_id"]" when calling TeamsAPI.list_team_remappings, the character length must be smaller than or equal to 36.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'filter_team_id'].nil? && opts[:'filter_team_id'].to_s.length < 36
+        fail ArgumentError, 'invalid value for "opts[:"filter_team_id"]" when calling TeamsAPI.list_team_remappings, the character length must be great than or equal to 36.'
+      end
+      allowable_values = ['active', 'ended', 'all']
+      if @api_client.config.client_side_validation && opts[:'filter_status'] && !allowable_values.include?(opts[:'filter_status'])
+        fail ArgumentError, "invalid value for \"filter_status\", must be one of #{allowable_values}"
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_limit'].nil? && opts[:'page_limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"page_limit"]" when calling TeamsAPI.list_team_remappings, must be smaller than or equal to 100.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_limit'].nil? && opts[:'page_limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page_limit"]" when calling TeamsAPI.list_team_remappings, must be greater than or equal to 1.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_offset'].nil? && opts[:'page_offset'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"page_offset"]" when calling TeamsAPI.list_team_remappings, must be greater than or equal to 0.'
+      end
+      # resource path
+      local_var_path = '/api/v2/team/remappings'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'filter[team_id]'] = opts[:'filter_team_id'] if !opts[:'filter_team_id'].nil?
+      query_params[:'filter[status]'] = opts[:'filter_status'] if !opts[:'filter_status'].nil?
+      query_params[:'page[limit]'] = opts[:'page_limit'] if !opts[:'page_limit'].nil?
+      query_params[:'page[offset]'] = opts[:'page_offset'] if !opts[:'page_offset'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'TeamRemappingsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_team_remappings,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TeamsAPI#list_team_remappings\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List team remappings.
+    #
+    # Provide a paginated version of {#list_team_remappings}, returning all items.
+    #
+    # To use it you need to use a block: list_team_remappings_with_pagination { |item| p item }
+    #
+    # @yield [TeamRemapping] Paginated items
+    def list_team_remappings_with_pagination(opts = {})
+        api_version = "V2"
+        page_size = @api_client.get_attribute_from_path(opts, "page_limit", 100)
+        @api_client.set_attribute_from_path(api_version, opts, "page_limit", Integer, page_size)
+        while true do
+            response = list_team_remappings(opts)
+            @api_client.get_attribute_from_path(response, "data").each { |item| yield(item) }
+            if @api_client.get_attribute_from_path(response, "data").length < page_size
+              break
+            end
+            @api_client.set_attribute_from_path(api_version, opts, "page_offset", Integer, @api_client.get_attribute_from_path(opts, "page_offset", 0) + page_size)
         end
     end
 
