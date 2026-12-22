@@ -288,12 +288,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(SecurityAgentSituationalKnowledgeResponse, Integer, Hash)>] SecurityAgentSituationalKnowledgeResponse data, response status code and response headers
     def create_security_agent_situational_knowledge_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.create_security_agent_situational_knowledge".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_security_agent_situational_knowledge")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_security_agent_situational_knowledge"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.create_security_agent_situational_knowledge ...'
@@ -361,12 +355,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(SecurityAgentSkillResponse, Integer, Hash)>] SecurityAgentSkillResponse data, response status code and response headers
     def create_security_agent_skill_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.create_security_agent_skill".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_security_agent_skill")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_security_agent_skill"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.create_security_agent_skill ...'
@@ -434,12 +422,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def delete_security_agent_situational_knowledge_with_http_info(knowledge_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.delete_security_agent_situational_knowledge".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_security_agent_situational_knowledge")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_security_agent_situational_knowledge"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.delete_security_agent_situational_knowledge ...'
@@ -505,12 +487,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def delete_security_agent_skill_with_http_info(knowledge_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.delete_security_agent_skill".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_security_agent_skill")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_security_agent_skill"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.delete_security_agent_skill ...'
@@ -576,12 +552,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(SecurityAgentGlobalKnowledgeResponse, Integer, Hash)>] SecurityAgentGlobalKnowledgeResponse data, response status code and response headers
     def get_security_agent_global_knowledge_with_http_info(opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.get_security_agent_global_knowledge".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_security_agent_global_knowledge")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_security_agent_global_knowledge"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.get_security_agent_global_knowledge ...'
@@ -782,12 +752,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(SecurityAgentSituationalKnowledgeResponse, Integer, Hash)>] SecurityAgentSituationalKnowledgeResponse data, response status code and response headers
     def get_security_agent_situational_knowledge_with_http_info(knowledge_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.get_security_agent_situational_knowledge".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_security_agent_situational_knowledge")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_security_agent_situational_knowledge"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.get_security_agent_situational_knowledge ...'
@@ -853,12 +817,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(SecurityAgentSkillResponse, Integer, Hash)>] SecurityAgentSkillResponse data, response status code and response headers
     def get_security_agent_skill_with_http_info(knowledge_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.get_security_agent_skill".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_security_agent_skill")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_security_agent_skill"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.get_security_agent_skill ...'
@@ -1036,12 +994,6 @@ module DatadogAPIClient::V2
     # @option opts [Integer] :page_size Number of entries per page, at most 50. Larger values return `400`.
     # @return [Array<(SecurityAgentSituationalKnowledgeListResponse, Integer, Hash)>] SecurityAgentSituationalKnowledgeListResponse data, response status code and response headers
     def list_security_agent_situational_knowledge_with_http_info(opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_security_agent_situational_knowledge".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_security_agent_situational_knowledge")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_security_agent_situational_knowledge"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.list_security_agent_situational_knowledge ...'
@@ -1145,12 +1097,6 @@ module DatadogAPIClient::V2
     # @option opts [Integer] :page_size Number of skills per page, at most 50. Larger values return `400`.
     # @return [Array<(SecurityAgentSkillListResponse, Integer, Hash)>] SecurityAgentSkillListResponse data, response status code and response headers
     def list_security_agent_skills_with_http_info(opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_security_agent_skills".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_security_agent_skills")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_security_agent_skills"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.list_security_agent_skills ...'
@@ -1300,12 +1246,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(SecurityAgentGlobalKnowledgeResponse, Integer, Hash)>] SecurityAgentGlobalKnowledgeResponse data, response status code and response headers
     def update_security_agent_global_knowledge_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.update_security_agent_global_knowledge".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_security_agent_global_knowledge")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_security_agent_global_knowledge"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.update_security_agent_global_knowledge ...'
@@ -1526,12 +1466,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(SecurityAgentSituationalKnowledgeResponse, Integer, Hash)>] SecurityAgentSituationalKnowledgeResponse data, response status code and response headers
     def update_security_agent_situational_knowledge_with_http_info(knowledge_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.update_security_agent_situational_knowledge".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_security_agent_situational_knowledge")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_security_agent_situational_knowledge"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.update_security_agent_situational_knowledge ...'
@@ -1606,12 +1540,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(SecurityAgentSkillResponse, Integer, Hash)>] SecurityAgentSkillResponse data, response status code and response headers
     def update_security_agent_skill_with_http_info(knowledge_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.update_security_agent_skill".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_security_agent_skill")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_security_agent_skill"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.update_security_agent_skill ...'
