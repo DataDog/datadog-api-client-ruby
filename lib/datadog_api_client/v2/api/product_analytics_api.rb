@@ -342,12 +342,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(ProductAnalyticsAnalyticsListResponse, Integer, Hash)>] ProductAnalyticsAnalyticsListResponse data, response status code and response headers
     def query_product_analytics_list_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.query_product_analytics_list".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.query_product_analytics_list")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.query_product_analytics_list"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ProductAnalyticsAPI.query_product_analytics_list ...'

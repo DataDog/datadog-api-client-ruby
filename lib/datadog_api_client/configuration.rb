@@ -853,7 +853,6 @@ module DatadogAPIClient
             "v2.query_product_analytics_journey_list": false,
             "v2.query_product_analytics_journey_scalar": false,
             "v2.query_product_analytics_journey_timeseries": false,
-            "v2.query_product_analytics_list": false,
             "v2.query_product_analytics_retention_grid": false,
             "v2.query_product_analytics_retention_list": false,
             "v2.query_product_analytics_retention_scalar": false,
