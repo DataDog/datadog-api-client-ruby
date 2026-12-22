@@ -4900,6 +4900,19 @@ ScenariosModelMappings = {
             "account_id" => "String",
             "body" => "OpenAICodexIntegrationAccountUpdateRequest",
     },
+    "v2.CreateOpenAIComplianceIntegrationAccount" => {
+            "body" => "OpenAIComplianceIntegrationAccountCreateRequest",
+    },
+    "v2.DeleteOpenAIComplianceIntegrationAccount" => {
+            "account_id" => "String",
+    },
+    "v2.GetOpenAIComplianceIntegrationAccount" => {
+            "account_id" => "String",
+    },
+    "v2.UpdateOpenAIComplianceIntegrationAccount" => {
+            "account_id" => "String",
+            "body" => "OpenAIComplianceIntegrationAccountUpdateRequest",
+    },
     "v2.CreateOpenAIModelInferenceIntegrationAccount" => {
             "body" => "OpenAIModelInferenceIntegrationAccountCreateRequest",
     },
