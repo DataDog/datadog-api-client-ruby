@@ -24,7 +24,7 @@ module DatadogAPIClient::V2
     # The group by key.
     attr_accessor :key
 
-    # The group by value.
+    # The values for the group by key.
     attr_accessor :value
 
     attr_accessor :additional_properties
@@ -43,7 +43,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'key' => :'String',
-        :'value' => :'String'
+        :'value' => :'Array<String>'
       }
     end
 
@@ -70,7 +70,9 @@ module DatadogAPIClient::V2
       end
 
       if attributes.key?(:'value')
-        self.value = attributes[:'value']
+        if (value = attributes[:'value']).is_a?(Array)
+          self.value = value
+        end
       end
     end
 
