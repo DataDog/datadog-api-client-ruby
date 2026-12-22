@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The action to take when the ticket creation rule matches a finding.
+  # The action to take when the ticket creation rule matches a finding. The action needs a `project_id`, an `integration_template_id`, or both.
   class TicketCreationRuleActionResponse
     include BaseGenericModel
 
@@ -32,15 +32,20 @@ module DatadogAPIClient::V2
     # For `target: jira`, the custom fields of the Jira issue. For the list of available fields, see [Jira documentation](https://developer.atlassian.com/cloud/jira/platform/rest/v2/api-group-issues/#api-rest-api-2-issue-createmeta-projectidorkey-issuetypes-issuetypeid-get).
     #
     # For `target: linear`, the optional keys `linear_project_id` (string, the identifier of the Linear project the issue is created in) and `linear_label_ids` (array of strings, the identifiers of the Linear labels applied to the issue).
+    #
+    # For `target: servicenow`, must be empty.
     attr_accessor :fields
+
+    # The UUID of the integration template used to create the tickets: a Jira template for `target: jira`, a Linear template for `target: linear`, or a ServiceNow template for `target: servicenow`. Not supported for `target: case_management`. To set up integration templates, see [Third-party tickets](https://docs.datadoghq.com/incident_response/work_management/notifications_integrations/#third-party-tickets). Required when `project_id` is not set. Datadog checks the template when the rule creates tickets, not when the rule is saved: if the template doesn't exist, was deleted, is for another integration, or isn't a case template, Datadog disables the rule and sets `auto_disabled_reason`.
+    attr_accessor :integration_template_id
 
     # The maximum number of tickets the rule may create per day. If exceeded, one final ticket will be created, explaining the limit was hit and link back to the responsible rule.
     attr_reader :max_tickets_per_day
 
-    # The UUID of the Datadog Work Management (formerly Case Management) project.
-    attr_reader :project_id
+    # The UUID of the Datadog Work Management project in which the cases are created. Without `integration_template_id`, Jira, Linear, and ServiceNow tickets are created from the project's default integration template for `target`, so the project must have one. To set a project's default integration template, see [Third-party tickets](https://docs.datadoghq.com/incident_response/work_management/notifications_integrations/#third-party-tickets). Required when `integration_template_id` is not set or `target` is `case_management`. If not set, the cases are created in the Security Findings project (`SECFIND`), which Datadog creates on first use. If the project doesn't exist or has no default integration template for `target`, Datadog disables the rule and sets `auto_disabled_reason`.
+    attr_accessor :project_id
 
-    # The ticketing system to create tickets in. `case_management` is Datadog Work Management, formerly called Case Management.
+    # The ticketing system to create tickets in. `case_management` is Datadog Work Management, formerly called Case Management. `linear` is not available on the Government sites (US1-FED and US2-FED).
     attr_reader :target
 
     attr_accessor :additional_properties
@@ -52,6 +57,7 @@ module DatadogAPIClient::V2
         :'assignee_id' => :'assignee_id',
         :'auto_disabled_reason' => :'auto_disabled_reason',
         :'fields' => :'fields',
+        :'integration_template_id' => :'integration_template_id',
         :'max_tickets_per_day' => :'max_tickets_per_day',
         :'project_id' => :'project_id',
         :'target' => :'target'
@@ -65,6 +71,7 @@ module DatadogAPIClient::V2
         :'assignee_id' => :'UUID',
         :'auto_disabled_reason' => :'String',
         :'fields' => :'Object',
+        :'integration_template_id' => :'UUID',
         :'max_tickets_per_day' => :'Integer',
         :'project_id' => :'UUID',
         :'target' => :'TicketCreationTarget'
@@ -101,6 +108,10 @@ module DatadogAPIClient::V2
         self.fields = attributes[:'fields']
       end
 
+      if attributes.key?(:'integration_template_id')
+        self.integration_template_id = attributes[:'integration_template_id']
+      end
+
       if attributes.key?(:'max_tickets_per_day')
         self.max_tickets_per_day = attributes[:'max_tickets_per_day']
       end
@@ -121,7 +132,6 @@ module DatadogAPIClient::V2
       return false if @max_tickets_per_day.nil?
       return false if @max_tickets_per_day > 500
       return false if @max_tickets_per_day < 1
-      return false if @project_id.nil?
       return false if @target.nil?
       true
     end
@@ -140,16 +150,6 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "max_tickets_per_day", must be greater than or equal to 1.'
       end
       @max_tickets_per_day = max_tickets_per_day
-    end
-
-    # Custom attribute writer method with validation
-    # @param project_id [Object] Object to be assigned
-    # @!visibility private
-    def project_id=(project_id)
-      if project_id.nil?
-        fail ArgumentError, 'invalid value for "project_id", project_id cannot be nil.'
-      end
-      @project_id = project_id
     end
 
     # Custom attribute writer method with validation
@@ -191,6 +191,7 @@ module DatadogAPIClient::V2
           assignee_id == o.assignee_id &&
           auto_disabled_reason == o.auto_disabled_reason &&
           fields == o.fields &&
+          integration_template_id == o.integration_template_id &&
           max_tickets_per_day == o.max_tickets_per_day &&
           project_id == o.project_id &&
           target == o.target &&
@@ -201,7 +202,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [assignee_id, auto_disabled_reason, fields, max_tickets_per_day, project_id, target, additional_properties].hash
+      [assignee_id, auto_disabled_reason, fields, integration_template_id, max_tickets_per_day, project_id, target, additional_properties].hash
     end
   end
 end

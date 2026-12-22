@@ -17,12 +17,13 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The ticketing system to create tickets in. `case_management` is Datadog Work Management, formerly called Case Management.
+  # The ticketing system to create tickets in. `case_management` is Datadog Work Management, formerly called Case Management. `linear` is not available on the Government sites (US1-FED and US2-FED).
   class TicketCreationTarget
     include BaseEnumModel
 
     JIRA = "jira".freeze
     CASE_MANAGEMENT = "case_management".freeze
     LINEAR = "linear".freeze
+    SERVICENOW = "servicenow".freeze
   end
 end

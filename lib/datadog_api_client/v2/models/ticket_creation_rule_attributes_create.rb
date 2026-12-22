@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class TicketCreationRuleAttributesCreate
     include BaseGenericModel
 
-    # The action to take when the ticket creation rule matches a finding.
+    # The action to take when the ticket creation rule matches a finding. The action needs a `project_id`, an `integration_template_id`, or both.
     attr_reader :action
 
     # Whether the ticket creation rule is enabled. If it is omitted, the API saves it as `false` and the rule doesn't apply.
