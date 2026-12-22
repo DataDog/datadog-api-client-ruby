@@ -23,7 +23,13 @@ body = DatadogAPIClient::V2::TimeseriesFormulaQueryRequest.new({
       queries: [
         DatadogAPIClient::V2::MetricsTimeseriesQuery.new({
           data_source: DatadogAPIClient::V2::MetricsDataSource::METRICS,
+          name: "a",
           query: "avg:system.cpu.user{*} by {env}",
+        }),
+        DatadogAPIClient::V2::MetricsTimeseriesQuery.new({
+          data_source: DatadogAPIClient::V2::MetricsDataSource::METRICS,
+          name: "b",
+          query: "avg:system.cpu.system{*} by {env}",
         }),
       ],
       to: 1568923200000,
