@@ -47,6 +47,11 @@ module DatadogAPIClient::V1
     # lower bound. When unset, the monitor alerts on both.
     attr_accessor :model_bounds_override
 
+    # Monitor-specific context and instructions that tell the anomaly alert judge which
+    # patterns or conditions should not trigger alerts. Values longer than
+    # 2,000 bytes are truncated on a UTF-8 character boundary.
+    attr_reader :model_instructions
+
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -58,7 +63,8 @@ module DatadogAPIClient::V1
         :'function' => :'function',
         :'min_lower_bound_size' => :'min_lower_bound_size',
         :'min_upper_bound_size' => :'min_upper_bound_size',
-        :'model_bounds_override' => :'model_bounds_override'
+        :'model_bounds_override' => :'model_bounds_override',
+        :'model_instructions' => :'model_instructions'
       }
     end
 
@@ -71,7 +77,8 @@ module DatadogAPIClient::V1
         :'function' => :'MonitorFormulaAndFunctionDataQualityDiffFunction',
         :'min_lower_bound_size' => :'Float',
         :'min_upper_bound_size' => :'Float',
-        :'model_bounds_override' => :'MonitorFormulaAndFunctionDataQualityModelBoundsOverride'
+        :'model_bounds_override' => :'MonitorFormulaAndFunctionDataQualityModelBoundsOverride',
+        :'model_instructions' => :'String'
       }
     end
 
@@ -116,6 +123,10 @@ module DatadogAPIClient::V1
       if attributes.key?(:'model_bounds_override')
         self.model_bounds_override = attributes[:'model_bounds_override']
       end
+
+      if attributes.key?(:'model_instructions')
+        self.model_instructions = attributes[:'model_instructions']
+      end
     end
 
     # Check to see if the all the properties in the model are valid
@@ -124,6 +135,7 @@ module DatadogAPIClient::V1
     def valid?
       return false if !@auto_resolve_days.nil? && @auto_resolve_days > 365
       return false if !@auto_resolve_days.nil? && @auto_resolve_days < 1
+      return false if !@model_instructions.nil? && @model_instructions.to_s.length > 2000
       true
     end
 
@@ -138,6 +150,16 @@ module DatadogAPIClient::V1
         fail ArgumentError, 'invalid value for "auto_resolve_days", must be greater than or equal to 1.'
       end
       @auto_resolve_days = auto_resolve_days
+    end
+
+    # Custom attribute writer method with validation
+    # @param model_instructions [Object] Object to be assigned
+    # @!visibility private
+    def model_instructions=(model_instructions)
+      if !model_instructions.nil? && model_instructions.to_s.length > 2000
+        fail ArgumentError, 'invalid value for "model_instructions", the character length must be smaller than or equal to 2000.'
+      end
+      @model_instructions = model_instructions
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -172,6 +194,7 @@ module DatadogAPIClient::V1
           min_lower_bound_size == o.min_lower_bound_size &&
           min_upper_bound_size == o.min_upper_bound_size &&
           model_bounds_override == o.model_bounds_override &&
+          model_instructions == o.model_instructions &&
           additional_properties == o.additional_properties
     end
 
@@ -179,7 +202,7 @@ module DatadogAPIClient::V1
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [auto_resolve_days, enable_flatline_detection, function, min_lower_bound_size, min_upper_bound_size, model_bounds_override, additional_properties].hash
+      [auto_resolve_days, enable_flatline_detection, function, min_lower_bound_size, min_upper_bound_size, model_bounds_override, model_instructions, additional_properties].hash
     end
   end
 end
