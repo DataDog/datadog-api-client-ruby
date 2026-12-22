@@ -1647,8 +1647,11 @@ module DatadogAPIClient::V1
 
     # Get the list of all Synthetic tests.
     #
-    # Get the list of all Synthetic tests. To use query filters or get monitor-health metadata, use
-    # the Search Synthetic tests with filters endpoint.
+    # Get the list of all Synthetic tests. Set `page_size` and `page_number` to request a bounded page.
+    # To filter tests or retrieve monitor status, use the Search Synthetic tests with filters endpoint.
+    # `total` counts matches before pagination and per-test access filtering. The length of `tests` is the
+    # number of entries returned on the requested page. Access filtering can leave a page short or empty even
+    # when later pages contain tests.
     #
     # @param opts [Hash] the optional parameters
     # @option opts [Integer] :page_size Used for pagination. The number of tests returned in the page.
@@ -1823,14 +1826,15 @@ module DatadogAPIClient::V1
     # Search Synthetic tests with filters.
     #
     # Search for Synthetic tests that match the `text` query. The response includes monitor health, facet counts,
-    # and pagination metadata. `total` can report 10,000 even when more tests match.
-    # Do not treat that value as an exact total. Access restrictions can return fewer tests than `count`, or none.
-    # Increase `start` by `count` for each page.
+    # and pagination metadata. `total` is calculated before access filtering and is capped at 10,000.
+    # To page through results, increase `start` by `count` for each request, even when a page is empty, until
+    # `start` reaches `total`. When `total` is 10,000, more tests might match than `total` reports. Results can
+    # change between requests.
     # In TypeScript, response-level `total` and `facets`, and test-level `monitor_status`
     # (known values: `OK`, `Alert`, `No Data`), are available through `additionalProperties`.
     #
     # @param opts [Hash] the optional parameters
-    # @option opts [String] :text Search query. Space-separated terms are combined with AND. - `status:Alert` or `status:OK`: monitor health. - `state:live` or `state:paused`: whether a test runs. - `type:api`, `type:browser`, or `type:mobile`: test type. - `team:<name>`, `<key>:<value>`, or `tag:<key>:<value>`: tags, for example `team:dashboards env:prod`. - `test_criticality:(high OR very_high)`: tests with high or very high criticality. - Free text, for example `checkout`: test names.  `status:Alert state:live` matches running tests with alerting monitors. Paused tests can remain alerting.
+    # @option opts [String] :text Search query. Space-separated terms are combined with AND. - `status:Alert` or `status:OK`: monitor health. - `state:live` or `state:paused`: whether a test runs. - `type:api`, `type:browser`, or `type:mobile`: test type. - `team:<name>`, `<key>:<value>`, or `tag:<key>:<value>`: tags, for example `team:dashboards env:prod`. - `test_criticality:(high OR very_high)`: tests with high or very high criticality. - `domain:<hostname>`, for example `domain:example.com`: test domain. - Free text, for example `checkout`: test names.  `status:Alert state:live` matches running tests with alerting monitors. Paused tests can remain alerting.
     # @option opts [Boolean] :include_full_config If true, include the full configuration, including assertions and multistep API steps. If false or omitted, `config` contains only a reduced request summary. In TypeScript, multistep steps are in `test.config?.additionalProperties?.steps`.
     # @option opts [Boolean] :facets_only If true, return facet counts with an empty `tests` array and `total` set to 0.
     # @option opts [Integer] :start Zero-based result offset. Increase by `count` for each page, even if fewer tests are returned.
