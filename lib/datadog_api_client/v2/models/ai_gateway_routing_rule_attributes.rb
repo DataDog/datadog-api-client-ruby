@@ -35,6 +35,9 @@ module DatadogAPIClient::V2
     # API omit it, which also means none.
     attr_accessor :fallback_status_codes
 
+    # A route paused with `decision_provider_removed` needs a replacement decision provider. A route paused with `unsupported_ordering` needs a supported routing order. Saving a valid routing configuration resumes the route.
+    attr_accessor :repair_reason
+
     # Stable numeric route identifier used by scoped policies and `ai-gateway-route` restriction policies.
     attr_reader :route_id
 
@@ -54,6 +57,7 @@ module DatadogAPIClient::V2
         :'description' => :'description',
         :'display_name' => :'display_name',
         :'fallback_status_codes' => :'fallback_status_codes',
+        :'repair_reason' => :'repair_reason',
         :'route_id' => :'route_id',
         :'tiers' => :'tiers',
         :'updated_at' => :'updated_at'
@@ -68,6 +72,7 @@ module DatadogAPIClient::V2
         :'description' => :'String',
         :'display_name' => :'String',
         :'fallback_status_codes' => :'Array<AiGatewayRoutingRuleFallbackStatusCode>',
+        :'repair_reason' => :'AiGatewayRoutingRepairReason',
         :'route_id' => :'Integer',
         :'tiers' => :'Array<AiGatewayRoutingRuleTier>',
         :'updated_at' => :'Time'
@@ -108,6 +113,10 @@ module DatadogAPIClient::V2
         if (value = attributes[:'fallback_status_codes']).is_a?(Array)
           self.fallback_status_codes = value
         end
+      end
+
+      if attributes.key?(:'repair_reason')
+        self.repair_reason = attributes[:'repair_reason']
       end
 
       if attributes.key?(:'route_id')
@@ -210,6 +219,7 @@ module DatadogAPIClient::V2
           description == o.description &&
           display_name == o.display_name &&
           fallback_status_codes == o.fallback_status_codes &&
+          repair_reason == o.repair_reason &&
           route_id == o.route_id &&
           tiers == o.tiers &&
           updated_at == o.updated_at &&
@@ -220,7 +230,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [created_at, description, display_name, fallback_status_codes, route_id, tiers, updated_at, additional_properties].hash
+      [created_at, description, display_name, fallback_status_codes, repair_reason, route_id, tiers, updated_at, additional_properties].hash
     end
   end
 end

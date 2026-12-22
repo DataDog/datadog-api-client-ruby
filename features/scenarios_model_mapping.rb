@@ -1440,6 +1440,13 @@ ScenariosModelMappings = {
             "id" => "Integer",
             "body" => "AiGatewayProviderUpdateRequest",
     },
+    "v2.ConfirmAIGatewayProviderDeletion" => {
+            "id" => "Integer",
+            "version" => "String",
+    },
+    "v2.PreviewAIGatewayProviderDeletion" => {
+            "id" => "Integer",
+    },
     "v2.DeleteAIGatewayModelByCanonical" => {
             "provider_id" => "Integer",
             "canonical" => "String",
@@ -1529,6 +1536,13 @@ ScenariosModelMappings = {
     "v2.UpdateAiGatewayRoutingRule" => {
             "slug" => "String",
             "body" => "AiGatewayRoutingRuleReplaceRequest",
+    },
+    "v2.ConfirmAIGatewayRoutingRuleDeletion" => {
+            "slug" => "String",
+            "version" => "String",
+    },
+    "v2.PreviewAIGatewayRoutingRuleDeletion" => {
+            "slug" => "String",
     },
     "v2.GetAiGatewayRoutingRule" => {
             "slug" => "String",

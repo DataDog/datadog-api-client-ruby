@@ -30,6 +30,9 @@ module DatadogAPIClient::V2
     # Viewable decision model, or an empty string.
     attr_reader :model
 
+    # The decision provider was deleted. An editor must select a replacement to resume this route.
+    attr_accessor :needs_provider
+
     # Viewable decision-model provider slug, or an empty string.
     attr_reader :provider
 
@@ -42,6 +45,7 @@ module DatadogAPIClient::V2
         :'confidence_threshold' => :'confidence_threshold',
         :'context' => :'context',
         :'model' => :'model',
+        :'needs_provider' => :'needs_provider',
         :'provider' => :'provider'
       }
     end
@@ -53,6 +57,7 @@ module DatadogAPIClient::V2
         :'confidence_threshold' => :'Float',
         :'context' => :'String',
         :'model' => :'String',
+        :'needs_provider' => :'Boolean',
         :'provider' => :'String'
       }
     end
@@ -85,6 +90,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'model')
         self.model = attributes[:'model']
+      end
+
+      if attributes.key?(:'needs_provider')
+        self.needs_provider = attributes[:'needs_provider']
       end
 
       if attributes.key?(:'provider')
@@ -161,6 +170,7 @@ module DatadogAPIClient::V2
           confidence_threshold == o.confidence_threshold &&
           context == o.context &&
           model == o.model &&
+          needs_provider == o.needs_provider &&
           provider == o.provider &&
           additional_properties == o.additional_properties
     end
@@ -169,7 +179,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [confidence_threshold, context, model, provider, additional_properties].hash
+      [confidence_threshold, context, model, needs_provider, provider, additional_properties].hash
     end
   end
 end
