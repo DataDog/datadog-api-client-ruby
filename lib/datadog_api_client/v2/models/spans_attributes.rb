@@ -41,6 +41,9 @@ module DatadogAPIClient::V2
     # The reason why the span was ingested.
     attr_accessor :ingestion_reason
 
+    # The operation name of the span.
+    attr_accessor :operation_name
+
     # Id of the span that's parent of this span.
     attr_accessor :parent_id
 
@@ -67,6 +70,9 @@ module DatadogAPIClient::V2
     # Start timestamp of your span.
     attr_accessor :start_timestamp
 
+    # The status of the span (`ok` or `error`).
+    attr_accessor :status
+
     # Array of tags associated with your span.
     attr_accessor :tags
 
@@ -89,6 +95,7 @@ module DatadogAPIClient::V2
         :'env' => :'env',
         :'host' => :'host',
         :'ingestion_reason' => :'ingestion_reason',
+        :'operation_name' => :'operation_name',
         :'parent_id' => :'parent_id',
         :'resource_hash' => :'resource_hash',
         :'resource_name' => :'resource_name',
@@ -97,6 +104,7 @@ module DatadogAPIClient::V2
         :'single_span' => :'single_span',
         :'span_id' => :'span_id',
         :'start_timestamp' => :'start_timestamp',
+        :'status' => :'status',
         :'tags' => :'tags',
         :'trace_id' => :'trace_id',
         :'type' => :'type'
@@ -113,6 +121,7 @@ module DatadogAPIClient::V2
         :'env' => :'String',
         :'host' => :'String',
         :'ingestion_reason' => :'String',
+        :'operation_name' => :'String',
         :'parent_id' => :'String',
         :'resource_hash' => :'String',
         :'resource_name' => :'String',
@@ -121,6 +130,7 @@ module DatadogAPIClient::V2
         :'single_span' => :'Boolean',
         :'span_id' => :'String',
         :'start_timestamp' => :'Time',
+        :'status' => :'String',
         :'tags' => :'Array<String>',
         :'trace_id' => :'String',
         :'type' => :'String'
@@ -169,6 +179,10 @@ module DatadogAPIClient::V2
         self.ingestion_reason = attributes[:'ingestion_reason']
       end
 
+      if attributes.key?(:'operation_name')
+        self.operation_name = attributes[:'operation_name']
+      end
+
       if attributes.key?(:'parent_id')
         self.parent_id = attributes[:'parent_id']
       end
@@ -199,6 +213,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'start_timestamp')
         self.start_timestamp = attributes[:'start_timestamp']
+      end
+
+      if attributes.key?(:'status')
+        self.status = attributes[:'status']
       end
 
       if attributes.key?(:'tags')
@@ -248,6 +266,7 @@ module DatadogAPIClient::V2
           env == o.env &&
           host == o.host &&
           ingestion_reason == o.ingestion_reason &&
+          operation_name == o.operation_name &&
           parent_id == o.parent_id &&
           resource_hash == o.resource_hash &&
           resource_name == o.resource_name &&
@@ -256,6 +275,7 @@ module DatadogAPIClient::V2
           single_span == o.single_span &&
           span_id == o.span_id &&
           start_timestamp == o.start_timestamp &&
+          status == o.status &&
           tags == o.tags &&
           trace_id == o.trace_id &&
           type == o.type &&
@@ -266,7 +286,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [attributes, custom, end_timestamp, env, host, ingestion_reason, parent_id, resource_hash, resource_name, retained_by, service, single_span, span_id, start_timestamp, tags, trace_id, type, additional_properties].hash
+      [attributes, custom, end_timestamp, env, host, ingestion_reason, operation_name, parent_id, resource_hash, resource_name, retained_by, service, single_span, span_id, start_timestamp, status, tags, trace_id, type, additional_properties].hash
     end
   end
 end
