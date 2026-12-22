@@ -5799,6 +5799,7 @@ ScenariosModelMappings = {
     "v2.ListTagConfigurations" => {
             "filter_configured" => "Boolean",
             "filter_is_configurable" => "Boolean",
+            "filter_is_custom" => "Boolean",
             "filter_tags_configured" => "String",
             "filter_metric_type" => "MetricTagConfigurationMetricTypeCategory",
             "filter_include_percentiles" => "Boolean",
