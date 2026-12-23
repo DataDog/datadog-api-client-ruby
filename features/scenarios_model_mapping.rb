@@ -3463,6 +3463,18 @@ ScenariosModelMappings = {
             "page_size" => "Integer",
             "page_cursor" => "String",
     },
+    "v2.ListDeploymentGateEvaluationFeedback" => {
+            "id" => "UUID",
+    },
+    "v2.CreateDeploymentGateEvaluationFeedback" => {
+            "id" => "UUID",
+            "body" => "CreateDeploymentGateEvaluationFeedbackRequest",
+    },
+    "v2.UpdateDeploymentGateEvaluationFeedback" => {
+            "id" => "UUID",
+            "feedback_id" => "UUID",
+            "body" => "UpdateDeploymentGateEvaluationFeedbackRequest",
+    },
     "v2.GetDeploymentGateRules" => {
             "gate_id" => "String",
     },
@@ -3492,6 +3504,11 @@ ScenariosModelMappings = {
     "v2.UpdateDeploymentGate" => {
             "id" => "String",
             "body" => "UpdateDeploymentGateParams",
+    },
+    "v2.ListDeploymentGateFeedback" => {
+            "id" => "UUID",
+            "page_size" => "Integer",
+            "page_cursor" => "String",
     },
     "v2.TriggerDeploymentGatesEvaluation" => {
             "body" => "DeploymentGatesEvaluationRequest",
