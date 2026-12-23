@@ -8,16 +8,16 @@ api_instance = DatadogAPIClient::V2::AgentObservabilityAPI.new
 
 body = DatadogAPIClient::V2::LLMObsCreatePromptRequest.new({
   data: DatadogAPIClient::V2::LLMObsCreatePromptData.new({
+    type: DatadogAPIClient::V2::LLMObsPromptType::PROMPT_TEMPLATES,
     attributes: DatadogAPIClient::V2::LLMObsCreatePromptDataAttributes.new({
+      prompt_id: "customer-support-assistant",
+      template: "You are a helpful assistant for {{audience}}.",
       config: DatadogAPIClient::V2::LLMObsPromptConfig.new({}),
-      env_ids: [],
       labels: [
         DatadogAPIClient::V2::LLMObsPromptVersionLabel::PRODUCTION,
       ],
-      prompt_id: "customer-support-assistant",
-      template: "You are a helpful assistant for .",
+      env_ids: [],
     }),
-    type: DatadogAPIClient::V2::LLMObsPromptType::PROMPT_TEMPLATES,
   }),
 })
 p api_instance.create_llm_obs_prompt(body)

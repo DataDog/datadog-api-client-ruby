@@ -9,6 +9,7 @@ api_instance = DatadogAPIClient::V2::TimeseriesAnomalyInvestigationsAPI.new
 
 body = DatadogAPIClient::V2::TimeseriesAnomalyInvestigationRequest.new({
   data: DatadogAPIClient::V2::TimeseriesAnomalyInvestigationRequestData.new({
+    type: DatadogAPIClient::V2::TimeseriesAnomalyInvestigationType::TIMESERIES_ANOMALY_INVESTIGATION,
     attributes: DatadogAPIClient::V2::TimeseriesAnomalyInvestigationRequestAttributes.new({
       requests: [
         DatadogAPIClient::V2::TimeseriesAnomalyInvestigationTimeseriesRequest.new({
@@ -18,6 +19,7 @@ body = DatadogAPIClient::V2::TimeseriesAnomalyInvestigationRequest.new({
             }),
           ],
           from: 1754406000000,
+          to: 1754423940000,
           queries: [
             DatadogAPIClient::V2::TimeseriesAnomalyInvestigationMetricQuery.new({
               data_source: DatadogAPIClient::V2::TimeseriesAnomalyInvestigationDataSource::METRICS,
@@ -25,11 +27,9 @@ body = DatadogAPIClient::V2::TimeseriesAnomalyInvestigationRequest.new({
               query: "avg:system.cpu.user{env:prod} by {service}",
             }),
           ],
-          to: 1754423940000,
         }),
       ],
     }),
-    type: DatadogAPIClient::V2::TimeseriesAnomalyInvestigationType::TIMESERIES_ANOMALY_INVESTIGATION,
   }),
 })
 p api_instance.create_timeseries_anomaly_investigation(body)
