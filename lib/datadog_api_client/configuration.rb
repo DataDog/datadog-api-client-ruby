@@ -455,8 +455,6 @@ module DatadogAPIClient
             "v2.update_dataset": false,
             "v2.add_error_tracking_issue_team_owner": false,
             "v2.get_error_tracking_ingestion_summary": false,
-            "v2.get_error_tracking_issue_impacted_accounts": false,
-            "v2.get_error_tracking_issue_impacted_users": false,
             "v2.get_issue_impact": false,
             "v2.list_error_tracking_skip_reasons": false,
             "v2.remove_error_tracking_issue_team_owner": false,

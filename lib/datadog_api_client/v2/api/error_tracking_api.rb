@@ -278,12 +278,6 @@ module DatadogAPIClient::V2
     # @option opts [Integer] :page_size Maximum number of most affected entries to list. Entries of the requested segments can be listed in addition: see `accounts` and `users` in the response.
     # @return [Array<(IssueImpactedAccountsResponse, Integer, Hash)>] IssueImpactedAccountsResponse data, response status code and response headers
     def get_error_tracking_issue_impacted_accounts_with_http_info(issue_id, filter_from, filter_to, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.get_error_tracking_issue_impacted_accounts".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_error_tracking_issue_impacted_accounts")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_error_tracking_issue_impacted_accounts"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ErrorTrackingAPI.get_error_tracking_issue_impacted_accounts ...'
@@ -390,12 +384,6 @@ module DatadogAPIClient::V2
     # @option opts [Integer] :page_size Maximum number of most affected entries to list. Entries of the requested segments can be listed in addition: see `accounts` and `users` in the response.
     # @return [Array<(IssueImpactedUsersResponse, Integer, Hash)>] IssueImpactedUsersResponse data, response status code and response headers
     def get_error_tracking_issue_impacted_users_with_http_info(issue_id, filter_from, filter_to, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.get_error_tracking_issue_impacted_users".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_error_tracking_issue_impacted_users")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_error_tracking_issue_impacted_users"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ErrorTrackingAPI.get_error_tracking_issue_impacted_users ...'
