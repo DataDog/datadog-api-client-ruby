@@ -5963,6 +5963,16 @@ ScenariosModelMappings = {
             "filter_pct" => "Boolean",
             "filter_timespan_h" => "Integer",
     },
+    "v2.DeleteMetricPercentileAggregations" => {
+            "metric_name" => "String",
+    },
+    "v2.GetMetricPercentileAggregations" => {
+            "metric_name" => "String",
+    },
+    "v2.UpdateMetricPercentileAggregations" => {
+            "metric_name" => "String",
+            "body" => "MetricPercentileAggregationRequest",
+    },
     "v2.GetMetricTagCardinalityDetails" => {
             "metric_name" => "String",
     },
