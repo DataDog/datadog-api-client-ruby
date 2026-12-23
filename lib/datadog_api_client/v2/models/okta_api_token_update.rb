@@ -21,10 +21,10 @@ module DatadogAPIClient::V2
   class OktaAPITokenUpdate
     include BaseGenericModel
 
-    # The `OktaAPITokenUpdate` `api_token`.
+    # Your [Okta API token](https://developer.okta.com/docs/guides/create-an-api-token/main/). Note: don't provide the `SSWS ` prefix.
     attr_accessor :api_token
 
-    # The `OktaAPITokenUpdate` `domain`.
+    # [Locate the domain](https://developer.okta.com/docs/guides/find-your-domain/main/) associated with your Okta organization (e.g., `example.okta.com`)
     attr_accessor :domain
 
     # The definition of the `OktaAPIToken` object.
