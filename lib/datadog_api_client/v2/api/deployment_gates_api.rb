@@ -92,6 +92,89 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Create deployment gate evaluation feedback.
+    #
+    # @see #create_deployment_gate_evaluation_feedback_with_http_info
+    def create_deployment_gate_evaluation_feedback(id, body, opts = {})
+      data, _status_code, _headers = create_deployment_gate_evaluation_feedback_with_http_info(id, body, opts)
+      data
+    end
+
+    # Create deployment gate evaluation feedback.
+    #
+    # Submit feedback (a verdict and an optional comment) on a finished deployment gate evaluation or one of its rule evaluations.
+    # Omit `rule_evaluation_id` for gate-level feedback. For per-rule feedback, provide the UUID of a rule evaluation that belongs to `{id}`.
+    #
+    # Feedback can be submitted only on passed or failed evaluations that are still within retention. Expired or missing evaluations return `404 Not Found`.
+    #
+    # Each user may submit at most one feedback record per target (gate evaluation or rule evaluation). If feedback already exists for that target, the endpoint returns `409 Conflict`. Use the feedback UUID in `errors[0].meta.existing_id` to update the existing record instead.
+    #
+    # @param id [UUID] Deployment gate evaluation UUID.
+    # @param body [CreateDeploymentGateEvaluationFeedbackRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(DeploymentGateFeedbackResponse, Integer, Hash)>] DeploymentGateFeedbackResponse data, response status code and response headers
+    def create_deployment_gate_evaluation_feedback_with_http_info(id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.create_deployment_gate_evaluation_feedback".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_deployment_gate_evaluation_feedback")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_deployment_gate_evaluation_feedback"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DeploymentGatesAPI.create_deployment_gate_evaluation_feedback ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling DeploymentGatesAPI.create_deployment_gate_evaluation_feedback"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling DeploymentGatesAPI.create_deployment_gate_evaluation_feedback"
+      end
+      # resource path
+      local_var_path = '/api/v2/deployment_gates/evaluations/{id}/feedback'.sub('{id}', CGI.escape(id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeploymentGateFeedbackResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :create_deployment_gate_evaluation_feedback,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DeploymentGatesAPI#create_deployment_gate_evaluation_feedback\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create deployment rule.
     #
     # @see #create_deployment_rule_with_http_info
@@ -568,6 +651,78 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # List deployment gate evaluation feedback.
+    #
+    # @see #list_deployment_gate_evaluation_feedback_with_http_info
+    def list_deployment_gate_evaluation_feedback(id, opts = {})
+      data, _status_code, _headers = list_deployment_gate_evaluation_feedback_with_http_info(id, opts)
+      data
+    end
+
+    # List deployment gate evaluation feedback.
+    #
+    # Returns all feedback records (both gate-level and per-rule) submitted for a specific deployment gate evaluation.
+    # Each record includes `is_own`, which indicates whether the authenticated user authored that feedback.
+    #
+    # @param id [UUID] Deployment gate evaluation UUID.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(DeploymentGateEvaluationFeedbackListResponse, Integer, Hash)>] DeploymentGateEvaluationFeedbackListResponse data, response status code and response headers
+    def list_deployment_gate_evaluation_feedback_with_http_info(id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_deployment_gate_evaluation_feedback".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_deployment_gate_evaluation_feedback")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_deployment_gate_evaluation_feedback"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DeploymentGatesAPI.list_deployment_gate_evaluation_feedback ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling DeploymentGatesAPI.list_deployment_gate_evaluation_feedback"
+      end
+      # resource path
+      local_var_path = '/api/v2/deployment_gates/evaluations/{id}/feedback'.sub('{id}', CGI.escape(id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeploymentGateEvaluationFeedbackListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_deployment_gate_evaluation_feedback,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DeploymentGatesAPI#list_deployment_gate_evaluation_feedback\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List deployment gate evaluations.
     #
     # @see #list_deployment_gate_evaluations_with_http_info
@@ -674,6 +829,109 @@ module DatadogAPIClient::V2
         @api_client.set_attribute_from_path(api_version, opts, "page_size", Integer, page_size)
         while true do
             response = list_deployment_gate_evaluations(opts)
+            @api_client.get_attribute_from_path(response, "data").each { |item| yield(item) }
+            if @api_client.get_attribute_from_path(response, "data").length == 0
+              break
+            end
+            @api_client.set_attribute_from_path(api_version, opts, "page_cursor", String, @api_client.get_attribute_from_path(response, "meta.page.next_cursor"))
+        end
+    end
+
+    # List deployment gate feedback.
+    #
+    # @see #list_deployment_gate_feedback_with_http_info
+    def list_deployment_gate_feedback(id, opts = {})
+      data, _status_code, _headers = list_deployment_gate_feedback_with_http_info(id, opts)
+      data
+    end
+
+    # List deployment gate feedback.
+    #
+    # Returns a cursor-paginated list of feedback records across evaluations for a configured deployment gate.
+    # Use `page[cursor]` and `page[size]` query parameters to paginate through results.
+    #
+    # @param id [UUID] Configured deployment gate UUID.
+    # @param opts [Hash] the optional parameters
+    # @option opts [Integer] :page_size Maximum number of feedback records returned per page.
+    # @option opts [String] :page_cursor Opaque cursor returned in `meta.page.next_cursor` by the previous page. Invalid cursors return `400 Bad Request`.
+    # @return [Array<(DeploymentGateFeedbackListResponse, Integer, Hash)>] DeploymentGateFeedbackListResponse data, response status code and response headers
+    def list_deployment_gate_feedback_with_http_info(id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_deployment_gate_feedback".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_deployment_gate_feedback")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_deployment_gate_feedback"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DeploymentGatesAPI.list_deployment_gate_feedback ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling DeploymentGatesAPI.list_deployment_gate_feedback"
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_size'].nil? && opts[:'page_size'] > 200
+        fail ArgumentError, 'invalid value for "opts[:"page_size"]" when calling DeploymentGatesAPI.list_deployment_gate_feedback, must be smaller than or equal to 200.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_size'].nil? && opts[:'page_size'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page_size"]" when calling DeploymentGatesAPI.list_deployment_gate_feedback, must be greater than or equal to 1.'
+      end
+      # resource path
+      local_var_path = '/api/v2/deployment_gates/{id}/feedback'.sub('{id}', CGI.escape(id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'page[size]'] = opts[:'page_size'] if !opts[:'page_size'].nil?
+      query_params[:'page[cursor]'] = opts[:'page_cursor'] if !opts[:'page_cursor'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeploymentGateFeedbackListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_deployment_gate_feedback,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DeploymentGatesAPI#list_deployment_gate_feedback\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List deployment gate feedback.
+    #
+    # Provide a paginated version of {#list_deployment_gate_feedback}, returning all items.
+    #
+    # To use it you need to use a block: list_deployment_gate_feedback_with_pagination { |item| p item }
+    #
+    # @yield [DeploymentGateFeedbackData] Paginated items
+    def list_deployment_gate_feedback_with_pagination(id, opts = {})
+        api_version = "V2"
+        page_size = @api_client.get_attribute_from_path(opts, "page_size", 50)
+        @api_client.set_attribute_from_path(api_version, opts, "page_size", Integer, page_size)
+        while true do
+            response = list_deployment_gate_feedback(id, opts)
             @api_client.get_attribute_from_path(response, "data").each { |item| yield(item) }
             if @api_client.get_attribute_from_path(response, "data").length == 0
               break
@@ -1029,6 +1287,92 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: DeploymentGatesAPI#update_deployment_gate\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update deployment gate evaluation feedback.
+    #
+    # @see #update_deployment_gate_evaluation_feedback_with_http_info
+    def update_deployment_gate_evaluation_feedback(id, feedback_id, body, opts = {})
+      data, _status_code, _headers = update_deployment_gate_evaluation_feedback_with_http_info(id, feedback_id, body, opts)
+      data
+    end
+
+    # Update deployment gate evaluation feedback.
+    #
+    # Update an existing deployment gate evaluation feedback record authored by the authenticated user.
+    # Provide at least one of `verdict` (or legacy `feedback`) or `comment`.
+    # Omitting `comment` (or passing `null`) preserves the existing comment; passing an empty string clears it.
+    # Returns `403 Forbidden` if the feedback was authored by a different user.
+    #
+    # @param id [UUID] Deployment gate evaluation UUID.
+    # @param feedback_id [UUID] Deployment gate feedback UUID to update.
+    # @param body [UpdateDeploymentGateEvaluationFeedbackRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(DeploymentGateFeedbackResponse, Integer, Hash)>] DeploymentGateFeedbackResponse data, response status code and response headers
+    def update_deployment_gate_evaluation_feedback_with_http_info(id, feedback_id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_deployment_gate_evaluation_feedback".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_deployment_gate_evaluation_feedback")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_deployment_gate_evaluation_feedback"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DeploymentGatesAPI.update_deployment_gate_evaluation_feedback ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling DeploymentGatesAPI.update_deployment_gate_evaluation_feedback"
+      end
+      # verify the required parameter 'feedback_id' is set
+      if @api_client.config.client_side_validation && feedback_id.nil?
+        fail ArgumentError, "Missing the required parameter 'feedback_id' when calling DeploymentGatesAPI.update_deployment_gate_evaluation_feedback"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling DeploymentGatesAPI.update_deployment_gate_evaluation_feedback"
+      end
+      # resource path
+      local_var_path = '/api/v2/deployment_gates/evaluations/{id}/feedback/{feedback_id}'.sub('{id}', CGI.escape(id.to_s).gsub('%2F', '/')).sub('{feedback_id}', CGI.escape(feedback_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeploymentGateFeedbackResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_deployment_gate_evaluation_feedback,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DeploymentGatesAPI#update_deployment_gate_evaluation_feedback\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
