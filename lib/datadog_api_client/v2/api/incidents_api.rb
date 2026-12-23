@@ -1246,6 +1246,7 @@ module DatadogAPIClient::V2
     # @param incident_id [String] The UUID of the incident.
     # @param body [IncidentTodoCreateRequest] Incident todo payload.
     # @param opts [Hash] the optional parameters
+    # @option opts [IncidentTodoExpectedFollowUpMode] :expected_follow_up_mode Set to `legacy` to write the todo only if the incident's organization still uses legacy follow-ups. If the organization uses external follow-ups, the request returns a `409` error.
     # @return [Array<(IncidentTodoResponse, Integer, Hash)>] IncidentTodoResponse data, response status code and response headers
     def create_incident_todo_with_http_info(incident_id, body, opts = {})
       unstable_enabled = @api_client.config.unstable_operations["v2.create_incident_todo".to_sym]
@@ -1262,6 +1263,10 @@ module DatadogAPIClient::V2
       if @api_client.config.client_side_validation && incident_id.nil?
         fail ArgumentError, "Missing the required parameter 'incident_id' when calling IncidentsAPI.create_incident_todo"
       end
+      allowable_values = ['legacy']
+      if @api_client.config.client_side_validation && opts[:'expected_follow_up_mode'] && !allowable_values.include?(opts[:'expected_follow_up_mode'])
+        fail ArgumentError, "invalid value for \"expected_follow_up_mode\", must be one of #{allowable_values}"
+      end
       # verify the required parameter 'body' is set
       if @api_client.config.client_side_validation && body.nil?
         fail ArgumentError, "Missing the required parameter 'body' when calling IncidentsAPI.create_incident_todo"
@@ -1271,6 +1276,7 @@ module DatadogAPIClient::V2
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'expected_follow_up_mode'] = opts[:'expected_follow_up_mode'] if !opts[:'expected_follow_up_mode'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -3014,6 +3020,7 @@ module DatadogAPIClient::V2
     # @param incident_id [String] The UUID of the incident.
     # @param opts [Hash] the optional parameters
     # @option opts [Array<IncidentRelatedObject>] :include Specifies which types of related objects should be included in the response.
+    # @option opts [Boolean] :include_follow_up_mode Include the incident organization's follow-up mode in `meta.follow_up_mode` when available.
     # @return [Array<(IncidentResponse, Integer, Hash)>] IncidentResponse data, response status code and response headers
     def get_incident_with_http_info(incident_id, opts = {})
       unstable_enabled = @api_client.config.unstable_operations["v2.get_incident".to_sym]
@@ -3036,6 +3043,7 @@ module DatadogAPIClient::V2
       # query parameters
       query_params = opts[:query_params] || {}
       query_params[:'include'] = @api_client.build_collection_param(opts[:'include'], :csv) if !opts[:'include'].nil?
+      query_params[:'include_follow_up_mode'] = opts[:'include_follow_up_mode'] if !opts[:'include_follow_up_mode'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -6574,6 +6582,9 @@ module DatadogAPIClient::V2
     # @param todo_id [String] The UUID of the incident todo.
     # @param body [IncidentTodoPatchRequest] Incident todo payload.
     # @param opts [Hash] the optional parameters
+    # @option opts [IncidentTodoExpectedFollowUpMode] :expected_follow_up_mode Set to `legacy` to write the todo only if the incident's organization still uses legacy follow-ups. If the organization uses external follow-ups, the request returns a `409` error.
+    # @option opts [String] :update_fields Comma-separated fields to update. Supported fields are `content`, `assignees`, `completed`, and `due_date`. Other request body fields keep their current values.
+    # @option opts [Boolean] :preserve_completion_time Keep an existing completion timestamp when the request supplies a timestamp. A null completion value still reopens the todo.
     # @return [Array<(IncidentTodoResponse, Integer, Hash)>] IncidentTodoResponse data, response status code and response headers
     def update_incident_todo_with_http_info(incident_id, todo_id, body, opts = {})
       unstable_enabled = @api_client.config.unstable_operations["v2.update_incident_todo".to_sym]
@@ -6594,6 +6605,10 @@ module DatadogAPIClient::V2
       if @api_client.config.client_side_validation && todo_id.nil?
         fail ArgumentError, "Missing the required parameter 'todo_id' when calling IncidentsAPI.update_incident_todo"
       end
+      allowable_values = ['legacy']
+      if @api_client.config.client_side_validation && opts[:'expected_follow_up_mode'] && !allowable_values.include?(opts[:'expected_follow_up_mode'])
+        fail ArgumentError, "invalid value for \"expected_follow_up_mode\", must be one of #{allowable_values}"
+      end
       # verify the required parameter 'body' is set
       if @api_client.config.client_side_validation && body.nil?
         fail ArgumentError, "Missing the required parameter 'body' when calling IncidentsAPI.update_incident_todo"
@@ -6603,6 +6618,9 @@ module DatadogAPIClient::V2
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'expected_follow_up_mode'] = opts[:'expected_follow_up_mode'] if !opts[:'expected_follow_up_mode'].nil?
+      query_params[:'update_fields'] = opts[:'update_fields'] if !opts[:'update_fields'].nil?
+      query_params[:'preserve_completion_time'] = opts[:'preserve_completion_time'] if !opts[:'preserve_completion_time'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

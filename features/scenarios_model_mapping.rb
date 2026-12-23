@@ -4674,6 +4674,7 @@ ScenariosModelMappings = {
     "v2.GetIncident" => {
             "incident_id" => "String",
             "include" => "Array<IncidentRelatedObject>",
+            "include_follow_up_mode" => "Boolean",
     },
     "v2.UpdateIncident" => {
             "incident_id" => "String",
@@ -4771,6 +4772,7 @@ ScenariosModelMappings = {
     },
     "v2.CreateIncidentTodo" => {
             "incident_id" => "String",
+            "expected_follow_up_mode" => "IncidentTodoExpectedFollowUpMode",
             "body" => "IncidentTodoCreateRequest",
     },
     "v2.DeleteIncidentTodo" => {
@@ -4784,6 +4786,9 @@ ScenariosModelMappings = {
     "v2.UpdateIncidentTodo" => {
             "incident_id" => "String",
             "todo_id" => "String",
+            "expected_follow_up_mode" => "IncidentTodoExpectedFollowUpMode",
+            "update_fields" => "String",
+            "preserve_completion_time" => "Boolean",
             "body" => "IncidentTodoPatchRequest",
     },
     "v2.ListIncidentResponders" => {
