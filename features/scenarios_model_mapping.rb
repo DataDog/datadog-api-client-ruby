@@ -2217,6 +2217,13 @@ ScenariosModelMappings = {
     "v2.CreateIoCTriageState" => {
             "body" => "IoCTriageWriteRequest",
     },
+    "v2.ListMutedIndicators" => {
+            "limit" => "Integer",
+            "offset" => "Integer",
+            "query" => "String",
+            "sort" => "MutedIndicatorSortField",
+            "order" => "MutedIndicatorSortOrder",
+    },
     "v2.CreateSignalNotificationRule" => {
             "body" => "CreateNotificationRuleParameters",
     },

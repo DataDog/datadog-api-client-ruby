@@ -358,6 +358,7 @@ module DatadogAPIClient
             "v2.list_historical_jobs": false,
             "v2.list_indicators_of_compromise": false,
             "v2.list_multiple_rulesets": false,
+            "v2.list_muted_indicators": false,
             "v2.list_sample_log_generation_subscriptions": false,
             "v2.list_scanned_assets_metadata": false,
             "v2.list_security_findings_notification_rules": false,
