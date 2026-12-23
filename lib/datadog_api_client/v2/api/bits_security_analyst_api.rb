@@ -536,6 +536,71 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Get a Bits Security Analyst detection rule.
+    #
+    # @see #get_security_agent_detection_rule_with_http_info
+    def get_security_agent_detection_rule(rule_id, opts = {})
+      data, _status_code, _headers = get_security_agent_detection_rule_with_http_info(rule_id, opts)
+      data
+    end
+
+    # Get a Bits Security Analyst detection rule.
+    #
+    # Get whether Bits Security Analyst is turned on for a detection rule, and whether the rule is eligible.
+    #
+    # @param rule_id [String] The ID of the detection rule, as the Detection Rules API returns it. A default rule's `defaultRuleId`, when it differs from the rule's ID, returns `400`. An ID that matches no rule in the list returns `404`.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentDetectionRuleResponse, Integer, Hash)>] SecurityAgentDetectionRuleResponse data, response status code and response headers
+    def get_security_agent_detection_rule_with_http_info(rule_id, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.get_security_agent_detection_rule ...'
+      end
+      # verify the required parameter 'rule_id' is set
+      if @api_client.config.client_side_validation && rule_id.nil?
+        fail ArgumentError, "Missing the required parameter 'rule_id' when calling BitsSecurityAnalystAPI.get_security_agent_detection_rule"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/security_agent/detection_rules/{rule_id}'.sub('{rule_id}', CGI.escape(rule_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentDetectionRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_security_agent_detection_rule,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#get_security_agent_detection_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get the global knowledge.
     #
     # @see #get_security_agent_global_knowledge_with_http_info
@@ -862,6 +927,82 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#get_security_agent_skill\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List Bits Security Analyst detection rules.
+    #
+    # @see #list_security_agent_detection_rules_with_http_info
+    def list_security_agent_detection_rules(opts = {})
+      data, _status_code, _headers = list_security_agent_detection_rules_with_http_info(opts)
+      data
+    end
+
+    # List Bits Security Analyst detection rules.
+    #
+    # List the detection rules shown in the Rules section of the Bits Security Analyst settings, with whether
+    # each rule is eligible and whether Bits Security Analyst is turned on for it. The list holds the
+    # organization's Cloud SIEM detection rules, and its Workload Protection rules where Bits Security Analyst
+    # covers Workload Protection.
+    #
+    # @param opts [Hash] the optional parameters
+    # @option opts [Integer] :page_number Page number, starting at 1.
+    # @option opts [Integer] :page_size Number of rules per page, at most 100. Larger values return `400`.
+    # @return [Array<(SecurityAgentDetectionRuleListResponse, Integer, Hash)>] SecurityAgentDetectionRuleListResponse data, response status code and response headers
+    def list_security_agent_detection_rules_with_http_info(opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.list_security_agent_detection_rules ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_number'].nil? && opts[:'page_number'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page_number"]" when calling BitsSecurityAnalystAPI.list_security_agent_detection_rules, must be greater than or equal to 1.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_size'].nil? && opts[:'page_size'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"page_size"]" when calling BitsSecurityAnalystAPI.list_security_agent_detection_rules, must be smaller than or equal to 100.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_size'].nil? && opts[:'page_size'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page_size"]" when calling BitsSecurityAnalystAPI.list_security_agent_detection_rules, must be greater than or equal to 1.'
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/security_agent/detection_rules'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'page[number]'] = opts[:'page_number'] if !opts[:'page_number'].nil?
+      query_params[:'page[size]'] = opts[:'page_size'] if !opts[:'page_size'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentDetectionRuleListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_security_agent_detection_rules,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#list_security_agent_detection_rules\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1225,6 +1366,79 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#remove_security_agent_outreach_policy_domain\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update a Bits Security Analyst detection rule.
+    #
+    # @see #update_security_agent_detection_rule_with_http_info
+    def update_security_agent_detection_rule(rule_id, body, opts = {})
+      data, _status_code, _headers = update_security_agent_detection_rule_with_http_info(rule_id, body, opts)
+      data
+    end
+
+    # Update a Bits Security Analyst detection rule.
+    #
+    # Turn Bits Security Analyst on or off for a detection rule, like the rule's toggle in the Rules section of
+    # the Bits Security Analyst settings. The value sent is stored as the rule's toggle.
+    #
+    # @param rule_id [String] The ID of the detection rule, as the Detection Rules API returns it. A default rule's `defaultRuleId`, when it differs from the rule's ID, returns `400`. An ID that matches no rule in the list returns `404`.
+    # @param body [SecurityAgentDetectionRuleUpdateRequest] The new setting.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentDetectionRuleResponse, Integer, Hash)>] SecurityAgentDetectionRuleResponse data, response status code and response headers
+    def update_security_agent_detection_rule_with_http_info(rule_id, body, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.update_security_agent_detection_rule ...'
+      end
+      # verify the required parameter 'rule_id' is set
+      if @api_client.config.client_side_validation && rule_id.nil?
+        fail ArgumentError, "Missing the required parameter 'rule_id' when calling BitsSecurityAnalystAPI.update_security_agent_detection_rule"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling BitsSecurityAnalystAPI.update_security_agent_detection_rule"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/security_agent/detection_rules/{rule_id}'.sub('{rule_id}', CGI.escape(rule_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentDetectionRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_security_agent_detection_rule,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#update_security_agent_detection_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

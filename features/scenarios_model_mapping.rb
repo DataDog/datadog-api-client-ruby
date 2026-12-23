@@ -7540,6 +7540,17 @@ ScenariosModelMappings = {
             "content_encoding" => "STIXContentEncoding",
             "body" => "STIXBundleRequest",
     },
+    "v2.ListSecurityAgentDetectionRules" => {
+            "page_number" => "Integer",
+            "page_size" => "Integer",
+    },
+    "v2.GetSecurityAgentDetectionRule" => {
+            "rule_id" => "String",
+    },
+    "v2.UpdateSecurityAgentDetectionRule" => {
+            "rule_id" => "String",
+            "body" => "SecurityAgentDetectionRuleUpdateRequest",
+    },
     "v2.UpdateSecurityAgentGlobalKnowledge" => {
             "body" => "SecurityAgentGlobalKnowledgeUpdateRequest",
     },
