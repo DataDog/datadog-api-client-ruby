@@ -24,7 +24,7 @@ module DatadogAPIClient::V2
     # Data object for a Jira issue template
     attr_reader :data
 
-    # Array of Jira account data objects
+    # Array of Jira account references included in the response
     attr_accessor :included
 
     attr_accessor :additional_properties
@@ -43,7 +43,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'data' => :'JiraIssueTemplateData',
-        :'included' => :'Array<JiraAccountData>'
+        :'included' => :'Array<JiraAccountReference>'
       }
     end
 
