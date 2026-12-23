@@ -25,6 +25,10 @@ module DatadogAPIClient::V1
   class SyntheticsListTestsResponse
     include BaseGenericModel
 
+    # Metadata for paginated responses from the Get the list of all Synthetic tests endpoint.
+    # The Search Synthetic tests with filters endpoint does not return this metadata.
+    attr_accessor :meta
+
     # Array of Synthetic tests configuration.
     attr_accessor :tests
 
@@ -34,6 +38,7 @@ module DatadogAPIClient::V1
     # @!visibility private
     def self.attribute_map
       {
+        :'meta' => :'meta',
         :'tests' => :'tests'
       }
     end
@@ -42,6 +47,7 @@ module DatadogAPIClient::V1
     # @!visibility private
     def self.openapi_types
       {
+        :'meta' => :'SyntheticsListTestsResponseMeta',
         :'tests' => :'Array<SyntheticsTestDetailsWithoutSteps>'
       }
     end
@@ -63,6 +69,10 @@ module DatadogAPIClient::V1
           h[k.to_sym] = v
         end
       }
+
+      if attributes.key?(:'meta')
+        self.meta = attributes[:'meta']
+      end
 
       if attributes.key?(:'tests')
         if (value = attributes[:'tests']).is_a?(Array)
@@ -97,6 +107,7 @@ module DatadogAPIClient::V1
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          meta == o.meta &&
           tests == o.tests &&
           additional_properties == o.additional_properties
     end
@@ -105,7 +116,7 @@ module DatadogAPIClient::V1
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [tests, additional_properties].hash
+      [meta, tests, additional_properties].hash
     end
   end
 end
