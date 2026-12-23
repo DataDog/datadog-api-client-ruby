@@ -8,15 +8,15 @@ api_instance = DatadogAPIClient::V2::AgentObservabilityAPI.new
 
 body = DatadogAPIClient::V2::LLMObsCreatePromptVersionRequest.new({
   data: DatadogAPIClient::V2::LLMObsCreatePromptVersionData.new({
+    type: DatadogAPIClient::V2::LLMObsPromptVersionType::PROMPT_TEMPLATE_VERSIONS,
     attributes: DatadogAPIClient::V2::LLMObsCreatePromptVersionDataAttributes.new({
+      template: "You are a helpful assistant for {{audience}}.",
       config: DatadogAPIClient::V2::LLMObsPromptConfig.new({}),
-      env_ids: [],
       labels: [
         DatadogAPIClient::V2::LLMObsPromptVersionLabel::PRODUCTION,
       ],
-      template: "You are a helpful assistant for .",
+      env_ids: [],
     }),
-    type: DatadogAPIClient::V2::LLMObsPromptVersionType::PROMPT_TEMPLATE_VERSIONS,
   }),
 })
 p api_instance.create_llm_obs_prompt_version("prompt_id", body)

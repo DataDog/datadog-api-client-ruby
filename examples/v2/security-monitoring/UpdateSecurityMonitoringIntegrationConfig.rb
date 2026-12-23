@@ -9,23 +9,23 @@ api_instance = DatadogAPIClient::V2::SecurityMonitoringAPI.new
 
 body = DatadogAPIClient::V2::SecurityMonitoringIntegrationConfigUpdateRequest.new({
   data: DatadogAPIClient::V2::SecurityMonitoringIntegrationConfigUpdateData.new({
+    type: DatadogAPIClient::V2::SecurityMonitoringIntegrationConfigResourceType::INTEGRATION_CONFIG,
     attributes: DatadogAPIClient::V2::SecurityMonitoringGoogleWorkspaceIntegrationConfigUpdateAttributes.new({
+      integration_type: DatadogAPIClient::V2::SecurityMonitoringIntegrationTypeGoogleWorkspace::GOOGLE_WORKSPACE,
       domain: "siem-test.com",
       enabled: true,
-      integration_type: DatadogAPIClient::V2::SecurityMonitoringIntegrationTypeGoogleWorkspace::GOOGLE_WORKSPACE,
       name: "My GWS Integration (renamed)",
       secrets: DatadogAPIClient::V2::SecurityMonitoringIntegrationConfigGoogleWorkspaceSecrets.new({
-        admin_email: "admin@example.com",
         service_account_json: DatadogAPIClient::V2::SecurityMonitoringIntegrationConfigGoogleWorkspaceServiceAccount.new({
-          client_email: "svc@my-project.iam.gserviceaccount.com",
-          private_key: '-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----',
-          project_id: "my-project",
           type: "service_account",
+          project_id: "my-project",
+          private_key: '-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----',
+          client_email: "svc@my-project.iam.gserviceaccount.com",
         }),
+        admin_email: "admin@example.com",
       }),
       settings: DatadogAPIClient::V2::SecurityMonitoringIntegrationConfigSettings.new({}),
     }),
-    type: DatadogAPIClient::V2::SecurityMonitoringIntegrationConfigResourceType::INTEGRATION_CONFIG,
   }),
 })
 p api_instance.update_security_monitoring_integration_config("integration_config_id", body)
