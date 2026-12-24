@@ -4026,6 +4026,94 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Import incident user-defined field values.
+    #
+    # @see #import_incident_user_defined_field_values_with_http_info
+    def import_incident_user_defined_field_values(field_id, file, opts = {})
+      data, _status_code, _headers = import_incident_user_defined_field_values_with_http_info(field_id, file, opts)
+      data
+    end
+
+    # Import incident user-defined field values.
+    #
+    # Import valid values into an incident user-defined field from a column of a CSV file. Only dropdown, multiselect, and autocomplete fields accept imported values, and reserved fields cannot be changed. The import fails if it would leave the field with duplicate values. If the field's default value is not among the resulting values, the default value is cleared.
+    #
+    # @param field_id [String] The ID of the incident user-defined field.
+    # @param file [File] A CSV file with a header row. Each distinct, non-empty value in the selected column becomes a valid value of the field.
+    # @param opts [Hash] the optional parameters
+    # @option opts [Integer] :column_idx The zero-based index of the column to read values from. Takes precedence over `column_name`.
+    # @option opts [String] :column_name The header of the column to read values from. Matching is case-insensitive and ignores surrounding whitespace.
+    # @option opts [Boolean] :replace_values Whether to replace the field's existing valid values with the imported ones. When `false`, imported values are appended to the existing ones.
+    # @return [Array<(IncidentUserDefinedFieldResponse, Integer, Hash)>] IncidentUserDefinedFieldResponse data, response status code and response headers
+    def import_incident_user_defined_field_values_with_http_info(field_id, file, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.import_incident_user_defined_field_values".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.import_incident_user_defined_field_values")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.import_incident_user_defined_field_values"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IncidentsAPI.import_incident_user_defined_field_values ...'
+      end
+      # verify the required parameter 'field_id' is set
+      if @api_client.config.client_side_validation && field_id.nil?
+        fail ArgumentError, "Missing the required parameter 'field_id' when calling IncidentsAPI.import_incident_user_defined_field_values"
+      end
+      if @api_client.config.client_side_validation && !opts[:'column_name'].nil? && opts[:'column_name'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"column_name"]" when calling IncidentsAPI.import_incident_user_defined_field_values, the character length must be smaller than or equal to 255.'
+      end
+      # verify the required parameter 'file' is set
+      if @api_client.config.client_side_validation && file.nil?
+        fail ArgumentError, "Missing the required parameter 'file' when calling IncidentsAPI.import_incident_user_defined_field_values"
+      end
+      # resource path
+      local_var_path = '/api/v2/incidents/config/fields/{field_id}/values/import'.sub('{field_id}', CGI.escape(field_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['multipart/form-data'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+      form_params['file'] = file
+      form_params['column_idx'] = opts[:'column_idx'] if !opts[:'column_idx'].nil?
+      form_params['column_name'] = opts[:'column_name'] if !opts[:'column_name'].nil?
+      form_params['replace_values'] = opts[:'replace_values'] if !opts[:'replace_values'].nil?
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'IncidentUserDefinedFieldResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :import_incident_user_defined_field_values,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IncidentsAPI#import_incident_user_defined_field_values\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Link a page to an incident.
     #
     # @see #link_page_to_incident_with_http_info
