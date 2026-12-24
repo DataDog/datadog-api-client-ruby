@@ -5740,6 +5740,15 @@ ScenariosModelMappings = {
     "v2.ListLogs" => {
             "body" => "LogsListRequest",
     },
+    "v2.CreateLogsPatternsQuery" => {
+            "body" => "LogsPatternsQueryRequest",
+    },
+    "v2.DeleteLogsPatternsQuery" => {
+            "request_id" => "String",
+    },
+    "v2.GetLogsPatternsQuery" => {
+            "request_id" => "String",
+    },
     "v2.CreateArchiveSearch" => {
             "body" => "ArchiveSearchCreateRequest",
     },
