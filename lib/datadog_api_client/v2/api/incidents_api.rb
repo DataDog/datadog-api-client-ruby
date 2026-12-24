@@ -1309,6 +1309,79 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Create an incident transition form.
+    #
+    # @see #create_incident_transition_form_with_http_info
+    def create_incident_transition_form(body, opts = {})
+      data, _status_code, _headers = create_incident_transition_form_with_http_info(body, opts)
+      data
+    end
+
+    # Create an incident transition form.
+    #
+    # Create a transition form for an incident status. Each status of an incident type can have one transition form.
+    #
+    # @param body [IncidentTransitionFormRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(IncidentTransitionFormResponse, Integer, Hash)>] IncidentTransitionFormResponse data, response status code and response headers
+    def create_incident_transition_form_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.create_incident_transition_form".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_incident_transition_form")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_incident_transition_form"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IncidentsAPI.create_incident_transition_form ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling IncidentsAPI.create_incident_transition_form"
+      end
+      # resource path
+      local_var_path = '/api/v2/incidents/config/transition-forms'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'IncidentTransitionFormResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :create_incident_transition_form,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IncidentsAPI#create_incident_transition_form\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create an incident type.
     #
     # @see #create_incident_type_with_http_info
@@ -4975,6 +5048,74 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # List incident transition forms.
+    #
+    # @see #list_incident_transition_forms_with_http_info
+    def list_incident_transition_forms(opts = {})
+      data, _status_code, _headers = list_incident_transition_forms_with_http_info(opts)
+      data
+    end
+
+    # List incident transition forms.
+    #
+    # List incident transition forms. A transition form lists the fields and roles that responders are prompted to fill in when they move an incident to a given status, such as `resolved`.
+    #
+    # @param opts [Hash] the optional parameters
+    # @option opts [UUID] :filter_incident_type Only return transition forms that belong to this incident type.
+    # @return [Array<(IncidentTransitionFormsResponse, Integer, Hash)>] IncidentTransitionFormsResponse data, response status code and response headers
+    def list_incident_transition_forms_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_incident_transition_forms".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_incident_transition_forms")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_incident_transition_forms"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IncidentsAPI.list_incident_transition_forms ...'
+      end
+      # resource path
+      local_var_path = '/api/v2/incidents/config/transition-forms'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'filter[incident-type]'] = opts[:'filter_incident_type'] if !opts[:'filter_incident_type'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'IncidentTransitionFormsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_incident_transition_forms,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IncidentsAPI#list_incident_transition_forms\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get a list of incident types.
     #
     # @see #list_incident_types_with_http_info
@@ -6637,6 +6778,84 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Patch, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: IncidentsAPI#update_incident_todo\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update an incident transition form.
+    #
+    # @see #update_incident_transition_form_with_http_info
+    def update_incident_transition_form(transition_form_id, body, opts = {})
+      data, _status_code, _headers = update_incident_transition_form_with_http_info(transition_form_id, body, opts)
+      data
+    end
+
+    # Update an incident transition form.
+    #
+    # Replace the elements of an incident transition form. To stop prompting responders, set `elements` to an empty list.
+    #
+    # @param transition_form_id [UUID] The UUID of the incident transition form.
+    # @param body [IncidentTransitionFormPatchRequest] 
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(IncidentTransitionFormResponse, Integer, Hash)>] IncidentTransitionFormResponse data, response status code and response headers
+    def update_incident_transition_form_with_http_info(transition_form_id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_incident_transition_form".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_incident_transition_form")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_incident_transition_form"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IncidentsAPI.update_incident_transition_form ...'
+      end
+      # verify the required parameter 'transition_form_id' is set
+      if @api_client.config.client_side_validation && transition_form_id.nil?
+        fail ArgumentError, "Missing the required parameter 'transition_form_id' when calling IncidentsAPI.update_incident_transition_form"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling IncidentsAPI.update_incident_transition_form"
+      end
+      # resource path
+      local_var_path = '/api/v2/incidents/config/transition-forms/{transition_form_id}'.sub('{transition_form_id}', CGI.escape(transition_form_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'IncidentTransitionFormResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_incident_transition_form,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Patch, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IncidentsAPI#update_incident_transition_form\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

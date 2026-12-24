@@ -4588,6 +4588,16 @@ ScenariosModelMappings = {
             "rule_id" => "UUID",
             "body" => "IncidentRulePatchRequest",
     },
+    "v2.ListIncidentTransitionForms" => {
+            "filter_incident_type" => "UUID",
+    },
+    "v2.CreateIncidentTransitionForm" => {
+            "body" => "IncidentTransitionFormRequest",
+    },
+    "v2.UpdateIncidentTransitionForm" => {
+            "transition_form_id" => "UUID",
+            "body" => "IncidentTransitionFormPatchRequest",
+    },
     "v2.ListIncidentTypes" => {
             "include_deleted" => "Boolean",
     },
