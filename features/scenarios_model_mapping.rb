@@ -1831,6 +1831,9 @@ ScenariosModelMappings = {
             "include" => "IncludeType",
             "include_discovered" => "Boolean",
     },
+    "v2.UpdateCatalogEntity" => {
+            "body" => "PatchCatalogEntityRequest",
+    },
     "v2.UpsertCatalogEntity" => {
             "body" => "UpsertCatalogEntityRequest",
     },

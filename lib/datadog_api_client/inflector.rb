@@ -8304,6 +8304,8 @@ module DatadogAPIClient
           "v2.patch_attachment_request_data" => "PatchAttachmentRequestData",
           "v2.patch_attachment_request_data_attributes" => "PatchAttachmentRequestDataAttributes",
           "v2.patch_attachment_request_data_attributes_attachment" => "PatchAttachmentRequestDataAttributesAttachment",
+          "v2.patch_catalog_entity_request" => "PatchCatalogEntityRequest",
+          "v2.patch_catalog_entity_request_metadata" => "PatchCatalogEntityRequestMetadata",
           "v2.patch_component_request" => "PatchComponentRequest",
           "v2.patch_component_request_data" => "PatchComponentRequestData",
           "v2.patch_component_request_data_attributes" => "PatchComponentRequestDataAttributes",

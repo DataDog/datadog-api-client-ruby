@@ -513,6 +513,90 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Patch an entity.
+    #
+    # @see #update_catalog_entity_with_http_info
+    def update_catalog_entity(body, opts = {})
+      data, _status_code, _headers = update_catalog_entity_with_http_info(body, opts)
+      data
+    end
+
+    # Patch an entity.
+    #
+    # Change only some fields of an existing entity in Software Catalog.
+    # Use `POST` to replace the whole entity.
+    #
+    # This endpoint follows these rules:
+    #
+    # 1. Only the fields in the request change. A field that the entity does not have yet is added.
+    # 2. Objects merge key by key. Lists and single values are replaced as a whole.
+    #    - `metadata.tags: ["a"]` replaces the whole tag list. To add one tag, send the full list.
+    #    - Each `extensions.<name>` is replaced as a whole. A patch to one extension does not change the others.
+    #    - `spec.interface.definition` is replaced as a whole.
+    # 3. `null` removes a field. If a parent object becomes empty, it is removed too.
+    #    - `null` on `apiVersion`, `kind`, or `metadata.name` returns `400`.
+    #    - `null` does not remove a value that the entity inherits from its parent (`metadata.inheritFrom`).
+    #      Software Catalog applies the parent value again. To change an inherited value, change the parent.
+    # 4. The server validates the merged entity with the same rules as `POST`. It does not validate the patch alone.
+    # 5. This endpoint supports only v3 entities that have a stored raw document. Other entities return `400`.
+    # 6. This endpoint never creates an entity. If the entity does not exist, it returns `404`.
+    # 7. The write is asynchronous. The response is `202` and contains the merged entity, like `POST`.
+    #
+    # @param body [PatchCatalogEntityRequest] Partial entity JSON. `apiVersion`, `kind`, and `metadata.name` identify the entity.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(UpsertCatalogEntityResponse, Integer, Hash)>] UpsertCatalogEntityResponse data, response status code and response headers
+    def update_catalog_entity_with_http_info(body, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SoftwareCatalogAPI.update_catalog_entity ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling SoftwareCatalogAPI.update_catalog_entity"
+      end
+      # resource path
+      local_var_path = '/api/v2/catalog/entity'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'UpsertCatalogEntityResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_catalog_entity,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Patch, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SoftwareCatalogAPI#update_catalog_entity\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create or update entities.
     #
     # @see #upsert_catalog_entity_with_http_info
