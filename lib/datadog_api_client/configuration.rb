@@ -610,6 +610,7 @@ module DatadogAPIClient
             "v2.get_incident_user_defined_role": false,
             "v2.get_org_settings_by_incident_type": false,
             "v2.import_incident": false,
+            "v2.import_incident_user_defined_field_values": false,
             "v2.link_page_to_incident": false,
             "v2.list_global_incident_handles": false,
             "v2.list_incident_attachments": false,

@@ -4473,6 +4473,13 @@ ScenariosModelMappings = {
     "v2.CreateIncident" => {
             "body" => "IncidentCreateRequest",
     },
+    "v2.ImportIncidentUserDefinedFieldValues" => {
+            "field_id" => "String",
+            "column_idx" => "Integer",
+            "column_name" => "String",
+            "file" => "File",
+            "replace_values" => "Boolean",
+    },
     "v2.ListGlobalIncidentHandles" => {
             "include" => "String",
     },

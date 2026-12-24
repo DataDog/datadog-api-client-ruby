@@ -5913,6 +5913,7 @@ module DatadogAPIClient
           "v2.incident_user_defined_field_update_data" => "IncidentUserDefinedFieldUpdateData",
           "v2.incident_user_defined_field_update_request" => "IncidentUserDefinedFieldUpdateRequest",
           "v2.incident_user_defined_field_valid_value" => "IncidentUserDefinedFieldValidValue",
+          "v2.incident_user_defined_field_values_import_form_data" => "IncidentUserDefinedFieldValuesImportFormData",
           "v2.incident_user_defined_role_data_attributes_request" => "IncidentUserDefinedRoleDataAttributesRequest",
           "v2.incident_user_defined_role_data_attributes_response" => "IncidentUserDefinedRoleDataAttributesResponse",
           "v2.incident_user_defined_role_data_request" => "IncidentUserDefinedRoleDataRequest",
