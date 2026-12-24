@@ -24,7 +24,7 @@ module DatadogAPIClient::V2
     # Raw event data associated with the replay session.
     attr_accessor :session_event
 
-    # Replay track identifier indicating which recording track the session belongs to.
+    # Track the session was recorded on: `replay`, `rum`, or `prodlytics`. Sessions added without `data_source` are on `replay`.
     attr_accessor :track
 
     attr_accessor :additional_properties
