@@ -867,6 +867,43 @@ ScenariosModelMappings = {
             "connection_id" => "String",
             "body" => "UpdateActionConnectionRequest",
     },
+    "v2.ListActionConnections" => {
+            "page_size" => "Integer",
+            "page_number" => "Integer",
+            "filter_integration" => "Array<String>",
+            "filter_search" => "String",
+            "filter_tags" => "Array<String>",
+            "filter_environment" => "String",
+            "filter_connection_ids" => "Array<String>",
+            "filter_creator_ids" => "Array<String>",
+            "sort" => "Array<String>",
+            "include" => "String",
+    },
+    "v2.ListActionPlatformSavedActions" => {
+            "page_size" => "Integer",
+            "page_number" => "Integer",
+            "filter_search_text_like" => "String",
+            "client" => "String",
+    },
+    "v2.CreateActionPlatformSavedAction" => {
+            "body" => "ActionPlatformCreateSavedActionRequest",
+    },
+    "v2.DeleteActionPlatformSavedAction" => {
+            "saved_action_id" => "String",
+    },
+    "v2.UpdateActionPlatformSavedAction" => {
+            "saved_action_id" => "String",
+            "body" => "ActionPlatformUpdateSavedActionRequest",
+    },
+    "v2.ListActionPlatformBundles" => {
+            "client" => "String",
+            "filter_integrations" => "String",
+            "filter_environments" => "String",
+    },
+    "v2.GetActionPlatformBundle" => {
+            "bundle_name" => "String",
+            "client" => "String",
+    },
     "v2.ListExecutionPolicies" => {
             "page_size" => "Integer",
             "page_number" => "Integer",
