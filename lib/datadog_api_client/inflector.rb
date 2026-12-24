@@ -6821,6 +6821,7 @@ module DatadogAPIClient
           "v2.maintenance_data_relationships_status_page_data" => "MaintenanceDataRelationshipsStatusPageData",
           "v2.maintenance_data_relationships_template" => "MaintenanceDataRelationshipsTemplate",
           "v2.maintenance_data_relationships_template_data" => "MaintenanceDataRelationshipsTemplateData",
+          "v2.maintenance_request_meta" => "MaintenanceRequestMeta",
           "v2.maintenance_template" => "MaintenanceTemplate",
           "v2.maintenance_template_array" => "MaintenanceTemplateArray",
           "v2.maintenance_template_data" => "MaintenanceTemplateData",
