@@ -23,6 +23,82 @@ module DatadogAPIClient::V2
       @api_client = api_client
     end
 
+    # Create an On-Call configuration policy.
+    #
+    # @see #create_on_call_configuration_policy_with_http_info
+    def create_on_call_configuration_policy(body, opts = {})
+      data, _status_code, _headers = create_on_call_configuration_policy_with_http_info(body, opts)
+      data
+    end
+
+    # Create an On-Call configuration policy.
+    #
+    # Create a configuration policy. Responders on the policy's teams, or on every team with routing rules when no teams are set, must keep a notification rule that satisfies the policy's scope.
+    # Returns `400` when the organization has reached its configuration policy limit.
+    #
+    # @param body [ConfigurationPolicyCreateRequest] 
+    # @param opts [Hash] the optional parameters
+    # @option opts [String] :include Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    # @return [Array<(ConfigurationPolicyResponse, Integer, Hash)>] ConfigurationPolicyResponse data, response status code and response headers
+    def create_on_call_configuration_policy_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.create_on_call_configuration_policy".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_on_call_configuration_policy")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_on_call_configuration_policy"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OnCallAPI.create_on_call_configuration_policy ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling OnCallAPI.create_on_call_configuration_policy"
+      end
+      # resource path
+      local_var_path = '/api/v2/on-call/configuration-policies'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'include'] = opts[:'include'] if !opts[:'include'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ConfigurationPolicyResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :create_on_call_configuration_policy,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OnCallAPI#create_on_call_configuration_policy\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create On-Call escalation policy.
     #
     # @see #create_on_call_escalation_policy_with_http_info
@@ -451,6 +527,77 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Delete an On-Call configuration policy.
+    #
+    # @see #delete_on_call_configuration_policy_with_http_info
+    def delete_on_call_configuration_policy(policy_id, opts = {})
+      delete_on_call_configuration_policy_with_http_info(policy_id, opts)
+      nil
+    end
+
+    # Delete an On-Call configuration policy.
+    #
+    # Delete a configuration policy.
+    #
+    # @param policy_id [String] The configuration policy ID
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def delete_on_call_configuration_policy_with_http_info(policy_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.delete_on_call_configuration_policy".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_on_call_configuration_policy")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_on_call_configuration_policy"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OnCallAPI.delete_on_call_configuration_policy ...'
+      end
+      # verify the required parameter 'policy_id' is set
+      if @api_client.config.client_side_validation && policy_id.nil?
+        fail ArgumentError, "Missing the required parameter 'policy_id' when calling OnCallAPI.delete_on_call_configuration_policy"
+      end
+      # resource path
+      local_var_path = '/api/v2/on-call/configuration-policies/{policy_id}'.sub('{policy_id}', CGI.escape(policy_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :delete_on_call_configuration_policy,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OnCallAPI#delete_on_call_configuration_policy\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Delete On-Call escalation policy.
     #
     # @see #delete_on_call_escalation_policy_with_http_info
@@ -787,6 +934,79 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: OnCallAPI#delete_user_notification_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get an On-Call configuration policy.
+    #
+    # @see #get_on_call_configuration_policy_with_http_info
+    def get_on_call_configuration_policy(policy_id, opts = {})
+      data, _status_code, _headers = get_on_call_configuration_policy_with_http_info(policy_id, opts)
+      data
+    end
+
+    # Get an On-Call configuration policy.
+    #
+    # Get a configuration policy, with its compliance score as of its last evaluation.
+    #
+    # @param policy_id [String] The configuration policy ID
+    # @param opts [Hash] the optional parameters
+    # @option opts [String] :include Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    # @return [Array<(ConfigurationPolicyResponse, Integer, Hash)>] ConfigurationPolicyResponse data, response status code and response headers
+    def get_on_call_configuration_policy_with_http_info(policy_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_on_call_configuration_policy".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_on_call_configuration_policy")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_on_call_configuration_policy"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OnCallAPI.get_on_call_configuration_policy ...'
+      end
+      # verify the required parameter 'policy_id' is set
+      if @api_client.config.client_side_validation && policy_id.nil?
+        fail ArgumentError, "Missing the required parameter 'policy_id' when calling OnCallAPI.get_on_call_configuration_policy"
+      end
+      # resource path
+      local_var_path = '/api/v2/on-call/configuration-policies/{policy_id}'.sub('{policy_id}', CGI.escape(policy_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'include'] = opts[:'include'] if !opts[:'include'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ConfigurationPolicyResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_on_call_configuration_policy,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OnCallAPI#get_on_call_configuration_policy\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1474,6 +1694,161 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # List On-Call configuration policies.
+    #
+    # @see #list_on_call_configuration_policies_with_http_info
+    def list_on_call_configuration_policies(opts = {})
+      data, _status_code, _headers = list_on_call_configuration_policies_with_http_info(opts)
+      data
+    end
+
+    # List On-Call configuration policies.
+    #
+    # List the configuration policies in the organization, with each policy's compliance score as of its last evaluation.
+    # Returns `403` until configuration policies are enabled for the organization.
+    #
+    # @param opts [Hash] the optional parameters
+    # @option opts [String] :include Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    # @return [Array<(ConfigurationPoliciesResponse, Integer, Hash)>] ConfigurationPoliciesResponse data, response status code and response headers
+    def list_on_call_configuration_policies_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_on_call_configuration_policies".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_on_call_configuration_policies")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_on_call_configuration_policies"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OnCallAPI.list_on_call_configuration_policies ...'
+      end
+      # resource path
+      local_var_path = '/api/v2/on-call/configuration-policies'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'include'] = opts[:'include'] if !opts[:'include'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ConfigurationPoliciesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_on_call_configuration_policies,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OnCallAPI#list_on_call_configuration_policies\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List violations of an On-Call configuration policy.
+    #
+    # @see #list_on_call_configuration_policy_violations_with_http_info
+    def list_on_call_configuration_policy_violations(policy_id, opts = {})
+      data, _status_code, _headers = list_on_call_configuration_policy_violations_with_http_info(policy_id, opts)
+      data
+    end
+
+    # List violations of an On-Call configuration policy.
+    #
+    # List the responders who don't comply with a configuration policy, grouped by user or by team, as of the policy's last evaluation.
+    #
+    # @param policy_id [String] The configuration policy ID
+    # @param opts [Hash] the optional parameters
+    # @option opts [ConfigurationPolicyViolationGroupBy] :group_by How to group violations.
+    # @option opts [String] :filter_team_ids Comma-separated list of team IDs. Only violations for these teams are returned.
+    # @option opts [Integer] :page_size Number of groups per page. Defaults to 50, maximum 200.
+    # @option opts [Integer] :page_number Page number, starting at 0.
+    # @return [Array<(ConfigurationPolicyViolationGroupsResponse, Integer, Hash)>] ConfigurationPolicyViolationGroupsResponse data, response status code and response headers
+    def list_on_call_configuration_policy_violations_with_http_info(policy_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_on_call_configuration_policy_violations".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_on_call_configuration_policy_violations")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_on_call_configuration_policy_violations"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OnCallAPI.list_on_call_configuration_policy_violations ...'
+      end
+      # verify the required parameter 'policy_id' is set
+      if @api_client.config.client_side_validation && policy_id.nil?
+        fail ArgumentError, "Missing the required parameter 'policy_id' when calling OnCallAPI.list_on_call_configuration_policy_violations"
+      end
+      allowable_values = ['user_id', 'team_id']
+      if @api_client.config.client_side_validation && opts[:'group_by'] && !allowable_values.include?(opts[:'group_by'])
+        fail ArgumentError, "invalid value for \"group_by\", must be one of #{allowable_values}"
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_size'].nil? && opts[:'page_size'] > 200
+        fail ArgumentError, 'invalid value for "opts[:"page_size"]" when calling OnCallAPI.list_on_call_configuration_policy_violations, must be smaller than or equal to 200.'
+      end
+      # resource path
+      local_var_path = '/api/v2/on-call/configuration-policies/{policy_id}/violations'.sub('{policy_id}', CGI.escape(policy_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'group_by'] = opts[:'group_by'] if !opts[:'group_by'].nil?
+      query_params[:'filter[team_ids]'] = opts[:'filter_team_ids'] if !opts[:'filter_team_ids'].nil?
+      query_params[:'page[size]'] = opts[:'page_size'] if !opts[:'page_size'].nil?
+      query_params[:'page[number]'] = opts[:'page_number'] if !opts[:'page_number'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ConfigurationPolicyViolationGroupsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_on_call_configuration_policy_violations,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OnCallAPI#list_on_call_configuration_policy_violations\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List On-Call escalation policies.
     #
     # @see #list_on_call_escalation_policies_with_http_info
@@ -1827,6 +2202,152 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # List On-Call configuration policies for a user.
+    #
+    # @see #list_on_call_user_configuration_policies_with_http_info
+    def list_on_call_user_configuration_policies(user_id, opts = {})
+      data, _status_code, _headers = list_on_call_user_configuration_policies_with_http_info(user_id, opts)
+      data
+    end
+
+    # List On-Call configuration policies for a user.
+    #
+    # List the configuration policies that apply to a user, with whether the user's current notification rules comply with each one.
+    #
+    # @param user_id [String] The user ID
+    # @param opts [Hash] the optional parameters
+    # @option opts [String] :include Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    # @return [Array<(UserConfigurationPoliciesResponse, Integer, Hash)>] UserConfigurationPoliciesResponse data, response status code and response headers
+    def list_on_call_user_configuration_policies_with_http_info(user_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_on_call_user_configuration_policies".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_on_call_user_configuration_policies")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_on_call_user_configuration_policies"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OnCallAPI.list_on_call_user_configuration_policies ...'
+      end
+      # verify the required parameter 'user_id' is set
+      if @api_client.config.client_side_validation && user_id.nil?
+        fail ArgumentError, "Missing the required parameter 'user_id' when calling OnCallAPI.list_on_call_user_configuration_policies"
+      end
+      # resource path
+      local_var_path = '/api/v2/on-call/users/{user_id}/configuration-policies'.sub('{user_id}', CGI.escape(user_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'include'] = opts[:'include'] if !opts[:'include'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'UserConfigurationPoliciesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_on_call_user_configuration_policies,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OnCallAPI#list_on_call_user_configuration_policies\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List configuration policies a user violates.
+    #
+    # @see #list_on_call_user_configuration_policy_violations_with_http_info
+    def list_on_call_user_configuration_policy_violations(user_id, opts = {})
+      data, _status_code, _headers = list_on_call_user_configuration_policy_violations_with_http_info(user_id, opts)
+      data
+    end
+
+    # List configuration policies a user violates.
+    #
+    # List the configuration policies a user violates as of each policy's last evaluation.
+    #
+    # @param user_id [String] The user ID
+    # @param opts [Hash] the optional parameters
+    # @option opts [String] :include Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    # @return [Array<(ConfigurationPoliciesResponse, Integer, Hash)>] ConfigurationPoliciesResponse data, response status code and response headers
+    def list_on_call_user_configuration_policy_violations_with_http_info(user_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_on_call_user_configuration_policy_violations".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_on_call_user_configuration_policy_violations")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_on_call_user_configuration_policy_violations"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OnCallAPI.list_on_call_user_configuration_policy_violations ...'
+      end
+      # verify the required parameter 'user_id' is set
+      if @api_client.config.client_side_validation && user_id.nil?
+        fail ArgumentError, "Missing the required parameter 'user_id' when calling OnCallAPI.list_on_call_user_configuration_policy_violations"
+      end
+      # resource path
+      local_var_path = '/api/v2/on-call/users/{user_id}/configuration-policies/violations'.sub('{user_id}', CGI.escape(user_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'include'] = opts[:'include'] if !opts[:'include'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ConfigurationPoliciesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_on_call_user_configuration_policy_violations,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OnCallAPI#list_on_call_user_configuration_policy_violations\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List On-Call schedule overrides.
     #
     # @see #list_schedule_overrides_with_http_info
@@ -2141,6 +2662,86 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Update an On-Call configuration policy.
+    #
+    # @see #update_on_call_configuration_policy_with_http_info
+    def update_on_call_configuration_policy(policy_id, body, opts = {})
+      data, _status_code, _headers = update_on_call_configuration_policy_with_http_info(policy_id, body, opts)
+      data
+    end
+
+    # Update an On-Call configuration policy.
+    #
+    # Replace a configuration policy. Every attribute must be sent. When `data.id` is set, it must match `policy_id`.
+    #
+    # @param policy_id [String] The configuration policy ID
+    # @param body [ConfigurationPolicyUpdateRequest] 
+    # @param opts [Hash] the optional parameters
+    # @option opts [String] :include Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    # @return [Array<(ConfigurationPolicyResponse, Integer, Hash)>] ConfigurationPolicyResponse data, response status code and response headers
+    def update_on_call_configuration_policy_with_http_info(policy_id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_on_call_configuration_policy".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_on_call_configuration_policy")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_on_call_configuration_policy"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OnCallAPI.update_on_call_configuration_policy ...'
+      end
+      # verify the required parameter 'policy_id' is set
+      if @api_client.config.client_side_validation && policy_id.nil?
+        fail ArgumentError, "Missing the required parameter 'policy_id' when calling OnCallAPI.update_on_call_configuration_policy"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling OnCallAPI.update_on_call_configuration_policy"
+      end
+      # resource path
+      local_var_path = '/api/v2/on-call/configuration-policies/{policy_id}'.sub('{policy_id}', CGI.escape(policy_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'include'] = opts[:'include'] if !opts[:'include'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ConfigurationPolicyResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_on_call_configuration_policy,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OnCallAPI#update_on_call_configuration_policy\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Update On-Call escalation policy.
     #
     # @see #update_on_call_escalation_policy_with_http_info
@@ -2364,6 +2965,82 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: OnCallAPI#update_user_notification_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Validate a notification rule change.
+    #
+    # @see #validate_on_call_configuration_policies_with_http_info
+    def validate_on_call_configuration_policies(body, opts = {})
+      data, _status_code, _headers = validate_on_call_configuration_policies_with_http_info(body, opts)
+      data
+    end
+
+    # Validate a notification rule change.
+    #
+    # Check a pending change to the caller's own notification rules against the configuration policies that apply to the caller, without saving it.
+    # This endpoint never blocks: it returns `200` with the enforced policies the change would break in `data` and the suggested ones in `meta.unenforced_policies`.
+    #
+    # @param body [ConfigurationPolicyValidationRequest] 
+    # @param opts [Hash] the optional parameters
+    # @option opts [String] :include Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    # @return [Array<(ConfigurationPolicyValidationResponse, Integer, Hash)>] ConfigurationPolicyValidationResponse data, response status code and response headers
+    def validate_on_call_configuration_policies_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.validate_on_call_configuration_policies".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.validate_on_call_configuration_policies")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.validate_on_call_configuration_policies"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OnCallAPI.validate_on_call_configuration_policies ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling OnCallAPI.validate_on_call_configuration_policies"
+      end
+      # resource path
+      local_var_path = '/api/v2/on-call/configuration-policies/validate'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'include'] = opts[:'include'] if !opts[:'include'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ConfigurationPolicyValidationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :validate_on_call_configuration_policies,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OnCallAPI#validate_on_call_configuration_policies\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
