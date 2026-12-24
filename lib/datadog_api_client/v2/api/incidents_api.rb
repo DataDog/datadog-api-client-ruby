@@ -1231,6 +1231,81 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Create an incident status.
+    #
+    # @see #create_incident_status_with_http_info
+    def create_incident_status(body, opts = {})
+      data, _status_code, _headers = create_incident_status_with_http_info(body, opts)
+      data
+    end
+
+    # Create an incident status.
+    #
+    # Create a status for an incident type. An incident type can have at most 30 statuses, and at most 10 in each category.
+    #
+    # @param body [IncidentStatusRequest] 
+    # @param opts [Hash] the optional parameters
+    # @option opts [String] :include Comma-separated list of related resources to include in the response. Supported values are `incident_type`, `created_by_user`, and `last_modified_by_user`.
+    # @return [Array<(IncidentStatusResponse, Integer, Hash)>] IncidentStatusResponse data, response status code and response headers
+    def create_incident_status_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.create_incident_status".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_incident_status")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_incident_status"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IncidentsAPI.create_incident_status ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling IncidentsAPI.create_incident_status"
+      end
+      # resource path
+      local_var_path = '/api/v2/incidents/config/statuses'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'include'] = opts[:'include'] if !opts[:'include'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'IncidentStatusResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :create_incident_status,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IncidentsAPI#create_incident_status\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create an incident todo.
     #
     # @see #create_incident_todo_with_http_info
@@ -2568,6 +2643,77 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Delete an incident status.
+    #
+    # @see #delete_incident_status_with_http_info
+    def delete_incident_status(status_id, opts = {})
+      delete_incident_status_with_http_info(status_id, opts)
+      nil
+    end
+
+    # Delete an incident status.
+    #
+    # Delete an incident status. The status is archived and is only listed when `filter[with_archived]` is `true`. The default status, and statuses that incidents currently use, cannot be deleted.
+    #
+    # @param status_id [UUID] The UUID of the incident status.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def delete_incident_status_with_http_info(status_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.delete_incident_status".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_incident_status")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_incident_status"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IncidentsAPI.delete_incident_status ...'
+      end
+      # verify the required parameter 'status_id' is set
+      if @api_client.config.client_side_validation && status_id.nil?
+        fail ArgumentError, "Missing the required parameter 'status_id' when calling IncidentsAPI.delete_incident_status"
+      end
+      # resource path
+      local_var_path = '/api/v2/incidents/config/statuses/{status_id}'.sub('{status_id}', CGI.escape(status_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :delete_incident_status,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IncidentsAPI#delete_incident_status\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Delete an incident todo.
     #
     # @see #delete_incident_todo_with_http_info
@@ -3579,6 +3725,79 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: IncidentsAPI#get_incident_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get an incident status.
+    #
+    # @see #get_incident_status_with_http_info
+    def get_incident_status(status_id, opts = {})
+      data, _status_code, _headers = get_incident_status_with_http_info(status_id, opts)
+      data
+    end
+
+    # Get an incident status.
+    #
+    # Get a single incident status. Deleted statuses are not returned.
+    #
+    # @param status_id [UUID] The UUID of the incident status.
+    # @param opts [Hash] the optional parameters
+    # @option opts [String] :include Comma-separated list of related resources to include in the response. Supported values are `incident_type`, `created_by_user`, and `last_modified_by_user`.
+    # @return [Array<(IncidentStatusResponse, Integer, Hash)>] IncidentStatusResponse data, response status code and response headers
+    def get_incident_status_with_http_info(status_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.get_incident_status".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_incident_status")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_incident_status"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IncidentsAPI.get_incident_status ...'
+      end
+      # verify the required parameter 'status_id' is set
+      if @api_client.config.client_side_validation && status_id.nil?
+        fail ArgumentError, "Missing the required parameter 'status_id' when calling IncidentsAPI.get_incident_status"
+      end
+      # resource path
+      local_var_path = '/api/v2/incidents/config/statuses/{status_id}'.sub('{status_id}', CGI.escape(status_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'include'] = opts[:'include'] if !opts[:'include'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'IncidentStatusResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_incident_status,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IncidentsAPI#get_incident_status\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -4902,6 +5121,80 @@ module DatadogAPIClient::V2
             end
             @api_client.set_attribute_from_path(api_version, opts, "page_offset", Integer, @api_client.get_attribute_from_path(opts, "page_offset", 0) + page_size)
         end
+    end
+
+    # List incident statuses.
+    #
+    # @see #list_incident_statuses_with_http_info
+    def list_incident_statuses(opts = {})
+      data, _status_code, _headers = list_incident_statuses_with_http_info(opts)
+      data
+    end
+
+    # List incident statuses.
+    #
+    # List the statuses that incidents can be in. Each incident type has its own set of statuses, grouped into the `live`, `resolved`, and `completed` categories. Deleted statuses are excluded unless `filter[with_archived]` is `true`.
+    #
+    # @param opts [Hash] the optional parameters
+    # @option opts [UUID] :filter_incident_type Only return statuses that belong to this incident type.
+    # @option opts [Boolean] :filter_enabled Only return statuses that are enabled (`true`) or disabled (`false`).
+    # @option opts [Boolean] :filter_with_archived Whether to include deleted statuses.
+    # @option opts [String] :include Comma-separated list of related resources to include in the response. Supported values are `incident_type`, `created_by_user`, and `last_modified_by_user`.
+    # @return [Array<(IncidentStatusesResponse, Integer, Hash)>] IncidentStatusesResponse data, response status code and response headers
+    def list_incident_statuses_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_incident_statuses".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_incident_statuses")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_incident_statuses"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IncidentsAPI.list_incident_statuses ...'
+      end
+      # resource path
+      local_var_path = '/api/v2/incidents/config/statuses'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'filter[incident-type]'] = opts[:'filter_incident_type'] if !opts[:'filter_incident_type'].nil?
+      query_params[:'filter[enabled]'] = opts[:'filter_enabled'] if !opts[:'filter_enabled'].nil?
+      query_params[:'filter[with_archived]'] = opts[:'filter_with_archived'] if !opts[:'filter_with_archived'].nil?
+      query_params[:'include'] = opts[:'include'] if !opts[:'include'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'IncidentStatusesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_incident_statuses,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IncidentsAPI#list_incident_statuses\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
     end
 
     # Get a list of an incident's todos.
@@ -6554,6 +6847,86 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Patch, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: IncidentsAPI#update_incident_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update an incident status.
+    #
+    # @see #update_incident_status_with_http_info
+    def update_incident_status(status_id, body, opts = {})
+      data, _status_code, _headers = update_incident_status_with_http_info(status_id, body, opts)
+      data
+    end
+
+    # Update an incident status.
+    #
+    # Update an incident status. Only the attributes in the request are changed. A status's name and category cannot be changed; to change them, delete the status and create a new one.
+    #
+    # @param status_id [UUID] The UUID of the incident status.
+    # @param body [IncidentStatusPatchRequest] 
+    # @param opts [Hash] the optional parameters
+    # @option opts [String] :include Comma-separated list of related resources to include in the response. Supported values are `incident_type`, `created_by_user`, and `last_modified_by_user`.
+    # @return [Array<(IncidentStatusResponse, Integer, Hash)>] IncidentStatusResponse data, response status code and response headers
+    def update_incident_status_with_http_info(status_id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_incident_status".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_incident_status")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_incident_status"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IncidentsAPI.update_incident_status ...'
+      end
+      # verify the required parameter 'status_id' is set
+      if @api_client.config.client_side_validation && status_id.nil?
+        fail ArgumentError, "Missing the required parameter 'status_id' when calling IncidentsAPI.update_incident_status"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling IncidentsAPI.update_incident_status"
+      end
+      # resource path
+      local_var_path = '/api/v2/incidents/config/statuses/{status_id}'.sub('{status_id}', CGI.escape(status_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'include'] = opts[:'include'] if !opts[:'include'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'IncidentStatusResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_incident_status,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Patch, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IncidentsAPI#update_incident_status\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

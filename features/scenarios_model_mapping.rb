@@ -4588,6 +4588,28 @@ ScenariosModelMappings = {
             "rule_id" => "UUID",
             "body" => "IncidentRulePatchRequest",
     },
+    "v2.ListIncidentStatuses" => {
+            "filter_incident_type" => "UUID",
+            "filter_enabled" => "Boolean",
+            "filter_with_archived" => "Boolean",
+            "include" => "String",
+    },
+    "v2.CreateIncidentStatus" => {
+            "include" => "String",
+            "body" => "IncidentStatusRequest",
+    },
+    "v2.DeleteIncidentStatus" => {
+            "status_id" => "UUID",
+    },
+    "v2.GetIncidentStatus" => {
+            "status_id" => "UUID",
+            "include" => "String",
+    },
+    "v2.UpdateIncidentStatus" => {
+            "status_id" => "UUID",
+            "include" => "String",
+            "body" => "IncidentStatusPatchRequest",
+    },
     "v2.ListIncidentTypes" => {
             "include_deleted" => "Boolean",
     },
