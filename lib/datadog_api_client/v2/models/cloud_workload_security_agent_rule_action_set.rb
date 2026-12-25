@@ -42,7 +42,7 @@ module DatadogAPIClient::V2
     # Whether the value of the set action is private.
     attr_accessor :private
 
-    # The scope of the set action.
+    # The scope of the set action: `process`, `container`, or `cgroup`.
     attr_accessor :scope
 
     # The scope field of the set action.
@@ -54,7 +54,7 @@ module DatadogAPIClient::V2
     # The time to live of the set action.
     attr_accessor :ttl
 
-    # The value of the set action
+    # The value of the set action. An array of strings sets a list of values.
     attr_accessor :value
 
     attr_accessor :additional_properties

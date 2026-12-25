@@ -17,7 +17,9 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The action the rule can perform if triggered
+  # The action the rule can perform if triggered. Each action must set one of `kill`, `set`, `hash`, `coredump`, or
+  # `network_filter`:
+  # an action with only `log`, `metadata`, or `filter` returns a `400` error.
   class CloudWorkloadSecurityAgentRuleAction
     include BaseGenericModel
 
@@ -39,7 +41,9 @@ module DatadogAPIClient::V2
     # The log action applied when the rule is triggered. Read-only: responses can contain it, but create and update requests do not support it.
     attr_accessor :log
 
-    # The metadata action applied on the scope matching the rule
+    # The metadata action applied on the scope matching the rule.
+    # It is not a valid action on its own: the action must also set `kill`, `set`, `hash`, `coredump`, or
+    # `network_filter`.
     attr_accessor :metadata
 
     # The network filter action applied on the network traffic matching the rule.
