@@ -27,14 +27,21 @@ module DatadogAPIClient::V2
     # Whether the policy is enabled
     attr_accessor :enabled
 
-    # The host tags defining where this policy is deployed
+    # The host tags defining where this policy is deployed.
+    # Deprecated: use `hostTagsLists` instead. `hostTags` and `hostTagsLists` cannot both be set.
     attr_accessor :host_tags
 
-    # The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values are linked with OR
+    # The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values
+    # are linked with OR.
+    # `hostTags` and `hostTagsLists` cannot both be set.
     attr_accessor :host_tags_lists
 
-    # The name of the policy
+    # The name of the policy. It must be unique: a name already used by another policy returns a `400` error.
     attr_accessor :name
+
+    # The new status of rules in the policy. Each rule ID can appear only once.
+    # A rule of another custom policy that is not in this policy yet is added to it.
+    attr_accessor :rules
 
     attr_accessor :additional_properties
 
@@ -46,7 +53,8 @@ module DatadogAPIClient::V2
         :'enabled' => :'enabled',
         :'host_tags' => :'hostTags',
         :'host_tags_lists' => :'hostTagsLists',
-        :'name' => :'name'
+        :'name' => :'name',
+        :'rules' => :'rules'
       }
     end
 
@@ -58,7 +66,8 @@ module DatadogAPIClient::V2
         :'enabled' => :'Boolean',
         :'host_tags' => :'Array<String>',
         :'host_tags_lists' => :'Array<Array<String>>',
-        :'name' => :'String'
+        :'name' => :'String',
+        :'rules' => :'Array<CloudWorkloadSecurityAgentPolicyRuleStatusUpdate>'
       }
     end
 
@@ -103,6 +112,12 @@ module DatadogAPIClient::V2
       if attributes.key?(:'name')
         self.name = attributes[:'name']
       end
+
+      if attributes.key?(:'rules')
+        if (value = attributes[:'rules']).is_a?(Array)
+          self.rules = value
+        end
+      end
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -136,6 +151,7 @@ module DatadogAPIClient::V2
           host_tags == o.host_tags &&
           host_tags_lists == o.host_tags_lists &&
           name == o.name &&
+          rules == o.rules &&
           additional_properties == o.additional_properties
     end
 
@@ -143,7 +159,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [description, enabled, host_tags, host_tags_lists, name, additional_properties].hash
+      [description, enabled, host_tags, host_tags_lists, name, rules, additional_properties].hash
     end
   end
 end

@@ -27,7 +27,7 @@ module DatadogAPIClient::V2
     # Whether the automatic executable safeguard of the kill action is disabled.
     attr_accessor :disable_executable_disarmer
 
-    # The scope of the kill action.
+    # The scope of the kill action: `process`, `container`, or `cgroup`.
     attr_accessor :scope
 
     # Supported signals for the kill system call

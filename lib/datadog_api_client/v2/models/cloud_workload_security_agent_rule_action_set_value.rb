@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The value of the set action
+  # The value of the set action. An array of strings sets a list of values.
   module CloudWorkloadSecurityAgentRuleActionSetValue
     class << self
       include BaseOneOfModel
@@ -28,7 +28,8 @@ module DatadogAPIClient::V2
         [
           :'String',
           :'Integer',
-          :'Boolean'
+          :'Boolean',
+          :'Array<String>'
         ]
       end
       # Builds the object

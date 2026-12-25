@@ -17,17 +17,19 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The metadata action applied on the scope matching the rule
+  # The metadata action applied on the scope matching the rule.
+  # It is not a valid action on its own: the action must also set `kill`, `set`, `hash`, `coredump`, or
+  # `network_filter`.
   class CloudWorkloadSecurityAgentRuleActionMetadata
     include BaseGenericModel
 
-    # The image tag of the metadata action
+    # The image tags of the metadata action
     attr_accessor :image_tag
 
-    # The service of the metadata action
+    # The services of the metadata action
     attr_accessor :service
 
-    # The short image of the metadata action
+    # The short images of the metadata action
     attr_accessor :short_image
 
     attr_accessor :additional_properties
@@ -46,9 +48,9 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'image_tag' => :'String',
-        :'service' => :'String',
-        :'short_image' => :'String'
+        :'image_tag' => :'Array<String>',
+        :'service' => :'Array<String>',
+        :'short_image' => :'Array<String>'
       }
     end
 
@@ -71,15 +73,21 @@ module DatadogAPIClient::V2
       }
 
       if attributes.key?(:'image_tag')
-        self.image_tag = attributes[:'image_tag']
+        if (value = attributes[:'image_tag']).is_a?(Array)
+          self.image_tag = value
+        end
       end
 
       if attributes.key?(:'service')
-        self.service = attributes[:'service']
+        if (value = attributes[:'service']).is_a?(Array)
+          self.service = value
+        end
       end
 
       if attributes.key?(:'short_image')
-        self.short_image = attributes[:'short_image']
+        if (value = attributes[:'short_image']).is_a?(Array)
+          self.short_image = value
+        end
       end
     end
 
