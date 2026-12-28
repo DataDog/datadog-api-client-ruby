@@ -141,6 +141,7 @@ module DatadogAPIClient::V2
     # @param trace_id [String] The trace ID. Accepts either a hexadecimal string of up to 32 characters (128-bit trace ID) or a decimal string of up to 39 digits. Hexadecimal IDs are case-insensitive, and shorter values are left-padded with zeros. Values made only of digits are treated as decimal. Use the `trace_id` attribute of a span returned by the Search spans or Get a list of spans endpoints. Values in any other format, such as UUIDs, return `400 Bad Request`. A well-formed ID with no matching trace returns `404 Not Found`.
     # @param opts [Hash] the optional parameters
     # @option opts [Array<String>] :include_fields Tag keys to keep in each span's `meta` and `metrics`, for example `http.status_code` or `error.message`. Each value is matched against tag keys by exact name, with or without a leading `@`. Passing `meta` or `metrics` doesn't return the whole map. Core span fields such as `service`, `resource`, `name`, `duration`, IDs, and timestamps, and the `env` tag in `meta`, are always returned. When omitted, all tags are returned. Values may be passed as repeated query parameters or as a single comma-separated value.
+    # @option opts [Integer] :time_hint Optional Unix time hint, in seconds, used to optimize the lookup of the trace in long-term storage.
     # @return [Array<(TraceResponse, Integer, Hash)>] TraceResponse data, response status code and response headers
     def get_trace_by_id_with_http_info(trace_id, opts = {})
       unstable_enabled = @api_client.config.unstable_operations["v2.get_trace_by_id".to_sym]
@@ -161,12 +162,16 @@ module DatadogAPIClient::V2
       if @api_client.config.client_side_validation && trace_id !~ pattern
         fail ArgumentError, "invalid value for 'trace_id' when calling APMTraceAPI.get_trace_by_id, must conform to the pattern #{pattern}."
       end
+      if @api_client.config.client_side_validation && !opts[:'time_hint'].nil? && opts[:'time_hint'] > 2147483647
+        fail ArgumentError, 'invalid value for "opts[:"time_hint"]" when calling APMTraceAPI.get_trace_by_id, must be smaller than or equal to 2147483647.'
+      end
       # resource path
       local_var_path = '/api/v2/trace/{trace_id}'.sub('{trace_id}', CGI.escape(trace_id.to_s).gsub('%2F', '/'))
 
       # query parameters
       query_params = opts[:query_params] || {}
       query_params[:'include_fields'] = @api_client.build_collection_param(opts[:'include_fields'], :multi) if !opts[:'include_fields'].nil?
+      query_params[:'time_hint'] = opts[:'time_hint'] if !opts[:'time_hint'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
