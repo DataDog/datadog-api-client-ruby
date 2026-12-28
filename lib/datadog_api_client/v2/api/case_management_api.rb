@@ -3124,7 +3124,7 @@ module DatadogAPIClient::V2
     #
     # @param opts [Hash] the optional parameters
     # @option opts [Integer] :page_size Number of items to return per page. The maximum allowed value is 100.
-    # @option opts [Integer] :page_number Specific page number to return.
+    # @option opts [Integer] :page_number Page number to return, starting at 1.
     # @option opts [CaseSortableField] :sort_field Specify which field to sort
     # @option opts [String] :filter Search query, in the syntax of the Work Management search bar. Insight filters match work items of any type that hold a given resource, for example `security_signal_id:<signal_id>` or `error_tracking_issue_id:<issue_id>`.
     # @option opts [Boolean] :sort_asc Specify if order is ascending or not
@@ -3133,6 +3133,9 @@ module DatadogAPIClient::V2
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CaseManagementAPI.search_cases ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_number'].nil? && opts[:'page_number'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page_number"]" when calling CaseManagementAPI.search_cases, must be greater than or equal to 1.'
       end
       allowable_values = ['created_at', 'priority', 'status']
       if @api_client.config.client_side_validation && opts[:'sort_field'] && !allowable_values.include?(opts[:'sort_field'])
