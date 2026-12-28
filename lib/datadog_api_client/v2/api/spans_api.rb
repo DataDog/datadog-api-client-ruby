@@ -220,6 +220,7 @@ module DatadogAPIClient::V2
     # @option opts [SpansSort] :sort Sort by `timestamp` for oldest first or `-timestamp` for newest first.
     # @option opts [String] :page_cursor List following results with a cursor provided in the previous query.
     # @option opts [Integer] :page_limit Maximum number of spans in the response. Use an integer, such as `25`, not a quoted number or a fractional value.
+    # @option opts [Array<String>] :include_fields Span fields to return, for example `error.message`, `http.*`, or `kube_cluster_name`. Each entry matches custom attribute paths and tag keys, with or without a leading `@`, and `*` matches any run of characters. Selecting a parent such as `error` or `http` returns its whole object. The `custom`, `tags`, and `error` fields are filtered; top-level span fields such as IDs, `service`, `resource_name`, `status`, and timestamps are always returned. When omitted, all fields are returned. At most 100 entries of up to 256 characters each. Values may be passed as repeated query parameters or as a single comma-separated value.
     # @return [Array<(SpansListResponse, Integer, Hash)>] SpansListResponse data, response status code and response headers
     def list_spans_get_with_http_info(opts = {})
 
@@ -233,6 +234,9 @@ module DatadogAPIClient::V2
       if @api_client.config.client_side_validation && !opts[:'page_limit'].nil? && opts[:'page_limit'] > 1000
         fail ArgumentError, 'invalid value for "opts[:"page_limit"]" when calling SpansAPI.list_spans_get, must be smaller than or equal to 1000.'
       end
+      if @api_client.config.client_side_validation && !opts[:'include_fields'].nil? && opts[:'include_fields'].length > 100
+        fail ArgumentError, 'invalid value for "opts[:"include_fields"]" when calling SpansAPI.list_spans_get, number of items must be less than or equal to 100.'
+      end
       # resource path
       local_var_path = '/api/v2/spans/events'
 
@@ -244,6 +248,7 @@ module DatadogAPIClient::V2
       query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
       query_params[:'page[cursor]'] = opts[:'page_cursor'] if !opts[:'page_cursor'].nil?
       query_params[:'page[limit]'] = opts[:'page_limit'] if !opts[:'page_limit'].nil?
+      query_params[:'include_fields'] = @api_client.build_collection_param(opts[:'include_fields'], :multi) if !opts[:'include_fields'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -272,6 +277,7 @@ module DatadogAPIClient::V2
         :return_type => return_type,
         :api_version => "V2"
       )
+      new_options[:query_string_normalizer] = HTTParty::Request::NON_RAILS_QUERY_STRING_NORMALIZER
 
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
