@@ -397,12 +397,14 @@ module DatadogAPIClient::V1
     # [Get available fields for usage summary](https://docs.datadoghq.com/api/latest/usage-metering/get-available-fields-for-usage-summary/)
     # to enumerate every available key at each response level.
     #
-    # This endpoint is only accessible for [parent-level organizations](https://docs.datadoghq.com/account_management/multi_organization/).
+    # Requires the `usage_read` permission. Returns usage for the calling organization and its
+    # descendants, including when the calling organization is a child organization.
+    # Calling from a child organization does not grant access to its parent or siblings.
     #
     # @param start_month [Time] Datetime in ISO-8601 format, UTC, precise to month: `[YYYY-MM]` for usage beginning in this month. Maximum of 15 months ago.
     # @param opts [Hash] the optional parameters
     # @option opts [Time] :end_month Datetime in ISO-8601 format, UTC, precise to month: `[YYYY-MM]` for usage ending this month.
-    # @option opts [Boolean] :include_org_details Include usage summaries for each sub-org.
+    # @option opts [Boolean] :include_org_details Include per-organization usage summaries. Includes the calling organization and its descendants.
     # @option opts [Boolean] :include_connected_accounts Boolean to specify whether to include accounts connected to the current account as partner customers in the Datadog partner network program. Defaults to `false`.
     # @return [Array<(UsageSummaryResponse, Integer, Hash)>] UsageSummaryResponse data, response status code and response headers
     def get_usage_summary_with_http_info(start_month, opts = {})
