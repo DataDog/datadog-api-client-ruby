@@ -3820,6 +3820,10 @@ ScenariosModelMappings = {
             "metric_sql_model_id" => "UUID",
             "body" => "ExperimentsCreateMetricSQLModelV2Request",
     },
+    "v2.ListMetricSQLModelPropertyValues" => {
+            "metric_sql_model_id" => "UUID",
+            "property_id" => "UUID",
+    },
     "v2.ListMetrics" => {
             "include" => "Array<String>",
             "page_limit" => "Integer",

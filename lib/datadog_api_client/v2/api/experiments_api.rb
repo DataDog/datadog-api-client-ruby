@@ -3804,6 +3804,76 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # List metric SQL model property values.
+    #
+    # @see #list_metric_sql_model_property_values_with_http_info
+    def list_metric_sql_model_property_values(metric_sql_model_id, property_id, opts = {})
+      data, _status_code, _headers = list_metric_sql_model_property_values_with_http_info(metric_sql_model_id, property_id, opts)
+      data
+    end
+
+    # List metric SQL model property values.
+    #
+    # List the known values of a metric SQL model property, most common first. Each value includes the `pipeline_column_suffix` that names its property breakout column in the warehouse: `aggregation_<AGGREGATION_SUFFIX>_<PROPERTY_SUFFIX>_<VALUE_SUFFIX>`. Values come from the last value discovery for the property.
+    #
+    # @param metric_sql_model_id [UUID] The UUID of the metric SQL model.
+    # @param property_id [UUID] The UUID of a property of the metric SQL model.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(ExperimentsMetricSQLModelPropertyValueV2DTOArray, Integer, Hash)>] ExperimentsMetricSQLModelPropertyValueV2DTOArray data, response status code and response headers
+    def list_metric_sql_model_property_values_with_http_info(metric_sql_model_id, property_id, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ExperimentsAPI.list_metric_sql_model_property_values ...'
+      end
+      # verify the required parameter 'metric_sql_model_id' is set
+      if @api_client.config.client_side_validation && metric_sql_model_id.nil?
+        fail ArgumentError, "Missing the required parameter 'metric_sql_model_id' when calling ExperimentsAPI.list_metric_sql_model_property_values"
+      end
+      # verify the required parameter 'property_id' is set
+      if @api_client.config.client_side_validation && property_id.nil?
+        fail ArgumentError, "Missing the required parameter 'property_id' when calling ExperimentsAPI.list_metric_sql_model_property_values"
+      end
+      # resource path
+      local_var_path = '/api/v2/experiments/metric-sql-models/{metric_sql_model_id}/properties/{property_id}/values'.sub('{metric_sql_model_id}', CGI.escape(metric_sql_model_id.to_s).gsub('%2F', '/')).sub('{property_id}', CGI.escape(property_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ExperimentsMetricSQLModelPropertyValueV2DTOArray'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_metric_sql_model_property_values,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ExperimentsAPI#list_metric_sql_model_property_values\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List metric SQL models.
     #
     # @see #list_metric_sql_models_with_http_info

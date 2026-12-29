@@ -55,8 +55,17 @@ module DatadogAPIClient::V2
     # Name of the property used to split this metric result.
     attr_accessor :sub_metric_property_name
 
+    # Read-only. The `pipeline_column_suffix` of the metric SQL model property for this breakout. The breakout's
+    # warehouse column is `aggregation_<AGGREGATION_SUFFIX>_<PROPERTY_SUFFIX>_<VALUE_SUFFIX>`. Absent on rows
+    # without a breakout.
+    attr_accessor :sub_metric_property_suffix
+
     # Property value represented by this split metric result.
     attr_accessor :sub_metric_property_value
+
+    # Read-only. The `pipeline_column_suffix` of the property value for this breakout. Absent on rows without a
+    # breakout.
+    attr_accessor :sub_metric_value_suffix
 
     attr_accessor :additional_properties
 
@@ -75,7 +84,9 @@ module DatadogAPIClient::V2
         :'metric_name' => :'metric_name',
         :'numerator' => :'numerator',
         :'sub_metric_property_name' => :'sub_metric_property_name',
-        :'sub_metric_property_value' => :'sub_metric_property_value'
+        :'sub_metric_property_suffix' => :'sub_metric_property_suffix',
+        :'sub_metric_property_value' => :'sub_metric_property_value',
+        :'sub_metric_value_suffix' => :'sub_metric_value_suffix'
       }
     end
 
@@ -94,7 +105,9 @@ module DatadogAPIClient::V2
         :'metric_name' => :'String',
         :'numerator' => :'Float',
         :'sub_metric_property_name' => :'String',
-        :'sub_metric_property_value' => :'String'
+        :'sub_metric_property_suffix' => :'String',
+        :'sub_metric_property_value' => :'String',
+        :'sub_metric_value_suffix' => :'String'
       }
     end
 
@@ -171,8 +184,16 @@ module DatadogAPIClient::V2
         self.sub_metric_property_name = attributes[:'sub_metric_property_name']
       end
 
+      if attributes.key?(:'sub_metric_property_suffix')
+        self.sub_metric_property_suffix = attributes[:'sub_metric_property_suffix']
+      end
+
       if attributes.key?(:'sub_metric_property_value')
         self.sub_metric_property_value = attributes[:'sub_metric_property_value']
+      end
+
+      if attributes.key?(:'sub_metric_value_suffix')
+        self.sub_metric_value_suffix = attributes[:'sub_metric_value_suffix']
       end
     end
 
@@ -213,7 +234,9 @@ module DatadogAPIClient::V2
           metric_name == o.metric_name &&
           numerator == o.numerator &&
           sub_metric_property_name == o.sub_metric_property_name &&
+          sub_metric_property_suffix == o.sub_metric_property_suffix &&
           sub_metric_property_value == o.sub_metric_property_value &&
+          sub_metric_value_suffix == o.sub_metric_value_suffix &&
           additional_properties == o.additional_properties
     end
 
@@ -221,7 +244,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [analyses, assignment_count, coverage, coverage_summary, coverage_unavailable_reason, denominator, desired_change, metric_id, metric_name, numerator, sub_metric_property_name, sub_metric_property_value, additional_properties].hash
+      [analyses, assignment_count, coverage, coverage_summary, coverage_unavailable_reason, denominator, desired_change, metric_id, metric_name, numerator, sub_metric_property_name, sub_metric_property_suffix, sub_metric_property_value, sub_metric_value_suffix, additional_properties].hash
     end
   end
 end
