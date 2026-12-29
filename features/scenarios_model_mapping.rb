@@ -6774,6 +6774,7 @@ ScenariosModelMappings = {
     "v2.GetTraceByID" => {
             "trace_id" => "String",
             "include_fields" => "Array<String>",
+            "time_hint" => "Integer",
     },
     "v2.BatchRowsQuery" => {
             "body" => "BatchRowsQueryRequest",
