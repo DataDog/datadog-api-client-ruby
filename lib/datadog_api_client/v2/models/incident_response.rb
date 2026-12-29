@@ -27,6 +27,9 @@ module DatadogAPIClient::V2
     # Included related resources that the user requested.
     attr_accessor :included
 
+    # Follow-up routing information for the incident's organization.
+    attr_accessor :meta
+
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -34,7 +37,8 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'data' => :'data',
-        :'included' => :'included'
+        :'included' => :'included',
+        :'meta' => :'meta'
       }
     end
 
@@ -43,7 +47,8 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'data' => :'IncidentResponseData',
-        :'included' => :'Array<IncidentResponseIncludedItem>'
+        :'included' => :'Array<IncidentResponseIncludedItem>',
+        :'meta' => :'IncidentFollowUpModeMeta'
       }
     end
 
@@ -73,6 +78,10 @@ module DatadogAPIClient::V2
         if (value = attributes[:'included']).is_a?(Array)
           self.included = value
         end
+      end
+
+      if attributes.key?(:'meta')
+        self.meta = attributes[:'meta']
       end
     end
 
@@ -122,6 +131,7 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           data == o.data &&
           included == o.included &&
+          meta == o.meta &&
           additional_properties == o.additional_properties
     end
 
@@ -129,7 +139,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [data, included, additional_properties].hash
+      [data, included, meta, additional_properties].hash
     end
   end
 end
