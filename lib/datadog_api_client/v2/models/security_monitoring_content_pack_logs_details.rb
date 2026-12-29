@@ -25,17 +25,17 @@ module DatadogAPIClient::V2
     attr_reader :cp_activation
 
     # Timestamp bucket indicating when logs were last collected.
-    attr_reader :data_last_seen
+    attr_accessor :data_last_seen
 
     # Whether filters (Security Filters or Index Query depending on the pricing model) are
     # present and correctly configured to route logs into Cloud SIEM.
     attr_reader :filters_configured
 
     # The installation status of the related integration.
-    attr_reader :integration_installed_status
+    attr_accessor :integration_installed_status
 
     # Whether logs for this content pack have been seen in any Datadog index in the last 72 hours.
-    attr_reader :logs_seen_from_any_index
+    attr_accessor :logs_seen_from_any_index
 
     # Whether the Cloud SIEM index configuration is incorrect (only applies to certain pricing models).
     attr_reader :siem_index_incorrect
@@ -71,6 +71,16 @@ module DatadogAPIClient::V2
         :'siem_index_incorrect' => :'Boolean',
         :'type' => :'SecurityFilterFilteredDataType'
       }
+    end
+
+    # List of attributes with nullable: true
+    # @!visibility private
+    def self.openapi_nullable
+      Set.new([
+        :'data_last_seen',
+        :'integration_installed_status',
+        :'logs_seen_from_any_index',
+      ])
     end
 
     # Initializes the object
@@ -125,10 +135,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def valid?
       return false if @cp_activation.nil?
-      return false if @data_last_seen.nil?
       return false if @filters_configured.nil?
-      return false if @integration_installed_status.nil?
-      return false if @logs_seen_from_any_index.nil?
       return false if @siem_index_incorrect.nil?
       return false if @type.nil?
       true
@@ -145,16 +152,6 @@ module DatadogAPIClient::V2
     end
 
     # Custom attribute writer method with validation
-    # @param data_last_seen [Object] Object to be assigned
-    # @!visibility private
-    def data_last_seen=(data_last_seen)
-      if data_last_seen.nil?
-        fail ArgumentError, 'invalid value for "data_last_seen", data_last_seen cannot be nil.'
-      end
-      @data_last_seen = data_last_seen
-    end
-
-    # Custom attribute writer method with validation
     # @param filters_configured [Object] Object to be assigned
     # @!visibility private
     def filters_configured=(filters_configured)
@@ -162,26 +159,6 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "filters_configured", filters_configured cannot be nil.'
       end
       @filters_configured = filters_configured
-    end
-
-    # Custom attribute writer method with validation
-    # @param integration_installed_status [Object] Object to be assigned
-    # @!visibility private
-    def integration_installed_status=(integration_installed_status)
-      if integration_installed_status.nil?
-        fail ArgumentError, 'invalid value for "integration_installed_status", integration_installed_status cannot be nil.'
-      end
-      @integration_installed_status = integration_installed_status
-    end
-
-    # Custom attribute writer method with validation
-    # @param logs_seen_from_any_index [Object] Object to be assigned
-    # @!visibility private
-    def logs_seen_from_any_index=(logs_seen_from_any_index)
-      if logs_seen_from_any_index.nil?
-        fail ArgumentError, 'invalid value for "logs_seen_from_any_index", logs_seen_from_any_index cannot be nil.'
-      end
-      @logs_seen_from_any_index = logs_seen_from_any_index
     end
 
     # Custom attribute writer method with validation

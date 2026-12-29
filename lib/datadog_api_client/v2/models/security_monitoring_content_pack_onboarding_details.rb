@@ -25,7 +25,7 @@ module DatadogAPIClient::V2
     attr_accessor :integration_installed_status
 
     # Whether logs for this content pack have been seen in any Datadog index in the last 72 hours.
-    attr_reader :logs_seen_from_any_index
+    attr_accessor :logs_seen_from_any_index
 
     # Type for onboarding content pack details.
     attr_reader :type
@@ -50,6 +50,15 @@ module DatadogAPIClient::V2
         :'logs_seen_from_any_index' => :'Boolean',
         :'type' => :'SecurityMonitoringContentPackOnboardingDetailsType'
       }
+    end
+
+    # List of attributes with nullable: true
+    # @!visibility private
+    def self.openapi_nullable
+      Set.new([
+        :'integration_installed_status',
+        :'logs_seen_from_any_index',
+      ])
     end
 
     # Initializes the object
@@ -87,19 +96,8 @@ module DatadogAPIClient::V2
     # @return true if the model is valid
     # @!visibility private
     def valid?
-      return false if @logs_seen_from_any_index.nil?
       return false if @type.nil?
       true
-    end
-
-    # Custom attribute writer method with validation
-    # @param logs_seen_from_any_index [Object] Object to be assigned
-    # @!visibility private
-    def logs_seen_from_any_index=(logs_seen_from_any_index)
-      if logs_seen_from_any_index.nil?
-        fail ArgumentError, 'invalid value for "logs_seen_from_any_index", logs_seen_from_any_index cannot be nil.'
-      end
-      @logs_seen_from_any_index = logs_seen_from_any_index
     end
 
     # Custom attribute writer method with validation

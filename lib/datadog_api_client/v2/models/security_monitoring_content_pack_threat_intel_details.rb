@@ -25,10 +25,10 @@ module DatadogAPIClient::V2
     attr_reader :cp_activation
 
     # Timestamp bucket indicating when logs were last collected.
-    attr_reader :data_last_seen
+    attr_accessor :data_last_seen
 
     # The installation status of the related integration.
-    attr_reader :integration_installed_status
+    attr_accessor :integration_installed_status
 
     # Type for threat intelligence content pack details.
     attr_reader :type
@@ -55,6 +55,15 @@ module DatadogAPIClient::V2
         :'integration_installed_status' => :'SecurityMonitoringContentPackIntegrationStatus',
         :'type' => :'SecurityMonitoringContentPackThreatIntelDetailsType'
       }
+    end
+
+    # List of attributes with nullable: true
+    # @!visibility private
+    def self.openapi_nullable
+      Set.new([
+        :'data_last_seen',
+        :'integration_installed_status',
+      ])
     end
 
     # Initializes the object
@@ -97,8 +106,6 @@ module DatadogAPIClient::V2
     # @!visibility private
     def valid?
       return false if @cp_activation.nil?
-      return false if @data_last_seen.nil?
-      return false if @integration_installed_status.nil?
       return false if @type.nil?
       true
     end
@@ -111,26 +118,6 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "cp_activation", cp_activation cannot be nil.'
       end
       @cp_activation = cp_activation
-    end
-
-    # Custom attribute writer method with validation
-    # @param data_last_seen [Object] Object to be assigned
-    # @!visibility private
-    def data_last_seen=(data_last_seen)
-      if data_last_seen.nil?
-        fail ArgumentError, 'invalid value for "data_last_seen", data_last_seen cannot be nil.'
-      end
-      @data_last_seen = data_last_seen
-    end
-
-    # Custom attribute writer method with validation
-    # @param integration_installed_status [Object] Object to be assigned
-    # @!visibility private
-    def integration_installed_status=(integration_installed_status)
-      if integration_installed_status.nil?
-        fail ArgumentError, 'invalid value for "integration_installed_status", integration_installed_status cannot be nil.'
-      end
-      @integration_installed_status = integration_installed_status
     end
 
     # Custom attribute writer method with validation
