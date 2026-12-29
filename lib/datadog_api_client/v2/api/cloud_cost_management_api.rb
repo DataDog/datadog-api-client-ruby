@@ -1348,24 +1348,25 @@ module DatadogAPIClient::V2
     # Get commitments list.
     #
     # @see #get_commitments_commitment_list_with_http_info
-    def get_commitments_commitment_list(provider, product, start, _end, opts = {})
-      data, _status_code, _headers = get_commitments_commitment_list_with_http_info(provider, product, start, _end, opts)
+    def get_commitments_commitment_list(provider, start, _end, opts = {})
+      data, _status_code, _headers = get_commitments_commitment_list_with_http_info(provider, start, _end, opts)
       data
     end
 
     # Get commitments list.
     #
-    # Get a list of individual cloud commitments (Reserved Instances or Savings Plans) with their utilization details. The response schema varies based on the provider, product, and commitment type.
+    # Get a list of individual cloud commitments (Reserved Instances, Savings Plans, Azure pre-purchase plans, or GCP Flex committed use discounts) with their utilization details. The response schema varies based on the provider, product, and commitment type.
     #
     # @param provider [CommitmentsProvider] Cloud provider for commitment programs (aws, azure, or gcp).
-    # @param product [String] Cloud product identifier (for example, ec2, rds, virtualmachines).
     # @param start [Integer] Start of the query time range in Unix milliseconds.
     # @param _end [Integer] End of the query time range in Unix milliseconds.
     # @param opts [Hash] the optional parameters
+    # @option opts [String] :product Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure` when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    # @option opts [CommitmentsProductScope] :product_scope Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored. Defaults to `single`.
     # @option opts [String] :filter_by Optional filter expression to narrow down results.
-    # @option opts [CommitmentsCommitmentType] :commitment_type Type of commitment to query. ri for Reserved Instances, sp for Savings Plans. Defaults to ri.
+    # @option opts [CommitmentsCommitmentType] :commitment_type Type of commitment to query: `ri` for Reserved Instances, `sp` for Savings Plans, `ppp` for Azure pre-purchase plans (commitments list only, when enabled for your organization), or `flex-cud` for GCP Flex committed use discounts. Defaults to `flex-cud` for `gcp`, and to `ri` otherwise.
     # @return [Array<(CommitmentsListResponse, Integer, Hash)>] CommitmentsListResponse data, response status code and response headers
-    def get_commitments_commitment_list_with_http_info(provider, product, start, _end, opts = {})
+    def get_commitments_commitment_list_with_http_info(provider, start, _end, opts = {})
       unstable_enabled = @api_client.config.unstable_operations["v2.get_commitments_commitment_list".to_sym]
       if unstable_enabled
         @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_commitments_commitment_list")
@@ -1385,9 +1386,9 @@ module DatadogAPIClient::V2
       if @api_client.config.client_side_validation && !allowable_values.include?(provider)
         fail ArgumentError, "invalid value for \"provider\", must be one of #{allowable_values}"
       end
-      # verify the required parameter 'product' is set
-      if @api_client.config.client_side_validation && product.nil?
-        fail ArgumentError, "Missing the required parameter 'product' when calling CloudCostManagementAPI.get_commitments_commitment_list"
+      allowable_values = ['single', 'all']
+      if @api_client.config.client_side_validation && opts[:'product_scope'] && !allowable_values.include?(opts[:'product_scope'])
+        fail ArgumentError, "invalid value for \"product_scope\", must be one of #{allowable_values}"
       end
       # verify the required parameter 'start' is set
       if @api_client.config.client_side_validation && start.nil?
@@ -1397,7 +1398,7 @@ module DatadogAPIClient::V2
       if @api_client.config.client_side_validation && _end.nil?
         fail ArgumentError, "Missing the required parameter '_end' when calling CloudCostManagementAPI.get_commitments_commitment_list"
       end
-      allowable_values = ['ri', 'sp']
+      allowable_values = ['ri', 'sp', 'ppp', 'flex-cud']
       if @api_client.config.client_side_validation && opts[:'commitment_type'] && !allowable_values.include?(opts[:'commitment_type'])
         fail ArgumentError, "invalid value for \"commitment_type\", must be one of #{allowable_values}"
       end
@@ -1407,9 +1408,10 @@ module DatadogAPIClient::V2
       # query parameters
       query_params = opts[:query_params] || {}
       query_params[:'provider'] = provider
-      query_params[:'product'] = product
       query_params[:'start'] = start
       query_params[:'end'] = _end
+      query_params[:'product'] = opts[:'product'] if !opts[:'product'].nil?
+      query_params[:'productScope'] = opts[:'product_scope'] if !opts[:'product_scope'].nil?
       query_params[:'filterBy'] = opts[:'filter_by'] if !opts[:'filter_by'].nil?
       query_params[:'commitmentType'] = opts[:'commitment_type'] if !opts[:'commitment_type'].nil?
 
@@ -1451,8 +1453,8 @@ module DatadogAPIClient::V2
     # Get commitments coverage (scalar).
     #
     # @see #get_commitments_coverage_scalar_with_http_info
-    def get_commitments_coverage_scalar(provider, product, start, _end, opts = {})
-      data, _status_code, _headers = get_commitments_coverage_scalar_with_http_info(provider, product, start, _end, opts)
+    def get_commitments_coverage_scalar(provider, start, _end, opts = {})
+      data, _status_code, _headers = get_commitments_coverage_scalar_with_http_info(provider, start, _end, opts)
       data
     end
 
@@ -1461,13 +1463,14 @@ module DatadogAPIClient::V2
     # Get scalar coverage metrics for cloud commitment programs, including hours and cost coverage percentages.
     #
     # @param provider [CommitmentsProvider] Cloud provider for commitment programs (aws, azure, or gcp).
-    # @param product [String] Cloud product identifier (for example, ec2, rds, virtualmachines).
     # @param start [Integer] Start of the query time range in Unix milliseconds.
     # @param _end [Integer] End of the query time range in Unix milliseconds.
     # @param opts [Hash] the optional parameters
+    # @option opts [String] :product Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure` when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    # @option opts [CommitmentsProductScope] :product_scope Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored. Defaults to `single`.
     # @option opts [String] :filter_by Optional filter expression to narrow down results.
     # @return [Array<(CommitmentsCoverageScalarResponse, Integer, Hash)>] CommitmentsCoverageScalarResponse data, response status code and response headers
-    def get_commitments_coverage_scalar_with_http_info(provider, product, start, _end, opts = {})
+    def get_commitments_coverage_scalar_with_http_info(provider, start, _end, opts = {})
       unstable_enabled = @api_client.config.unstable_operations["v2.get_commitments_coverage_scalar".to_sym]
       if unstable_enabled
         @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_commitments_coverage_scalar")
@@ -1487,9 +1490,9 @@ module DatadogAPIClient::V2
       if @api_client.config.client_side_validation && !allowable_values.include?(provider)
         fail ArgumentError, "invalid value for \"provider\", must be one of #{allowable_values}"
       end
-      # verify the required parameter 'product' is set
-      if @api_client.config.client_side_validation && product.nil?
-        fail ArgumentError, "Missing the required parameter 'product' when calling CloudCostManagementAPI.get_commitments_coverage_scalar"
+      allowable_values = ['single', 'all']
+      if @api_client.config.client_side_validation && opts[:'product_scope'] && !allowable_values.include?(opts[:'product_scope'])
+        fail ArgumentError, "invalid value for \"product_scope\", must be one of #{allowable_values}"
       end
       # verify the required parameter 'start' is set
       if @api_client.config.client_side_validation && start.nil?
@@ -1505,9 +1508,10 @@ module DatadogAPIClient::V2
       # query parameters
       query_params = opts[:query_params] || {}
       query_params[:'provider'] = provider
-      query_params[:'product'] = product
       query_params[:'start'] = start
       query_params[:'end'] = _end
+      query_params[:'product'] = opts[:'product'] if !opts[:'product'].nil?
+      query_params[:'productScope'] = opts[:'product_scope'] if !opts[:'product_scope'].nil?
       query_params[:'filterBy'] = opts[:'filter_by'] if !opts[:'filter_by'].nil?
 
       # header parameters
@@ -1548,8 +1552,8 @@ module DatadogAPIClient::V2
     # Get commitments coverage (timeseries).
     #
     # @see #get_commitments_coverage_timeseries_with_http_info
-    def get_commitments_coverage_timeseries(provider, product, start, _end, opts = {})
-      data, _status_code, _headers = get_commitments_coverage_timeseries_with_http_info(provider, product, start, _end, opts)
+    def get_commitments_coverage_timeseries(provider, start, _end, opts = {})
+      data, _status_code, _headers = get_commitments_coverage_timeseries_with_http_info(provider, start, _end, opts)
       data
     end
 
@@ -1558,13 +1562,14 @@ module DatadogAPIClient::V2
     # Get timeseries coverage metrics for cloud commitment programs, broken down by coverage type for both hours and cost. AWS and Azure report Reserved Instances, Savings Plans, On-Demand, and Spot. GCP reports Flex Committed Use Discounts and On-Demand.
     #
     # @param provider [CommitmentsProvider] Cloud provider for commitment programs (aws, azure, or gcp).
-    # @param product [String] Cloud product identifier (for example, ec2, rds, virtualmachines).
     # @param start [Integer] Start of the query time range in Unix milliseconds.
     # @param _end [Integer] End of the query time range in Unix milliseconds.
     # @param opts [Hash] the optional parameters
+    # @option opts [String] :product Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure` when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    # @option opts [CommitmentsProductScope] :product_scope Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored. Defaults to `single`.
     # @option opts [String] :filter_by Optional filter expression to narrow down results.
     # @return [Array<(CommitmentsCoverageTimeseriesResponse, Integer, Hash)>] CommitmentsCoverageTimeseriesResponse data, response status code and response headers
-    def get_commitments_coverage_timeseries_with_http_info(provider, product, start, _end, opts = {})
+    def get_commitments_coverage_timeseries_with_http_info(provider, start, _end, opts = {})
       unstable_enabled = @api_client.config.unstable_operations["v2.get_commitments_coverage_timeseries".to_sym]
       if unstable_enabled
         @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_commitments_coverage_timeseries")
@@ -1584,9 +1589,9 @@ module DatadogAPIClient::V2
       if @api_client.config.client_side_validation && !allowable_values.include?(provider)
         fail ArgumentError, "invalid value for \"provider\", must be one of #{allowable_values}"
       end
-      # verify the required parameter 'product' is set
-      if @api_client.config.client_side_validation && product.nil?
-        fail ArgumentError, "Missing the required parameter 'product' when calling CloudCostManagementAPI.get_commitments_coverage_timeseries"
+      allowable_values = ['single', 'all']
+      if @api_client.config.client_side_validation && opts[:'product_scope'] && !allowable_values.include?(opts[:'product_scope'])
+        fail ArgumentError, "invalid value for \"product_scope\", must be one of #{allowable_values}"
       end
       # verify the required parameter 'start' is set
       if @api_client.config.client_side_validation && start.nil?
@@ -1602,9 +1607,10 @@ module DatadogAPIClient::V2
       # query parameters
       query_params = opts[:query_params] || {}
       query_params[:'provider'] = provider
-      query_params[:'product'] = product
       query_params[:'start'] = start
       query_params[:'end'] = _end
+      query_params[:'product'] = opts[:'product'] if !opts[:'product'].nil?
+      query_params[:'productScope'] = opts[:'product_scope'] if !opts[:'product_scope'].nil?
       query_params[:'filterBy'] = opts[:'filter_by'] if !opts[:'filter_by'].nil?
 
       # header parameters
@@ -1645,8 +1651,8 @@ module DatadogAPIClient::V2
     # Get commitments on-demand hot spots (scalar).
     #
     # @see #get_commitments_on_demand_hotspots_scalar_with_http_info
-    def get_commitments_on_demand_hotspots_scalar(provider, product, start, _end, opts = {})
-      data, _status_code, _headers = get_commitments_on_demand_hotspots_scalar_with_http_info(provider, product, start, _end, opts)
+    def get_commitments_on_demand_hotspots_scalar(provider, start, _end, opts = {})
+      data, _status_code, _headers = get_commitments_on_demand_hotspots_scalar_with_http_info(provider, start, _end, opts)
       data
     end
 
@@ -1655,13 +1661,14 @@ module DatadogAPIClient::V2
     # Get scalar on-demand hot-spots data for cloud commitment programs, showing per-dimension breakdowns of on-demand spending with coverage metrics and potential savings.
     #
     # @param provider [CommitmentsProvider] Cloud provider for commitment programs (aws, azure, or gcp).
-    # @param product [String] Cloud product identifier (for example, ec2, rds, virtualmachines).
     # @param start [Integer] Start of the query time range in Unix milliseconds.
     # @param _end [Integer] End of the query time range in Unix milliseconds.
     # @param opts [Hash] the optional parameters
+    # @option opts [String] :product Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure` when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    # @option opts [CommitmentsProductScope] :product_scope Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored. Defaults to `single`.
     # @option opts [String] :filter_by Optional filter expression to narrow down results.
     # @return [Array<(CommitmentsOnDemandHotspotsScalarResponse, Integer, Hash)>] CommitmentsOnDemandHotspotsScalarResponse data, response status code and response headers
-    def get_commitments_on_demand_hotspots_scalar_with_http_info(provider, product, start, _end, opts = {})
+    def get_commitments_on_demand_hotspots_scalar_with_http_info(provider, start, _end, opts = {})
       unstable_enabled = @api_client.config.unstable_operations["v2.get_commitments_on_demand_hotspots_scalar".to_sym]
       if unstable_enabled
         @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_commitments_on_demand_hotspots_scalar")
@@ -1681,9 +1688,9 @@ module DatadogAPIClient::V2
       if @api_client.config.client_side_validation && !allowable_values.include?(provider)
         fail ArgumentError, "invalid value for \"provider\", must be one of #{allowable_values}"
       end
-      # verify the required parameter 'product' is set
-      if @api_client.config.client_side_validation && product.nil?
-        fail ArgumentError, "Missing the required parameter 'product' when calling CloudCostManagementAPI.get_commitments_on_demand_hotspots_scalar"
+      allowable_values = ['single', 'all']
+      if @api_client.config.client_side_validation && opts[:'product_scope'] && !allowable_values.include?(opts[:'product_scope'])
+        fail ArgumentError, "invalid value for \"product_scope\", must be one of #{allowable_values}"
       end
       # verify the required parameter 'start' is set
       if @api_client.config.client_side_validation && start.nil?
@@ -1699,9 +1706,10 @@ module DatadogAPIClient::V2
       # query parameters
       query_params = opts[:query_params] || {}
       query_params[:'provider'] = provider
-      query_params[:'product'] = product
       query_params[:'start'] = start
       query_params[:'end'] = _end
+      query_params[:'product'] = opts[:'product'] if !opts[:'product'].nil?
+      query_params[:'productScope'] = opts[:'product_scope'] if !opts[:'product_scope'].nil?
       query_params[:'filterBy'] = opts[:'filter_by'] if !opts[:'filter_by'].nil?
 
       # header parameters
@@ -1742,8 +1750,8 @@ module DatadogAPIClient::V2
     # Get commitments savings (scalar).
     #
     # @see #get_commitments_savings_scalar_with_http_info
-    def get_commitments_savings_scalar(provider, product, start, _end, opts = {})
-      data, _status_code, _headers = get_commitments_savings_scalar_with_http_info(provider, product, start, _end, opts)
+    def get_commitments_savings_scalar(provider, start, _end, opts = {})
+      data, _status_code, _headers = get_commitments_savings_scalar_with_http_info(provider, start, _end, opts)
       data
     end
 
@@ -1752,13 +1760,14 @@ module DatadogAPIClient::V2
     # Get scalar savings metrics for cloud commitment programs, including realized savings and effective savings rate.
     #
     # @param provider [CommitmentsProvider] Cloud provider for commitment programs (aws, azure, or gcp).
-    # @param product [String] Cloud product identifier (for example, ec2, rds, virtualmachines).
     # @param start [Integer] Start of the query time range in Unix milliseconds.
     # @param _end [Integer] End of the query time range in Unix milliseconds.
     # @param opts [Hash] the optional parameters
+    # @option opts [String] :product Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure` when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    # @option opts [CommitmentsProductScope] :product_scope Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored. Defaults to `single`.
     # @option opts [String] :filter_by Optional filter expression to narrow down results.
     # @return [Array<(CommitmentsSavingsScalarResponse, Integer, Hash)>] CommitmentsSavingsScalarResponse data, response status code and response headers
-    def get_commitments_savings_scalar_with_http_info(provider, product, start, _end, opts = {})
+    def get_commitments_savings_scalar_with_http_info(provider, start, _end, opts = {})
       unstable_enabled = @api_client.config.unstable_operations["v2.get_commitments_savings_scalar".to_sym]
       if unstable_enabled
         @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_commitments_savings_scalar")
@@ -1778,9 +1787,9 @@ module DatadogAPIClient::V2
       if @api_client.config.client_side_validation && !allowable_values.include?(provider)
         fail ArgumentError, "invalid value for \"provider\", must be one of #{allowable_values}"
       end
-      # verify the required parameter 'product' is set
-      if @api_client.config.client_side_validation && product.nil?
-        fail ArgumentError, "Missing the required parameter 'product' when calling CloudCostManagementAPI.get_commitments_savings_scalar"
+      allowable_values = ['single', 'all']
+      if @api_client.config.client_side_validation && opts[:'product_scope'] && !allowable_values.include?(opts[:'product_scope'])
+        fail ArgumentError, "invalid value for \"product_scope\", must be one of #{allowable_values}"
       end
       # verify the required parameter 'start' is set
       if @api_client.config.client_side_validation && start.nil?
@@ -1796,9 +1805,10 @@ module DatadogAPIClient::V2
       # query parameters
       query_params = opts[:query_params] || {}
       query_params[:'provider'] = provider
-      query_params[:'product'] = product
       query_params[:'start'] = start
       query_params[:'end'] = _end
+      query_params[:'product'] = opts[:'product'] if !opts[:'product'].nil?
+      query_params[:'productScope'] = opts[:'product_scope'] if !opts[:'product_scope'].nil?
       query_params[:'filterBy'] = opts[:'filter_by'] if !opts[:'filter_by'].nil?
 
       # header parameters
@@ -1839,8 +1849,8 @@ module DatadogAPIClient::V2
     # Get commitments savings (timeseries).
     #
     # @see #get_commitments_savings_timeseries_with_http_info
-    def get_commitments_savings_timeseries(provider, product, start, _end, opts = {})
-      data, _status_code, _headers = get_commitments_savings_timeseries_with_http_info(provider, product, start, _end, opts)
+    def get_commitments_savings_timeseries(provider, start, _end, opts = {})
+      data, _status_code, _headers = get_commitments_savings_timeseries_with_http_info(provider, start, _end, opts)
       data
     end
 
@@ -1849,13 +1859,14 @@ module DatadogAPIClient::V2
     # Get timeseries savings metrics for cloud commitment programs, including actual cost, on-demand equivalent cost, realized savings, and effective savings rate over time.
     #
     # @param provider [CommitmentsProvider] Cloud provider for commitment programs (aws, azure, or gcp).
-    # @param product [String] Cloud product identifier (for example, ec2, rds, virtualmachines).
     # @param start [Integer] Start of the query time range in Unix milliseconds.
     # @param _end [Integer] End of the query time range in Unix milliseconds.
     # @param opts [Hash] the optional parameters
+    # @option opts [String] :product Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure` when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    # @option opts [CommitmentsProductScope] :product_scope Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored. Defaults to `single`.
     # @option opts [String] :filter_by Optional filter expression to narrow down results.
     # @return [Array<(CommitmentsSavingsTimeseriesResponse, Integer, Hash)>] CommitmentsSavingsTimeseriesResponse data, response status code and response headers
-    def get_commitments_savings_timeseries_with_http_info(provider, product, start, _end, opts = {})
+    def get_commitments_savings_timeseries_with_http_info(provider, start, _end, opts = {})
       unstable_enabled = @api_client.config.unstable_operations["v2.get_commitments_savings_timeseries".to_sym]
       if unstable_enabled
         @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_commitments_savings_timeseries")
@@ -1875,9 +1886,9 @@ module DatadogAPIClient::V2
       if @api_client.config.client_side_validation && !allowable_values.include?(provider)
         fail ArgumentError, "invalid value for \"provider\", must be one of #{allowable_values}"
       end
-      # verify the required parameter 'product' is set
-      if @api_client.config.client_side_validation && product.nil?
-        fail ArgumentError, "Missing the required parameter 'product' when calling CloudCostManagementAPI.get_commitments_savings_timeseries"
+      allowable_values = ['single', 'all']
+      if @api_client.config.client_side_validation && opts[:'product_scope'] && !allowable_values.include?(opts[:'product_scope'])
+        fail ArgumentError, "invalid value for \"product_scope\", must be one of #{allowable_values}"
       end
       # verify the required parameter 'start' is set
       if @api_client.config.client_side_validation && start.nil?
@@ -1893,9 +1904,10 @@ module DatadogAPIClient::V2
       # query parameters
       query_params = opts[:query_params] || {}
       query_params[:'provider'] = provider
-      query_params[:'product'] = product
       query_params[:'start'] = start
       query_params[:'end'] = _end
+      query_params[:'product'] = opts[:'product'] if !opts[:'product'].nil?
+      query_params[:'productScope'] = opts[:'product_scope'] if !opts[:'product_scope'].nil?
       query_params[:'filterBy'] = opts[:'filter_by'] if !opts[:'filter_by'].nil?
 
       # header parameters
@@ -1936,8 +1948,8 @@ module DatadogAPIClient::V2
     # Get commitments utilization (scalar).
     #
     # @see #get_commitments_utilization_scalar_with_http_info
-    def get_commitments_utilization_scalar(provider, product, start, _end, opts = {})
-      data, _status_code, _headers = get_commitments_utilization_scalar_with_http_info(provider, product, start, _end, opts)
+    def get_commitments_utilization_scalar(provider, start, _end, opts = {})
+      data, _status_code, _headers = get_commitments_utilization_scalar_with_http_info(provider, start, _end, opts)
       data
     end
 
@@ -1946,14 +1958,15 @@ module DatadogAPIClient::V2
     # Get scalar utilization metrics for cloud commitment programs, including utilization percentage and unused cost.
     #
     # @param provider [CommitmentsProvider] Cloud provider for commitment programs (aws, azure, or gcp).
-    # @param product [String] Cloud product identifier (for example, ec2, rds, virtualmachines).
     # @param start [Integer] Start of the query time range in Unix milliseconds.
     # @param _end [Integer] End of the query time range in Unix milliseconds.
     # @param opts [Hash] the optional parameters
+    # @option opts [String] :product Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure` when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    # @option opts [CommitmentsProductScope] :product_scope Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored. Defaults to `single`.
     # @option opts [String] :filter_by Optional filter expression to narrow down results.
-    # @option opts [CommitmentsCommitmentType] :commitment_type Type of commitment to query. ri for Reserved Instances, sp for Savings Plans. Defaults to ri.
+    # @option opts [CommitmentsCommitmentType] :commitment_type Type of commitment to query: `ri` for Reserved Instances, `sp` for Savings Plans, `ppp` for Azure pre-purchase plans (commitments list only, when enabled for your organization), or `flex-cud` for GCP Flex committed use discounts. Defaults to `flex-cud` for `gcp`, and to `ri` otherwise.
     # @return [Array<(CommitmentsUtilizationScalarResponse, Integer, Hash)>] CommitmentsUtilizationScalarResponse data, response status code and response headers
-    def get_commitments_utilization_scalar_with_http_info(provider, product, start, _end, opts = {})
+    def get_commitments_utilization_scalar_with_http_info(provider, start, _end, opts = {})
       unstable_enabled = @api_client.config.unstable_operations["v2.get_commitments_utilization_scalar".to_sym]
       if unstable_enabled
         @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_commitments_utilization_scalar")
@@ -1973,9 +1986,9 @@ module DatadogAPIClient::V2
       if @api_client.config.client_side_validation && !allowable_values.include?(provider)
         fail ArgumentError, "invalid value for \"provider\", must be one of #{allowable_values}"
       end
-      # verify the required parameter 'product' is set
-      if @api_client.config.client_side_validation && product.nil?
-        fail ArgumentError, "Missing the required parameter 'product' when calling CloudCostManagementAPI.get_commitments_utilization_scalar"
+      allowable_values = ['single', 'all']
+      if @api_client.config.client_side_validation && opts[:'product_scope'] && !allowable_values.include?(opts[:'product_scope'])
+        fail ArgumentError, "invalid value for \"product_scope\", must be one of #{allowable_values}"
       end
       # verify the required parameter 'start' is set
       if @api_client.config.client_side_validation && start.nil?
@@ -1985,7 +1998,7 @@ module DatadogAPIClient::V2
       if @api_client.config.client_side_validation && _end.nil?
         fail ArgumentError, "Missing the required parameter '_end' when calling CloudCostManagementAPI.get_commitments_utilization_scalar"
       end
-      allowable_values = ['ri', 'sp']
+      allowable_values = ['ri', 'sp', 'ppp', 'flex-cud']
       if @api_client.config.client_side_validation && opts[:'commitment_type'] && !allowable_values.include?(opts[:'commitment_type'])
         fail ArgumentError, "invalid value for \"commitment_type\", must be one of #{allowable_values}"
       end
@@ -1995,9 +2008,10 @@ module DatadogAPIClient::V2
       # query parameters
       query_params = opts[:query_params] || {}
       query_params[:'provider'] = provider
-      query_params[:'product'] = product
       query_params[:'start'] = start
       query_params[:'end'] = _end
+      query_params[:'product'] = opts[:'product'] if !opts[:'product'].nil?
+      query_params[:'productScope'] = opts[:'product_scope'] if !opts[:'product_scope'].nil?
       query_params[:'filterBy'] = opts[:'filter_by'] if !opts[:'filter_by'].nil?
       query_params[:'commitmentType'] = opts[:'commitment_type'] if !opts[:'commitment_type'].nil?
 
@@ -2039,8 +2053,8 @@ module DatadogAPIClient::V2
     # Get commitments utilization (timeseries).
     #
     # @see #get_commitments_utilization_timeseries_with_http_info
-    def get_commitments_utilization_timeseries(provider, product, start, _end, opts = {})
-      data, _status_code, _headers = get_commitments_utilization_timeseries_with_http_info(provider, product, start, _end, opts)
+    def get_commitments_utilization_timeseries(provider, start, _end, opts = {})
+      data, _status_code, _headers = get_commitments_utilization_timeseries_with_http_info(provider, start, _end, opts)
       data
     end
 
@@ -2049,14 +2063,15 @@ module DatadogAPIClient::V2
     # Get timeseries utilization metrics for cloud commitment programs, including used and unused cost series over time.
     #
     # @param provider [CommitmentsProvider] Cloud provider for commitment programs (aws, azure, or gcp).
-    # @param product [String] Cloud product identifier (for example, ec2, rds, virtualmachines).
     # @param start [Integer] Start of the query time range in Unix milliseconds.
     # @param _end [Integer] End of the query time range in Unix milliseconds.
     # @param opts [Hash] the optional parameters
+    # @option opts [String] :product Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure` when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    # @option opts [CommitmentsProductScope] :product_scope Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored. Defaults to `single`.
     # @option opts [String] :filter_by Optional filter expression to narrow down results.
-    # @option opts [CommitmentsCommitmentType] :commitment_type Type of commitment to query. ri for Reserved Instances, sp for Savings Plans. Defaults to ri.
+    # @option opts [CommitmentsCommitmentType] :commitment_type Type of commitment to query: `ri` for Reserved Instances, `sp` for Savings Plans, `ppp` for Azure pre-purchase plans (commitments list only, when enabled for your organization), or `flex-cud` for GCP Flex committed use discounts. Defaults to `flex-cud` for `gcp`, and to `ri` otherwise.
     # @return [Array<(CommitmentsUtilizationTimeseriesResponse, Integer, Hash)>] CommitmentsUtilizationTimeseriesResponse data, response status code and response headers
-    def get_commitments_utilization_timeseries_with_http_info(provider, product, start, _end, opts = {})
+    def get_commitments_utilization_timeseries_with_http_info(provider, start, _end, opts = {})
       unstable_enabled = @api_client.config.unstable_operations["v2.get_commitments_utilization_timeseries".to_sym]
       if unstable_enabled
         @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_commitments_utilization_timeseries")
@@ -2076,9 +2091,9 @@ module DatadogAPIClient::V2
       if @api_client.config.client_side_validation && !allowable_values.include?(provider)
         fail ArgumentError, "invalid value for \"provider\", must be one of #{allowable_values}"
       end
-      # verify the required parameter 'product' is set
-      if @api_client.config.client_side_validation && product.nil?
-        fail ArgumentError, "Missing the required parameter 'product' when calling CloudCostManagementAPI.get_commitments_utilization_timeseries"
+      allowable_values = ['single', 'all']
+      if @api_client.config.client_side_validation && opts[:'product_scope'] && !allowable_values.include?(opts[:'product_scope'])
+        fail ArgumentError, "invalid value for \"product_scope\", must be one of #{allowable_values}"
       end
       # verify the required parameter 'start' is set
       if @api_client.config.client_side_validation && start.nil?
@@ -2088,7 +2103,7 @@ module DatadogAPIClient::V2
       if @api_client.config.client_side_validation && _end.nil?
         fail ArgumentError, "Missing the required parameter '_end' when calling CloudCostManagementAPI.get_commitments_utilization_timeseries"
       end
-      allowable_values = ['ri', 'sp']
+      allowable_values = ['ri', 'sp', 'ppp', 'flex-cud']
       if @api_client.config.client_side_validation && opts[:'commitment_type'] && !allowable_values.include?(opts[:'commitment_type'])
         fail ArgumentError, "invalid value for \"commitment_type\", must be one of #{allowable_values}"
       end
@@ -2098,9 +2113,10 @@ module DatadogAPIClient::V2
       # query parameters
       query_params = opts[:query_params] || {}
       query_params[:'provider'] = provider
-      query_params[:'product'] = product
       query_params[:'start'] = start
       query_params[:'end'] = _end
+      query_params[:'product'] = opts[:'product'] if !opts[:'product'].nil?
+      query_params[:'productScope'] = opts[:'product_scope'] if !opts[:'product_scope'].nil?
       query_params[:'filterBy'] = opts[:'filter_by'] if !opts[:'filter_by'].nil?
       query_params[:'commitmentType'] = opts[:'commitment_type'] if !opts[:'commitment_type'].nil?
 

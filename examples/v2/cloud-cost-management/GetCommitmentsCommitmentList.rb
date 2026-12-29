@@ -7,6 +7,7 @@ DatadogAPIClient.configure do |config|
 end
 api_instance = DatadogAPIClient::V2::CloudCostManagementAPI.new
 opts = {
+  product: "ec2",
   commitment_type: CommitmentsCommitmentType::RESERVED_INSTANCES,
 }
-p api_instance.get_commitments_commitment_list(CommitmentsProvider::AWS, "ec2", 1788220800000, 1790812799000, opts)
+p api_instance.get_commitments_commitment_list(CommitmentsProvider::AWS, 1788220800000, 1790812799000, opts)

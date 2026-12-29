@@ -24,6 +24,12 @@ module DatadogAPIClient::V2
     # Unit metadata for a numeric metric. Unset fields are omitted, and the unit is `null` when it is unknown.
     attr_accessor :committed_spend_unit
 
+    # Unit metadata for a numeric metric. Unset fields are omitted, and the unit is `null` when it is unknown.
+    attr_accessor :cost_unit
+
+    # Metadata export health of each GCP billing account tied to the returned commitments.
+    attr_accessor :metadata_exports
+
     # Whether Azure cost data lacks the unused cost of some commitments, for example when an export is
     # scoped below the billing profile. When `true`, utilization is overstated.
     attr_accessor :unused_cost_unavailable
@@ -35,6 +41,8 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'committed_spend_unit' => :'committed_spend_unit',
+        :'cost_unit' => :'cost_unit',
+        :'metadata_exports' => :'metadata_exports',
         :'unused_cost_unavailable' => :'unused_cost_unavailable'
       }
     end
@@ -44,6 +52,8 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'committed_spend_unit' => :'CommitmentsUnit',
+        :'cost_unit' => :'CommitmentsUnit',
+        :'metadata_exports' => :'Array<CommitmentsGcpMetadataExportStatus>',
         :'unused_cost_unavailable' => :'Boolean'
       }
     end
@@ -53,6 +63,7 @@ module DatadogAPIClient::V2
     def self.openapi_nullable
       Set.new([
         :'committed_spend_unit',
+        :'cost_unit',
       ])
     end
 
@@ -76,6 +87,16 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'committed_spend_unit')
         self.committed_spend_unit = attributes[:'committed_spend_unit']
+      end
+
+      if attributes.key?(:'cost_unit')
+        self.cost_unit = attributes[:'cost_unit']
+      end
+
+      if attributes.key?(:'metadata_exports')
+        if (value = attributes[:'metadata_exports']).is_a?(Array)
+          self.metadata_exports = value
+        end
       end
 
       if attributes.key?(:'unused_cost_unavailable')
@@ -110,6 +131,8 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           committed_spend_unit == o.committed_spend_unit &&
+          cost_unit == o.cost_unit &&
+          metadata_exports == o.metadata_exports &&
           unused_cost_unavailable == o.unused_cost_unavailable &&
           additional_properties == o.additional_properties
     end
@@ -118,7 +141,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [committed_spend_unit, unused_cost_unavailable, additional_properties].hash
+      [committed_spend_unit, cost_unit, metadata_exports, unused_cost_unavailable, additional_properties].hash
     end
   end
 end

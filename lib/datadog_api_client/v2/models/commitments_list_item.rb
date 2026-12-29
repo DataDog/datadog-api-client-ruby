@@ -31,7 +31,9 @@ module DatadogAPIClient::V2
           :'CommitmentsAwsElasticacheRICommitment',
           :'CommitmentsAwsSPCommitment',
           :'CommitmentsAzureVMRICommitment',
-          :'CommitmentsAzureComputeSPCommitment'
+          :'CommitmentsAzureComputeSPCommitment',
+          :'CommitmentsAzurePrePurchasePlanCommitment',
+          :'CommitmentsGcpFlexCUDCommitment'
         ]
       end
       # Builds the object
