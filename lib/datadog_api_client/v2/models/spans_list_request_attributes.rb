@@ -24,6 +24,14 @@ module DatadogAPIClient::V2
     # The search and filter query settings.
     attr_accessor :filter
 
+    # Span fields to return, for example `error.message`, `http.*`, or `kube_cluster_name`. Each entry matches custom attribute
+    # paths and tag keys, with or without a leading `@`, and `*` matches any run of characters.
+    # Selecting a parent such as `error` or `http` returns its whole object.
+    # The `custom`, `tags`, and `error` fields are filtered; top-level span fields such as IDs, `service`,
+    # `resource_name`, `status`, and timestamps are always returned.
+    # When omitted, all fields are returned. At most 100 entries of up to 256 characters each.
+    attr_reader :include_fields
+
     # Global query options that are used during the query.
     # Note: You should only supply timezone or time offset but not both otherwise the query will fail.
     attr_accessor :options
@@ -45,6 +53,7 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'filter' => :'filter',
+        :'include_fields' => :'include_fields',
         :'options' => :'options',
         :'page' => :'page',
         :'sort' => :'sort'
@@ -56,6 +65,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'filter' => :'SpansQueryFilter',
+        :'include_fields' => :'Array<String>',
         :'options' => :'SpansQueryOptions',
         :'page' => :'SpansListRequestPage',
         :'sort' => :'SpansSort'
@@ -84,6 +94,12 @@ module DatadogAPIClient::V2
         self.filter = attributes[:'filter']
       end
 
+      if attributes.key?(:'include_fields')
+        if (value = attributes[:'include_fields']).is_a?(Array)
+          self.include_fields = value
+        end
+      end
+
       if attributes.key?(:'options')
         self.options = attributes[:'options']
       end
@@ -95,6 +111,24 @@ module DatadogAPIClient::V2
       if attributes.key?(:'sort')
         self.sort = attributes[:'sort']
       end
+    end
+
+    # Check to see if the all the properties in the model are valid
+    # @return true if the model is valid
+    # @!visibility private
+    def valid?
+      return false if !@include_fields.nil? && @include_fields.length > 100
+      true
+    end
+
+    # Custom attribute writer method with validation
+    # @param include_fields [Object] Object to be assigned
+    # @!visibility private
+    def include_fields=(include_fields)
+      if !include_fields.nil? && include_fields.length > 100
+        fail ArgumentError, 'invalid value for "include_fields", number of items must be less than or equal to 100.'
+      end
+      @include_fields = include_fields
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -124,6 +158,7 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           filter == o.filter &&
+          include_fields == o.include_fields &&
           options == o.options &&
           page == o.page &&
           sort == o.sort &&
@@ -134,7 +169,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [filter, options, page, sort, additional_properties].hash
+      [filter, include_fields, options, page, sort, additional_properties].hash
     end
   end
 end

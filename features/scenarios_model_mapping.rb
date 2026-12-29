@@ -7764,6 +7764,7 @@ ScenariosModelMappings = {
             "sort" => "SpansSort",
             "page_cursor" => "String",
             "page_limit" => "Integer",
+            "include_fields" => "Array<String>",
     },
     "v2.ListSpans" => {
             "body" => "SpansListRequest",
