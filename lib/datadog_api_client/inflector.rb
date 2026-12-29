@@ -4894,6 +4894,7 @@ module DatadogAPIClient
           "v2.fleet_deployment_package_upgrade_v2_attributes" => "FleetDeploymentPackageUpgradeV2Attributes",
           "v2.fleet_deployment_package_upgrade_v2_create" => "FleetDeploymentPackageUpgradeV2Create",
           "v2.fleet_deployment_package_upgrade_v2_create_request" => "FleetDeploymentPackageUpgradeV2CreateRequest",
+          "v2.fleet_deployment_package_upgrade_v2_dry_run_result" => "FleetDeploymentPackageUpgradeV2DryRunResult",
           "v2.fleet_deployment_resource_type" => "FleetDeploymentResourceType",
           "v2.fleet_deployment_response" => "FleetDeploymentResponse",
           "v2.fleet_deployment_response_meta" => "FleetDeploymentResponseMeta",
