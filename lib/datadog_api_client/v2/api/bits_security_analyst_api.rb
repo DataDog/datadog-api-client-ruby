@@ -406,6 +406,73 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Delete an integration connection.
+    #
+    # @see #delete_security_agent_integration_connection_with_http_info
+    def delete_security_agent_integration_connection(source, opts = {})
+      delete_security_agent_integration_connection_with_http_info(source, opts)
+      nil
+    end
+
+    # Delete an integration connection.
+    #
+    # Stop using a connection for an external tool. The connection itself is not deleted. If you can edit it and no
+    # other tool uses it, Bits Security Analyst also loses its access to it. Bits Security Analyst no longer investigates
+    # the signals of a tool that needs a connection for investigations, such as CrowdStrike or SentinelOne.
+    #
+    # @param source [String] The external tool. You can set a connection for `aws`, `azure`, `cloudflare`, `crowdstrike`, `gcp`, `github`, `gitlab`, `googleworkspace`, `kubernetes`, `okta`, and `sentinelone`.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def delete_security_agent_integration_connection_with_http_info(source, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.delete_security_agent_integration_connection ...'
+      end
+      # verify the required parameter 'source' is set
+      if @api_client.config.client_side_validation && source.nil?
+        fail ArgumentError, "Missing the required parameter 'source' when calling BitsSecurityAnalystAPI.delete_security_agent_integration_connection"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/security_agent/integration_connections/{source}'.sub('{source}', CGI.escape(source.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :delete_security_agent_integration_connection,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#delete_security_agent_integration_connection\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Delete a situational knowledge entry.
     #
     # @see #delete_security_agent_situational_knowledge_with_http_info
@@ -593,6 +660,71 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#get_security_agent_global_knowledge\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get an integration connection.
+    #
+    # @see #get_security_agent_integration_connection_with_http_info
+    def get_security_agent_integration_connection(source, opts = {})
+      data, _status_code, _headers = get_security_agent_integration_connection_with_http_info(source, opts)
+      data
+    end
+
+    # Get an integration connection.
+    #
+    # Get the Action Platform connection that Bits Security Analyst uses for an external tool.
+    #
+    # @param source [String] The external tool. You can set a connection for `aws`, `azure`, `cloudflare`, `crowdstrike`, `gcp`, `github`, `gitlab`, `googleworkspace`, `kubernetes`, `okta`, and `sentinelone`.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentIntegrationConnectionResponse, Integer, Hash)>] SecurityAgentIntegrationConnectionResponse data, response status code and response headers
+    def get_security_agent_integration_connection_with_http_info(source, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.get_security_agent_integration_connection ...'
+      end
+      # verify the required parameter 'source' is set
+      if @api_client.config.client_side_validation && source.nil?
+        fail ArgumentError, "Missing the required parameter 'source' when calling BitsSecurityAnalystAPI.get_security_agent_integration_connection"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/security_agent/integration_connections/{source}'.sub('{source}', CGI.escape(source.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentIntegrationConnectionResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :get_security_agent_integration_connection,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#get_security_agent_integration_connection\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -862,6 +994,67 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#get_security_agent_skill\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List integration connections.
+    #
+    # @see #list_security_agent_integration_connections_with_http_info
+    def list_security_agent_integration_connections(opts = {})
+      data, _status_code, _headers = list_security_agent_integration_connections_with_http_info(opts)
+      data
+    end
+
+    # List integration connections.
+    #
+    # List the Action Platform connection that Bits Security Analyst uses for each external tool. A tool with no
+    # connection is not in the list.
+    #
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentIntegrationConnectionListResponse, Integer, Hash)>] SecurityAgentIntegrationConnectionListResponse data, response status code and response headers
+    def list_security_agent_integration_connections_with_http_info(opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.list_security_agent_integration_connections ...'
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/security_agent/integration_connections'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentIntegrationConnectionListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_security_agent_integration_connections,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#list_security_agent_integration_connections\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1293,6 +1486,86 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#update_security_agent_global_knowledge\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Set an integration connection.
+    #
+    # @see #update_security_agent_integration_connection_with_http_info
+    def update_security_agent_integration_connection(source, body, opts = {})
+      data, _status_code, _headers = update_security_agent_integration_connection_with_http_info(source, body, opts)
+      data
+    end
+
+    # Set an integration connection.
+    #
+    # Set the Action Platform connection that Bits Security Analyst uses for an external tool. This replaces the tool's
+    # current connection, if it has one.
+    #
+    # If access to the connection is restricted, this also gives Bits Security Analyst the `resolver` relation in the
+    # connection's restriction policy. It removes that relation from the previous connection when no other tool uses it
+    # and you can edit that connection. If you manage the policy elsewhere, such as in Terraform, keep the `resolver`
+    # relation in it: without it, Bits Security Analyst cannot use the connection.
+    #
+    # An application key with scopes also needs `connections_read` and `connections_write`.
+    #
+    # @param source [String] The external tool. You can set a connection for `aws`, `azure`, `cloudflare`, `crowdstrike`, `gcp`, `github`, `gitlab`, `googleworkspace`, `kubernetes`, `okta`, and `sentinelone`.
+    # @param body [SecurityAgentIntegrationConnectionUpdateRequest] The connection to use.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SecurityAgentIntegrationConnectionResponse, Integer, Hash)>] SecurityAgentIntegrationConnectionResponse data, response status code and response headers
+    def update_security_agent_integration_connection_with_http_info(source, body, opts = {})
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsSecurityAnalystAPI.update_security_agent_integration_connection ...'
+      end
+      # verify the required parameter 'source' is set
+      if @api_client.config.client_side_validation && source.nil?
+        fail ArgumentError, "Missing the required parameter 'source' when calling BitsSecurityAnalystAPI.update_security_agent_integration_connection"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling BitsSecurityAnalystAPI.update_security_agent_integration_connection"
+      end
+      # resource path
+      local_var_path = '/api/v2/security_monitoring/security_agent/integration_connections/{source}'.sub('{source}', CGI.escape(source.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SecurityAgentIntegrationConnectionResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth]
+
+      new_options = opts.merge(
+        :operation => :update_security_agent_integration_connection,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsSecurityAnalystAPI#update_security_agent_integration_connection\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
