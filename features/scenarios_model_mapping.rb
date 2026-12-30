@@ -7632,6 +7632,9 @@ ScenariosModelMappings = {
     "v2.UpdateSecurityAgentOutreachPolicyRules" => {
             "body" => "SecurityAgentOutreachRulesUpdateRequest",
     },
+    "v2.UpdateSecurityAgentSettings" => {
+            "body" => "SecurityAgentSettingsUpdateRequest",
+    },
     "v2.ListSecurityAgentSituationalKnowledge" => {
             "filter_query" => "String",
             "filter_status" => "SecurityAgentSituationalKnowledgeStatus",
