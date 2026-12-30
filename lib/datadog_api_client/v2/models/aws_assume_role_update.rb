@@ -21,13 +21,13 @@ module DatadogAPIClient::V2
   class AWSAssumeRoleUpdate
     include BaseGenericModel
 
-    # AWS account the connection is created for
+    # AWS account the connection is created for.
     attr_reader :account_id
 
-    # The `AWSAssumeRoleUpdate` `generate_new_external_id`.
+    # Pass true if the `external_id` should be regenerated.
     attr_accessor :generate_new_external_id
 
-    # Role to assume
+    # Role to assume.
     attr_accessor :role
 
     # The definition of `AWSAssumeRoleType` object.
