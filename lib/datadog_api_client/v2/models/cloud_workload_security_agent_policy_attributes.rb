@@ -39,7 +39,7 @@ module DatadogAPIClient::V2
     # Whether the Agent policy is enabled
     attr_accessor :enabled
 
-    # The host tags defining where this policy is deployed
+    # The host tags defining where this policy is deployed. Deprecated: use `hostTagsLists` instead.
     attr_accessor :host_tags
 
     # The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values are linked with OR
@@ -60,9 +60,6 @@ module DatadogAPIClient::V2
     # The version of the policy
     attr_accessor :policy_version
 
-    # The priority of the policy
-    attr_accessor :priority
-
     # The number of rules in this policy
     attr_reader :rule_count
 
@@ -71,9 +68,6 @@ module DatadogAPIClient::V2
 
     # Timestamp in milliseconds when the policy was last updated
     attr_accessor :update_date
-
-    # When the policy was last updated, timestamp in milliseconds
-    attr_accessor :updated_at
 
     # The attributes of the user who last updated the policy
     attr_accessor :updater
@@ -100,11 +94,9 @@ module DatadogAPIClient::V2
         :'pinned' => :'pinned',
         :'policy_type' => :'policyType',
         :'policy_version' => :'policyVersion',
-        :'priority' => :'priority',
         :'rule_count' => :'ruleCount',
         :'source_default_policy_id' => :'sourceDefaultPolicyId',
         :'update_date' => :'updateDate',
-        :'updated_at' => :'updatedAt',
         :'updater' => :'updater',
         :'versions' => :'versions'
       }
@@ -127,11 +119,9 @@ module DatadogAPIClient::V2
         :'pinned' => :'Boolean',
         :'policy_type' => :'String',
         :'policy_version' => :'String',
-        :'priority' => :'Integer',
         :'rule_count' => :'Integer',
         :'source_default_policy_id' => :'String',
         :'update_date' => :'Integer',
-        :'updated_at' => :'Integer',
         :'updater' => :'CloudWorkloadSecurityAgentPolicyUpdaterAttributes',
         :'versions' => :'Array<CloudWorkloadSecurityAgentPolicyVersion>'
       }
@@ -219,10 +209,6 @@ module DatadogAPIClient::V2
         self.policy_version = attributes[:'policy_version']
       end
 
-      if attributes.key?(:'priority')
-        self.priority = attributes[:'priority']
-      end
-
       if attributes.key?(:'rule_count')
         self.rule_count = attributes[:'rule_count']
       end
@@ -233,10 +219,6 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'update_date')
         self.update_date = attributes[:'update_date']
-      end
-
-      if attributes.key?(:'updated_at')
-        self.updated_at = attributes[:'updated_at']
       end
 
       if attributes.key?(:'updater')
@@ -340,11 +322,9 @@ module DatadogAPIClient::V2
           pinned == o.pinned &&
           policy_type == o.policy_type &&
           policy_version == o.policy_version &&
-          priority == o.priority &&
           rule_count == o.rule_count &&
           source_default_policy_id == o.source_default_policy_id &&
           update_date == o.update_date &&
-          updated_at == o.updated_at &&
           updater == o.updater &&
           versions == o.versions &&
           additional_properties == o.additional_properties
@@ -354,7 +334,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [blocking_rules_count, content_pack_update_available, datadog_managed, description, disabled_rules_count, enabled, host_tags, host_tags_lists, monitoring_rules_count, name, pinned, policy_type, policy_version, priority, rule_count, source_default_policy_id, update_date, updated_at, updater, versions, additional_properties].hash
+      [blocking_rules_count, content_pack_update_available, datadog_managed, description, disabled_rules_count, enabled, host_tags, host_tags_lists, monitoring_rules_count, name, pinned, policy_type, policy_version, rule_count, source_default_policy_id, update_date, updater, versions, additional_properties].hash
     end
   end
 end

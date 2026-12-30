@@ -17,7 +17,7 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Object for a single Agent rule
+  # Object for a single Agent rule. On the `remote_config/products/cws/agent_rules` endpoint, `id` is required and must match the `agent_rule_id` path parameter, otherwise the request returns a `400` error.
   class CloudWorkloadSecurityAgentRuleUpdateData
     include BaseGenericModel
 

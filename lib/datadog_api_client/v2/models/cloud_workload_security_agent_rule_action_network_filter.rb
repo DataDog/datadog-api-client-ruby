@@ -24,10 +24,10 @@ module DatadogAPIClient::V2
     # The filter expression of the network filter action.
     attr_accessor :filter
 
-    # The policy of the network filter action.
+    # The policy of the network filter action: `drop` or `allow`.
     attr_accessor :policy
 
-    # The scope of the network filter action.
+    # The scope of the network filter action: `process` or `cgroup`.
     attr_accessor :scope
 
     attr_accessor :additional_properties

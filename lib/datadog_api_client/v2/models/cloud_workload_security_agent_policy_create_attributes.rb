@@ -21,19 +21,27 @@ module DatadogAPIClient::V2
   class CloudWorkloadSecurityAgentPolicyCreateAttributes
     include BaseGenericModel
 
+    # The ID of a custom policy to copy. The new policy starts with the rules of that policy and, unless
+    # `hostTags` or `hostTagsLists` is set, its host tags.
+    # Datadog-managed policies cannot be cloned.
+    attr_accessor :clones
+
     # The description of the policy
     attr_accessor :description
 
-    # Whether the policy is enabled
+    # Whether the policy is enabled. Defaults to `true`. A policy created with `clones` is always created disabled.
     attr_accessor :enabled
 
-    # The host tags defining where this policy is deployed
+    # The host tags defining where this policy is deployed.
+    # Deprecated: use `hostTagsLists` instead. `hostTags` and `hostTagsLists` cannot both be set.
     attr_accessor :host_tags
 
-    # The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values are linked with OR
+    # The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values
+    # are linked with OR.
+    # `hostTags` and `hostTagsLists` cannot both be set.
     attr_accessor :host_tags_lists
 
-    # The name of the policy
+    # The name of the policy. It must be unique: a name already used by another policy returns a `400` error.
     attr_reader :name
 
     attr_accessor :additional_properties
@@ -42,6 +50,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'clones' => :'clones',
         :'description' => :'description',
         :'enabled' => :'enabled',
         :'host_tags' => :'hostTags',
@@ -54,6 +63,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'clones' => :'String',
         :'description' => :'String',
         :'enabled' => :'Boolean',
         :'host_tags' => :'Array<String>',
@@ -79,6 +89,10 @@ module DatadogAPIClient::V2
           h[k.to_sym] = v
         end
       }
+
+      if attributes.key?(:'clones')
+        self.clones = attributes[:'clones']
+      end
 
       if attributes.key?(:'description')
         self.description = attributes[:'description']
@@ -149,6 +163,7 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          clones == o.clones &&
           description == o.description &&
           enabled == o.enabled &&
           host_tags == o.host_tags &&
@@ -161,7 +176,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [description, enabled, host_tags, host_tags_lists, name, additional_properties].hash
+      [clones, description, enabled, host_tags, host_tags_lists, name, additional_properties].hash
     end
   end
 end

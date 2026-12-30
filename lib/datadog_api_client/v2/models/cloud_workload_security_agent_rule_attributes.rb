@@ -24,7 +24,7 @@ module DatadogAPIClient::V2
     # The array of actions the rule can perform if triggered
     attr_accessor :actions
 
-    # The version of the Agent
+    # The version of the Agent. Only returned by the deprecated `/api/v2/security_monitoring/cloud_workload_security/agent_rules` endpoints.
     attr_accessor :agent_constraint
 
     # The version constraint of the Datadog Agent the rule applies to
@@ -33,7 +33,7 @@ module DatadogAPIClient::V2
     # The category of the Agent rule
     attr_accessor :category
 
-    # The ID of the user who created the rule
+    # The ID of the user who created the rule. Only returned by the deprecated `/api/v2/security_monitoring/cloud_workload_security/agent_rules` endpoints.
     attr_accessor :creation_author_uu_id
 
     # When the Agent rule was created, timestamp in milliseconds
@@ -78,19 +78,16 @@ module DatadogAPIClient::V2
     # Whether the rule is silent.
     attr_accessor :silent
 
-    # The ID of the user who updated the rule
+    # The ID of the user who updated the rule. Only returned by the deprecated `/api/v2/security_monitoring/cloud_workload_security/agent_rules` endpoints.
     attr_accessor :update_author_uu_id
 
     # Timestamp in milliseconds when the Agent rule was last updated
     attr_accessor :update_date
 
-    # When the Agent rule was last updated, timestamp in milliseconds
-    attr_accessor :updated_at
-
     # The attributes of the user who last updated the Agent rule
     attr_accessor :updater
 
-    # The version of the Agent rule
+    # The version of the Agent rule. Only returned by the deprecated `/api/v2/security_monitoring/cloud_workload_security/agent_rules` endpoints.
     attr_accessor :version
 
     attr_accessor :additional_properties
@@ -120,7 +117,6 @@ module DatadogAPIClient::V2
         :'silent' => :'silent',
         :'update_author_uu_id' => :'updateAuthorUuId',
         :'update_date' => :'updateDate',
-        :'updated_at' => :'updatedAt',
         :'updater' => :'updater',
         :'version' => :'version'
       }
@@ -151,7 +147,6 @@ module DatadogAPIClient::V2
         :'silent' => :'Boolean',
         :'update_author_uu_id' => :'String',
         :'update_date' => :'Integer',
-        :'updated_at' => :'Integer',
         :'updater' => :'CloudWorkloadSecurityAgentRuleUpdaterAttributes',
         :'version' => :'Integer'
       }
@@ -277,10 +272,6 @@ module DatadogAPIClient::V2
         self.update_date = attributes[:'update_date']
       end
 
-      if attributes.key?(:'updated_at')
-        self.updated_at = attributes[:'updated_at']
-      end
-
       if attributes.key?(:'updater')
         self.updater = attributes[:'updater']
       end
@@ -337,7 +328,6 @@ module DatadogAPIClient::V2
           silent == o.silent &&
           update_author_uu_id == o.update_author_uu_id &&
           update_date == o.update_date &&
-          updated_at == o.updated_at &&
           updater == o.updater &&
           version == o.version &&
           additional_properties == o.additional_properties
@@ -347,7 +337,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [actions, agent_constraint, agent_version, category, creation_author_uu_id, creation_date, creator, default_rule, description, disabled, enabled, every, expression, filters, group_id, monitoring, name, product_tags, silent, update_author_uu_id, update_date, updated_at, updater, version, additional_properties].hash
+      [actions, agent_constraint, agent_version, category, creation_author_uu_id, creation_date, creator, default_rule, description, disabled, enabled, every, expression, filters, group_id, monitoring, name, product_tags, silent, update_author_uu_id, update_date, updater, version, additional_properties].hash
     end
   end
 end

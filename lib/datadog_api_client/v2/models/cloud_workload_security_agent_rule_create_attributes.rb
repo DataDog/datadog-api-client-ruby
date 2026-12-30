@@ -27,28 +27,44 @@ module DatadogAPIClient::V2
     # Constrain the rule to specific versions of the Datadog Agent.
     attr_accessor :agent_version
 
-    # The description of the Agent rule.
-    attr_accessor :description
+    # The description of the Agent rule, at most 1000 characters long.
+    attr_reader :description
 
-    # The disabled policies that the rule belongs to.
+    # The disabled policies that the rule belongs to. Cannot be combined with `policy_id`.
     attr_accessor :disabled
 
     # Whether the Agent rule is enabled.
+    # Without `monitoring` or `disabled`, it applies to the policy set by `policy_id` (or the `CWS_CUSTOM-canary`
+    # policy). When not set, the rule is created disabled, unless it has a `kill` or `network_filter` action
+    # that is not disabled.
+    # With `monitoring` or `disabled`, the rule is enabled in the `monitoring` policies and disabled in the
+    # `disabled` policies when `enabled` is not set or is `true`; `false` disables it in every listed policy.
     attr_accessor :enabled
 
-    # The SECL expression of the Agent rule. See [Agent expressions](https://docs.datadoghq.com/security/workload_protection/agent_expressions/).
+    # The rate limiting duration of the Agent rule, in nanoseconds.
+    attr_accessor :every
+
+    # The SECL expression of the Agent rule, at most 4096 characters long. See [Agent expressions](https://docs.datadoghq.com/security/workload_protection/agent_expressions/).
     attr_reader :expression
 
-    # The platforms the Agent rule is supported on.
+    # The platforms the Agent rule is supported on. At most one filter is allowed: `os == "linux"` or `os ==
+    # "windows"`,
+    # optionally combined with conditions as `(<conditions>) && (os == "linux")`. Defaults to `os == "linux"`.
     attr_accessor :filters
 
-    # The monitoring policies that the rule belongs to.
+    # The group of rules the Agent rule belongs to. It can only contain alphanumeric characters and underscores, and is at most 255 characters long.
+    attr_reader :group_id
+
+    # The monitoring policies that the rule belongs to. Cannot be combined with `policy_id`.
     attr_accessor :monitoring
 
-    # The name of the Agent rule.
+    # The name of the Agent rule. It can only contain alphanumeric characters and underscores, and is at most 255
+    # characters long.
+    # It must be unique: a name already used by another rule, ignoring case, returns a `400` error.
     attr_reader :name
 
-    # The ID of the policy where the Agent rule is saved.
+    # The ID of the policy where the Agent rule is saved. Cannot be combined with `monitoring` or `disabled`.
+    # An unknown policy ID returns a `404` error.
     attr_accessor :policy_id
 
     # The list of product tags associated with the rule.
@@ -68,8 +84,10 @@ module DatadogAPIClient::V2
         :'description' => :'description',
         :'disabled' => :'disabled',
         :'enabled' => :'enabled',
+        :'every' => :'every',
         :'expression' => :'expression',
         :'filters' => :'filters',
+        :'group_id' => :'group_id',
         :'monitoring' => :'monitoring',
         :'name' => :'name',
         :'policy_id' => :'policy_id',
@@ -87,8 +105,10 @@ module DatadogAPIClient::V2
         :'description' => :'String',
         :'disabled' => :'Array<String>',
         :'enabled' => :'Boolean',
+        :'every' => :'Integer',
         :'expression' => :'String',
         :'filters' => :'Array<String>',
+        :'group_id' => :'String',
         :'monitoring' => :'Array<String>',
         :'name' => :'String',
         :'policy_id' => :'String',
@@ -147,6 +167,10 @@ module DatadogAPIClient::V2
         self.enabled = attributes[:'enabled']
       end
 
+      if attributes.key?(:'every')
+        self.every = attributes[:'every']
+      end
+
       if attributes.key?(:'expression')
         self.expression = attributes[:'expression']
       end
@@ -155,6 +179,10 @@ module DatadogAPIClient::V2
         if (value = attributes[:'filters']).is_a?(Array)
           self.filters = value
         end
+      end
+
+      if attributes.key?(:'group_id')
+        self.group_id = attributes[:'group_id']
       end
 
       if attributes.key?(:'monitoring')
@@ -186,9 +214,27 @@ module DatadogAPIClient::V2
     # @return true if the model is valid
     # @!visibility private
     def valid?
+      return false if !@description.nil? && @description.to_s.length > 1000
       return false if @expression.nil?
+      return false if @expression.to_s.length > 4096
+      return false if !@group_id.nil? && @group_id.to_s.length > 255
+      pattern = Regexp.new(/^[a-zA-Z0-9_]*$/)
+      return false if !@group_id.nil? && @group_id !~ pattern
       return false if @name.nil?
+      return false if @name.to_s.length > 255
+      pattern = Regexp.new(/^[a-zA-Z0-9_]+$/)
+      return false if @name !~ pattern
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param description [Object] Object to be assigned
+    # @!visibility private
+    def description=(description)
+      if !description.nil? && description.to_s.length > 1000
+        fail ArgumentError, 'invalid value for "description", the character length must be smaller than or equal to 1000.'
+      end
+      @description = description
     end
 
     # Custom attribute writer method with validation
@@ -198,7 +244,24 @@ module DatadogAPIClient::V2
       if expression.nil?
         fail ArgumentError, 'invalid value for "expression", expression cannot be nil.'
       end
+      if expression.to_s.length > 4096
+        fail ArgumentError, 'invalid value for "expression", the character length must be smaller than or equal to 4096.'
+      end
       @expression = expression
+    end
+
+    # Custom attribute writer method with validation
+    # @param group_id [Object] Object to be assigned
+    # @!visibility private
+    def group_id=(group_id)
+      if !group_id.nil? && group_id.to_s.length > 255
+        fail ArgumentError, 'invalid value for "group_id", the character length must be smaller than or equal to 255.'
+      end
+      pattern = Regexp.new(/^[a-zA-Z0-9_]*$/)
+      if !group_id.nil? && group_id !~ pattern
+        fail ArgumentError, "invalid value for \"group_id\", must conform to the pattern #{pattern}."
+      end
+      @group_id = group_id
     end
 
     # Custom attribute writer method with validation
@@ -207,6 +270,13 @@ module DatadogAPIClient::V2
     def name=(name)
       if name.nil?
         fail ArgumentError, 'invalid value for "name", name cannot be nil.'
+      end
+      if name.to_s.length > 255
+        fail ArgumentError, 'invalid value for "name", the character length must be smaller than or equal to 255.'
+      end
+      pattern = Regexp.new(/^[a-zA-Z0-9_]+$/)
+      if name !~ pattern
+        fail ArgumentError, "invalid value for \"name\", must conform to the pattern #{pattern}."
       end
       @name = name
     end
@@ -242,8 +312,10 @@ module DatadogAPIClient::V2
           description == o.description &&
           disabled == o.disabled &&
           enabled == o.enabled &&
+          every == o.every &&
           expression == o.expression &&
           filters == o.filters &&
+          group_id == o.group_id &&
           monitoring == o.monitoring &&
           name == o.name &&
           policy_id == o.policy_id &&
@@ -256,7 +328,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [actions, agent_version, description, disabled, enabled, expression, filters, monitoring, name, policy_id, product_tags, silent, additional_properties].hash
+      [actions, agent_version, description, disabled, enabled, every, expression, filters, group_id, monitoring, name, policy_id, product_tags, silent, additional_properties].hash
     end
   end
 end
