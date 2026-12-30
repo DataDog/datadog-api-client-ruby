@@ -40,13 +40,14 @@ module DatadogAPIClient::V2
     # The start date of the commitment.
     attr_accessor :start_date
 
+    # Status of an Azure Savings Plan.
+    attr_reader :status
+
     # The commitment term in whole months. Omitted when the term is unknown.
     attr_accessor :term_length_months
 
     # The utilization percentage of the commitment, from 0 to 100.
     attr_accessor :utilization
-
-    attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
     # @!visibility private
@@ -58,6 +59,7 @@ module DatadogAPIClient::V2
         :'expiration_date' => :'expiration_date',
         :'savings_plan_type' => :'savings_plan_type',
         :'start_date' => :'start_date',
+        :'status' => :'status',
         :'term_length_months' => :'term_length_months',
         :'utilization' => :'utilization'
       }
@@ -73,6 +75,7 @@ module DatadogAPIClient::V2
         :'expiration_date' => :'String',
         :'savings_plan_type' => :'String',
         :'start_date' => :'String',
+        :'status' => :'CommitmentsAzureSPStatus',
         :'term_length_months' => :'Integer',
         :'utilization' => :'Float'
       }
@@ -86,14 +89,12 @@ module DatadogAPIClient::V2
         fail ArgumentError, "The input argument (attributes) must be a hash in `DatadogAPIClient::V2::CommitmentsAzureComputeSPCommitment` initialize method"
       end
 
-      self.additional_properties = {}
       # check to see if the attribute exists and convert string to symbol for hash key
       attributes = attributes.each_with_object({}) { |(k, v), h|
         if (!self.class.attribute_map.key?(k.to_sym))
-          self.additional_properties[k.to_sym] = v
-        else
-          h[k.to_sym] = v
+          fail ArgumentError, "`#{k}` is not a valid attribute in `DatadogAPIClient::V2::CommitmentsAzureComputeSPCommitment`. Please check the name to make sure it's valid. List of attributes: " + self.class.attribute_map.keys.inspect
         end
+        h[k.to_sym] = v
       }
 
       if attributes.key?(:'benefit_name')
@@ -120,6 +121,10 @@ module DatadogAPIClient::V2
         self.start_date = attributes[:'start_date']
       end
 
+      if attributes.key?(:'status')
+        self.status = attributes[:'status']
+      end
+
       if attributes.key?(:'term_length_months')
         self.term_length_months = attributes[:'term_length_months']
       end
@@ -135,6 +140,7 @@ module DatadogAPIClient::V2
     def valid?
       return false if @benefit_name.nil?
       return false if @commitment_id.nil?
+      return false if @status.nil?
       true
     end
 
@@ -158,24 +164,14 @@ module DatadogAPIClient::V2
       @commitment_id = commitment_id
     end
 
-    # Returns the object in the form of hash, with additionalProperties support.
-    # @return [Hash] Returns the object in the form of hash
+    # Custom attribute writer method with validation
+    # @param status [Object] Object to be assigned
     # @!visibility private
-    def to_hash
-      hash = {}
-      self.class.attribute_map.each_pair do |attr, param|
-        value = self.send(attr)
-        if value.nil?
-          is_nullable = self.class.openapi_nullable.include?(attr)
-          next if !is_nullable || (is_nullable && !instance_variable_defined?(:"@#{attr}"))
-        end
-
-        hash[param] = _to_hash(value)
+    def status=(status)
+      if status.nil?
+        fail ArgumentError, 'invalid value for "status", status cannot be nil.'
       end
-      self.additional_properties.each_pair do |attr, value|
-        hash[attr] = value
-      end
-      hash
+      @status = status
     end
 
     # Checks equality by comparing each attribute.
@@ -190,16 +186,16 @@ module DatadogAPIClient::V2
           expiration_date == o.expiration_date &&
           savings_plan_type == o.savings_plan_type &&
           start_date == o.start_date &&
+          status == o.status &&
           term_length_months == o.term_length_months &&
-          utilization == o.utilization &&
-          additional_properties == o.additional_properties
+          utilization == o.utilization
     end
 
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [benefit_name, commitment_id, committed_spend_per_hour, expiration_date, savings_plan_type, start_date, term_length_months, utilization, additional_properties].hash
+      [benefit_name, commitment_id, committed_spend_per_hour, expiration_date, savings_plan_type, start_date, status, term_length_months, utilization].hash
     end
   end
 end

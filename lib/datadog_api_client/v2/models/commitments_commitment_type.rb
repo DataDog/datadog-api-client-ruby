@@ -17,11 +17,14 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Type of commitment. ri for Reserved Instances, sp for Savings Plans.
+  # Type of commitment: `ri` for Reserved Instances, `sp` for Savings Plans, `ppp` for Azure pre-purchase plans,
+  # or `flex-cud` for GCP Flex committed use discounts.
   class CommitmentsCommitmentType
     include BaseEnumModel
 
     RESERVED_INSTANCES = "ri".freeze
     SAVINGS_PLANS = "sp".freeze
+    PRE_PURCHASE_PLANS = "ppp".freeze
+    FLEX_CUD = "flex-cud".freeze
   end
 end
