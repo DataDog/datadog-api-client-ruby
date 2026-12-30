@@ -28,5 +28,6 @@ module DatadogAPIClient::V2
     WARNING = "warning".freeze
     BROKEN = "broken".freeze
     NOT_CONFIGURED = "not_configured".freeze
+    UNRESOLVED = "unresolved".freeze
   end
 end
