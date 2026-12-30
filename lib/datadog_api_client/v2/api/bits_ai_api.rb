@@ -178,6 +178,185 @@ module DatadogAPIClient::V2
         end
     end
 
+    # Resume a Bits AI investigation.
+    #
+    # @see #resume_investigation_with_http_info
+    def resume_investigation(id, body, opts = {})
+      data, _status_code, _headers = resume_investigation_with_http_info(id, body, opts)
+      data
+    end
+
+    # Resume a Bits AI investigation.
+    #
+    # Resume a finished Bits AI investigation with a follow-up message. The investigation runs again as a
+    # new attempt under the same investigation ID, starting from the conversation of its previous attempt,
+    # and its status changes to `in progress`. A resumed attempt uses AI credits like any other investigation run.
+    #
+    # The request is rejected when:
+    # - The investigation has not finished (its status is `pending` or `in progress`): `400` with the error
+    #   code `FAILED_PRECONDITION`. To guide a running investigation, steer it instead.
+    # - The investigation has no stored conversation to resume from: `400` with the error code `FAILED_PRECONDITION`.
+    # - Another resume of the investigation is already in flight: `409` with the error code `ALREADY_EXISTS`.
+    # - AI credit products are disabled for the organization: `403` with the error code `AI_CREDITS_DISABLED`.
+    # - The organization does not have enough AI credits: `429` with the error code `AI_CREDITS_EXHAUSTED`.
+    #
+    # Resuming must be enabled for the organization.
+    #
+    # This endpoint requires the `bits_investigations_write` permission.
+    #
+    # @param id [String] The ID of the investigation.
+    # @param body [ResumeInvestigationRequest] Resume investigation request body.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(ResumeInvestigationResponse, Integer, Hash)>] ResumeInvestigationResponse data, response status code and response headers
+    def resume_investigation_with_http_info(id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.resume_investigation".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.resume_investigation")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.resume_investigation"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsAIAPI.resume_investigation ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling BitsAIAPI.resume_investigation"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling BitsAIAPI.resume_investigation"
+      end
+      # resource path
+      local_var_path = '/api/v2/bits-ai/investigations/{id}/resume'.sub('{id}', CGI.escape(id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ResumeInvestigationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :resume_investigation,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsAIAPI#resume_investigation\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Steer a Bits AI investigation.
+    #
+    # @see #steer_investigation_with_http_info
+    def steer_investigation(id, body, opts = {})
+      data, _status_code, _headers = steer_investigation_with_http_info(id, body, opts)
+      data
+    end
+
+    # Steer a Bits AI investigation.
+    #
+    # Send a steering message to a Bits AI investigation that is still running. The investigation
+    # takes the message into account as it continues.
+    #
+    # The request is rejected when:
+    # - The investigation has already finished: `400` with the error code `FAILED_PRECONDITION`.
+    #   To follow up on a finished investigation, resume it instead.
+    #
+    # Steering must be enabled for the organization.
+    #
+    # This endpoint requires the `bits_investigations_write` permission.
+    #
+    # @param id [String] The ID of the investigation.
+    # @param body [SteerInvestigationRequest] Steer investigation request body.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(SteerInvestigationResponse, Integer, Hash)>] SteerInvestigationResponse data, response status code and response headers
+    def steer_investigation_with_http_info(id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.steer_investigation".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.steer_investigation")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.steer_investigation"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BitsAIAPI.steer_investigation ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling BitsAIAPI.steer_investigation"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling BitsAIAPI.steer_investigation"
+      end
+      # resource path
+      local_var_path = '/api/v2/bits-ai/investigations/{id}/steer'.sub('{id}', CGI.escape(id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SteerInvestigationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :steer_investigation,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BitsAIAPI#steer_investigation\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Trigger a Bits AI investigation.
     #
     # @see #trigger_investigation_with_http_info
