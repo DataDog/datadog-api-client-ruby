@@ -7639,6 +7639,7 @@ ScenariosModelMappings = {
             "filter_author_uuid" => "Array<String>",
             "filter_expires_before" => "Time",
             "filter_expires_after" => "Time",
+            "filter_learned_by_bits" => "Boolean",
             "sort" => "SecurityAgentSituationalKnowledgeSort",
             "page_number" => "Integer",
             "page_size" => "Integer",

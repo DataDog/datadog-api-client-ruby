@@ -9688,6 +9688,7 @@ module DatadogAPIClient
           "v2.security_agent_outreach_rules_update_type" => "SecurityAgentOutreachRulesUpdateType",
           "v2.security_agent_outreach_rule_update" => "SecurityAgentOutreachRuleUpdate",
           "v2.security_agent_situational_knowledge_attributes" => "SecurityAgentSituationalKnowledgeAttributes",
+          "v2.security_agent_situational_knowledge_author_type" => "SecurityAgentSituationalKnowledgeAuthorType",
           "v2.security_agent_situational_knowledge_create_attributes" => "SecurityAgentSituationalKnowledgeCreateAttributes",
           "v2.security_agent_situational_knowledge_create_data" => "SecurityAgentSituationalKnowledgeCreateData",
           "v2.security_agent_situational_knowledge_create_request" => "SecurityAgentSituationalKnowledgeCreateRequest",

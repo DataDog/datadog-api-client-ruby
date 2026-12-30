@@ -989,6 +989,7 @@ module DatadogAPIClient::V2
     # @option opts [Array<String>] :filter_author_uuid Only return entries whose current version was saved by one of these users. Repeat the parameter for several users, at most 100. An empty value returns `400`.
     # @option opts [Time] :filter_expires_before Only return entries that expire before this time. Entries that never expire are left out.
     # @option opts [Time] :filter_expires_after Only return entries that expire at or after this time, and entries that never expire.
+    # @option opts [Boolean] :filter_learned_by_bits When `true`, only return entries Bits Security Analyst learned, including ones a person has since edited. When `false`, only return entries from any other source. An empty value is read as no filter.
     # @option opts [SecurityAgentSituationalKnowledgeSort] :sort Sort field, prefixed with `-` for descending. `title` sorts by title, or by content for entries without a title.
     # @option opts [Integer] :page_number Page number, starting at 1.
     # @option opts [Integer] :page_size Number of entries per page, at most 50. Larger values return `400`.
@@ -1038,6 +1039,7 @@ module DatadogAPIClient::V2
       query_params[:'filter[author_uuid]'] = @api_client.build_collection_param(opts[:'filter_author_uuid'], :multi) if !opts[:'filter_author_uuid'].nil?
       query_params[:'filter[expires_before]'] = opts[:'filter_expires_before'] if !opts[:'filter_expires_before'].nil?
       query_params[:'filter[expires_after]'] = opts[:'filter_expires_after'] if !opts[:'filter_expires_after'].nil?
+      query_params[:'filter[learned_by_bits]'] = opts[:'filter_learned_by_bits'] if !opts[:'filter_learned_by_bits'].nil?
       query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
       query_params[:'page[number]'] = opts[:'page_number'] if !opts[:'page_number'].nil?
       query_params[:'page[size]'] = opts[:'page_size'] if !opts[:'page_size'].nil?

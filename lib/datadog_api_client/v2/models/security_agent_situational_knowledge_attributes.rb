@@ -24,7 +24,12 @@ module DatadogAPIClient::V2
     # The data source the entry is about. `null` when none is set.
     attr_accessor :applicable_datasource
 
-    # The UUID of the user who saved this version.
+    # Who saved this version: `bits` when Bits Security Analyst wrote the entry and no person has changed it since,
+    # otherwise `user`.
+    attr_accessor :author_type
+
+    # The UUID of the user who saved this version. `00000000-0000-0000-0000-000000000000` when Bits Security
+    # Analyst saved it (see `author_type`).
     attr_reader :author_uuid
 
     # The note Bits Security Analyst reads.
@@ -32,6 +37,9 @@ module DatadogAPIClient::V2
 
     # When the entry expires. `null` when it never expires.
     attr_accessor :expiration_time
+
+    # Whether Bits Security Analyst learned the entry. Stays `true` after a person edits it.
+    attr_accessor :learned_by_bits
 
     # When this version was saved.
     attr_reader :modified_at
@@ -57,9 +65,11 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'applicable_datasource' => :'applicable_datasource',
+        :'author_type' => :'author_type',
         :'author_uuid' => :'author_uuid',
         :'content' => :'content',
         :'expiration_time' => :'expiration_time',
+        :'learned_by_bits' => :'learned_by_bits',
         :'modified_at' => :'modified_at',
         :'status' => :'status',
         :'tags' => :'tags',
@@ -73,9 +83,11 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'applicable_datasource' => :'String',
+        :'author_type' => :'SecurityAgentSituationalKnowledgeAuthorType',
         :'author_uuid' => :'String',
         :'content' => :'String',
         :'expiration_time' => :'Time',
+        :'learned_by_bits' => :'Boolean',
         :'modified_at' => :'Time',
         :'status' => :'SecurityAgentSituationalKnowledgeStatus',
         :'tags' => :'Array<String>',
@@ -116,6 +128,10 @@ module DatadogAPIClient::V2
         self.applicable_datasource = attributes[:'applicable_datasource']
       end
 
+      if attributes.key?(:'author_type')
+        self.author_type = attributes[:'author_type']
+      end
+
       if attributes.key?(:'author_uuid')
         self.author_uuid = attributes[:'author_uuid']
       end
@@ -126,6 +142,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'expiration_time')
         self.expiration_time = attributes[:'expiration_time']
+      end
+
+      if attributes.key?(:'learned_by_bits')
+        self.learned_by_bits = attributes[:'learned_by_bits']
       end
 
       if attributes.key?(:'modified_at')
@@ -251,9 +271,11 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           applicable_datasource == o.applicable_datasource &&
+          author_type == o.author_type &&
           author_uuid == o.author_uuid &&
           content == o.content &&
           expiration_time == o.expiration_time &&
+          learned_by_bits == o.learned_by_bits &&
           modified_at == o.modified_at &&
           status == o.status &&
           tags == o.tags &&
@@ -266,7 +288,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [applicable_datasource, author_uuid, content, expiration_time, modified_at, status, tags, title, version, additional_properties].hash
+      [applicable_datasource, author_type, author_uuid, content, expiration_time, learned_by_bits, modified_at, status, tags, title, version, additional_properties].hash
     end
   end
 end
