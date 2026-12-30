@@ -28,6 +28,11 @@ module DatadogAPIClient::V2
     # Absent for package deployments, which have no configuration file operations.
     attr_accessor :config_operations
 
+    # Validation result of a package upgrade deployment dry run. Populated only when
+    # `dry_run` is `true` on `POST /api/v2/fleet/deployments/upgrade`; absent on real
+    # deployments and list responses.
+    attr_accessor :dry_run
+
     # Duration of the deployment in seconds, computed as `finished_at - started_at`.
     # Zero if the deployment has not finished.
     attr_accessor :duration_seconds
@@ -75,6 +80,7 @@ module DatadogAPIClient::V2
       {
         :'author' => :'author',
         :'config_operations' => :'config_operations',
+        :'dry_run' => :'dry_run',
         :'duration_seconds' => :'duration_seconds',
         :'error_summary' => :'error_summary',
         :'estimated_finished_at' => :'estimated_finished_at',
@@ -96,6 +102,7 @@ module DatadogAPIClient::V2
       {
         :'author' => :'String',
         :'config_operations' => :'Array<FleetDeploymentOperation>',
+        :'dry_run' => :'FleetDeploymentPackageUpgradeV2DryRunResult',
         :'duration_seconds' => :'Integer',
         :'error_summary' => :'String',
         :'estimated_finished_at' => :'Integer',
@@ -137,6 +144,10 @@ module DatadogAPIClient::V2
         if (value = attributes[:'config_operations']).is_a?(Array)
           self.config_operations = value
         end
+      end
+
+      if attributes.key?(:'dry_run')
+        self.dry_run = attributes[:'dry_run']
       end
 
       if attributes.key?(:'duration_seconds')
@@ -218,6 +229,7 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           author == o.author &&
           config_operations == o.config_operations &&
+          dry_run == o.dry_run &&
           duration_seconds == o.duration_seconds &&
           error_summary == o.error_summary &&
           estimated_finished_at == o.estimated_finished_at &&
@@ -237,7 +249,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [author, config_operations, duration_seconds, error_summary, estimated_finished_at, finished_at, is_scheduled, query, schedule_id, started_at, status, target_versions, total_hosts, update_type, additional_properties].hash
+      [author, config_operations, dry_run, duration_seconds, error_summary, estimated_finished_at, finished_at, is_scheduled, query, schedule_id, started_at, status, target_versions, total_hosts, update_type, additional_properties].hash
     end
   end
 end

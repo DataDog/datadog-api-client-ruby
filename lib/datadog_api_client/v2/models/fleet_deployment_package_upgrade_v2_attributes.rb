@@ -21,6 +21,12 @@ module DatadogAPIClient::V2
   class FleetDeploymentPackageUpgradeV2Attributes
     include BaseGenericModel
 
+    # Set to `true` to validate the target packages and versions against the catalog
+    # and resolve target hosts without creating or starting a deployment. At runtime,
+    # dry-run requests return HTTP 200 with `data.id` set to `"dry-run"` and the
+    # validation result in `data.attributes.dry_run`.
+    attr_accessor :dry_run
+
     # Query used to filter and select target hosts for the deployment. Uses the Datadog query syntax.
     attr_reader :filter_query
 
@@ -33,6 +39,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'dry_run' => :'dry_run',
         :'filter_query' => :'filter_query',
         :'target_packages' => :'target_packages'
       }
@@ -42,6 +49,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'dry_run' => :'Boolean',
         :'filter_query' => :'String',
         :'target_packages' => :'Array<FleetDeploymentPackage>'
       }
@@ -64,6 +72,10 @@ module DatadogAPIClient::V2
           h[k.to_sym] = v
         end
       }
+
+      if attributes.key?(:'dry_run')
+        self.dry_run = attributes[:'dry_run']
+      end
 
       if attributes.key?(:'filter_query')
         self.filter_query = attributes[:'filter_query']
@@ -131,6 +143,7 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          dry_run == o.dry_run &&
           filter_query == o.filter_query &&
           target_packages == o.target_packages &&
           additional_properties == o.additional_properties
@@ -140,7 +153,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [filter_query, target_packages, additional_properties].hash
+      [dry_run, filter_query, target_packages, additional_properties].hash
     end
   end
 end
