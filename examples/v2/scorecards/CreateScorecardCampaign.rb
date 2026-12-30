@@ -6,22 +6,28 @@ DatadogAPIClient.configure do |config|
 end
 api_instance = DatadogAPIClient::V2::ScorecardsAPI.new
 
+# there is a valid "create_scorecard_rule" in the system
+CREATE_SCORECARD_RULE_DATA_ID = ENV["CREATE_SCORECARD_RULE_DATA_ID"]
+
 body = DatadogAPIClient::V2::CreateCampaignRequest.new({
   data: DatadogAPIClient::V2::CreateCampaignRequestData.new({
     attributes: DatadogAPIClient::V2::CreateCampaignRequestAttributes.new({
-      description: "Campaign to improve security posture for Q1 2024.",
-      due_date: "2024-03-31T23:59:59Z",
-      entity_scope: "kind:service AND team:platform",
-      guidance: "Please ensure all services pass the security requirements.",
-      key: "q1-security-2024",
-      name: "Q1 Security Campaign",
+      name: "Example-Scorecard",
+      key: "examplescorecard",
       owner_id: "550e8400-e29b-41d4-a716-446655440000",
+      start_date: "2026-01-01T00:00:00Z",
+      priority: DatadogAPIClient::V2::CampaignPriority::HIGH,
+      policy_scope: DatadogAPIClient::V2::ScorecardPolicyScope.new({
+        scopes: [
+          DatadogAPIClient::V2::ScorecardPolicyScopeEntry.new({
+            kind: "service",
+            query: "*:*",
+          }),
+        ],
+      }),
       rule_ids: [
-        "q8MQxk8TCqrHnWkx",
-        "r9NRyl9UDrsIoXly",
+        CREATE_SCORECARD_RULE_DATA_ID,
       ],
-      start_date: "2024-01-01T00:00:00Z",
-      status: DatadogAPIClient::V2::CampaignStatus::IN_PROGRESS,
     }),
     type: DatadogAPIClient::V2::CampaignType::CAMPAIGN,
   }),

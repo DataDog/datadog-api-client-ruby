@@ -24,6 +24,10 @@ module DatadogAPIClient::V2
     # Array of rule details.
     attr_accessor :data
 
+    # Resources related to the returned rules. On create and update, it holds the rule's `policy_scope` when the rule has one; a `ddsql` rule saved without a scope has none.
+    # On list, it holds the resources requested with `include`.
+    attr_accessor :included
+
     # Links attributes.
     attr_accessor :links
 
@@ -34,6 +38,7 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'data' => :'data',
+        :'included' => :'included',
         :'links' => :'links'
       }
     end
@@ -43,6 +48,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'data' => :'Array<ListRulesResponseDataItem>',
+        :'included' => :'Array<RuleResponseIncludedItem>',
         :'links' => :'ListRulesResponseLinks'
       }
     end
@@ -68,6 +74,12 @@ module DatadogAPIClient::V2
       if attributes.key?(:'data')
         if (value = attributes[:'data']).is_a?(Array)
           self.data = value
+        end
+      end
+
+      if attributes.key?(:'included')
+        if (value = attributes[:'included']).is_a?(Array)
+          self.included = value
         end
       end
 
@@ -103,6 +115,7 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           data == o.data &&
+          included == o.included &&
           links == o.links &&
           additional_properties == o.additional_properties
     end
@@ -111,7 +124,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [data, links, additional_properties].hash
+      [data, included, links, additional_properties].hash
     end
   end
 end

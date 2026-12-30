@@ -24,13 +24,17 @@ module DatadogAPIClient::V2
     # Link for the next set of rules.
     attr_accessor :_next
 
+    # Link for the previous set of rules. Omitted when the offset is lower than the page size.
+    attr_accessor :previous
+
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
     # @!visibility private
     def self.attribute_map
       {
-        :'_next' => :'next'
+        :'_next' => :'next',
+        :'previous' => :'previous'
       }
     end
 
@@ -38,7 +42,8 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'_next' => :'String'
+        :'_next' => :'String',
+        :'previous' => :'String'
       }
     end
 
@@ -62,6 +67,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'_next')
         self._next = attributes[:'_next']
+      end
+
+      if attributes.key?(:'previous')
+        self.previous = attributes[:'previous']
       end
     end
 
@@ -92,6 +101,7 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           _next == o._next &&
+          previous == o.previous &&
           additional_properties == o.additional_properties
     end
 
@@ -99,7 +109,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [_next, additional_properties].hash
+      [_next, previous, additional_properties].hash
     end
   end
 end

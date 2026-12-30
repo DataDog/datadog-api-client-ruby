@@ -24,6 +24,9 @@ module DatadogAPIClient::V2
     # Array of campaigns.
     attr_reader :data
 
+    # Resources related to the returned campaigns. Holds the policy scope of each campaign that has one, and the scores returned with `include=scores`.
+    attr_accessor :included
+
     # Metadata for scores response.
     attr_reader :meta
 
@@ -34,6 +37,7 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'data' => :'data',
+        :'included' => :'included',
         :'meta' => :'meta'
       }
     end
@@ -43,6 +47,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'data' => :'Array<CampaignResponseData>',
+        :'included' => :'Array<CampaignResponseIncludedItem>',
         :'meta' => :'PaginatedResponseMeta'
       }
     end
@@ -68,6 +73,12 @@ module DatadogAPIClient::V2
       if attributes.key?(:'data')
         if (value = attributes[:'data']).is_a?(Array)
           self.data = value
+        end
+      end
+
+      if attributes.key?(:'included')
+        if (value = attributes[:'included']).is_a?(Array)
+          self.included = value
         end
       end
 
@@ -132,6 +143,7 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           data == o.data &&
+          included == o.included &&
           meta == o.meta &&
           additional_properties == o.additional_properties
     end
@@ -140,7 +152,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [data, meta, additional_properties].hash
+      [data, included, meta, additional_properties].hash
     end
   end
 end

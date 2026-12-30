@@ -21,8 +21,11 @@ module DatadogAPIClient::V2
   class RuleAttributes
     include BaseGenericModel
 
-    # The scorecard name to which this rule must belong.
+    # The scorecard name to which this rule must belong. Use `scorecard_name` instead.
     attr_accessor :category
+
+    # Commit of the Git repository the rule was last ingested from. Set for rules managed in Git.
+    attr_accessor :commit_sha
 
     # Creation time of the rule outcome.
     attr_accessor :created_at
@@ -36,6 +39,9 @@ module DatadogAPIClient::V2
     # If enabled, the rule is calculated as part of the score.
     attr_accessor :enabled
 
+    # How a rule defined in a Git repository was ingested. Omitted for rules managed through the API or the UI.
+    attr_accessor :ingestion_source
+
     # The maturity level of the rule (1, 2, or 3).
     attr_reader :level
 
@@ -45,14 +51,28 @@ module DatadogAPIClient::V2
     # Name of the rule.
     attr_accessor :name
 
-    # Owner of the rule.
+    # Handle of the team that owns the rule. Datadog does not check that the team exists.
     attr_accessor :owner
 
-    # A query to filter which entities this rule applies to.
+    # The DDSQL query that evaluates a `ddsql` rule. See `policy_definition` in the create request for the query contract.
+    attr_accessor :policy_definition
+
+    # How the rule is evaluated: `ddsql` for a rule evaluated by the DDSQL query in `policy_definition`, or `manual` for a rule whose outcomes come from a linked workflow or from the outcomes API.
+    # Omitted for a manual rule created without a policy type. Built-in rules can return other values, such as `com.datadoghq.*` types.
+    attr_accessor :policy_type
+
+    # The legacy query that filters which entities this rule applies to.
+    # Read the `policy_scope` resource instead, returned in `included` on create and update, and with `include=policy_scope` on list.
     attr_accessor :scope_query
 
     # The scorecard name to which this rule must belong.
     attr_accessor :scorecard_name
+
+    # Path of the file that defines the rule in its Git repository. Set for rules managed in Git.
+    attr_accessor :source_file_path
+
+    # ID of the Git repository that defines the rule. Set for rules managed in Git, whose policy and scope cannot be changed through the API.
+    attr_accessor :source_repo_id
 
     attr_accessor :additional_properties
 
@@ -61,16 +81,22 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'category' => :'category',
+        :'commit_sha' => :'commit_sha',
         :'created_at' => :'created_at',
         :'custom' => :'custom',
         :'description' => :'description',
         :'enabled' => :'enabled',
+        :'ingestion_source' => :'ingestion_source',
         :'level' => :'level',
         :'modified_at' => :'modified_at',
         :'name' => :'name',
         :'owner' => :'owner',
+        :'policy_definition' => :'policy_definition',
+        :'policy_type' => :'policy_type',
         :'scope_query' => :'scope_query',
-        :'scorecard_name' => :'scorecard_name'
+        :'scorecard_name' => :'scorecard_name',
+        :'source_file_path' => :'source_file_path',
+        :'source_repo_id' => :'source_repo_id'
       }
     end
 
@@ -79,16 +105,22 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'category' => :'String',
+        :'commit_sha' => :'String',
         :'created_at' => :'Time',
         :'custom' => :'Boolean',
         :'description' => :'String',
         :'enabled' => :'Boolean',
+        :'ingestion_source' => :'String',
         :'level' => :'Integer',
         :'modified_at' => :'Time',
         :'name' => :'String',
         :'owner' => :'String',
+        :'policy_definition' => :'String',
+        :'policy_type' => :'String',
         :'scope_query' => :'String',
-        :'scorecard_name' => :'String'
+        :'scorecard_name' => :'String',
+        :'source_file_path' => :'String',
+        :'source_repo_id' => :'String'
       }
     end
 
@@ -114,6 +146,10 @@ module DatadogAPIClient::V2
         self.category = attributes[:'category']
       end
 
+      if attributes.key?(:'commit_sha')
+        self.commit_sha = attributes[:'commit_sha']
+      end
+
       if attributes.key?(:'created_at')
         self.created_at = attributes[:'created_at']
       end
@@ -128,6 +164,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'enabled')
         self.enabled = attributes[:'enabled']
+      end
+
+      if attributes.key?(:'ingestion_source')
+        self.ingestion_source = attributes[:'ingestion_source']
       end
 
       if attributes.key?(:'level')
@@ -146,12 +186,28 @@ module DatadogAPIClient::V2
         self.owner = attributes[:'owner']
       end
 
+      if attributes.key?(:'policy_definition')
+        self.policy_definition = attributes[:'policy_definition']
+      end
+
+      if attributes.key?(:'policy_type')
+        self.policy_type = attributes[:'policy_type']
+      end
+
       if attributes.key?(:'scope_query')
         self.scope_query = attributes[:'scope_query']
       end
 
       if attributes.key?(:'scorecard_name')
         self.scorecard_name = attributes[:'scorecard_name']
+      end
+
+      if attributes.key?(:'source_file_path')
+        self.source_file_path = attributes[:'source_file_path']
+      end
+
+      if attributes.key?(:'source_repo_id')
+        self.source_repo_id = attributes[:'source_repo_id']
       end
     end
 
@@ -204,16 +260,22 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           category == o.category &&
+          commit_sha == o.commit_sha &&
           created_at == o.created_at &&
           custom == o.custom &&
           description == o.description &&
           enabled == o.enabled &&
+          ingestion_source == o.ingestion_source &&
           level == o.level &&
           modified_at == o.modified_at &&
           name == o.name &&
           owner == o.owner &&
+          policy_definition == o.policy_definition &&
+          policy_type == o.policy_type &&
           scope_query == o.scope_query &&
           scorecard_name == o.scorecard_name &&
+          source_file_path == o.source_file_path &&
+          source_repo_id == o.source_repo_id &&
           additional_properties == o.additional_properties
     end
 
@@ -221,7 +283,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [category, created_at, custom, description, enabled, level, modified_at, name, owner, scope_query, scorecard_name, additional_properties].hash
+      [category, commit_sha, created_at, custom, description, enabled, ingestion_source, level, modified_at, name, owner, policy_definition, policy_type, scope_query, scorecard_name, source_file_path, source_repo_id, additional_properties].hash
     end
   end
 end

@@ -24,16 +24,20 @@ module DatadogAPIClient::V2
     # Creation time of the rule outcome.
     attr_accessor :created_at
 
-    # Time of last rule outcome modification.
+    # Time of last rule outcome modification. Can be omitted.
     attr_accessor :modified_at
 
     # Any remarks regarding the scorecard rule's evaluation, and supports HTML hyperlinks.
     attr_accessor :remarks
 
-    # The unique name for a service in the catalog.
+    # The unique name for a service in the catalog. Use the `entity` relationship instead.
     attr_accessor :service_name
 
-    # The state of the rule evaluation.
+    # What wrote the outcome: `dd_evaluator` (a DDSQL rule evaluation), `dd_workflow` (a workflow), `dd_ui`, `dd_sdk` (a Datadog API client), `dd_terraform`, `api`, `user`, or `system`.
+    # On writes, it comes from the `DD-Origin` header when it holds a known value, else from the `User-Agent` header; it defaults to `api`.
+    attr_accessor :source
+
+    # The state of an outcome. `n/a` means the rule has no data for the entity; it cannot be written.
     attr_accessor :state
 
     attr_accessor :additional_properties
@@ -46,6 +50,7 @@ module DatadogAPIClient::V2
         :'modified_at' => :'modified_at',
         :'remarks' => :'remarks',
         :'service_name' => :'service_name',
+        :'source' => :'source',
         :'state' => :'state'
       }
     end
@@ -58,7 +63,8 @@ module DatadogAPIClient::V2
         :'modified_at' => :'Time',
         :'remarks' => :'String',
         :'service_name' => :'String',
-        :'state' => :'State'
+        :'source' => :'String',
+        :'state' => :'OutcomeState'
       }
     end
 
@@ -96,6 +102,10 @@ module DatadogAPIClient::V2
         self.service_name = attributes[:'service_name']
       end
 
+      if attributes.key?(:'source')
+        self.source = attributes[:'source']
+      end
+
       if attributes.key?(:'state')
         self.state = attributes[:'state']
       end
@@ -131,6 +141,7 @@ module DatadogAPIClient::V2
           modified_at == o.modified_at &&
           remarks == o.remarks &&
           service_name == o.service_name &&
+          source == o.source &&
           state == o.state &&
           additional_properties == o.additional_properties
     end
@@ -139,7 +150,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [created_at, modified_at, remarks, service_name, state, additional_properties].hash
+      [created_at, modified_at, remarks, service_name, source, state, additional_properties].hash
     end
   end
 end

@@ -894,6 +894,8 @@ module DatadogAPIClient
             "v2.get_rum_config": false,
             "v2.update_rum_config": false,
             "v2.create_scorecard_outcomes_batch": false,
+            "v2.link_workflow_to_scorecard_rule": false,
+            "v2.unlink_workflow_from_scorecard_rule": false,
             "v2.get_entity_risk_contributors": false,
             "v2.get_entity_risk_score": false,
             "v2.list_entity_risk_scores": false,

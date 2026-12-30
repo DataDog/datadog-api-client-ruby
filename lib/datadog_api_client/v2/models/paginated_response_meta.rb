@@ -24,6 +24,9 @@ module DatadogAPIClient::V2
     # Number of entities in this response.
     attr_reader :count
 
+    # On campaign lists, the number of campaigns that match the filters. `total` is then the number of campaigns in the organization.
+    attr_accessor :filtered_total
+
     # Pagination limit.
     attr_reader :limit
 
@@ -40,6 +43,7 @@ module DatadogAPIClient::V2
     def self.attribute_map
       {
         :'count' => :'count',
+        :'filtered_total' => :'filtered_total',
         :'limit' => :'limit',
         :'offset' => :'offset',
         :'total' => :'total'
@@ -51,6 +55,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'count' => :'Integer',
+        :'filtered_total' => :'Integer',
         :'limit' => :'Integer',
         :'offset' => :'Integer',
         :'total' => :'Integer'
@@ -77,6 +82,10 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'count')
         self.count = attributes[:'count']
+      end
+
+      if attributes.key?(:'filtered_total')
+        self.filtered_total = attributes[:'filtered_total']
       end
 
       if attributes.key?(:'limit')
@@ -170,6 +179,7 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           count == o.count &&
+          filtered_total == o.filtered_total &&
           limit == o.limit &&
           offset == o.offset &&
           total == o.total &&
@@ -180,7 +190,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [count, limit, offset, total, additional_properties].hash
+      [count, filtered_total, limit, offset, total, additional_properties].hash
     end
   end
 end

@@ -21,7 +21,8 @@ module DatadogAPIClient::V2
   class CreateCampaignRequestData
     include BaseGenericModel
 
-    # Attributes for creating a new campaign.
+    # Attributes for creating a new campaign. `status` defaults to `not_started`.
+    # The entities of a campaign are, for each of its rules, the entities in both the rule's scope and the campaign's scope.
     attr_reader :attributes
 
     # The JSON:API type for campaigns.

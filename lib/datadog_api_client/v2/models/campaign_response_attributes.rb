@@ -30,7 +30,7 @@ module DatadogAPIClient::V2
     # The due date of the campaign.
     attr_accessor :due_date
 
-    # Entity scope query to filter entities for this campaign.
+    # The legacy entity query that filters the entities of the campaign. Read the `policy_scope` resource in `included` instead.
     attr_accessor :entity_scope
 
     # Guidance for the campaign.
@@ -39,19 +39,22 @@ module DatadogAPIClient::V2
     # The unique key for the campaign.
     attr_reader :key
 
-    # Time of last campaign modification.
-    attr_reader :modified_at
+    # Time of last campaign modification. Omitted until the campaign is first modified.
+    attr_accessor :modified_at
 
     # The name of the campaign.
     attr_reader :name
 
-    # The UUID of the campaign owner.
+    # The ID of the team that owns the campaign.
     attr_reader :owner
+
+    # The priority of the campaign, such as `high`, `medium`, or `low`. Omitted when not set; `no_priority` in a request clears it.
+    attr_accessor :priority
 
     # The start date of the campaign.
     attr_reader :start_date
 
-    # The status of the campaign.
+    # The status of the campaign, such as `not_started`, `in_progress`, or `completed`.
     attr_reader :status
 
     attr_accessor :additional_properties
@@ -69,6 +72,7 @@ module DatadogAPIClient::V2
         :'modified_at' => :'modified_at',
         :'name' => :'name',
         :'owner' => :'owner',
+        :'priority' => :'priority',
         :'start_date' => :'start_date',
         :'status' => :'status'
       }
@@ -87,6 +91,7 @@ module DatadogAPIClient::V2
         :'modified_at' => :'Time',
         :'name' => :'String',
         :'owner' => :'String',
+        :'priority' => :'String',
         :'start_date' => :'Time',
         :'status' => :'String'
       }
@@ -146,6 +151,10 @@ module DatadogAPIClient::V2
         self.owner = attributes[:'owner']
       end
 
+      if attributes.key?(:'priority')
+        self.priority = attributes[:'priority']
+      end
+
       if attributes.key?(:'start_date')
         self.start_date = attributes[:'start_date']
       end
@@ -161,7 +170,6 @@ module DatadogAPIClient::V2
     def valid?
       return false if @created_at.nil?
       return false if @key.nil?
-      return false if @modified_at.nil?
       return false if @name.nil?
       return false if @owner.nil?
       return false if @start_date.nil?
@@ -187,16 +195,6 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "key", key cannot be nil.'
       end
       @key = key
-    end
-
-    # Custom attribute writer method with validation
-    # @param modified_at [Object] Object to be assigned
-    # @!visibility private
-    def modified_at=(modified_at)
-      if modified_at.nil?
-        fail ArgumentError, 'invalid value for "modified_at", modified_at cannot be nil.'
-      end
-      @modified_at = modified_at
     end
 
     # Custom attribute writer method with validation
@@ -274,6 +272,7 @@ module DatadogAPIClient::V2
           modified_at == o.modified_at &&
           name == o.name &&
           owner == o.owner &&
+          priority == o.priority &&
           start_date == o.start_date &&
           status == o.status &&
           additional_properties == o.additional_properties
@@ -283,7 +282,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [created_at, description, due_date, entity_scope, guidance, key, modified_at, name, owner, start_date, status, additional_properties].hash
+      [created_at, description, due_date, entity_scope, guidance, key, modified_at, name, owner, priority, start_date, status, additional_properties].hash
     end
   end
 end
