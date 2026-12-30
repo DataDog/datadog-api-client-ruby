@@ -21,7 +21,9 @@ module DatadogAPIClient::V2
   class LogsGroupBy
     include BaseGenericModel
 
-    # The name of the facet to use (required)
+    # The name of the facet to use (required).
+    # Grouping by a facet with very long values, such as full log messages, can fail with
+    # "group by key too large". Group by a shorter attribute instead.
     attr_reader :facet
 
     # Used to perform a histogram computation (only for measure facets).
@@ -32,7 +34,10 @@ module DatadogAPIClient::V2
     # If grouping by multiple facets, the product of limits must not exceed 10000.
     attr_accessor :limit
 
-    # The value to use for logs that don't have the facet used to group by
+    # The value to use for logs that don't have the facet used to group by.
+    # Logs that lack the facet are left out of the results unless this is set.
+    # With several group-by entries, only logs that carry every facet without a `missing` value are counted,
+    # so a combined grouping can come back empty.
     attr_accessor :missing
 
     # A sort rule

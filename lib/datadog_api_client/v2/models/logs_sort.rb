@@ -18,6 +18,8 @@ require 'time'
 
 module DatadogAPIClient::V2
   # Sort parameters when querying logs.
+  # The default is `-timestamp` (newest first). With `timestamp`, results start at `filter.from`,
+  # so one page may not reach the end of the time range.
   class LogsSort
     include BaseEnumModel
 
