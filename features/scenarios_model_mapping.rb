@@ -7583,6 +7583,16 @@ ScenariosModelMappings = {
     "v2.UpdateSecurityAgentGlobalKnowledge" => {
             "body" => "SecurityAgentGlobalKnowledgeUpdateRequest",
     },
+    "v2.DeleteSecurityAgentIntegrationConnection" => {
+            "source" => "String",
+    },
+    "v2.GetSecurityAgentIntegrationConnection" => {
+            "source" => "String",
+    },
+    "v2.UpdateSecurityAgentIntegrationConnection" => {
+            "source" => "String",
+            "body" => "SecurityAgentIntegrationConnectionUpdateRequest",
+    },
     "v2.ListSecurityAgentInvestigations" => {
             "filter_signal_id" => "String",
             "filter_title" => "String",
