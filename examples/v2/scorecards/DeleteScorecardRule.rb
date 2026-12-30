@@ -6,6 +6,6 @@ DatadogAPIClient.configure do |config|
 end
 api_instance = DatadogAPIClient::V2::ScorecardsAPI.new
 
-# there is a valid "create_scorecard_rule" in the system
-CREATE_SCORECARD_RULE_DATA_ID = ENV["CREATE_SCORECARD_RULE_DATA_ID"]
-api_instance.delete_scorecard_rule(CREATE_SCORECARD_RULE_DATA_ID)
+# there is a valid "rule_in_new_scorecard" in the system
+RULE_IN_NEW_SCORECARD_DATA_ID = ENV["RULE_IN_NEW_SCORECARD_DATA_ID"]
+api_instance.delete_scorecard_rule(RULE_IN_NEW_SCORECARD_DATA_ID)

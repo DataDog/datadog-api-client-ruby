@@ -24,7 +24,7 @@ module DatadogAPIClient::V2
     # List of rule outcomes.
     attr_accessor :data
 
-    # Array of rule details.
+    # Resources related to the returned outcomes, requested with `include`. Sparse fieldsets (`fields[<type>]`) can remove their attributes.
     attr_accessor :included
 
     # Pagination links for rule outcomes.
@@ -51,7 +51,7 @@ module DatadogAPIClient::V2
     def self.openapi_types
       {
         :'data' => :'Array<OutcomesResponseDataItem>',
-        :'included' => :'Array<OutcomesResponseIncludedItem>',
+        :'included' => :'Array<OutcomesResponseIncludedResource>',
         :'links' => :'OutcomesResponseLinks',
         :'meta' => :'PaginatedResponseMeta'
       }

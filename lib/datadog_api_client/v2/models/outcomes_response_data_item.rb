@@ -27,7 +27,7 @@ module DatadogAPIClient::V2
     # The unique ID for a rule outcome.
     attr_accessor :id
 
-    # The JSON:API relationship to a scorecard rule.
+    # The JSON:API relationships of an outcome.
     attr_accessor :relationships
 
     # The JSON:API type for an outcome.

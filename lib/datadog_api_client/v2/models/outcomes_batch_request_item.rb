@@ -27,7 +27,7 @@ module DatadogAPIClient::V2
     # The unique ID for a scorecard rule.
     attr_reader :rule_id
 
-    # The unique name for a service in the catalog.
+    # The unique name for a service in the catalog. Deprecated with this endpoint; use `entity_reference` with `POST /api/v2/scorecard/outcomes` instead.
     attr_reader :service_name
 
     # The state of the rule evaluation.

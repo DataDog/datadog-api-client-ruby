@@ -21,7 +21,8 @@ module DatadogAPIClient::V2
   class UpdateCampaignRequestData
     include BaseGenericModel
 
-    # Attributes for updating a campaign.
+    # Attributes for updating a campaign. The update replaces the campaign: `name`, `owner_id`, `status`, `start_date`, and `rule_ids` are required, and an omitted `description`, `guidance`, `policy_scope`, `entity_scope`, `due_date`, or `priority` is cleared.
+    # Unknown rule IDs in `rule_ids` return 400.
     attr_reader :attributes
 
     # The JSON:API type for campaigns.

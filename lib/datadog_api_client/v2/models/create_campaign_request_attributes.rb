@@ -17,7 +17,8 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # Attributes for creating a new campaign.
+  # Attributes for creating a new campaign. `status` defaults to `not_started`.
+  # The entities of a campaign are, for each of its rules, the entities in both the rule's scope and the campaign's scope.
   class CreateCampaignRequestAttributes
     include BaseGenericModel
 
@@ -27,20 +28,26 @@ module DatadogAPIClient::V2
     # The due date of the campaign.
     attr_accessor :due_date
 
-    # Entity scope query to filter entities for this campaign.
-    attr_accessor :entity_scope
+    # The legacy entity query that filters the entities of the campaign, up to 2,000 characters. Use `policy_scope` instead.
+    attr_reader :entity_scope
 
-    # Guidance for the campaign.
-    attr_accessor :guidance
+    # Guidance for the campaign, up to 20,000 characters.
+    attr_reader :guidance
 
-    # The unique key for the campaign.
+    # The unique key for the campaign. It cannot be changed later. A key already used in the organization returns 409.
     attr_reader :key
 
     # The name of the campaign.
     attr_reader :name
 
-    # The UUID of the campaign owner.
+    # The ID of the team that owns the campaign, a UUID. Datadog checks only the UUID format, not that the team exists.
     attr_reader :owner_id
+
+    # The entities a rule or campaign applies to, as one entity query per kind. Replaces `scope_query` on rules and `entity_scope` on campaigns; do not send both.
+    attr_accessor :policy_scope
+
+    # The priority of the campaign.
+    attr_accessor :priority
 
     # Array of rule IDs associated with this campaign.
     attr_reader :rule_ids
@@ -64,6 +71,8 @@ module DatadogAPIClient::V2
         :'key' => :'key',
         :'name' => :'name',
         :'owner_id' => :'owner_id',
+        :'policy_scope' => :'policy_scope',
+        :'priority' => :'priority',
         :'rule_ids' => :'rule_ids',
         :'start_date' => :'start_date',
         :'status' => :'status'
@@ -81,6 +90,8 @@ module DatadogAPIClient::V2
         :'key' => :'String',
         :'name' => :'String',
         :'owner_id' => :'String',
+        :'policy_scope' => :'ScorecardPolicyScope',
+        :'priority' => :'CampaignPriority',
         :'rule_ids' => :'Array<String>',
         :'start_date' => :'Time',
         :'status' => :'CampaignStatus'
@@ -133,6 +144,14 @@ module DatadogAPIClient::V2
         self.owner_id = attributes[:'owner_id']
       end
 
+      if attributes.key?(:'policy_scope')
+        self.policy_scope = attributes[:'policy_scope']
+      end
+
+      if attributes.key?(:'priority')
+        self.priority = attributes[:'priority']
+      end
+
       if attributes.key?(:'rule_ids')
         if (value = attributes[:'rule_ids']).is_a?(Array)
           self.rule_ids = value
@@ -152,12 +171,34 @@ module DatadogAPIClient::V2
     # @return true if the model is valid
     # @!visibility private
     def valid?
+      return false if !@entity_scope.nil? && @entity_scope.to_s.length > 2000
+      return false if !@guidance.nil? && @guidance.to_s.length > 20000
       return false if @key.nil?
       return false if @name.nil?
       return false if @owner_id.nil?
       return false if @rule_ids.nil?
       return false if @start_date.nil?
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param entity_scope [Object] Object to be assigned
+    # @!visibility private
+    def entity_scope=(entity_scope)
+      if !entity_scope.nil? && entity_scope.to_s.length > 2000
+        fail ArgumentError, 'invalid value for "entity_scope", the character length must be smaller than or equal to 2000.'
+      end
+      @entity_scope = entity_scope
+    end
+
+    # Custom attribute writer method with validation
+    # @param guidance [Object] Object to be assigned
+    # @!visibility private
+    def guidance=(guidance)
+      if !guidance.nil? && guidance.to_s.length > 20000
+        fail ArgumentError, 'invalid value for "guidance", the character length must be smaller than or equal to 20000.'
+      end
+      @guidance = guidance
     end
 
     # Custom attribute writer method with validation
@@ -243,6 +284,8 @@ module DatadogAPIClient::V2
           key == o.key &&
           name == o.name &&
           owner_id == o.owner_id &&
+          policy_scope == o.policy_scope &&
+          priority == o.priority &&
           rule_ids == o.rule_ids &&
           start_date == o.start_date &&
           status == o.status &&
@@ -253,7 +296,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [description, due_date, entity_scope, guidance, key, name, owner_id, rule_ids, start_date, status, additional_properties].hash
+      [description, due_date, entity_scope, guidance, key, name, owner_id, policy_scope, priority, rule_ids, start_date, status, additional_properties].hash
     end
   end
 end

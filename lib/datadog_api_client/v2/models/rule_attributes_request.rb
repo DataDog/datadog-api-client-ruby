@@ -18,11 +18,16 @@ require 'time'
 
 module DatadogAPIClient::V2
   # Attributes for creating or updating a rule. Server-managed fields (created_at, modified_at, custom) are excluded.
+  # Set the scorecard with one of `scorecard_id` or `scorecard_name`. When both are sent, `scorecard_id` is used.
+  # For a rule defined in a Git repository (`source_repo_id` or `source_file_path` is set), an update ignores the policy and scope fields and changes only the other attributes.
   class RuleAttributesRequest
     include BaseGenericModel
 
+    # The scorecard name to which this rule must belong. Use `scorecard_name` instead.
+    attr_accessor :category
+
     # Explanation of the rule.
-    attr_accessor :description
+    attr_reader :description
 
     # If enabled, the rule is calculated as part of the score.
     attr_accessor :enabled
@@ -30,16 +35,45 @@ module DatadogAPIClient::V2
     # The maturity level of the rule (1, 2, or 3).
     attr_reader :level
 
-    # Name of the rule.
-    attr_accessor :name
+    # Name of the rule. Must be unique in the organization; a duplicate name returns 400.
+    attr_reader :name
 
-    # Owner of the rule.
+    # Handle of the team that owns the rule. Datadog does not check that the team exists.
     attr_accessor :owner
 
-    # A query to filter which entities this rule applies to.
+    # The DDSQL query that evaluates the rule, required when `policy_type` is `ddsql`.
+    # The query must be a single `SELECT` statement that returns these string columns. Other columns are ignored.
+    # - `entity_kind`: the kind of the entity, for example `service`.
+    # - `entity_key`: the name of the entity, for example `my-service`. Together with `entity_kind`, it must form a valid entity reference.
+    # - `state`: `pass`, `fail`, or `skip`. The column must be able to produce both `pass` and `fail`, for example with `CASE WHEN ... THEN 'pass' ELSE 'fail' END AS state`.
+    #
+    # An entity can appear in several rows only with the same state, and the query can return at most 100,000 entities. The query cannot use common table expressions (`WITH`) or set operations (`UNION`, `INTERSECT`, `EXCEPT`).
+    # It can read these tables: `dd.services`, `dd.queues`, `dd.datastores`, `dd.systems`, `dd.teams`, `dd.monitors`, `dd.monitor_groups`, `dd.service_level_objectives`, `dd.service_deployments`, `dd.logs`, `dd.oncall_units`, and `dd.services_to_oncall_units`. Some organizations can also read infrastructure tables.
+    # The entities the rule applies to are the ones the query returns: put the entity filter in the query's `WHERE` clause rather than in `policy_scope`.
+    #
+    # Datadog runs the query when the rule is saved. A query that reads data the user cannot access returns 403. An invalid query returns 400, and the error in the raw response body has one of these values in its `code` field: `timeout`, `invalid_syntax`, `result_too_large`, `cte_not_allowed`, `set_operation_not_allowed`, `unsupported_table`, `invalid_state_definition`, `missing_columns`, `invalid_state`, or `invalid_entity`.
+    #
+    # Examples:
+    # - Services with a deployment recorded in `dd.service_deployments` pass: `SELECT 'service' AS entity_kind, service.name AS entity_key, CASE WHEN service.name IN (SELECT service_name FROM dd.service_deployments) THEN 'pass' ELSE 'fail' END AS state FROM dd.services AS service WHERE service.is_archived = FALSE`
+    # - Services with at least one contact pass: `SELECT 'service' AS entity_kind, s.name AS entity_key, CASE WHEN BOOL_OR(contact IS NOT NULL) THEN 'pass' ELSE 'fail' END AS state FROM dd.services AS s LEFT JOIN json_array_elements(s.contacts) AS contact ON true WHERE s.is_archived = FALSE GROUP BY s.name`
+    attr_accessor :policy_definition
+
+    # The entities a rule or campaign applies to, as one entity query per kind. Replaces `scope_query` on rules and `entity_scope` on campaigns; do not send both.
+    attr_accessor :policy_scope
+
+    # How the rule is evaluated. `ddsql` evaluates the DDSQL query in `policy_definition`. `manual` takes its outcomes from a linked workflow or from the outcomes API, and must be sent without `policy_definition`.
+    # `policy_type` and `policy_definition` go together: send both for a `ddsql` rule, and an invalid query returns 400.
+    # On create, only `ddsql` is accepted. To create a manual rule, omit `policy_type` and `policy_definition`.
+    # On update, omitting both keeps the stored policy, and `manual` removes the DDSQL query.
+    attr_accessor :policy_type
+
+    # The legacy query that filters which entities this rule applies to. Use `policy_scope` instead. Do not send both.
     attr_accessor :scope_query
 
-    # The scorecard name to which this rule must belong.
+    # ID of an existing scorecard the rule belongs to. An unknown ID returns 400.
+    attr_accessor :scorecard_id
+
+    # Name of the scorecard the rule belongs to. The scorecard is created if no scorecard has this name. A scorecard is deleted when its last rule is deleted.
     attr_accessor :scorecard_name
 
     attr_accessor :additional_properties
@@ -48,12 +82,17 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'category' => :'category',
         :'description' => :'description',
         :'enabled' => :'enabled',
         :'level' => :'level',
         :'name' => :'name',
         :'owner' => :'owner',
+        :'policy_definition' => :'policy_definition',
+        :'policy_scope' => :'policy_scope',
+        :'policy_type' => :'policy_type',
         :'scope_query' => :'scope_query',
+        :'scorecard_id' => :'scorecard_id',
         :'scorecard_name' => :'scorecard_name'
       }
     end
@@ -62,12 +101,17 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'category' => :'String',
         :'description' => :'String',
         :'enabled' => :'Boolean',
         :'level' => :'Integer',
         :'name' => :'String',
         :'owner' => :'String',
+        :'policy_definition' => :'String',
+        :'policy_scope' => :'ScorecardPolicyScope',
+        :'policy_type' => :'RulePolicyType',
         :'scope_query' => :'String',
+        :'scorecard_id' => :'String',
         :'scorecard_name' => :'String'
       }
     end
@@ -90,6 +134,10 @@ module DatadogAPIClient::V2
         end
       }
 
+      if attributes.key?(:'category')
+        self.category = attributes[:'category']
+      end
+
       if attributes.key?(:'description')
         self.description = attributes[:'description']
       end
@@ -110,8 +158,24 @@ module DatadogAPIClient::V2
         self.owner = attributes[:'owner']
       end
 
+      if attributes.key?(:'policy_definition')
+        self.policy_definition = attributes[:'policy_definition']
+      end
+
+      if attributes.key?(:'policy_scope')
+        self.policy_scope = attributes[:'policy_scope']
+      end
+
+      if attributes.key?(:'policy_type')
+        self.policy_type = attributes[:'policy_type']
+      end
+
       if attributes.key?(:'scope_query')
         self.scope_query = attributes[:'scope_query']
+      end
+
+      if attributes.key?(:'scorecard_id')
+        self.scorecard_id = attributes[:'scorecard_id']
       end
 
       if attributes.key?(:'scorecard_name')
@@ -123,9 +187,21 @@ module DatadogAPIClient::V2
     # @return true if the model is valid
     # @!visibility private
     def valid?
+      return false if !@description.nil? && @description.to_s.length > 512
       return false if !@level.nil? && @level > 3
       return false if !@level.nil? && @level < 1
+      return false if !@name.nil? && @name.to_s.length > 150
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param description [Object] Object to be assigned
+    # @!visibility private
+    def description=(description)
+      if !description.nil? && description.to_s.length > 512
+        fail ArgumentError, 'invalid value for "description", the character length must be smaller than or equal to 512.'
+      end
+      @description = description
     end
 
     # Custom attribute writer method with validation
@@ -139,6 +215,16 @@ module DatadogAPIClient::V2
         fail ArgumentError, 'invalid value for "level", must be greater than or equal to 1.'
       end
       @level = level
+    end
+
+    # Custom attribute writer method with validation
+    # @param name [Object] Object to be assigned
+    # @!visibility private
+    def name=(name)
+      if !name.nil? && name.to_s.length > 150
+        fail ArgumentError, 'invalid value for "name", the character length must be smaller than or equal to 150.'
+      end
+      @name = name
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -167,12 +253,17 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          category == o.category &&
           description == o.description &&
           enabled == o.enabled &&
           level == o.level &&
           name == o.name &&
           owner == o.owner &&
+          policy_definition == o.policy_definition &&
+          policy_scope == o.policy_scope &&
+          policy_type == o.policy_type &&
           scope_query == o.scope_query &&
+          scorecard_id == o.scorecard_id &&
           scorecard_name == o.scorecard_name &&
           additional_properties == o.additional_properties
     end
@@ -181,7 +272,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [description, enabled, level, name, owner, scope_query, scorecard_name, additional_properties].hash
+      [category, description, enabled, level, name, owner, policy_definition, policy_scope, policy_type, scope_query, scorecard_id, scorecard_name, additional_properties].hash
     end
   end
 end

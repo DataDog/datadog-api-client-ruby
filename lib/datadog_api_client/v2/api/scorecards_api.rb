@@ -33,7 +33,8 @@ module DatadogAPIClient::V2
 
     # Create a new campaign.
     #
-    # Creates a new scorecard campaign.
+    # Creates a new scorecard campaign. A key already used in the organization returns 409.
+    # The response includes the campaign's `policy_scope` in `included` when the campaign has a scope.
     #
     # @param body [CreateCampaignRequest] Campaign data.
     # @param opts [Hash] the optional parameters
@@ -176,7 +177,10 @@ module DatadogAPIClient::V2
 
     # Create a new rule.
     #
-    # Creates a new rule.
+    # Creates a new rule. `enabled` defaults to `true` and `level` defaults to `3`.
+    # To create a rule evaluated by Datadog, send `policy_type: ddsql` with a DDSQL query in `policy_definition`; Datadog runs the query before saving the rule.
+    # To create a manual rule, omit both and post its outcomes with the outcomes API, or link a workflow that posts them.
+    # A rule name already used in the organization, an unknown `scorecard_id`, or an invalid DDSQL query returns 400. For an invalid query, the `code` field of the error in the raw response body is the reason, such as `invalid_syntax` or `missing_columns`.
     #
     # @param body [CreateRuleRequest] Rule attributes.
     # @param opts [Hash] the optional parameters
@@ -243,7 +247,7 @@ module DatadogAPIClient::V2
 
     # Delete a campaign.
     #
-    # Deletes a single campaign by ID or key.
+    # Deletes a single campaign by ID or key. A `campaign_id` that is a UUID is read as the campaign ID; any other value is read as the campaign key.
     #
     # @param campaign_id [String] Campaign ID or key.
     # @param opts [Hash] the optional parameters
@@ -308,7 +312,8 @@ module DatadogAPIClient::V2
 
     # Delete a rule.
     #
-    # Deletes a single rule.
+    # Deletes a single rule. When it is the last rule of its scorecard, the scorecard is deleted too, and the response is 200 with the deleted rule in `data`.
+    # Otherwise, the response is 204 with no body.
     #
     # @param rule_id [String] The ID of the rule.
     # @param opts [Hash] the optional parameters
@@ -373,12 +378,12 @@ module DatadogAPIClient::V2
 
     # Get a campaign.
     #
-    # Fetches a single campaign by ID or key.
+    # Fetches a single campaign by ID or key. A `campaign_id` that is a UUID is read as the campaign ID; any other value is read as the campaign key.
     #
     # @param campaign_id [String] Campaign ID or key.
     # @param opts [Hash] the optional parameters
-    # @option opts [String] :include Include related data (for example, scores).
-    # @option opts [Boolean] :include_meta Include metadata (entity and rule counts).
+    # @option opts [String] :include Set to `scores` to return the score of the campaign and of its rules in `included`. Other values return 400.
+    # @option opts [Boolean] :include_meta Set to `true` to return the entity and rule counts of the campaign in its `meta`.
     # @return [Array<(CampaignResponse, Integer, Hash)>] CampaignResponse data, response status code and response headers
     def get_scorecard_campaign_with_http_info(campaign_id, opts = {})
 
@@ -432,6 +437,83 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Link a workflow to a rule.
+    #
+    # @see #link_workflow_to_scorecard_rule_with_http_info
+    def link_workflow_to_scorecard_rule(rule_id, workflow_id, opts = {})
+      link_workflow_to_scorecard_rule_with_http_info(rule_id, workflow_id, opts)
+      nil
+    end
+
+    # Link a workflow to a rule.
+    #
+    # Links a workflow to a rule, replacing any workflow already linked. Linking does not run the workflow: the workflow runs on its own trigger, such as a schedule, and posts the rule's outcomes with the outcomes API.
+    # The link lets the Scorecards UI show the workflow and its runs on the rule. Datadog checks only that `workflow_id` is a UUID, not that the workflow exists.
+    #
+    # @param rule_id [String] The ID of the rule.
+    # @param workflow_id [UUID] The ID of the workflow to link, a UUID.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def link_workflow_to_scorecard_rule_with_http_info(rule_id, workflow_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.link_workflow_to_scorecard_rule".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.link_workflow_to_scorecard_rule")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.link_workflow_to_scorecard_rule"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ScorecardsAPI.link_workflow_to_scorecard_rule ...'
+      end
+      # verify the required parameter 'rule_id' is set
+      if @api_client.config.client_side_validation && rule_id.nil?
+        fail ArgumentError, "Missing the required parameter 'rule_id' when calling ScorecardsAPI.link_workflow_to_scorecard_rule"
+      end
+      # verify the required parameter 'workflow_id' is set
+      if @api_client.config.client_side_validation && workflow_id.nil?
+        fail ArgumentError, "Missing the required parameter 'workflow_id' when calling ScorecardsAPI.link_workflow_to_scorecard_rule"
+      end
+      # resource path
+      local_var_path = '/api/v2/scorecard/rules/{rule_id}/workflow/{workflow_id}'.sub('{rule_id}', CGI.escape(rule_id.to_s).gsub('%2F', '/')).sub('{workflow_id}', CGI.escape(workflow_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :link_workflow_to_scorecard_rule,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ScorecardsAPI#link_workflow_to_scorecard_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List all campaigns.
     #
     # @see #list_scorecard_campaigns_with_http_info
@@ -442,14 +524,26 @@ module DatadogAPIClient::V2
 
     # List all campaigns.
     #
-    # Fetches all scorecard campaigns.
+    # Fetches all scorecard campaigns. Filters on campaign attributes and on rules combine: a campaign is returned when it matches the campaign filters and contains at least one rule that matches the rule filters.
     #
     # @param opts [Hash] the optional parameters
-    # @option opts [Integer] :page_limit Maximum number of campaigns to return.
+    # @option opts [Integer] :page_size Maximum number of campaigns to return, up to 25. Larger values are lowered to 25.
+    # @option opts [Integer] :page_limit Deprecated. Maximum number of campaigns to return. Use `page[size]` instead.
     # @option opts [Integer] :page_offset Offset for pagination.
     # @option opts [String] :filter_campaign_name Filter campaigns by name (full-text search).
-    # @option opts [String] :filter_campaign_status Filter campaigns by status.
-    # @option opts [String] :filter_campaign_owner Filter campaigns by owner UUID.
+    # @option opts [String] :filter_campaign_status Filter campaigns by status, as a comma-separated list of `not_started`, `in_progress`, and `completed`. Other values return 400.
+    # @option opts [String] :filter_campaign_owner Filter campaigns by owning team IDs, as a comma-separated list.
+    # @option opts [String] :filter_campaign_id Filter campaigns by IDs, as a comma-separated list of UUIDs. Other values return 400.
+    # @option opts [String] :filter_rule_id Return campaigns that contain one of these rules, as a comma-separated list of rule IDs.
+    # @option opts [String] :filter_rule_level Return campaigns that contain a rule of one of these levels, as a comma-separated list. Values that are not numbers return 400.
+    # @option opts [String] :filter_rule_name Return campaigns that contain a rule with this name.
+    # @option opts [String] :filter_rule_owner Return campaigns that contain a rule owned by one of these team handles, as a comma-separated list.
+    # @option opts [String] :filter_rule_scorecard_id Return campaigns that contain a rule of one of these scorecards, as a comma-separated list of scorecard IDs.
+    # @option opts [Boolean] :filter_rule_enabled Return campaigns that contain an enabled (`true`) or disabled (`false`) rule.
+    # @option opts [Boolean] :filter_rule_custom Return campaigns that contain a custom (`true`) or built-in (`false`) rule.
+    # @option opts [String] :sort Comma-separated list of fields to sort by: `name`, `key`, `urgency`, `due_date`, `status`, `priority`, `created_at`, or `modified_at`. Prefix a field with `-` to sort in descending order. Unknown fields are ignored.
+    # @option opts [String] :include Set to `scores` to return the score of each campaign and of its rules in `included`. Other values return 400.
+    # @option opts [Boolean] :include_meta Set to `true` to return the entity and rule counts of each campaign in its `meta`.
     # @return [Array<(ListCampaignsResponse, Integer, Hash)>] ListCampaignsResponse data, response status code and response headers
     def list_scorecard_campaigns_with_http_info(opts = {})
 
@@ -461,11 +555,23 @@ module DatadogAPIClient::V2
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'page[size]'] = opts[:'page_size'] if !opts[:'page_size'].nil?
       query_params[:'page[limit]'] = opts[:'page_limit'] if !opts[:'page_limit'].nil?
       query_params[:'page[offset]'] = opts[:'page_offset'] if !opts[:'page_offset'].nil?
       query_params[:'filter[campaign][name]'] = opts[:'filter_campaign_name'] if !opts[:'filter_campaign_name'].nil?
       query_params[:'filter[campaign][status]'] = opts[:'filter_campaign_status'] if !opts[:'filter_campaign_status'].nil?
       query_params[:'filter[campaign][owner]'] = opts[:'filter_campaign_owner'] if !opts[:'filter_campaign_owner'].nil?
+      query_params[:'filter[campaign][id]'] = opts[:'filter_campaign_id'] if !opts[:'filter_campaign_id'].nil?
+      query_params[:'filter[rule][id]'] = opts[:'filter_rule_id'] if !opts[:'filter_rule_id'].nil?
+      query_params[:'filter[rule][level]'] = opts[:'filter_rule_level'] if !opts[:'filter_rule_level'].nil?
+      query_params[:'filter[rule][name]'] = opts[:'filter_rule_name'] if !opts[:'filter_rule_name'].nil?
+      query_params[:'filter[rule][owner]'] = opts[:'filter_rule_owner'] if !opts[:'filter_rule_owner'].nil?
+      query_params[:'filter[rule][scorecard_id]'] = opts[:'filter_rule_scorecard_id'] if !opts[:'filter_rule_scorecard_id'].nil?
+      query_params[:'filter[rule][enabled]'] = opts[:'filter_rule_enabled'] if !opts[:'filter_rule_enabled'].nil?
+      query_params[:'filter[rule][custom]'] = opts[:'filter_rule_custom'] if !opts[:'filter_rule_custom'].nil?
+      query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
+      query_params[:'include'] = opts[:'include'] if !opts[:'include'].nil?
+      query_params[:'include_meta'] = opts[:'include_meta'] if !opts[:'include_meta'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -512,19 +618,31 @@ module DatadogAPIClient::V2
 
     # List all rule outcomes.
     #
-    # Fetches all rule outcomes.
+    # Fetches rule outcomes. The request must have at least one of these filters, or it returns 400: `filter[rule][id]`, `filter[rule][scorecard_id]`, `filter[rule][name]`, `filter[rule][level]`, `filter[rule][owner]`, `filter[rule][is_enabled]`, `filter[rule][is_custom]`, `filter[campaign][id]`, `filter[entity][tags]`, `filter[entity][query]`, `filter[entity][reference]`, or the deprecated `filter[outcome][service_name]`.
+    # To list the outcomes of every enabled rule, add `filter[rule][is_enabled]=true`.
+    # Outcomes written through the API show up after asynchronous processing, usually within a few minutes.
     #
     # @param opts [Hash] the optional parameters
-    # @option opts [Integer] :page_size Number of items to return per page. The maximum allowed value is 100.
+    # @option opts [Integer] :page_size Number of outcomes to return, up to 1000.
     # @option opts [Integer] :page_offset Specific offset to use as the beginning of the returned page.
-    # @option opts [String] :include Include related rule details in the response.
-    # @option opts [String] :fields_outcome Return only specified values in the outcome attributes.
+    # @option opts [String] :include Comma-separated list of related resources to return in `included`: `rule`, `entity`, `scorecard`, and `execution_state` (with `rule`, the latest evaluation and indexing of each rule). Unknown values are ignored.
+    # @option opts [String] :sort Comma-separated list of fields to sort by: `entity`, `entity.kind`, `entity.name`, `rule`, `rule.name`, `source`, `state`, `created_at`, `modified_at`, or `modified_by`. Prefix a field with `-` to sort in descending order. Unknown fields are ignored.
+    # @option opts [String] :fields_outcome Deprecated. Return only specified values in the outcome attributes.
     # @option opts [String] :fields_rule Return only specified values in the included rule details.
-    # @option opts [String] :filter_outcome_service_name Filter outcomes on a specific service name.
-    # @option opts [String] :filter_outcome_state Filter outcomes by a specific state.
-    # @option opts [Boolean] :filter_rule_enabled Filter outcomes based on whether a rule is enabled or disabled.
-    # @option opts [String] :filter_rule_id Filter outcomes based on rule ID.
+    # @option opts [String] :filter_outcome_service_name Deprecated. Filter outcomes on a specific service name. Use `filter[entity][reference]=service:NAME` or `filter[entity][query]` instead.
+    # @option opts [String] :filter_outcome_state Filter outcomes by state, as a comma-separated list of `pass`, `fail`, `skip`, and `n/a` (no data). Other values return 400.
+    # @option opts [Boolean] :filter_rule_enabled Deprecated. Filter outcomes based on whether a rule is enabled or disabled. Use `filter[rule][is_enabled]` instead.
+    # @option opts [Boolean] :filter_rule_is_enabled Filter outcomes on whether their rule is enabled (`true`) or disabled (`false`).
+    # @option opts [Boolean] :filter_rule_is_custom Filter outcomes on whether their rule is a custom rule (`true`) or a built-in rule (`false`).
+    # @option opts [String] :filter_rule_id Filter outcomes on rule IDs, as a comma-separated list.
     # @option opts [String] :filter_rule_name Filter outcomes based on rule name.
+    # @option opts [String] :filter_rule_level Filter outcomes on rule levels, as a comma-separated list.
+    # @option opts [String] :filter_rule_owner Filter outcomes on the team handles that own their rule, as a comma-separated list.
+    # @option opts [String] :filter_rule_scorecard_id Filter outcomes on the scorecards of their rule, as a comma-separated list of scorecard IDs.
+    # @option opts [String] :filter_campaign_id Filter outcomes on the campaigns that contain their entity and rule, as a comma-separated list of campaign IDs.
+    # @option opts [String] :filter_entity_reference Filter outcomes on one entity, as an entity reference such as `service:my-service`. An invalid reference returns 400.
+    # @option opts [String] :filter_entity_query Filter outcomes with an entity query, such as `kind:service AND team:my-team`. An invalid query returns 400.
+    # @option opts [String] :filter_entity_tags Filter outcomes on entity tags, as a comma-separated list. An outcome matches when its entity has any of the tags.
     # @return [Array<(OutcomesResponse, Integer, Hash)>] OutcomesResponse data, response status code and response headers
     def list_scorecard_outcomes_with_http_info(opts = {})
 
@@ -539,13 +657,23 @@ module DatadogAPIClient::V2
       query_params[:'page[size]'] = opts[:'page_size'] if !opts[:'page_size'].nil?
       query_params[:'page[offset]'] = opts[:'page_offset'] if !opts[:'page_offset'].nil?
       query_params[:'include'] = opts[:'include'] if !opts[:'include'].nil?
+      query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
       query_params[:'fields[outcome]'] = opts[:'fields_outcome'] if !opts[:'fields_outcome'].nil?
       query_params[:'fields[rule]'] = opts[:'fields_rule'] if !opts[:'fields_rule'].nil?
       query_params[:'filter[outcome][service_name]'] = opts[:'filter_outcome_service_name'] if !opts[:'filter_outcome_service_name'].nil?
       query_params[:'filter[outcome][state]'] = opts[:'filter_outcome_state'] if !opts[:'filter_outcome_state'].nil?
       query_params[:'filter[rule][enabled]'] = opts[:'filter_rule_enabled'] if !opts[:'filter_rule_enabled'].nil?
+      query_params[:'filter[rule][is_enabled]'] = opts[:'filter_rule_is_enabled'] if !opts[:'filter_rule_is_enabled'].nil?
+      query_params[:'filter[rule][is_custom]'] = opts[:'filter_rule_is_custom'] if !opts[:'filter_rule_is_custom'].nil?
       query_params[:'filter[rule][id]'] = opts[:'filter_rule_id'] if !opts[:'filter_rule_id'].nil?
       query_params[:'filter[rule][name]'] = opts[:'filter_rule_name'] if !opts[:'filter_rule_name'].nil?
+      query_params[:'filter[rule][level]'] = opts[:'filter_rule_level'] if !opts[:'filter_rule_level'].nil?
+      query_params[:'filter[rule][owner]'] = opts[:'filter_rule_owner'] if !opts[:'filter_rule_owner'].nil?
+      query_params[:'filter[rule][scorecard_id]'] = opts[:'filter_rule_scorecard_id'] if !opts[:'filter_rule_scorecard_id'].nil?
+      query_params[:'filter[campaign][id]'] = opts[:'filter_campaign_id'] if !opts[:'filter_campaign_id'].nil?
+      query_params[:'filter[entity][reference]'] = opts[:'filter_entity_reference'] if !opts[:'filter_entity_reference'].nil?
+      query_params[:'filter[entity][query]'] = opts[:'filter_entity_query'] if !opts[:'filter_entity_query'].nil?
+      query_params[:'filter[entity][tags]'] = opts[:'filter_entity_tags'] if !opts[:'filter_entity_tags'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -591,7 +719,7 @@ module DatadogAPIClient::V2
     # @yield [OutcomesResponseDataItem] Paginated items
     def list_scorecard_outcomes_with_pagination(opts = {})
         api_version = "V2"
-        page_size = @api_client.get_attribute_from_path(opts, "page_size", 10)
+        page_size = @api_client.get_attribute_from_path(opts, "page_size", 1000)
         @api_client.set_attribute_from_path(api_version, opts, "page_size", Integer, page_size)
         while true do
             response = list_scorecard_outcomes(opts)
@@ -618,8 +746,8 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @option opts [Integer] :page_size Number of items to return per page. The maximum allowed value is 100.
     # @option opts [Integer] :page_offset Specific offset to use as the beginning of the returned page.
-    # @option opts [String] :include Include related scorecard details in the response.
-    # @option opts [String] :filter_rule_id Filter the rules on a rule ID.
+    # @option opts [String] :include Comma-separated list of related resources to return in `included`. Unknown values are ignored. - `scorecard`: the scorecard of each rule. - `policy_scope`: the entities each rule applies to. - `policy_scope_diagnostics`: the parts of a legacy `scope_query` that the policy scope cannot express. - `scope`: the legacy scope of each rule. Use `policy_scope` instead. - `template`: the default DDSQL query of built-in rules. - `execution_state`: the latest evaluation and indexing of each rule, to know when its outcomes are up to date.
+    # @option opts [String] :filter_rule_id Filter the rules on rule IDs, as a comma-separated list.
     # @option opts [Boolean] :filter_rule_enabled Filter for enabled rules only.
     # @option opts [Boolean] :filter_rule_custom Filter for custom rules only.
     # @option opts [String] :filter_rule_name Filter rules on the rule name.
@@ -794,9 +922,16 @@ module DatadogAPIClient::V2
     # @option opts [String] :filter_rule_scorecard_id Filter scores by scorecard ID(s), comma-separated.
     # @option opts [Boolean] :filter_rule_is_custom Filter scores to show only custom rules.
     # @option opts [Boolean] :filter_rule_is_enabled Filter scores to show only enabled rules.
-    # @option opts [String] :sort Sort scores by field. Use a hyphen prefix for descending order. Options: score, numerator, denominator, total_pass, total_fail, total_skip, total_no_data.
+    # @option opts [String] :filter_rule_owner Filter scores by the team handles that own the rules, comma-separated.
+    # @option opts [String] :filter_campaign_id Filter scores to the entities and rules of these campaigns, as a comma-separated list of campaign IDs.
+    # @option opts [String] :filter_entity_reference Filter scores to one entity, as an entity reference such as `service:my-service`. An invalid reference returns 400.
+    # @option opts [String] :filter_entity_query Filter scores with an entity query, such as `kind:service AND team:my-team`. Use it for entity tags, facets, negations, and wildcards. An invalid query returns 400.
+    # @option opts [String] :filter_entity_tags Filter scores on entity tags, as a comma-separated list. An entity matches when it has any of the tags.
+    # @option opts [String] :fields_score Sparse fieldset for scores: return only these score attributes. `level` (with `by-entity`) adds the rule level, and `total_entities` (with `by-team`) adds the number of entities. Requesting both returns 400.
+    # @option opts [String] :sort Comma-separated list of fields to sort by: `score`, `id`, `count` (the denominator), `total_fail`, or `entity_name` (with `by-entity` only). Prefix a field with `-` to sort in descending order. Other fields are ignored.
     # @option opts [Integer] :page_offset Offset for pagination.
-    # @option opts [Integer] :page_limit Number of scores to return. Max is 1000.
+    # @option opts [Integer] :page_size Number of scores to return, up to 10,000. Larger values are lowered to 10,000.
+    # @option opts [Integer] :page_limit Deprecated. Number of scores to return, up to 10,000. Use `page[size]` instead.
     # @return [Array<(ListScorecardScoresResponse, Integer, Hash)>] ListScorecardScoresResponse data, response status code and response headers
     def list_scorecard_scores_with_http_info(aggregation, opts = {})
 
@@ -823,8 +958,15 @@ module DatadogAPIClient::V2
       query_params[:'filter[rule][scorecard_id]'] = opts[:'filter_rule_scorecard_id'] if !opts[:'filter_rule_scorecard_id'].nil?
       query_params[:'filter[rule][is_custom]'] = opts[:'filter_rule_is_custom'] if !opts[:'filter_rule_is_custom'].nil?
       query_params[:'filter[rule][is_enabled]'] = opts[:'filter_rule_is_enabled'] if !opts[:'filter_rule_is_enabled'].nil?
+      query_params[:'filter[rule][owner]'] = opts[:'filter_rule_owner'] if !opts[:'filter_rule_owner'].nil?
+      query_params[:'filter[campaign][id]'] = opts[:'filter_campaign_id'] if !opts[:'filter_campaign_id'].nil?
+      query_params[:'filter[entity][reference]'] = opts[:'filter_entity_reference'] if !opts[:'filter_entity_reference'].nil?
+      query_params[:'filter[entity][query]'] = opts[:'filter_entity_query'] if !opts[:'filter_entity_query'].nil?
+      query_params[:'filter[entity][tags]'] = opts[:'filter_entity_tags'] if !opts[:'filter_entity_tags'].nil?
+      query_params[:'fields[score]'] = opts[:'fields_score'] if !opts[:'fields_score'].nil?
       query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
       query_params[:'page[offset]'] = opts[:'page_offset'] if !opts[:'page_offset'].nil?
+      query_params[:'page[size]'] = opts[:'page_size'] if !opts[:'page_size'].nil?
       query_params[:'page[limit]'] = opts[:'page_limit'] if !opts[:'page_limit'].nil?
 
       # header parameters
@@ -862,6 +1004,78 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Unlink the workflow from a rule.
+    #
+    # @see #unlink_workflow_from_scorecard_rule_with_http_info
+    def unlink_workflow_from_scorecard_rule(rule_id, opts = {})
+      unlink_workflow_from_scorecard_rule_with_http_info(rule_id, opts)
+      nil
+    end
+
+    # Unlink the workflow from a rule.
+    #
+    # Removes the link between a rule and its workflow. The workflow itself is not changed and keeps running on its own trigger.
+    # Returns 204 also when no workflow is linked.
+    #
+    # @param rule_id [String] The ID of the rule.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def unlink_workflow_from_scorecard_rule_with_http_info(rule_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.unlink_workflow_from_scorecard_rule".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.unlink_workflow_from_scorecard_rule")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.unlink_workflow_from_scorecard_rule"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ScorecardsAPI.unlink_workflow_from_scorecard_rule ...'
+      end
+      # verify the required parameter 'rule_id' is set
+      if @api_client.config.client_side_validation && rule_id.nil?
+        fail ArgumentError, "Missing the required parameter 'rule_id' when calling ScorecardsAPI.unlink_workflow_from_scorecard_rule"
+      end
+      # resource path
+      local_var_path = '/api/v2/scorecard/rules/{rule_id}/workflow'.sub('{rule_id}', CGI.escape(rule_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :unlink_workflow_from_scorecard_rule,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ScorecardsAPI#unlink_workflow_from_scorecard_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Update a campaign.
     #
     # @see #update_scorecard_campaign_with_http_info
@@ -872,7 +1086,8 @@ module DatadogAPIClient::V2
 
     # Update a campaign.
     #
-    # Updates an existing campaign.
+    # Updates an existing campaign, selected by ID or key: a `campaign_id` that is a UUID is read as the campaign ID; any other value is read as the campaign key.
+    # The update replaces the campaign; see the request attributes for the fields that are required or cleared. The ID and the key of a campaign cannot be changed.
     #
     # @param campaign_id [String] Campaign ID or key.
     # @param body [UpdateCampaignRequest] Campaign data.
@@ -1011,7 +1226,10 @@ module DatadogAPIClient::V2
 
     # Update an existing scorecard rule.
     #
-    # Updates an existing rule.
+    # Updates an existing rule. The update replaces the rule: an omitted `description`, `owner`, or scope is cleared, and an omitted `enabled` becomes `true`.
+    # An omitted `level` is kept, and omitting both `policy_type` and `policy_definition` keeps the stored policy.
+    # For a rule defined in a Git repository, the policy and scope in the request are ignored.
+    # A rule name already used in the organization, an unknown `scorecard_id`, or an invalid DDSQL query returns 400. For an invalid query, the `code` field of the error in the raw response body is the reason, such as `invalid_syntax` or `missing_columns`.
     #
     # @param rule_id [String] The ID of the rule.
     # @param body [UpdateRuleRequest] Rule attributes.

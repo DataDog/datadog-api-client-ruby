@@ -17,12 +17,18 @@ require 'date'
 require 'time'
 
 module DatadogAPIClient::V2
-  # The JSON:API relationship to a scorecard rule.
+  # The JSON:API relationships of an outcome.
   class RuleOutcomeRelationships
     include BaseGenericModel
 
+    # The entity of the outcome. With `include=entity`, the entity is in `included`.
+    attr_accessor :entity
+
     # The JSON:API relationship to a scorecard outcome.
     attr_accessor :rule
+
+    # Relationship data for a rule.
+    attr_accessor :scorecard
 
     attr_accessor :additional_properties
 
@@ -30,7 +36,9 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
-        :'rule' => :'rule'
+        :'entity' => :'entity',
+        :'rule' => :'rule',
+        :'scorecard' => :'scorecard'
       }
     end
 
@@ -38,7 +46,9 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'rule' => :'RelationshipToOutcome'
+        :'entity' => :'OutcomeRelationshipEntity',
+        :'rule' => :'RelationshipToOutcome',
+        :'scorecard' => :'RelationshipToRuleData'
       }
     end
 
@@ -60,8 +70,16 @@ module DatadogAPIClient::V2
         end
       }
 
+      if attributes.key?(:'entity')
+        self.entity = attributes[:'entity']
+      end
+
       if attributes.key?(:'rule')
         self.rule = attributes[:'rule']
+      end
+
+      if attributes.key?(:'scorecard')
+        self.scorecard = attributes[:'scorecard']
       end
     end
 
@@ -91,7 +109,9 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          entity == o.entity &&
           rule == o.rule &&
+          scorecard == o.scorecard &&
           additional_properties == o.additional_properties
     end
 
@@ -99,7 +119,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [rule, additional_properties].hash
+      [entity, rule, scorecard, additional_properties].hash
     end
   end
 end

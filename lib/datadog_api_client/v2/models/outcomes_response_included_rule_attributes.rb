@@ -21,8 +21,29 @@ module DatadogAPIClient::V2
   class OutcomesResponseIncludedRuleAttributes
     include BaseGenericModel
 
+    # The scorecard name to which this rule belongs. Use `scorecard_name` instead.
+    attr_accessor :category
+
+    # Defines if the rule is a custom rule.
+    attr_accessor :custom
+
+    # Explanation of the rule.
+    attr_accessor :description
+
+    # If enabled, the rule is calculated as part of the score.
+    attr_accessor :enabled
+
+    # The maturity level of the rule, from 1 to 3, or 0 when not set.
+    attr_reader :level
+
     # Name of the rule.
     attr_accessor :name
+
+    # Handle of the team that owns the rule.
+    attr_accessor :owner
+
+    # The legacy query that filters which entities this rule applies to.
+    attr_accessor :scope_query
 
     # The scorecard name to which this rule must belong.
     attr_accessor :scorecard_name
@@ -33,7 +54,14 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.attribute_map
       {
+        :'category' => :'category',
+        :'custom' => :'custom',
+        :'description' => :'description',
+        :'enabled' => :'enabled',
+        :'level' => :'level',
         :'name' => :'name',
+        :'owner' => :'owner',
+        :'scope_query' => :'scope_query',
         :'scorecard_name' => :'scorecard_name'
       }
     end
@@ -42,7 +70,14 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
+        :'category' => :'String',
+        :'custom' => :'Boolean',
+        :'description' => :'String',
+        :'enabled' => :'Boolean',
+        :'level' => :'Integer',
         :'name' => :'String',
+        :'owner' => :'String',
+        :'scope_query' => :'String',
         :'scorecard_name' => :'String'
       }
     end
@@ -65,13 +100,59 @@ module DatadogAPIClient::V2
         end
       }
 
+      if attributes.key?(:'category')
+        self.category = attributes[:'category']
+      end
+
+      if attributes.key?(:'custom')
+        self.custom = attributes[:'custom']
+      end
+
+      if attributes.key?(:'description')
+        self.description = attributes[:'description']
+      end
+
+      if attributes.key?(:'enabled')
+        self.enabled = attributes[:'enabled']
+      end
+
+      if attributes.key?(:'level')
+        self.level = attributes[:'level']
+      end
+
       if attributes.key?(:'name')
         self.name = attributes[:'name']
+      end
+
+      if attributes.key?(:'owner')
+        self.owner = attributes[:'owner']
+      end
+
+      if attributes.key?(:'scope_query')
+        self.scope_query = attributes[:'scope_query']
       end
 
       if attributes.key?(:'scorecard_name')
         self.scorecard_name = attributes[:'scorecard_name']
       end
+    end
+
+    # Check to see if the all the properties in the model are valid
+    # @return true if the model is valid
+    # @!visibility private
+    def valid?
+      return false if !@level.nil? && @level > 3
+      true
+    end
+
+    # Custom attribute writer method with validation
+    # @param level [Object] Object to be assigned
+    # @!visibility private
+    def level=(level)
+      if !level.nil? && level > 3
+        fail ArgumentError, 'invalid value for "level", must be smaller than or equal to 3.'
+      end
+      @level = level
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -100,7 +181,14 @@ module DatadogAPIClient::V2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          category == o.category &&
+          custom == o.custom &&
+          description == o.description &&
+          enabled == o.enabled &&
+          level == o.level &&
           name == o.name &&
+          owner == o.owner &&
+          scope_query == o.scope_query &&
           scorecard_name == o.scorecard_name &&
           additional_properties == o.additional_properties
     end
@@ -109,7 +197,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [name, scorecard_name, additional_properties].hash
+      [category, custom, description, enabled, level, name, owner, scope_query, scorecard_name, additional_properties].hash
     end
   end
 end

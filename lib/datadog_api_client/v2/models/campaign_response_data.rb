@@ -27,6 +27,12 @@ module DatadogAPIClient::V2
     # The unique ID of the campaign.
     attr_reader :id
 
+    # Counts for the campaign, returned with `include_meta=true`. Counts can lag a few minutes behind a change to the campaign or its rules.
+    attr_accessor :meta
+
+    # Resources related to a campaign.
+    attr_accessor :relationships
+
     # The JSON:API type for campaigns.
     attr_reader :type
 
@@ -38,6 +44,8 @@ module DatadogAPIClient::V2
       {
         :'attributes' => :'attributes',
         :'id' => :'id',
+        :'meta' => :'meta',
+        :'relationships' => :'relationships',
         :'type' => :'type'
       }
     end
@@ -48,6 +56,8 @@ module DatadogAPIClient::V2
       {
         :'attributes' => :'CampaignResponseAttributes',
         :'id' => :'String',
+        :'meta' => :'CampaignMeta',
+        :'relationships' => :'CampaignRelationships',
         :'type' => :'CampaignType'
       }
     end
@@ -76,6 +86,14 @@ module DatadogAPIClient::V2
 
       if attributes.key?(:'id')
         self.id = attributes[:'id']
+      end
+
+      if attributes.key?(:'meta')
+        self.meta = attributes[:'meta']
+      end
+
+      if attributes.key?(:'relationships')
+        self.relationships = attributes[:'relationships']
       end
 
       if attributes.key?(:'type')
@@ -151,6 +169,8 @@ module DatadogAPIClient::V2
       self.class == o.class &&
           attributes == o.attributes &&
           id == o.id &&
+          meta == o.meta &&
+          relationships == o.relationships &&
           type == o.type &&
           additional_properties == o.additional_properties
     end
@@ -159,7 +179,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [attributes, id, type, additional_properties].hash
+      [attributes, id, meta, relationships, type, additional_properties].hash
     end
   end
 end
