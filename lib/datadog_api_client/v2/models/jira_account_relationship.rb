@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class JiraAccountRelationship
     include BaseGenericModel
 
-    # Data object for a Jira account
+    # Reference to a Jira account resource
     attr_reader :data
 
     attr_accessor :additional_properties
@@ -38,7 +38,7 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'data' => :'JiraAccountData'
+        :'data' => :'JiraAccountReference'
       }
     end
 
