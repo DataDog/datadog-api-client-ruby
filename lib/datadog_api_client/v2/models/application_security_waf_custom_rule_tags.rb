@@ -27,6 +27,7 @@ module DatadogAPIClient::V2
     attr_reader :category
 
     # The type of the WAF rule, associated with the category will form the security activity.
+    # Set it to `_auto` to let Datadog infer the type from the endpoint (method and route) of the matched request.
     attr_reader :type
 
     attr_accessor :additional_properties
