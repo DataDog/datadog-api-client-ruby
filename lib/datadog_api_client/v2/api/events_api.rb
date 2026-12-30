@@ -106,9 +106,9 @@ module DatadogAPIClient::V2
 
     # Get an event.
     #
-    # Get the details of an event by `event_id`.
+    # Get the details of an event by `event_id`. Use `attributes.attributes.evt.uid` from a list or search result when that field is present. The top-level `id` of a list or search result is a different identifier and is not accepted here.
     #
-    # @param event_id [String] The UID of the event.
+    # @param event_id [String] The UID of the event. When present in a list or search result, the UID is at `attributes.attributes.evt.uid`.
     # @param opts [Hash] the optional parameters
     # @return [Array<(V2EventResponse, Integer, Hash)>] V2EventResponse data, response status code and response headers
     def get_event_with_http_info(event_id, opts = {})
