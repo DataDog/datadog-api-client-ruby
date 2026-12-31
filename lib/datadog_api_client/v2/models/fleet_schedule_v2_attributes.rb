@@ -61,10 +61,10 @@ module DatadogAPIClient::V2
     # User handle of the person who last updated the schedule.
     attr_accessor :updated_by
 
-    # Number of major versions behind the latest to target for upgrades.
+    # Number of minor versions behind the latest to target for upgrades.
     # - 0: Always upgrade to the latest version.
-    # - 1: Upgrade to latest minus 1 major version.
-    # - 2: Upgrade to latest minus 2 major versions.
+    # - 1: Upgrade to latest minus 1 minor version.
+    # - 2: Upgrade to latest minus 2 minor versions.
     attr_reader :version_to_latest
 
     attr_accessor :additional_properties
