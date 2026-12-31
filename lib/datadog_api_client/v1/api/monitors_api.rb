@@ -658,10 +658,10 @@ module DatadogAPIClient::V1
     # Search and filter your monitor groups details.
     #
     # @param opts [Hash] the optional parameters
-    # @option opts [String] :query After entering a search query on the [Triggered Monitors page][1], use the query parameter value in the URL of the page as a value for this parameter. For more information, see the [Manage Monitors documentation][2].  The query can contain any number of space-separated monitor attributes, for instance: `query="type:metric group_status:alert"`.  [1]: https://app.datadoghq.com/monitors/triggered [2]: /monitors/manage/#triggered-monitors
+    # @option opts [String] :query Search query to filter monitor groups.  Supported facets:  * `id` * `title` * `status` * `type` * `priority` * `team` * `service` * `env` * `tag` * `scope` * `metric` * `notification` * `creator` * `muted` * `group` * `group_status` * `triggered`  Valid values for `status` and `group_status`: `ok`, `alert`, `warn`, and `"no data"`.  The value of `triggered` is a number of minutes. For example, `triggered:60` returns the groups that triggered in the last 60 minutes.  Examples:  * Filter by group: `group:"host:web-1"` * Filter by group status: `group_status:alert` * Combine filters: `service:web group_status:(alert OR warn)` * Filter by tag: `tag:"region:us-east-1"`
     # @option opts [Integer] :page Page to start paginating from.
     # @option opts [Integer] :per_page Number of monitors to return per page.
-    # @option opts [String] :sort String for sort order, composed of field and sort order separate by a comma, for example `name,asc`. Supported sort directions: `asc`, `desc`. Supported fields:  * `name` * `status` * `tags`
+    # @option opts [String] :sort String for sort order, composed of field and sort order separated by a comma, for example `name,asc`. Supported sort directions: `asc`, `desc`. Supported fields:  * `name` * `status` * `group` * `tags` * `triggered` * `priority` * `muted_elapsed` * `muted_left`
     # @return [Array<(MonitorGroupSearchResponse, Integer, Hash)>] MonitorGroupSearchResponse data, response status code and response headers
     def search_monitor_groups_with_http_info(opts = {})
 
@@ -726,10 +726,10 @@ module DatadogAPIClient::V1
     # Search and filter your monitors details.
     #
     # @param opts [Hash] the optional parameters
-    # @option opts [String] :query After entering a search query in your [Manage Monitor page][1] use the query parameter value in the URL of the page as value for this parameter. Consult the dedicated [manage monitor documentation][2] page to learn more.  The query can contain any number of space-separated monitor attributes, for instance `query="type:metric status:alert"`.  [1]: https://app.datadoghq.com/monitors/manage [2]: /monitors/manage/#find-the-monitors
+    # @option opts [String] :query Search query to filter monitors.  Supported facets:  * `id` * `title` * `status` * `type` * `priority` * `team` * `service` * `env` * `tag` * `scope` * `metric` * `notification` * `creator` * `muted` * `query`  Valid values for `status`: `ok`, `alert`, `warn`, and `"no data"`.  Examples:  * Filter by facet: `status:alert team:my-team` * Combine filters: `team:my-team AND (status:alert OR status:warn)` * Filter by tag: `tag:"region:us-east-1"` * Filter by status: `status:"no data"`
     # @option opts [Integer] :page Page to start paginating from.
     # @option opts [Integer] :per_page Number of monitors to return per page.
-    # @option opts [String] :sort String for sort order, composed of field and sort order separate by a comma, for example `name,asc`. Supported sort directions: `asc`, `desc`. Supported fields:  * `name` * `status` * `tags`
+    # @option opts [String] :sort String for sort order, composed of field and sort order separated by a comma, for example `name,asc`. Supported sort directions: `asc`, `desc`. Supported fields:  * `name` * `status` * `tags` * `triggered` * `created` * `modified` * `priority` * `muted_elapsed` * `muted_left` * `creator`
     # @return [Array<(MonitorSearchResponse, Integer, Hash)>] MonitorSearchResponse data, response status code and response headers
     def search_monitors_with_http_info(opts = {})
 
