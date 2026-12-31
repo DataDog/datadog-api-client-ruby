@@ -21,7 +21,7 @@ body = DatadogAPIClient::V2::RUMAggregateRequest.new({
   }),
   group_by: [
     DatadogAPIClient::V2::RUMGroupBy.new({
-      facet: "@view.time_spent",
+      facet: "@view.name",
       limit: 10,
       total: false,
     }),
