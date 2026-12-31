@@ -40,12 +40,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(ArchiveSearchResponse, Integer, Hash)>] ArchiveSearchResponse data, response status code and response headers
     def cancel_archive_search_with_http_info(archive_search_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.cancel_archive_search".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.cancel_archive_search")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.cancel_archive_search"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: LogsArchiveSearchesAPI.cancel_archive_search ...'
@@ -115,18 +109,15 @@ module DatadogAPIClient::V2
     # After the search completes, use the [Get an Archive Search][1]
     # endpoint to retrieve the final `bytes_scanned` and `events_scanned` totals, which report the actual data scanned.
     #
+    # The request returns `412 Precondition Failed` when the organization has reached the maximum number of running
+    # Archive Searches, or when the requested rehydration tier is not available for it.
+    #
     # [1]: https://docs.datadoghq.com/api/latest/logs-archive-searches/get-an-archive-search/
     #
     # @param body [ArchiveSearchCreateRequest] 
     # @param opts [Hash] the optional parameters
     # @return [Array<(ArchiveSearchResponse, Integer, Hash)>] ArchiveSearchResponse data, response status code and response headers
     def create_archive_search_with_http_info(body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.create_archive_search".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_archive_search")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_archive_search"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: LogsArchiveSearchesAPI.create_archive_search ...'
@@ -194,12 +185,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(ArchiveSearchResponse, Integer, Hash)>] ArchiveSearchResponse data, response status code and response headers
     def get_archive_search_with_http_info(archive_search_id, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.get_archive_search".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.get_archive_search")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.get_archive_search"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: LogsArchiveSearchesAPI.get_archive_search ...'
@@ -265,12 +250,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(ArchiveSearchListResponse, Integer, Hash)>] ArchiveSearchListResponse data, response status code and response headers
     def list_archive_searches_with_http_info(opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.list_archive_searches".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_archive_searches")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_archive_searches"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: LogsArchiveSearchesAPI.list_archive_searches ...'
@@ -335,12 +314,6 @@ module DatadogAPIClient::V2
     # @param opts [Hash] the optional parameters
     # @return [Array<(ArchiveSearchResponse, Integer, Hash)>] ArchiveSearchResponse data, response status code and response headers
     def rehydrate_archive_search_with_http_info(archive_search_id, body, opts = {})
-      unstable_enabled = @api_client.config.unstable_operations["v2.rehydrate_archive_search".to_sym]
-      if unstable_enabled
-        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.rehydrate_archive_search")
-      else
-        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.rehydrate_archive_search"))
-      end
 
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: LogsArchiveSearchesAPI.rehydrate_archive_search ...'
