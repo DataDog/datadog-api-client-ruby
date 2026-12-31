@@ -399,6 +399,94 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # Create a custom pricing rule.
+    #
+    # @see #create_llm_obs_custom_pricing_rule_with_http_info
+    def create_llm_obs_custom_pricing_rule(body, opts = {})
+      data, _status_code, _headers = create_llm_obs_custom_pricing_rule_with_http_info(body, opts)
+      data
+    end
+
+    # Create a custom pricing rule.
+    #
+    # Create a custom pricing rule. The required fields depend on `rule_type`:
+    #
+    # - `multiplier_for_model`: `provider_id`, `model_id`, and `multiplier`.
+    # - `multiplier_for_provider`: `provider_id` and `multiplier`. `model_id` must not be set.
+    # - `custom_catalog_rates`: `provider_id`, `model_id`, and at least one rate or tier.
+    # - `custom_model`: `provider_id`, `model_id`, `non_cached_input_mtok`, and `output_mtok`.
+    #
+    # Provider and model IDs are stored lowercase and match catalog IDs regardless of case.
+    # Catalog rules must name a provider or model in the public pricing catalog. An organization
+    # can have one rule per provider, model, and service tier, one `multiplier_for_provider` rule
+    # per provider, and at most 500 rules. Request bodies are limited to 64 KiB.
+    #
+    # The response can include `warnings`. For example, a `custom_model` rule whose model the
+    # catalog already prices under another ID replaces that price, and a `custom_catalog_rates`
+    # rule that sets base input or output rates without `extra_tiers` on a model with public
+    # long-context tiers also applies those rates to long-context spans.
+    #
+    # @param body [LLMObsCustomPricingRuleCreateRequest] Custom pricing rule to create.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(LLMObsCustomPricingRuleResponse, Integer, Hash)>] LLMObsCustomPricingRuleResponse data, response status code and response headers
+    def create_llm_obs_custom_pricing_rule_with_http_info(body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.create_llm_obs_custom_pricing_rule".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.create_llm_obs_custom_pricing_rule")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.create_llm_obs_custom_pricing_rule"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.create_llm_obs_custom_pricing_rule ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling AgentObservabilityAPI.create_llm_obs_custom_pricing_rule"
+      end
+      # resource path
+      local_var_path = '/api/v2/llm-obs/v1/custom-pricing/rules'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'LLMObsCustomPricingRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :create_llm_obs_custom_pricing_rule,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Post, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AgentObservabilityAPI#create_llm_obs_custom_pricing_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create an Agent Observability dataset.
     #
     # @see #create_llm_obs_dataset_with_http_info
@@ -1249,6 +1337,78 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AgentObservabilityAPI#delete_llm_obs_custom_eval_config\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Delete a custom pricing rule.
+    #
+    # @see #delete_llm_obs_custom_pricing_rule_with_http_info
+    def delete_llm_obs_custom_pricing_rule(rule_id, opts = {})
+      delete_llm_obs_custom_pricing_rule_with_http_info(rule_id, opts)
+      nil
+    end
+
+    # Delete a custom pricing rule.
+    #
+    # Delete a custom pricing rule. After the rule is deleted, spans are priced at the next matching rule or
+    # the public rate.
+    #
+    # @param rule_id [UUID] The ID of the custom pricing rule. An ID that is not a UUID returns `404`, the same as a rule that does not exist.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def delete_llm_obs_custom_pricing_rule_with_http_info(rule_id, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.delete_llm_obs_custom_pricing_rule".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.delete_llm_obs_custom_pricing_rule")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.delete_llm_obs_custom_pricing_rule"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.delete_llm_obs_custom_pricing_rule ...'
+      end
+      # verify the required parameter 'rule_id' is set
+      if @api_client.config.client_side_validation && rule_id.nil?
+        fail ArgumentError, "Missing the required parameter 'rule_id' when calling AgentObservabilityAPI.delete_llm_obs_custom_pricing_rule"
+      end
+      # resource path
+      local_var_path = '/api/v2/llm-obs/v1/custom-pricing/rules/{rule_id}'.sub('{rule_id}', CGI.escape(rule_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['*/*'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :delete_llm_obs_custom_pricing_rule,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Delete, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AgentObservabilityAPI#delete_llm_obs_custom_pricing_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -2586,6 +2746,159 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AgentObservabilityAPI#list_llm_obs_custom_eval_configs\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Search the custom pricing catalog.
+    #
+    # @see #list_llm_obs_custom_pricing_catalog_with_http_info
+    def list_llm_obs_custom_pricing_catalog(opts = {})
+      data, _status_code, _headers = list_llm_obs_custom_pricing_catalog_with_http_info(opts)
+      data
+    end
+
+    # Search the custom pricing catalog.
+    #
+    # Search the public pricing catalog for models that a custom pricing rule can name, joined
+    # with the organization's rules. Each model includes its public pricing tiers, the
+    # organization's `custom_catalog_rates` or `multiplier_for_model` rule for it (`model_rule`),
+    # and the organization's `multiplier_for_provider` rule for its provider (`provider_rule`).
+    #
+    # Set `provider_id`, `model_id`, or both to search. `model_id` is a fuzzy query, and
+    # `provider_id` scopes the search to that provider. With neither set, the whole catalog is
+    # listed. Results are paginated with `page[cursor]` and `page[limit]`.
+    #
+    # @param opts [Hash] the optional parameters
+    # @option opts [String] :provider_id Provider to search, such as `openai`.
+    # @option opts [String] :model_id Model to search for. Uses fuzzy matching against catalog model IDs.
+    # @option opts [String] :page_cursor Cursor from `meta.after` of the previous page. A malformed cursor returns `400`.
+    # @option opts [Integer] :page_limit Maximum number of models to return. Values above 100 are capped at 100. If not set, a search returns 25 models, and a request with neither `provider_id` nor `model_id` returns the whole catalog in one page.
+    # @return [Array<(LLMObsCustomPricingCatalogResponse, Integer, Hash)>] LLMObsCustomPricingCatalogResponse data, response status code and response headers
+    def list_llm_obs_custom_pricing_catalog_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_custom_pricing_catalog".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_custom_pricing_catalog")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_custom_pricing_catalog"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_custom_pricing_catalog ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'page_limit'].nil? && opts[:'page_limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page_limit"]" when calling AgentObservabilityAPI.list_llm_obs_custom_pricing_catalog, must be greater than or equal to 1.'
+      end
+      # resource path
+      local_var_path = '/api/v2/llm-obs/v1/custom-pricing/catalog'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'provider_id'] = opts[:'provider_id'] if !opts[:'provider_id'].nil?
+      query_params[:'model_id'] = opts[:'model_id'] if !opts[:'model_id'].nil?
+      query_params[:'page[cursor]'] = opts[:'page_cursor'] if !opts[:'page_cursor'].nil?
+      query_params[:'page[limit]'] = opts[:'page_limit'] if !opts[:'page_limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'LLMObsCustomPricingCatalogResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_llm_obs_custom_pricing_catalog,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AgentObservabilityAPI#list_llm_obs_custom_pricing_catalog\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List custom pricing rules.
+    #
+    # @see #list_llm_obs_custom_pricing_rules_with_http_info
+    def list_llm_obs_custom_pricing_rules(opts = {})
+      data, _status_code, _headers = list_llm_obs_custom_pricing_rules_with_http_info(opts)
+      data
+    end
+
+    # List custom pricing rules.
+    #
+    # List the organization's custom pricing rules. Custom pricing rules replace or scale the
+    # public model rates that Agent Observability uses to estimate span costs. Each rule includes
+    # its `status`: `unmatched` rules name a provider or model that is no longer in the public
+    # pricing catalog, so no span resolves to them.
+    #
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(LLMObsCustomPricingRulesResponse, Integer, Hash)>] LLMObsCustomPricingRulesResponse data, response status code and response headers
+    def list_llm_obs_custom_pricing_rules_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_llm_obs_custom_pricing_rules".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_llm_obs_custom_pricing_rules")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_llm_obs_custom_pricing_rules"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.list_llm_obs_custom_pricing_rules ...'
+      end
+      # resource path
+      local_var_path = '/api/v2/llm-obs/v1/custom-pricing/rules'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'LLMObsCustomPricingRulesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_llm_obs_custom_pricing_rules,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AgentObservabilityAPI#list_llm_obs_custom_pricing_rules\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -4632,6 +4945,87 @@ module DatadogAPIClient::V2
       data, status_code, headers = @api_client.call_api(Net::HTTP::Put, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AgentObservabilityAPI#update_llm_obs_custom_eval_config\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update a custom pricing rule.
+    #
+    # @see #update_llm_obs_custom_pricing_rule_with_http_info
+    def update_llm_obs_custom_pricing_rule(rule_id, body, opts = {})
+      data, _status_code, _headers = update_llm_obs_custom_pricing_rule_with_http_info(rule_id, body, opts)
+      data
+    end
+
+    # Update a custom pricing rule.
+    #
+    # Update a custom pricing rule with a JSON merge patch: a field left out keeps its value, and
+    # `null` clears it. The merged rule is validated the same way as on create.
+    # `rule_type`, `provider_id`, `model_id`, and `service_tier` can't change. To change them,
+    # delete the rule and create a new one. Request bodies are limited to 64 KiB.
+    #
+    # @param rule_id [UUID] The ID of the custom pricing rule. An ID that is not a UUID returns `404`, the same as a rule that does not exist.
+    # @param body [LLMObsCustomPricingRuleUpdateRequest] Fields to change on the custom pricing rule.
+    # @param opts [Hash] the optional parameters
+    # @return [Array<(LLMObsCustomPricingRuleResponse, Integer, Hash)>] LLMObsCustomPricingRuleResponse data, response status code and response headers
+    def update_llm_obs_custom_pricing_rule_with_http_info(rule_id, body, opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.update_llm_obs_custom_pricing_rule".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.update_llm_obs_custom_pricing_rule")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.update_llm_obs_custom_pricing_rule"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AgentObservabilityAPI.update_llm_obs_custom_pricing_rule ...'
+      end
+      # verify the required parameter 'rule_id' is set
+      if @api_client.config.client_side_validation && rule_id.nil?
+        fail ArgumentError, "Missing the required parameter 'rule_id' when calling AgentObservabilityAPI.update_llm_obs_custom_pricing_rule"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling AgentObservabilityAPI.update_llm_obs_custom_pricing_rule"
+      end
+      # resource path
+      local_var_path = '/api/v2/llm-obs/v1/custom-pricing/rules/{rule_id}'.sub('{rule_id}', CGI.escape(rule_id.to_s).gsub('%2F', '/'))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'LLMObsCustomPricingRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :update_llm_obs_custom_pricing_rule,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Patch, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AgentObservabilityAPI#update_llm_obs_custom_pricing_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
