@@ -28,6 +28,8 @@ module DatadogAPIClient::V2
     attr_reader :from
 
     # The attribute to sort the search results by, in descending order. Defaults to `TOTAL_COUNT`.
+    # `IMPACTED_ACCOUNTS` and `IMPACTED_USERS` sort by the number of distinct `account.id` or `usr.id` values in the
+    # issue's errors over the time range.
     attr_accessor :order_by
 
     # Type of application to search errors from: `BROWSER`, `MOBILE`, `BACKEND`, `AGENT` for Agent Observability,
