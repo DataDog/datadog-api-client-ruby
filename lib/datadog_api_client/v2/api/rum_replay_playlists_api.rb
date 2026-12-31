@@ -39,7 +39,7 @@ module DatadogAPIClient::V2
     # @param playlist_id [Integer] Unique identifier of the playlist.
     # @param session_id [String] Unique identifier of the session.
     # @param opts [Hash] the optional parameters
-    # @option opts [String] :data_source Data source type. Valid values: 'rum' or 'product_analytics'. Defaults to 'rum'.
+    # @option opts [String] :data_source Data source type. Valid values: `replay`, `rum`, or `product_analytics`. Defaults to `replay`. When this parameter is omitted, a session without a replay returns `404`.
     # @return [Array<(PlaylistsSession, Integer, Hash)>] PlaylistsSession data, response status code and response headers
     def add_rum_replay_session_to_playlist_with_http_info(ts, playlist_id, session_id, opts = {})
 

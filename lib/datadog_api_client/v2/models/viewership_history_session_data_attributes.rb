@@ -21,7 +21,7 @@ module DatadogAPIClient::V2
   class ViewershipHistorySessionDataAttributes
     include BaseGenericModel
 
-    # Unique identifier of the RUM event associated with the watched session.
+    # Event ID sent when the watch was recorded. Sessions on the `replay` track are looked up by session ID, not by this event ID.
     attr_accessor :event_id
 
     # Timestamp when the session was last watched by the user.
@@ -30,7 +30,7 @@ module DatadogAPIClient::V2
     # Raw event data associated with the replay session.
     attr_accessor :session_event
 
-    # Replay track identifier indicating which recording track the session belongs to.
+    # Track the session was recorded on: `replay`, `rum`, or `prodlytics`. Watches recorded without `data_source` are on `replay`.
     attr_accessor :track
 
     attr_accessor :additional_properties

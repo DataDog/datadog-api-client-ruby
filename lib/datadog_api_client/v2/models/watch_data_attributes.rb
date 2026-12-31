@@ -24,7 +24,7 @@ module DatadogAPIClient::V2
     # RUM application ID.
     attr_reader :application_id
 
-    # Data source type indicating the origin of the session data (e.g., rum or product_analytics).
+    # Data source type indicating the origin of the session data. Valid values: `replay`, `rum`, or `product_analytics`. Defaults to `replay`.
     attr_accessor :data_source
 
     # Unique identifier of the RUM event that was watched.
