@@ -32,7 +32,8 @@ module DatadogAPIClient::V1
           :'MonitorFormulaAndFunctionDataJobsQueryDefinition',
           :'MonitorFormulaAndFunctionAggregateAugmentedQueryDefinition',
           :'MonitorFormulaAndFunctionAggregateFilteredQueryDefinition',
-          :'MonitorFormulaAndFunctionMetricQueryDefinition'
+          :'MonitorFormulaAndFunctionMetricQueryDefinition',
+          :'MonitorFormulaAndFunctionApmMetricQueryDefinition'
         ]
       end
       # Builds the object
