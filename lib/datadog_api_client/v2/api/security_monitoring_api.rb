@@ -10305,6 +10305,98 @@ module DatadogAPIClient::V2
       return data, status_code, headers
     end
 
+    # List muted indicators.
+    #
+    # @see #list_muted_indicators_with_http_info
+    def list_muted_indicators(opts = {})
+      data, _status_code, _headers = list_muted_indicators_with_http_info(opts)
+      data
+    end
+
+    # List muted indicators.
+    #
+    # Get the known-good indicators that are muted for the organization, combining
+    # the global known-good list maintained by Datadog with indicators muted by the
+    # organization. Each indicator appears once.
+    #
+    # @param opts [Hash] the optional parameters
+    # @option opts [Integer] :limit Number of results per page. Values outside 1 to 500 fall back to the default.
+    # @option opts [Integer] :offset Pagination offset.
+    # @option opts [String] :query Search query supporting the facets `indicator`, `indicator_type`, `source`, `reason`, and `scope` (`global` or `org`), with wildcards. Bare terms match against the indicator. `scope:all` is not a valid filter and matches nothing; use `scope:global AND scope:org` for indicators muted both globally and by the organization.
+    # @option opts [MutedIndicatorSortField] :sort Field to sort by. When omitted, results are ordered by global popularity rank, then indicator.
+    # @option opts [MutedIndicatorSortOrder] :order Sort direction.
+    # @return [Array<(MutedIndicatorsListResponse, Integer, Hash)>] MutedIndicatorsListResponse data, response status code and response headers
+    def list_muted_indicators_with_http_info(opts = {})
+      unstable_enabled = @api_client.config.unstable_operations["v2.list_muted_indicators".to_sym]
+      if unstable_enabled
+        @api_client.config.logger.warn format("Using unstable operation '%s'", "v2.list_muted_indicators")
+      else
+        raise DatadogAPIClient::APIError.new(message: format("Unstable operation '%s' is disabled", "v2.list_muted_indicators"))
+      end
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SecurityMonitoringAPI.list_muted_indicators ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 500
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling SecurityMonitoringAPI.list_muted_indicators, must be smaller than or equal to 500.'
+      end
+      if @api_client.config.client_side_validation && !opts[:'offset'].nil? && opts[:'offset'] > 2147483647
+        fail ArgumentError, 'invalid value for "opts[:"offset"]" when calling SecurityMonitoringAPI.list_muted_indicators, must be smaller than or equal to 2147483647.'
+      end
+      allowable_values = ['indicator', 'indicator_type', 'source', 'reason']
+      if @api_client.config.client_side_validation && opts[:'sort'] && !allowable_values.include?(opts[:'sort'])
+        fail ArgumentError, "invalid value for \"sort\", must be one of #{allowable_values}"
+      end
+      allowable_values = ['asc', 'desc']
+      if @api_client.config.client_side_validation && opts[:'order'] && !allowable_values.include?(opts[:'order'])
+        fail ArgumentError, "invalid value for \"order\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/api/v2/security/siem/muted-indicators'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'offset'] = opts[:'offset'] if !opts[:'offset'].nil?
+      query_params[:'query'] = opts[:'query'] if !opts[:'query'].nil?
+      query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
+      query_params[:'order'] = opts[:'order'] if !opts[:'order'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'MutedIndicatorsListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || [:apiKeyAuth, :appKeyAuth, :AuthZ]
+
+      new_options = opts.merge(
+        :operation => :list_muted_indicators,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type,
+        :api_version => "V2"
+      )
+
+      data, status_code, headers = @api_client.call_api(Net::HTTP::Get, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SecurityMonitoringAPI#list_muted_indicators\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get sample log generation subscriptions.
     #
     # @see #list_sample_log_generation_subscriptions_with_http_info
