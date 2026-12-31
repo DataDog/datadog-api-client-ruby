@@ -1224,13 +1224,18 @@ module DatadogAPIClient::V2
     # imported run with a run that was not imported reports `source_changed`, because they were
     # measured from different networks.
     #
+    # AIPerf writes `start_time` and `end_time` in the time zone of the machine that ran it, without an
+    # offset. Send that time zone's offset, like `+02:00`, as the multipart field `utc_offset`, or the
+    # times are read as UTC.
+    #
     # The file is refused if it is not an AIPerf summary, comes from a cancelled run, has no successful
-    # request, or ends in the future. An organization can import the same file only once: importing it
-    # again returns 409.
+    # request, has a negative or out-of-range value, starts before 2025, or ends in the future. An
+    # organization can import the same file only once: importing it again returns 409.
     #
     # @param benchmark_id [UUID] ID of the benchmark.
     # @param opts [Hash] the optional parameters
     # @option opts [File] :file The run's AIPerf summary file, `profile_export_aiperf.json`, from AIPerf 0.13 or later. Required.
+    # @option opts [String] :utc_offset The UTC offset of the file's `start_time` and `end_time` when they have none, from `-12:00` to `+14:00`. Times with an offset keep it. Defaults to UTC.
     # @return [Array<(GpuBenchmarkRunResponse, Integer, Hash)>] GpuBenchmarkRunResponse data, response status code and response headers
     def import_gpu_benchmark_run_with_http_info(benchmark_id, opts = {})
       unstable_enabled = @api_client.config.unstable_operations["v2.import_gpu_benchmark_run".to_sym]
@@ -1246,6 +1251,10 @@ module DatadogAPIClient::V2
       # verify the required parameter 'benchmark_id' is set
       if @api_client.config.client_side_validation && benchmark_id.nil?
         fail ArgumentError, "Missing the required parameter 'benchmark_id' when calling GPUBenchmarksAPI.import_gpu_benchmark_run"
+      end
+      pattern = Regexp.new("^[+-][0-9]{2}:[0-9]{2}$")
+      if @api_client.config.client_side_validation && !opts[:'utc_offset'].nil? && opts[:'utc_offset'] !~ pattern
+        fail ArgumentError, "invalid value for 'opts[:\"utc_offset\"]' when calling GPUBenchmarksAPI.import_gpu_benchmark_run, must conform to the pattern #{pattern}."
       end
       # resource path
       local_var_path = '/api/v2/gpu/benchmarks/{benchmark_id}/runs/import'.sub('{benchmark_id}', CGI.escape(benchmark_id.to_s).gsub('%2F', '/'))
@@ -1263,6 +1272,7 @@ module DatadogAPIClient::V2
       # form parameters
       form_params = opts[:form_params] || {}
       form_params['file'] = opts[:'file'] if !opts[:'file'].nil?
+      form_params['utc_offset'] = opts[:'utc_offset'] if !opts[:'utc_offset'].nil?
 
       # http body (model)
       post_body = opts[:debug_body]

@@ -24,13 +24,18 @@ module DatadogAPIClient::V2
     # The run's AIPerf summary file, `profile_export_aiperf.json`, from AIPerf 0.13 or later. Required.
     attr_accessor :file
 
+    # The UTC offset of the file's `start_time` and `end_time` when they have none, from `-12:00` to
+    # `+14:00`. Times with an offset keep it. Defaults to UTC.
+    attr_reader :utc_offset
+
     attr_accessor :additional_properties
 
     # Attribute mapping from ruby-style variable name to JSON key.
     # @!visibility private
     def self.attribute_map
       {
-        :'file' => :'file'
+        :'file' => :'file',
+        :'utc_offset' => :'utc_offset'
       }
     end
 
@@ -38,7 +43,8 @@ module DatadogAPIClient::V2
     # @!visibility private
     def self.openapi_types
       {
-        :'file' => :'File'
+        :'file' => :'File',
+        :'utc_offset' => :'String'
       }
     end
 
@@ -63,6 +69,30 @@ module DatadogAPIClient::V2
       if attributes.key?(:'file')
         self.file = attributes[:'file']
       end
+
+      if attributes.key?(:'utc_offset')
+        self.utc_offset = attributes[:'utc_offset']
+      end
+    end
+
+    # Check to see if the all the properties in the model are valid
+    # @return true if the model is valid
+    # @!visibility private
+    def valid?
+      pattern = Regexp.new(/^[+-][0-9]{2}:[0-9]{2}$/)
+      return false if !@utc_offset.nil? && @utc_offset !~ pattern
+      true
+    end
+
+    # Custom attribute writer method with validation
+    # @param utc_offset [Object] Object to be assigned
+    # @!visibility private
+    def utc_offset=(utc_offset)
+      pattern = Regexp.new(/^[+-][0-9]{2}:[0-9]{2}$/)
+      if !utc_offset.nil? && utc_offset !~ pattern
+        fail ArgumentError, "invalid value for \"utc_offset\", must conform to the pattern #{pattern}."
+      end
+      @utc_offset = utc_offset
     end
 
     # Returns the object in the form of hash, with additionalProperties support.
@@ -92,6 +122,7 @@ module DatadogAPIClient::V2
       return true if self.equal?(o)
       self.class == o.class &&
           file == o.file &&
+          utc_offset == o.utc_offset &&
           additional_properties == o.additional_properties
     end
 
@@ -99,7 +130,7 @@ module DatadogAPIClient::V2
     # @return [Integer] Hash code
     # @!visibility private
     def hash
-      [file, additional_properties].hash
+      [file, utc_offset, additional_properties].hash
     end
   end
 end
