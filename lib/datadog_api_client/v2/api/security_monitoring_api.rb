@@ -4827,6 +4827,10 @@ module DatadogAPIClient::V2
     # Delete an existing rule.
     #
     # Delete an existing rule. Default rules cannot be deleted.
+    # Deletion is permanent. To stop a rule temporarily, or to turn off a
+    # default rule, disable it instead with `UpdateSecurityMonitoringRule` and `isEnabled: false`.
+    # Before deleting, get the rule with `GetSecurityMonitoringRule` to confirm its name and
+    # that `isDefault` is `false`.
     #
     # @param rule_id [String] The ID of the rule.
     # @param opts [Hash] the optional parameters
@@ -15712,8 +15716,8 @@ module DatadogAPIClient::V2
     # Get the current definition with `GetSecurityMonitoringRule` first, change it, and send
     # the full field back. `queries[].query`, `cases`, and `notifications` follow the same
     # syntax as in `CreateSecurityMonitoringRule`.
-    # Default rules can only be updated to be enabled, to change notifications, or to update
-    # the tags (default tags cannot be removed).
+    # Default rules can only be enabled or disabled, have their notifications changed, or have
+    # their tags updated (default tags cannot be removed).
     #
     # @param rule_id [String] The ID of the rule.
     # @param body [SecurityMonitoringRuleUpdatePayload] 
