@@ -34,7 +34,7 @@ module DatadogAPIClient::V2
     # Defines the query or condition that triggers this routing rule.
     attr_accessor :query
 
-    # Time restrictions during which the routing rule is active. Outside of these hours, the rule does not match and routing continues to subsequent rules. This is mutually exclusive with the action-level `support_hours` field.
+    # Time windows during which the routing rule can match, expressed as local days and times in `time_zone`. Outside these windows, the rule does not match and routing continues to subsequent rules; the Page is not held by this restriction. This is mutually exclusive with the action-level `support_hours` field.
     attr_accessor :time_restriction
 
     # Transformations to apply when this routing rule matches. A rule can include up to five transformations.

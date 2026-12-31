@@ -33,7 +33,7 @@ module DatadogAPIClient::V2
     # Links between the Page and other Datadog resources, such as incidents. Always empty when listing Pages.
     attr_accessor :links
 
-    # The users responding to the Page.
+    # Users assigned as responders to the Page. Assignment does not confirm that a notification was delivered.
     attr_accessor :responders
 
     # The next action scheduled on the Page, such as an escalation.

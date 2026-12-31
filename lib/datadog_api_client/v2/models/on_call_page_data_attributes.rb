@@ -48,13 +48,18 @@ module DatadogAPIClient::V2
     # The time when the Page was last modified.
     attr_accessor :modified_at
 
-    # The time when the snooze ends. Only set while the Page is snoozed, together with `release_origin`.
+    # The scheduled release or re-trigger time. Present while the Page has an active support-hours hold, manual snooze, or acknowledgment re-trigger timer; omitted otherwise. Read with `release_origin` to distinguish these cases. This timestamp does not establish notification delivery. A user can release a pending policy before this time.
     attr_accessor :release_at
 
-    # What snoozed the Page. Only set while the Page is snoozed, together with `release_at`.
-    # `ack_timeout`: the acknowledgment timeout. `team_rules_active_hours`: the Page was
-    # triggered outside of the active hours of the team's routing rules. `manual_snooze`:
-    # a user snoozed the Page.
+    # Why the Page has a scheduled release or re-trigger. Read together with `release_at`.
+    # Set with `release_at` while a support-hours hold, manual snooze, or acknowledgment re-trigger timer
+    # is active in the Page state. Both fields are omitted when none of these states is active.
+    #
+    # - `team_rules_active_hours`: Execution of the routing rule's policy is held until the next
+    #   support-hours window unless a user releases it earlier. Other routing actions can run immediately.
+    # - `manual_snooze`: A user snoozed the Page.
+    # - `ack_timeout`: An acknowledgment timeout re-triggers the Page. This value does not indicate an
+    #   initial support-hours hold or confirm notification delivery.
     attr_accessor :release_origin
 
     # The time when responders were first added to the Page.
